@@ -1,9 +1,444 @@
 {
-	"nodes":[
-		{"id":"9f8690c439a21f4a","type":"group","x":240,"y":1120,"width":1280,"height":480,"label":"JavaScript Mastery"},
-		{"id":"d8f791d0f6ccdc01","type":"file","file":"Full Stack Developer Roadmap/JS Mastery/Web Development/React JS 19.md","x":280,"y":1160,"width":400,"height":400,"color":"4"},
-		{"id":"b9b952f444ac71b7","type":"file","file":"Full Stack Developer Roadmap/JS Mastery/Web Development/Tailwind CSS.md","x":680,"y":1160,"width":400,"height":400,"color":"1"},
-		{"id":"16083e29e593fdb0","type":"file","file":"Full Stack Developer Roadmap/JS Mastery/Web Development/Next.js 15.md","x":1080,"y":1160,"width":400,"height":400}
+	"nodes": [
+		{
+			"id": "84c7c28c54f22b6c",
+			"type": "group",
+			"x": 2248,
+			"y": 0,
+			"width": 2028,
+			"height": 2158,
+			"label": "Track C · Gaurav's Startup (Con-Fin-Ops: MVP → Hardware → Enterprise)"
+		},
+		{
+			"id": "efa1a568f172d181",
+			"type": "group",
+			"x": 0,
+			"y": -680,
+			"width": 1328,
+			"height": 520,
+			"label": "00 · Start Here (All Three In Parallel)"
+		},
+		{
+			"id": "8c3b7ef4bab4cbf9",
+			"type": "group",
+			"x": 0,
+			"y": 0,
+			"width": 904,
+			"height": 1368,
+			"label": "Track A · Shared Core Full Stack (Powers Both Startups)"
+		},
+		{
+			"id": "5c3751e125a7dd35",
+			"type": "group",
+			"x": 0,
+			"y": 1458,
+			"width": 904,
+			"height": 944,
+			"label": "Track D · Lean CS, Scale & Robotics Bridge"
+		},
+		{
+			"id": "32b8f2832d3e7cc2",
+			"type": "group",
+			"x": 1124,
+			"y": 0,
+			"width": 904,
+			"height": 944,
+			"label": "Track B · SCARF Platform (scarf-platform)"
+		},
+		{
+			"id": "c82b8e6a960a3c3b",
+			"type": "group",
+			"x": 2318,
+			"y": 110,
+			"width": 1328,
+			"height": 944,
+			"label": "C1 · MVP Pipeline (Build First — ₹0 Hardware)"
+		},
+		{
+			"id": "a7494b0ef1cb805d",
+			"type": "group",
+			"x": 2318,
+			"y": 1144,
+			"width": 904,
+			"height": 944,
+			"label": "C2 · Post-MVP Hardware Design & Selection"
+		},
+		{
+			"id": "4df87d562b8eaed2",
+			"type": "group",
+			"x": 3302,
+			"y": 1144,
+			"width": 904,
+			"height": 944,
+			"label": "C3 · Enterprise Integrations & Scale"
+		},
+		{
+			"id": "62ff31a1e9cbffff",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/00 - Start Here/00. Parallel Execution Hub (SCARF + Gaurav + Robotics).md",
+			"x": 40,
+			"y": -600,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "8e4604ab1920a91d",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/00 - Start Here/01. Shared Tech Stack & Repo Architecture.md",
+			"x": 464,
+			"y": -600,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "3d327c6754916621",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/00 - Start Here/02. Glodon Benchmark & Con-Fin-Ops Spec.md",
+			"x": 888,
+			"y": -600,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "85e8d0c20edcb066",
+			"type": "text",
+			"x": 1408,
+			"y": -680,
+			"width": 520,
+			"height": 520,
+			"text": "### Parallel Operating Rule\n\n- **Green:** Done (React carried over)\n- **Red:** Active right now\n- **Neutral:** Queued next\n\n### One Stack, Three Tracks\n1. **Track A** powers both **SCARF** and **Gaurav's Startup** (FastAPI + Postgres + React/TS + Docker)\n2. **C1 MVP Pipeline** comes *before* **C2 Hardware Selection**\n3. **YOLO / OpenCV / ONNX / RPi 5** double-counts directly with **Roboticist.canvas** (`B3` & `B6`)!\n\n### Legacy Folders Preserved\n`CS50X/`, `FreeCodeCamp/`, and `JS Mastery/` remain safely on disk untouched."
+		},
+		{
+			"id": "339610c6e5d6dff5",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track A - Core Full Stack/FastAPI, Pydantic v2 & REST Design.md",
+			"x": 40,
+			"y": 80,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "136c441c1bd6441a",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track A - Core Full Stack/PostgreSQL, SQLAlchemy 2.0 & Alembic.md",
+			"x": 464,
+			"y": 80,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "4d5776aac70e10f1",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track A - Core Full Stack/Auth, RBAC, Security & Firewalls.md",
+			"x": 40,
+			"y": 504,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "968f2b5b3d8dd344",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track A - Core Full Stack/React 18, TypeScript & Tailwind CSS.md",
+			"x": 464,
+			"y": 504,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "da258a2e8325d9b6",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track A - Core Full Stack/Data Viz, Forms & React Flow Canvas.md",
+			"x": 40,
+			"y": 928,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "f879e479ea944e14",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track A - Core Full Stack/Docker Compose, Nginx & Testing (Pytest).md",
+			"x": 464,
+			"y": 928,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "bae5755132fd1482",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track D - Lean CS & Bridge/SQL Performance & Indexing.md",
+			"x": 40,
+			"y": 1538,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "d5eea4a112cc1107",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track D - Lean CS & Bridge/System Design (Scale & Reliability).md",
+			"x": 464,
+			"y": 1538,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "1e6af25fadf863ce",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track D - Lean CS & Bridge/DSA Interview Track (Lean).md",
+			"x": 40,
+			"y": 1962,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "1b49f98981b802a0",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track D - Lean CS & Bridge/Robotics Synergy Bridge (Shared CV & Edge).md",
+			"x": 464,
+			"y": 1962,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "88ea8374aedd03a8",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track B - SCARF Platform/SCARF Codebase Walkthrough & Polish.md",
+			"x": 1164,
+			"y": 80,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "8fd8c73efe55d7df",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track B - SCARF Platform/Trainer-Client Comms & Notifications.md",
+			"x": 1588,
+			"y": 80,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "3e528dce1247ae30",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track B - SCARF Platform/Coaching Analytics & Roadmap Templates.md",
+			"x": 1164,
+			"y": 504,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "86b47202dad3e1a5",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track B - SCARF Platform/AI Copilot & Production Launch.md",
+			"x": 1588,
+			"y": 504,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "9560046f8e9d7734",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.1 Real-Name Check-In & Man-Day Engine.md",
+			"x": 2358,
+			"y": 190,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "b2ef7dab84485b61",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.2 PPE & Zone Intrusion Vision Pipeline.md",
+			"x": 2782,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "16fa69882ce51dfa",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.3 Closed-Loop Safety Tickets.md",
+			"x": 3206,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "21d3aecd4b740da8",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.4 Certified Daily RA Billing & Leakage Shield.md",
+			"x": 2358,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "b5ccba963d27dbe8",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.5 Command Center Dashboard (React + TS).md",
+			"x": 2782,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "795a0ff26af6eb1d",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.6 Security, Firewall & Demo Playbook.md",
+			"x": 3206,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "0f1c850c11a185f1",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.1 Edge-AI Box & Camera Sizing (300ms Target).md",
+			"x": 2358,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "50c4e4b3611a067a",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.2 Gate Hardware, PDAs & Smart Helmet QR.md",
+			"x": 2782,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "b50b884057fa3ed0",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.3 Audio Alerts & Material-Equipment IoT.md",
+			"x": 2358,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "267f9c7a6c80247a",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.4 Pilot Site BOM & Network Topology.md",
+			"x": 2782,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "89d9fc5aa30b71bd",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.1 WhatsApp Vernacular Voice Ingestion.md",
+			"x": 3342,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "6a1c8dff605ec4bc",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.2 SAM 2 Metrology & As-Built QA.md",
+			"x": 3766,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "270c279e61eef90d",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.3 BIM Pin-Drop NCR, RFI & CXO Rollup.md",
+			"x": 3342,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "de56ea36f4e5e0f2",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.4 DPDP Privacy, Aadhaar & Fintech Rails.md",
+			"x": 3766,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		}
 	],
-	"edges":[]
+	"edges": [
+		{
+			"id": "41ffc4e046897a4b",
+			"fromNode": "efa1a568f172d181",
+			"fromSide": "bottom",
+			"toNode": "8c3b7ef4bab4cbf9",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "38b7ddb73eb1f25e",
+			"fromNode": "efa1a568f172d181",
+			"fromSide": "bottom",
+			"toNode": "32b8f2832d3e7cc2",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "30676bf89a6cbabf",
+			"fromNode": "efa1a568f172d181",
+			"fromSide": "right",
+			"toNode": "84c7c28c54f22b6c",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "4532ad627f97eaab",
+			"fromNode": "8c3b7ef4bab4cbf9",
+			"fromSide": "right",
+			"toNode": "32b8f2832d3e7cc2",
+			"toSide": "left"
+		},
+		{
+			"id": "f341f2a47c9521b6",
+			"fromNode": "8c3b7ef4bab4cbf9",
+			"fromSide": "right",
+			"toNode": "84c7c28c54f22b6c",
+			"toSide": "left"
+		},
+		{
+			"id": "2842dc1ee1ebe0af",
+			"fromNode": "8c3b7ef4bab4cbf9",
+			"fromSide": "bottom",
+			"toNode": "5c3751e125a7dd35",
+			"toSide": "top"
+		},
+		{
+			"id": "5373fe77836e4836",
+			"fromNode": "c82b8e6a960a3c3b",
+			"fromSide": "bottom",
+			"toNode": "a7494b0ef1cb805d",
+			"toSide": "top"
+		},
+		{
+			"id": "ea6ae2f6f1c41298",
+			"fromNode": "c82b8e6a960a3c3b",
+			"fromSide": "bottom",
+			"toNode": "4df87d562b8eaed2",
+			"toSide": "top"
+		},
+		{
+			"id": "b32a5bc8b039a7b4",
+			"fromNode": "a7494b0ef1cb805d",
+			"fromSide": "right",
+			"toNode": "4df87d562b8eaed2",
+			"toSide": "left"
+		},
+		{
+			"id": "0269b170136cbc2a",
+			"fromNode": "5c3751e125a7dd35",
+			"fromSide": "right",
+			"toNode": "a7494b0ef1cb805d",
+			"toSide": "left"
+		}
+	]
 }
