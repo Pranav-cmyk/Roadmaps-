@@ -1,0 +1,32 @@
+### General
+.
+	2–3 min Light Jog / Skipping / Shadow Boxing
+	Walking Lunges with Torso Twist & Overhead Reach
+.
+### Mobility
+.
+	[Wrists & Shoulders]
+	.
+		Palm Rotations & Wrist Pushups
+		Band Dislocates or German Hang Progression
+		Scapular Pushups & Active To Passive Hangs 
+	.
+	[Hips, Knees & Ankles]
+	.
+		90-90s
+		ATG Split-Squat Pulses
+		Cossack Squats
+	.
+	[Posterior Chain & Core]
+	.
+		Standing Good Mornings
+		Bear Position Pull Throughs
+		10kg
+		1-4
+.
+### Specific Movement 
+.
+	Miraibai Horschwig Squat(Squat with knees in & out, Stand, Come down & Repeat)
+	.
+	Shrimp Squats
+	

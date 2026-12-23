@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "005bd9154b120176",
+    "type": "split",
+    "children": [
+      {
+        "id": "3df1a1917371ea94",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3b98cfb803f8a842",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Super Human Roadmap/Superhuman.canvas",
+                "viewState": {
+                  "x": 1239.3031938637778,
+                  "y": 3968.060768358174,
+                  "zoom": -1.323750242677984
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Superhuman"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e8f74f43a42800b3",
+    "type": "split",
+    "children": [
+      {
+        "id": "7db7e400ce1df225",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f6a7f230f84009a2",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "byModifiedTimeReverse",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "7d8033a5bb1ddabd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "44db4b429f0fb4d8",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 233.5631866455078
+  },
+  "right": {
+    "id": "a6c28958b81fc54a",
+    "type": "split",
+    "children": [
+      {
+        "id": "695c49592ae2a4c1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "51c8f5351ad2c33d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Daily Routine/Routine.canvas",
+                "collapseAll": false,
+                "extraContext": true,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "a9bb5170f74b2c16",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "555e9884f66126ce",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "93dcfb058cb8294c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "bases:Create new base": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
+    }
+  },
+  "active": "3b98cfb803f8a842",
+  "lastOpenFiles": [
+    "Super Human Roadmap/Strength/Week Four/Weekly Routine/Skill Focused Day B.md",
+    "Super Human Roadmap/Strength/Week Four/Weekly Routine/Skill Focused Day A.md",
+    "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body D.md",
+    "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body C.md",
+    "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body B.md",
+    "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body A.md",
+    "Super Human Roadmap/Strength/Week Four/Warm up Blocks/Skill Focused Warmup.md",
+    "Super Human Roadmap/Strength/Week Four/Warm up Blocks/Overall Warmup.md",
+    "Super Human Roadmap/Strength/Week Three/Warm up Blocks/Overall Warmup.md",
+    "Super Human Roadmap/Superhuman.canvas",
+    "Daily Routine/Routine.canvas",
+    "Daily Routine/Week 7/Tuesday.md",
+    "Daily Routine/Week 7/Wednesday.md",
+    "Daily Routine/Week 7/Sunday.md",
+    "Daily Routine/Week 7/Saturday.md",
+    "Daily Routine/Week 7/Thursday.md",
+    "Daily Routine/Week 7/Monday.md",
+    "Daily Routine/Week 7/Friday.md",
+    "Daily Routine/Week 7",
+    "Super Human Roadmap/Strength/Week Three/Warm up Blocks/Skill Focused Warmup.md",
+    "Super Human Roadmap/Strength/Week Three/Weekly Routine/Skill Focused Day B.md",
+    "Super Human Roadmap/Strength/Week Three/Weekly Routine/Skill Focused Day A.md",
+    "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body D.md",
+    "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body C.md",
+    "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body B.md",
+    "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body A.md",
+    "Super Human Roadmap/Strength/Week Two/Warm up Blocks/Overall Warmup.md",
+    "Routine/Sisuu/Roadmap.canvas",
+    "_Aa25048",
+    "Routine.zip",
+    "Routine/Sisuu/Warm Up Blocks/Lower Body Warm Up.md",
+    "Routine/Sisuu/Warm Up Blocks/Upper Body Warmup.md",
+    "Routine/Sisuu/Warm Up Blocks",
+    "Google Deepmind Robotics Roadmap/Roboticist.canvas",
+    "ZAa26416",
+    "Untitled.base",
+    "7Ca23724",
+    "G2a35684",
+    "Routine/Archana/Roadmap.canvas",
+    "Routine/Sisuu/Hypertrophy/Week Two/Warm up Blocks",
+    "Routine/Sisuu/Hypertrophy/Week Six/Warm up Blocks",
+    "Full Stack Developer Roadmap/Developer.canvas",
+    "Routine.canvas",
+    "Super_Human_Roadmap/Superhuman.canvas",
+    "Super_Human_Roadmap/Week Four/Untitled.canvas",
+    "Super_Human_Roadmap/Week Three/Untitled.canvas"
+  ]
+}

@@ -1,0 +1,3 @@
+- A Service connecting patients with hospitals
+- Stock Prediction model based off news
+- An LLM that reads off a web page and answers a user's query

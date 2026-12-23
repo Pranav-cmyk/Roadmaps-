@@ -1,0 +1,9 @@
+{
+	"nodes":[
+		{"id":"9f8690c439a21f4a","type":"group","x":240,"y":1120,"width":1280,"height":480,"label":"JavaScript Mastery"},
+		{"id":"d8f791d0f6ccdc01","type":"file","file":"Full Stack Developer Roadmap/JS Mastery/Web Development/React JS 19.md","x":280,"y":1160,"width":400,"height":400,"color":"4"},
+		{"id":"b9b952f444ac71b7","type":"file","file":"Full Stack Developer Roadmap/JS Mastery/Web Development/Tailwind CSS.md","x":680,"y":1160,"width":400,"height":400,"color":"1"},
+		{"id":"16083e29e593fdb0","type":"file","file":"Full Stack Developer Roadmap/JS Mastery/Web Development/Next.js 15.md","x":1080,"y":1160,"width":400,"height":400}
+	],
+	"edges":[]
+}

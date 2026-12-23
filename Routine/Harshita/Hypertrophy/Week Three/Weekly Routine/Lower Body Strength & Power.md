@@ -1,0 +1,25 @@
+.
+### [[Routine/Harshita/Hypertrophy/Week One/Warm up Blocks/Lower Body Warm Up| Lower Body Warmup]]
+.
+### Power Block
+
+.
+	Heavy Box Jumps & Landing
+	Plate Swings
+.
+### Strength/Muscle Block
+.
+	Zercher's Squat/RDLs
+	Barbell Walking Lunges/ Band Assisted Nordic Curls
+	Sumo Deadlifts/ Band Assisted Reverse Nordics
+	Standing Unilateral Dumbell Calf Raises/Dumbell Tibialis Raises
+	Seated Dumbell Calf Raises/ Side Star Plank
+.
+### Flexibility Block 
+.
+	Elevated Pigeon Pose
+	Feet Elevated Ham/Glute Stretch
+	World's Greatest Stretch 
+	Passive/Active Middle-Split Hold
+	Hanging
+.
