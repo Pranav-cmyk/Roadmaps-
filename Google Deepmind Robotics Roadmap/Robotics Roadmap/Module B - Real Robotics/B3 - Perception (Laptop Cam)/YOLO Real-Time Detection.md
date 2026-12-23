@@ -1,0 +1,17 @@
+# YOLO Real-Time Detection & Tracking
+
+**Why this matters:** Robots need real-time semantic perception (*"where is the cup, where is the human hand?"*) at **30+ FPS** with tight latency budgets.
+
+## Verified Repo & Docs
+- [Ultralytics YOLO (`ultralytics/ultralytics`)](https://github.com/ultralytics/ultralytics)
+- [Ultralytics Quickstart Docs](https://docs.ultralytics.com/quickstart)
+
+## Intuitive Example: Detection vs Tracking vs Pose
+- **Detection:** *"There's a person at box B in frame 10."* (No memory across frames.)
+- **Tracking:** *"That's Person #3 moving left at 0.4 m/s."* (Links boxes across frames with Kalman/BoT-SORT.)
+- **Pose Estimation:** *"Here are Person #3's 17 skeleton keypoints."* (Huge for human-robot handover & imitation from human video!)
+
+## Exercises (Laptop Webcam + RPi 5 Ready!)
+- [ ] **Ex 1 (Live Webcam Inference):** Run a lightweight YOLO nano model (`det` + `pose`) on your LOQ RTX 4060 via webcam and log FPS and inference ms.
+- [ ] **Ex 2 (Export to ONNX):** Export the model to ONNX (`format="onnx"`) and compare PyTorch vs ONNX Runtime speed on **CPU** (prepares directly for your **RPi 5 Edge Track**!).
+- [ ] **Ex 3 (Publish to ROS 2):** Wrap detections inside a ROS 2 node publishing bounding-box centers + class labels and view them in Rerun/Foxglove.

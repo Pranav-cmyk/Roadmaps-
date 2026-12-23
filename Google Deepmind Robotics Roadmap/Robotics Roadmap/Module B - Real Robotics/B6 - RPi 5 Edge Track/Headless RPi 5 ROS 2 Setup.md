@@ -1,0 +1,18 @@
+# Headless RPi 5 ROS 2 Setup (Over SSH)
+
+**Why this matters:** Your **Raspberry Pi 5** (USB-booted, SSH headless) is your exact stand-in for an onboard robot computer (just like a Jetson/NUC inside a humanoid torso!). Mastering headless deployment + networking is essential systems engineering.
+
+## Verified References
+- [ROS 2 Jazzy Documentation](https://docs.ros.org/en/jazzy/index.html)
+
+## Intuitive Example: Single-Machine vs Distributed DDS
+When two ROS 2 nodes share the same Wi-Fi/Ethernet LAN and the same `ROS_DOMAIN_ID`, they discover each other automatically over **DDS** — no hardcoded IP addresses required!
+```bash
+# On BOTH LOQ and RPi 5 (~/.bashrc):
+export ROS_DOMAIN_ID=42
+```
+
+## Exercises
+- [ ] **Ex 1 (Install ROS 2 on RPi 5):** Run ROS 2 Jazzy natively (Ubuntu 24.04) or in a Docker container on your USB-booted RPi 5 over SSH.
+- [ ] **Ex 2 (Cross-Machine Ping):** Run `talker` on LOQ and `listener` on RPi 5 (and vice versa). If multicast fails over Wi-Fi, configure `CYCLONEDDS_URI` or connect with an Ethernet cable!
+- [ ] **Ex 3 (Resource Check):** Monitor CPU%, RAM, and CPU temp (`vcgencmd measure_temp`) on the Pi while running your ROS 2 node with `htop`.

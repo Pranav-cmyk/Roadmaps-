@@ -1,0 +1,20 @@
+# Perceptron & Gradient Descent
+
+**Why this matters:** Every deep RL locomotion policy and VLA robot brain is ultimately optimized by the exact same idea: **compute loss → nudge weights down the slope**.
+
+> Preserves your completed `Perceptron.md` (green) and active `Gradient Descent.md` (red) work!
+
+## Tutorials & References
+- [3Blue1Brown — Essence of Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
+- [Learn PyTorch — Module 01: Workflow Fundamentals](https://www.learnpytorch.io/01_pytorch_workflow/)
+
+## Intuitive Example: Walking Down a Foggy Mountain
+You can't see the whole valley (the loss surface), only the slope beneath your boots (the gradient $\nabla L$).
+- Step size (**learning rate** `lr`) too tiny → you take forever.
+- `lr` too huge → you leap clear across the valley and bounce higher than before!
+- **Momentum / Adam** acts like a heavy bowling ball rolling smoothly past tiny potholes (noisy mini-batches).
+
+## Exercises
+- [x] Understand Perceptron weights, biases & linear boundaries
+- [ ] **Ex 1 (Pure Python GD):** Minimize $f(x) = (x - 3)^2 + 5$ with plain Python GD using `lr = 0.01`, `0.5`, and `1.05`. Explain *visually* what happens at `lr = 1.05`!
+- [ ] **Ex 2 (Noisy Linear Fit):** Fit $y = 2.5x - 1$ to noisy points using a manual PyTorch training loop (`forward → loss → zero_grad → backward → step`). Do **not** use `torch.nn.Linear` on your first try — use raw `w` and `b` tensors with `requires_grad=True`.

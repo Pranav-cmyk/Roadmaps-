@@ -1,0 +1,19 @@
+# Backprop & Neural Nets (micrograd)
+
+**Why this matters:** When an RL policy outputs `NaN` torques or gradients vanish inside a vision-to-action network, understanding **autograd** lets you diagnose it in 2 minutes instead of guessing for 2 days.
+
+## Tutorials & References
+- [Learn PyTorch — Module 02: Neural Network Classification](https://www.learnpytorch.io/02_pytorch_classification/) *(or [index](https://www.learnpytorch.io/))*
+- Search Karpathy's *"Building micrograd"* & *"makemore Part 3/4"* (already listed in your [[PyTorch Roadmap]])
+
+## Intuitive Example: Chain Rule as Local Blame
+Suppose $L = (a \cdot b + c)^2$.
+Each tiny math node only needs to know **its own local slope**:
+- Addition `+` **copies** the incoming gradient unchanged to both branches.
+- Multiplication `*` **swaps & scales** the incoming gradient by the *other* input!
+Multiply local slopes backward from loss to weights — that's the entire engine behind PyTorch!
+
+## Exercises
+- [ ] **Ex 1 (Build micrograd):** Implement a tiny `Value` class supporting `+`, `*`, `tanh`, and `.backward()` in ~60 lines of Python.
+- [ ] **Ex 2 (Gradient Check):** Verify your `.backward()` against finite differences `(f(x+1e-5) - f(x-1e-5)) / 2e-5` on a 3-layer MLP. Max difference should be `< 1e-6`!
+- [ ] **Ex 3 (Break Vanishing Gradients):** Train a 10-layer MLP with `tanh` vs `ReLU` + `LayerNorm` on two-moons data and print gradient norms of Layer 1 vs Layer 10.

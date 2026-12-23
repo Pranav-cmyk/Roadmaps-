@@ -1,0 +1,15 @@
+# MuJoCo Warp — GPU Parallel Sim (`mujoco_warp`)
+
+**Why this matters:** Classic CPU simulation trains 1 robot at a time (takes weeks to teach a humanoid to walk). **MuJoCo Warp** simulates **thousands of robots in parallel on one NVIDIA GPU**, turning weeks of RL training into minutes!
+
+## Verified Repo
+- [MuJoCo Warp (`google-deepmind/mujoco_warp`)](https://github.com/google-deepmind/mujoco_warp)
+
+## Intuitive Example: Why Throughput = Intelligence
+- CPU MuJoCo: ~1,000 steps/sec
+- GPU parallel sim (`mujoco_warp` / MJX / Isaac Lab): **50,000–500,000+ steps/sec**
+More parallel worlds = more falls experienced per minute = faster discovery of robust bipedal gaits and push-recovery reflexes!
+
+## Exercises (RTX 4060 Linux LOQ)
+- [ ] **Ex 1 (VRAM-Aware Benchmark):** Install `mujoco_warp` in a clean `uv` venv and run a small batch benchmark (`nworld = 64, 256, 1024`). Monitor VRAM with `nvidia-smi` to find your LOQ RTX 4060's sweet spot!
+- [ ] **Ex 2 (CPU vs GPU Speedup):** Time 10,000 total physics steps of a cartpole/humanoid on CPU (`mujoco`) vs GPU (`mujoco_warp`). Record the speedup factor!

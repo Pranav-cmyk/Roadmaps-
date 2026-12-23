@@ -1,0 +1,16 @@
+# Vision Foundation Models & Depth
+
+**Why this matters:** Modern robot policies (RT-2, OpenVLA, Figure Helix, Gemini Robotics) don't learn vision from scratch on 50 robot demos — they freeze/adapt **pretrained VLMs, DINOv2/SigLIP visual encoders, and monocular depth estimators**!
+
+## Tutorials & References
+- [OpenVLA Project Page](https://openvla.github.io/)
+- [Gemini Robotics Models Overview](https://deepmind.google/models/gemini-robotics/)
+
+## Intuitive Example: Lifting 2D Pixel → 3D Target
+Once you know pixel $(u, v)$ of the mug handle AND its estimated depth $Z$ (from a monocular depth model or stereo camera) AND your camera intrinsics $(f_x, f_y, c_x, c_y)$ from [[OpenCV & Camera Calibration]]:
+$$X = \frac{(u - c_x) Z}{f_x}, \quad Y = \frac{(v - c_y) Z}{f_y}, \quad Z = Z$$
+Boom — your robot now has a **3D grasp coordinate** in meters!
+
+## Exercises
+- [ ] **Ex 1 (2D → 3D Deprojection):** Combine your calibrated camera matrix `K` with a quick monocular depth map (on a webcam snapshot of your desk) to plot a rough **3D point cloud** in Rerun/Open3D!
+- [ ] **Ex 2 (Zero-Shot vs Fine-Tuned):** Compare what a general VLM/vision encoder understands out-of-the-box (*"point to the cup handle"*) vs what breaks (mirror reflections, clear glass, tiny depth errors).
