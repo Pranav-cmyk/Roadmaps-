@@ -2,17 +2,20 @@
 
 > **Your Endgame Milestone** — combine **all of Module A + B + C** into building a real bipedal humanoid once funded!
 
-## Verified Reference Repos
-- [Berkeley Humanoid Lite (`HybridRobotics/berkeley-humanoid-lite`)](https://github.com/hybridrobotics/berkeley-humanoid-lite) *(sub-$5k open-source humanoid, 3D-printed gearboxes!)*
-- [Berkeley Humanoid Lite Assets (Onshape → URDF/MJCF/USD)](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets)
-- [MuJoCo Menagerie (`google-deepmind/mujoco_menagerie`)](https://github.com/google-deepmind/mujoco_menagerie) *(Unitree G1)*
-
 ## Step-by-Step Build Path (Don't Skip Steps!)
+
 1. **Free Today:** Study `berkeley-humanoid-lite` CAD/URDF/MJCF & train a walking policy on it in **MuJoCo / Isaac Lab**.
 2. **Milestone 1 (~$120):** Build **SO-101** arm → master real servos, calibration & `lerobot` VLA deployment.
 3. **Milestone 2 (~$300–$500):** Build a **single 3-DOF BLDC leg** mounted on a vertical rail/boom (using **SimpleFOC**) → jump/squat in real life safely!
 4. **Milestone 3 (Full Budget):** Scale to a full bipedal robot (**Berkeley Humanoid Lite** BOM or custom design) running your own sim-to-real RL walking controller + VLM/VLA brain!
 
-## Exercises (Do Step 1 Right Now for ₹0!)
+**Read / clone:** [Berkeley Humanoid Lite (`HybridRobotics/berkeley-humanoid-lite`)](https://github.com/hybridrobotics/berkeley-humanoid-lite) *(sub-$5k open-source humanoid, 3D-printed gearboxes!)* · [Berkeley Humanoid Lite Assets (Onshape → URDF/MJCF/USD)](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets) · [MuJoCo Menagerie (`google-deepmind/mujoco_menagerie`)](https://github.com/google-deepmind/mujoco_menagerie) *(Unitree G1)*
+
+### Try it — Do Step 1 Right Now for ₹0
+
 - [ ] **Ex 1 (Dissect the BOM):** Clone `berkeley-humanoid-lite` and list its motor KV, gearbox ratio, IMU, and onboard compute board — *why* did UC Berkeley pick each part?
 - [ ] **Ex 2 (Sim-First Design Rule):** Never order a single frame part until your *exact* CAD/URDF model walks stably across uneven ground inside **MuJoCo / Isaac Lab** with randomized mass & pushes!
+
+---
+
+← [[SO-ARM100 & SO-101 Build]]  |  **Loop back:** [[02. Capstone Progression (Sim to Humanoid)]] — Return to your portfolio roadmap and track every milestone live.

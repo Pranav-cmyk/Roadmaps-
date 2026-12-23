@@ -1,14 +1,19 @@
 # Isaac Lab — GPU RL on Isaac Sim
 
-**Why this matters:** **Isaac Lab** is the standard open-source RL framework for training **quadruped and humanoid locomotion policies** (like Unitree G1 / H1 / ANYmal) with massive parallelization and sim-to-real domain randomization.
+**Isaac Lab** is the standard open-source RL framework for training **quadruped and humanoid locomotion policies** (like Unitree G1 / H1 / ANYmal) with massive parallelization and sim-to-real domain randomization.
 
-## Verified Resources
-- [NVIDIA Isaac Lab / Learning Path](https://www.nvidia.com/en-us/learn/learning-path/robotics/)
+### Sim-to-Real Gap = Lies Your Simulator Tells
 
-## Intuitive Example: Sim-to-Real Gap = Lies Your Simulator Tells
 If your sim floor has exact friction `0.8`, exact motor lag `0 ms`, and zero sensor noise, your RL policy learns fragile tricks that instantly face-plant in the real world. **Domain randomization** randomizes friction (`0.3–1.2`), mass (`±20%`), motor delay, and pushes *every episode* — forcing the policy to adapt like a real athlete!
 
-## Exercises (Tune `--num_envs` For Your RTX 4060 VRAM)
+**Read / clone:** [NVIDIA Isaac Lab / Learning Path](https://www.nvidia.com/en-us/learn/learning-path/robotics/)
+
+### Try it — Tune `--num_envs` For Your RTX 4060 VRAM
+
 - [ ] **Ex 1 (Cartpole / Ant RL):** Train a built-in starter RL environment in Isaac Lab with a small env count (e.g. `num_envs=256` or `512` to stay safely inside VRAM) and watch the reward curve climb.
 - [ ] **Ex 2 (Play Back Policy):** Run the trained checkpoint in evaluation mode and perturb it with external forces.
 - [ ] **Ex 3 (Compare Workflow):** Write a 5-line note comparing **Isaac Lab** vs **MuJoCo Playground** for speed, VRAM use, and ease of debugging on your Lenovo LOQ.
+
+---
+
+← [[Isaac Sim & OpenUSD]]  |  **Next:** [[Robotics Antigravity Plugin]] — Automate scene setup and controller testing through agentic workflows.

@@ -2,13 +2,17 @@
 
 > Carried over from your existing note: *"Reference books downloaded on my phone along with David A Bell's."* Practice for ₹0 in the browser until you buy parts!
 
-## Free Interactive Tools
-- [Falstad Circuit Simulator (Browser)](https://falstad.com/)
-- [Tinkercad Circuits (Free Arduino/Circuit Sim)](https://www.tinkercad.com/circuits)
+### Voltage = Pressure, Current = Flow, Resistance = Narrow Pipe
 
-## Intuitive Example: Voltage = Pressure, Current = Flow, Resistance = Narrow Pipe
 A robot actuator pulls high current when stalled. If your wire or battery is too weak ("narrow pipe"), **voltage sags** ($V = IR$), brown-outing your Raspberry Pi 5 mid-stride! Always power logic (`RPi 5`) through a regulated buck converter isolated from motor spikes.
 
-## Exercises (₹0 in Browser)
+**Read / clone:** [Falstad Circuit Simulator (Browser)](https://falstad.com/) · [Tinkercad Circuits (Free Arduino/Circuit Sim)](https://www.tinkercad.com/circuits)
+
+### Try it — ₹0 in Browser
+
 - [ ] **Ex 1 (Voltage Divider & Pull-up):** Build a voltage divider in Falstad stepping 5 V down to 3.3 V (safe for RPi 5 GPIO!). Test what happens when you attach a low-resistance load.
 - [ ] **Ex 2 (H-Bridge Direction):** Build a 4-switch H-bridge in Falstad to spin a DC motor forward, reverse, and brake!
+
+---
+
+← [[Real-Time Telemetry & Logging]]  |  **Next:** [[KiCad PCB Design]] — Turn browser schematics into real two-layer copper layouts for free.
