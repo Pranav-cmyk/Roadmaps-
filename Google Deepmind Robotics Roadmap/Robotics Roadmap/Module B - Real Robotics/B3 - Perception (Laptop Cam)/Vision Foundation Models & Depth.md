@@ -10,6 +10,11 @@ Boom — your robot now has a **3D grasp coordinate** in meters!
 
 **Read / clone:** [OpenVLA Project Page](https://openvla.github.io/) · [Gemini Robotics Models Overview](https://deepmind.google/models/gemini-robotics/)
 
+### Watch & learn
+
+1. **SAM 2 Hands-On:** Follow [Roboflow — Segment Anything 2 Overview & Notebook](https://www.youtube.com/watch?v=Dv003fTyO-Y), [Segment Videos Using SAM 2 + Python](https://www.youtube.com/watch?v=E0dErcGdyhU), and [Meta SAM 2 with Ultralytics in Colab](https://www.youtube.com/watch?v=WWOsZVOZHP4) — the exact same skill powers **Gaurav's Track C3.2**.
+2. **Depth & Calibration Course:** Finish the depth/calibration modules in Kevin Wood's [OpenCV Python Course (3h 26m)](https://www.youtube.com/watch?v=TMqH2fYhxh0) for metric depth fundamentals.
+
 ### Try it
 
 - [ ] **Ex 1 (2D → 3D Deprojection):** Combine your calibrated camera matrix `K` with a quick monocular depth map (on a webcam snapshot of your desk) to plot a rough **3D point cloud** in Rerun/Open3D!

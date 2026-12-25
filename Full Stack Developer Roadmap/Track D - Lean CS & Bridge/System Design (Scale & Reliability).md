@@ -7,6 +7,11 @@ Use the interactive [Designed to Scale](https://designed-to-scale.vercel.app/) r
 
 **Read / clone:** [Designed to Scale](https://designed-to-scale.vercel.app/) · [Google L7 Engineering Lessons (from Routine.canvas)](https://fanout.sh/ai/lessons/math-fundamentals-derivation-rules)
 
+### Watch & learn
+
+1. **Core Series (in order):** Start with [System Design for Beginners — freeCodeCamp](https://www.youtube.com/watch?v=m8Icp_Cid5o), move to [APIs, Databases, Caching, CDNs & Load Balancing](https://www.youtube.com/watch?v=C842vFY5kRo), then [Design Software Systems Like a Senior Engineer](https://www.youtube.com/watch?v=soTfFFIQQ8U).
+2. **Real Case Study + AI Systems:** Watch [High-Level System Design by Coding YouTube](https://www.youtube.com/watch?v=FiXOaYnW64w) and [AI System Design — 5h Marathon](https://www.youtube.com/watch?v=80R4SksuKzg), paired with [Designed to Scale](https://designed-to-scale.vercel.app/).
+
 ### Try it
 
 - [ ] Sketch a 50-site, 50,000-worker load estimate for Gaurav's Startup: peak 8:30–9:30 AM check-in RPS, snapshot JPEG storage per day, and DB rows/month.

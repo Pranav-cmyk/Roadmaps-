@@ -9,6 +9,12 @@ Treat TypeScript types as **contracts mirroring your FastAPI Pydantic schemas** 
 
 **Read / clone:** [SCARF Frontend (`frontend/src/`)](https://github.com/Pranav-cmyk/scarf-platform) · [React Flow Vite + Tailwind Setup](https://reactflow.dev/learn/tutorials/getting-started-with-react-flow-components)
 
+### Watch & learn
+
+1. **Exact Stack Build-Along:** Start with [Coding in Flow — React Beginner Course (Vite, Tailwind, TypeScript)](https://www.youtube.com/watch?v=siTUv1L9ymM) and [React Course w/ Tailwind CSS](https://www.youtube.com/watch?v=IJ85kCdqWao).
+2. **Deepen TypeScript:** Follow [Learn TypeScript — Full Course for Beginners (freeCodeCamp)](https://www.youtube.com/watch?v=SpwzRDUQ1GI) (or Dave Gray's [TypeScript All-in-One](https://www.youtube.com/watch?v=gieEQFIfgYc)).
+3. **Tailwind Mastery:** Watch [Learn Tailwind CSS — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=ft30zcMlFao) (written companion on [freeCodeCamp News](https://www.freecodecamp.org/news/learn-tailwind-css/)).
+
 ### Try it
 
 - [ ] Read `frontend/src/api.ts` and `frontend/src/types.ts` in `scarf-platform` to see how auth cookies and typed API calls stay centralized.

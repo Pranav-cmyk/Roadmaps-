@@ -13,6 +13,11 @@ Notice the repo's own workflow:
 
 **Read / clone:** [MuJoCo Playground (`google-deepmind/mujoco_playground`)](https://github.com/google-deepmind/mujoco_playground)
 
+### Watch & learn
+
+1. **GPU RL Intuition:** Watch Kevin Wood's [Isaac Lab 3.0 Tutorial](https://www.youtube.com/watch?v=bMsU9jtkGeA) and [How Robots Can Backflip with RL — Sim-to-Real, Isaac Lab vs MuJoCo](https://www.youtube.com/watch?v=cWSTqbt5dyg) to understand domain randomization and reward shaping.
+2. **Sim-to-Sim Transfer:** Watch [Matching MuJoCo Simulation to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk) and [Isaac Lab & Newton to MuJoCo Policy Transfer Evaluation](https://www.youtube.com/watch?v=hiiomyYTpEs).
+
 ### Try it
 
 - [ ] **Ex 1 (Train `SO101PickCube`!):** Follow the repo README quickstart (`uvx ... playground[rl] train rsl_rl --env=SO101PickCube --overrides='{"nworld": 64}'`) right on your LOQ and view your policy!

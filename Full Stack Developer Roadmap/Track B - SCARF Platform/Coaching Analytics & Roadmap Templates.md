@@ -10,6 +10,11 @@ Compute clean coaching KPIs directly in SQLAlchemy (`backend/app/analytics.py`):
 
 **Read / clone:** [SCARF `backend/app/analytics.py` & `canvas_layout.py`](https://github.com/Pranav-cmyk/scarf-platform) · [App Features.md](../../App%20Features.md)
 
+### Watch & learn
+
+1. **Roadmap Graph Builder:** Watch [Master React Flow in 1 Video — Advanced Course](https://www.youtube.com/watch?v=rk_WSjrmHp8) for reusable node templates, edges, and JSON serialization.
+2. **Analytics SQL:** Watch [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (aggregations, window functions, `GROUP BY`) to compute adherence and streak metrics cleanly in Postgres.
+
 ### Try it
 
 - [ ] Add a **Clone Program Template** endpoint so duplicating an entire 6-week block for a new client takes 1 click.

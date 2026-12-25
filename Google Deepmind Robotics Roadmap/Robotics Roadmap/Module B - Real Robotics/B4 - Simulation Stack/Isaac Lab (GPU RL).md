@@ -8,6 +8,12 @@ If your sim floor has exact friction `0.8`, exact motor lag `0 ms`, and zero sen
 
 **Read / clone:** [NVIDIA Isaac Lab / Learning Path](https://www.nvidia.com/en-us/learn/learning-path/robotics/)
 
+### Watch & learn
+
+1. **Fastest Start (Kevin Wood):** Watch [Isaac Lab 3.0 Tutorial: Robot Policy Training Made Easy](https://www.youtube.com/watch?v=bMsU9jtkGeA) first to see task categories and parallel policy training end to end.
+2. **Clean Install & Workflows:** Follow [Isaac Lab 3.0 + Isaac Sim Setup Using UV](https://www.youtube.com/watch?v=sKH-3jV8YaM), then dive into [Deep-Dive Into Isaac Lab Workflows](https://www.youtube.com/watch?v=_UHxP0FbOws).
+3. **Sim-to-Real & Policy Transfer:** Watch [How Robots Can Backflip with RL (Isaac Lab vs MuJoCo)](https://www.youtube.com/watch?v=cWSTqbt5dyg) and [Isaac Lab & Newton to MuJoCo Policy Transfer Evaluation](https://www.youtube.com/watch?v=hiiomyYTpEs).
+
 ### Try it — Tune `--num_envs` For Your RTX 4060 VRAM
 
 - [ ] **Ex 1 (Cartpole / Ant RL):** Train a built-in starter RL environment in Isaac Lab with a small env count (e.g. `num_envs=256` or `512` to stay safely inside VRAM) and watch the reward curve climb.

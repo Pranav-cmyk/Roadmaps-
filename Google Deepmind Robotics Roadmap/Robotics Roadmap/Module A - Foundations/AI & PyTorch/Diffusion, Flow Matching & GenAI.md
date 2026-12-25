@@ -10,6 +10,12 @@ Suppose a robot must dodge a pole either **left (`-1`)** or **right (`+1`)**.
 
 **Read / clone:** [Diffusion Policy (Columbia — Paper & Code)](https://diffusion-policy.cs.columbia.edu/) · [π0: Flow Matching VLA Paper (arXiv:2410.24164)](https://arxiv.org/abs/2410.24164) · [Diffusion Policy Paper (arXiv:2303.04137)](https://arxiv.org/abs/2303.04137)
 
+### Watch & learn
+
+1. **Visual & Physics Intuition:** Start with [The Physics Behind Diffusion Models](https://www.youtube.com/watch?v=R0uMcXsfo2o) and [Diffusion Models: DDPM Animated](https://www.youtube.com/watch?v=EhndHhIvWWw) to see score fields and denoising trajectories.
+2. **Math Walkthrough:** Dive into [Diffusion Models | Paper Explanation & Math](https://www.youtube.com/watch?v=HoKDTa5jHvg) and [Diffusion Models From Scratch (Score-Based)](https://www.youtube.com/watch?v=B4oHJpEJBAA) for the exact DDPM objective.
+3. **Connect to Robotics:** Finish by watching [Vision-Language-Action (VLA) Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM) to see why diffusion & flow matching run robot arms at 50–100 Hz.
+
 ### Try it
 
 - [ ] **Ex 1 (Multimodal Failure Demo):** Create a 1D dataset where half the targets are `-1` and half are `+1` for input `x=0`. Train a tiny MSE MLP and watch it stubbornly output `0`.

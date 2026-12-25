@@ -8,6 +8,11 @@ With one arm picking a cube, you just move to `(x, y, z)`. With **two arms handi
 
 **Read / clone:** [ALOHA Sim (`google-deepmind/aloha_sim`)](https://github.com/google-deepmind/aloha_sim) · [ALOHA & ACT Project Page](https://tonyzhaozh.github.io/aloha/) · [ACT / ALOHA Paper (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705)
 
+### Watch & learn
+
+1. **See Action Chunking Live:** Watch [Train an ACT Policy for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo) — the exact same ACT algorithm runs on `aloha_sim` in simulation at ₹0!
+2. **Manipulation Context:** Watch [MIT 6.4210/6.4212 Robotic Manipulation — Lecture 1 (Russ Tedrake)](https://www.youtube.com/watch?v=QlrRb7X4JvA) for bimanual contact intuition.
+
 ### Try it
 
 - [ ] **Ex 1 (Run `aloha_sim`):** Install `aloha_sim` with `uv`, list all tabletop tasks, and step a scripted/keyboard demo while saving frames to video.

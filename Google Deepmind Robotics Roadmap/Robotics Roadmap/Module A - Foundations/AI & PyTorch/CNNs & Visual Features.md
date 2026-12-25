@@ -8,6 +8,12 @@ A 3×3 convolution kernel sliding across an image acts like a tiny flashlight se
 
 **Read / clone:** [Learn PyTorch — Module 03: Computer Vision](https://www.learnpytorch.io/03_pytorch_computer_vision/)
 
+### Watch & learn
+
+1. **Fast Visual Intuition:** Start with [StatQuest — Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) and [Computerphile — CNNs Explained](https://www.youtube.com/watch?v=py5byOOHZM8) so kernels, pooling, and feature maps click in under 30 minutes.
+2. **Full University Course:** Follow [Stanford CS231N: Deep Learning for Computer Vision (Spring 2025)](https://www.youtube.com/watch?v=Edr4uZFh4EE) for the complete CNN → ViT → CLIP → Diffusion progression.
+3. **PyTorch Transfer Learning:** Watch [PyTorch Transfer Learning — Daniel Bourke](https://www.youtube.com/watch?v=ueLolShyFqs) to fine-tune pretrained vision backbones on your own images.
+
 ### Try it
 
 - [ ] **Ex 1 (Hand-Code a Filter):** Take a photo from your laptop webcam. Apply a horizontal Sobel kernel, vertical Sobel kernel, and Gaussian blur using pure NumPy/SciPy (or `cv2.filter2D`) and display all three side-by-side.

@@ -12,6 +12,11 @@ export ROS_DOMAIN_ID=42
 
 **Read / clone:** [ROS 2 Jazzy Documentation](https://docs.ros.org/en/jazzy/index.html)
 
+### Watch & learn
+
+1. **Exact RPi 5 Guide:** Follow [How to Correctly Install ROS 2 Jazzy on Raspberry Pi 5 and Linux Ubuntu](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (or the [Docker-based RPi ROS setup](https://www.youtube.com/watch?v=03wKo-riJlA) if you prefer containers).
+2. **Core ROS 2 Companion:** Keep Kevin Wood's [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) handy alongside [Getting Started with ROS 2 on Raspberry Pi](https://www.youtube.com/watch?v=8aoFndU7jos).
+
 ### Try it
 
 - [ ] **Ex 1 (Install ROS 2 on RPi 5):** Run ROS 2 Jazzy natively (Ubuntu 24.04) or in a Docker container on your USB-booted RPi 5 over SSH.

@@ -8,6 +8,12 @@ When a robot drops a mug at `t = 4.32 s`, printing `std::cout` numbers won't sho
 
 **Read / clone:** [Rerun — Fast Multimodal Robotics Visualizer](https://rerun.io/) · [Foxglove — Robot Data & Telemetry Studio](https://foxglove.dev/) · [MoveIt 2 Motion Planning Docs](https://moveit.picknik.ai/)
 
+### Watch & learn
+
+1. **MoveIt 2 Crash Course (1h):** Start with [ROS 2 MoveIt 2 — 1-Hour Crash Course](https://www.youtube.com/watch?v=-xDyxxRiW7M), then configure your own simulated arm with [Configure MoveIt 2 for a Simulated Robot Arm — ROS 2 Jazzy](https://www.youtube.com/watch?v=c2Cm5bYHNFo) and [Pick & Place Using MoveIt 2 and Perception](https://www.youtube.com/watch?v=SqVqyGrzpag).
+2. **Foxglove Studio:** Watch [Foxglove Visualization — 5-Minute Intro](https://www.youtube.com/watch?v=jtmoPsVd2vg) and [Monitor Your Robots from the Web with Foxglove](https://www.youtube.com/watch?v=S0dwRNwI050).
+3. **Rerun for Physical AI:** Watch [A Gentle Introduction to Rerun](https://www.youtube.com/watch?v=kzafl642qqs) — the go-to logger for vision + VLA datasets.
+
 ### Try it
 
 - [ ] **Ex 1 (First Rerun Log):** `pip install rerun-sdk` and log a 3D animated point cloud + your webcam image + a live sine-wave joint angle scalar curve in one Python viewer.

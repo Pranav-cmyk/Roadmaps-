@@ -8,6 +8,11 @@ Every `dm_control` task hands your policy a clean dictionary of physics observat
 
 **Read / clone:** [`dm_control` (`google-deepmind/dm_control`)](https://github.com/google-deepmind/dm_control) · [Official `dm_control` Tutorial Notebook](https://github.com/google-deepmind/dm_control/blob/main/dm_control/mujoco/tutorial.ipynb)
 
+### Watch & learn
+
+1. **MuJoCo RL Companion:** Start with Kevin Wood's [RL for Robotics (MuJoCo + Gymnasium)](https://www.youtube.com/watch?v=bPtiN8MS-LE), then work through [Build a Warehouse Robot on Your Laptop with MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw) and the [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg).
+2. **Policy Gradient Theory:** Pair your `dm_control` PPO/SAC runs with [David Silver RL — Lecture 7 (Policy Gradients)](https://www.youtube.com/watch?v=KHZVXao4qXs).
+
 ### Try it
 
 - [ ] **Ex 1 (Run Tutorial Notebook):** Run `tutorial.ipynb` locally on Linux (set `MUJOCO_GL=egl` or `glfw`) or on Colab. Inspect `time_step.observation` and `action_spec()`.

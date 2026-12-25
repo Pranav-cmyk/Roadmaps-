@@ -16,6 +16,11 @@ Keep routes thin: validate with Pydantic → call a service/domain helper (`anal
 
 **Read / clone:** [FastAPI SQL Databases Guide](https://fastapi.tiangolo.com/tutorial/sql-databases/) · [SCARF Backend Routers](https://github.com/Pranav-cmyk/scarf-platform)
 
+### Watch & learn
+
+1. **Flagship 19-Hour Build-Along:** Work through [Python API Development (FastAPI, Pydantic, SQLAlchemy, Postgres, Auth, Pytest, Docker) — freeCodeCamp](https://www.youtube.com/watch?v=0sOvCWFmrtA) (companion outline on [freeCodeCamp News](https://www.freecodecamp.org/news/creating-apis-with-python-free-19-hour-course/)).
+2. **Quick Modern Refresher:** Use [FastAPI + SQLAlchemy 2 + Alembic + Postgres](https://www.youtube.com/watch?v=gg7AX1iRnmg) for up-to-date Python 3.12+ patterns.
+
 ### Try it
 
 - [ ] Read `backend/app/routers/programs.py` and `coaching.py` in `scarf-platform` and trace how `deps.py` injects the current user and DB session.

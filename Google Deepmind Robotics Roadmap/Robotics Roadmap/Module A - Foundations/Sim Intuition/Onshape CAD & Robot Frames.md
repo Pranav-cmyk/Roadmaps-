@@ -8,6 +8,12 @@ A hollow 3D-printed robot shin and a solid aluminum shin look identical on scree
 
 **Read / clone:** [Onshape Learning Center (Free Official Courses)](https://learn.onshape.com/) · [Berkeley Humanoid Lite Assets (Onshape → URDF → MJCF/USD pipeline!)](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets)
 
+### Watch & learn
+
+1. **Robotics-First Beginner Course:** Follow [The Best Beginner Onshape Tutorial for Robotics (Onshape4FTC Pt. 1)](https://www.youtube.com/watch?v=UHU5yu860gc) and [Onshape Tutorial for Absolute Beginners: Part 2](https://www.youtube.com/watch?v=CbCQCB2ts28).
+2. **Full Robot Arm Build-Along:** Build a real articulated mechanism in [Onshape Robot Arm Tutorial — Layout Sketch to Full Assembly](https://www.youtube.com/watch?v=BM-IX82N-C0).
+3. **Simulate Straight From CAD:** Try [Onshape Prototwin Tutorial for Beginners](https://www.youtube.com/watch?v=BQ3qsnO2RfY) before exporting frames into URDF/MJCF.
+
 ### Try it
 
 - [ ] **Ex 1 (Browser Mastery):** Complete Onshape's *CAD Basics* path (Sketches, Extrude, Constraints, Assemblies, Revolute Mates).

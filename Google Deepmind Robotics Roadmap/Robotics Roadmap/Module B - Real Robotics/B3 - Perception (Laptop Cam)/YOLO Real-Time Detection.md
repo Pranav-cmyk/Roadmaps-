@@ -10,6 +10,12 @@ Robots need real-time semantic perception (*"where is the cup, where is the huma
 
 **Read / clone:** [Ultralytics YOLO (`ultralytics/ultralytics`)](https://github.com/ultralytics/ultralytics) · [Ultralytics Quickstart Docs](https://docs.ultralytics.com/quickstart)
 
+### Watch & learn
+
+1. **Custom Training & PPE (Dual-Use for Gaurav's Startup!):** Follow [Train YOLOv10 on Custom Dataset](https://www.youtube.com/watch?v=PD3r4EyE8Pk) and [PPE Detection using YOLOv9](https://www.youtube.com/watch?v=p6I-0EXU0ec).
+2. **Tracking & Zone Counting:** Watch [Real-Time Object Counting with YOLO & Supervision](https://www.youtube.com/watch?v=-K_e8XtZ3GU) to add polygon zones and object IDs.
+3. **Fast Inference Export:** Watch [Export Ultralytics YOLO to ONNX & TensorRT](https://www.youtube.com/watch?v=KGHYU-MKYeE) before benchmarking on your LOQ and RPi 5.
+
 ### Try it — Laptop Webcam + RPi 5 Ready
 
 - [ ] **Ex 1 (Live Webcam Inference):** Run a lightweight YOLO nano model (`det` + `pose`) on your LOQ RTX 4060 via webcam and log FPS and inference ms.

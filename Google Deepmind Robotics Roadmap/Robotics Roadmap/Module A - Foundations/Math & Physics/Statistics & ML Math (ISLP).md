@@ -22,6 +22,11 @@ The standard error is $\sqrt{0.6 \times 0.4 / 20} \approx 11\%$. That "10% jump"
 
 **Read / clone:** [An Introduction to Statistical Learning with Python (ISLP — Free PDF/Labs)](https://www.statlearning.com/)
 
+### Watch & learn
+
+1. **Start With Visual Intuition:** Watch [A Gentle Introduction to Machine Learning — StatQuest](https://www.youtube.com/watch?v=Gv9_4yMHFhI) and use the [StatQuest Video Index](https://statquest.org/video-index/) alongside each ISLP chapter (bias–variance, regression, cross-validation, trees).
+2. **Linear Algebra Backbone:** When regression matrix formulas appear, review [MIT 18.06 Linear Algebra — Lecture 1 (Gilbert Strang)](https://www.youtube.com/watch?v=J7DzL2_Na80) to keep least-squares projections crystal clear.
+
 ### Try it
 
 - [ ] **Ex 1 (Eval Noise Simulator):** Simulate two policies with *identical* true success rate `p = 0.6` over `N = 10, 20, 100, 500` trials, repeated 1,000 times. How often does noise fool you into thinking one beats the other by ≥10%?

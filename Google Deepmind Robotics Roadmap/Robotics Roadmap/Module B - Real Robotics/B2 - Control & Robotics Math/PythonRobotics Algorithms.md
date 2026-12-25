@@ -8,6 +8,12 @@ Instead of memorizing Extended Kalman Filter Jacobian derivations passively, clo
 
 **Read / clone:** [PythonRobotics (`AtsushiSakai/PythonRobotics`)](https://github.com/AtsushiSakai/PythonRobotics)
 
+### Watch & learn
+
+1. **Kalman Filter Step-by-Step:** Watch [Michel van Biezen — What is a Kalman Filter? (1 of 55)](https://www.youtube.com/watch?v=CaCcOwJPytQ) and [Tracking Example (27 of 55)](https://www.youtube.com/watch?v=fwM66qohrJ8) before running the EKF/UKF scripts in `PythonRobotics`.
+2. **Interactive Python Companion:** Walk through the live notebooks in [Kalman and Bayesian Filters in Python](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/) alongside the repo.
+3. **Planning Tie-In:** Compare A* in Python with your Unity build from [Sebastian Lague — A* Algorithm](https://www.youtube.com/watch?v=-L-WgKMFuhE).
+
 ### Try it — Pick 1 Algorithm Per Week
 
 - [ ] **Ex 1 (Localization):** Run `extended_kalman_filter.py` and `particle_filter.py`. Break the initial pose guess badly — which recovers better?

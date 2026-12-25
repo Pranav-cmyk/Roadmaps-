@@ -12,6 +12,11 @@ Open `unitree_g1/g1.xml` and count:
 
 **Read / clone:** [MuJoCo Menagerie (`google-deepmind/mujoco_menagerie`)](https://github.com/google-deepmind/mujoco_menagerie)
 
+### Watch & learn
+
+1. **Load & Simulate Real Humanoids:** Pair [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) with [Isaac Lab & Newton to MuJoCo Policy Transfer Evaluation](https://www.youtube.com/watch?v=hiiomyYTpEs) to understand how Menagerie robots (like Unitree G1) serve as sim-to-sim verification targets.
+2. **Verify Frames First:** If joint limits or contact frames confuse you, review [Modern Robotics, Ch. 2.2: DOF of a Robot](https://www.youtube.com/watch?v=PCeP30q795g).
+
 ### Try it
 
 - [ ] **Ex 1 (Load Unitree G1):** Clone `mujoco_menagerie` and open `unitree_g1/scene.xml` in MuJoCo viewer. Inspect every joint name, DOF count, mass, and actuator torque limit in Python!

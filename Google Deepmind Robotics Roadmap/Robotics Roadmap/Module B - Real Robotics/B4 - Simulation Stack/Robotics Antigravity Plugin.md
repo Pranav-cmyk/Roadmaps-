@@ -9,6 +9,11 @@ Agentic robotics loop: describe the task → agent drafts scene + controller →
 
 **Read / clone:** [Robotics Antigravity Plugin (`google-deepmind/robotics-antigravity-plugin`)](https://github.com/google-deepmind/robotics-antigravity-plugin)
 
+### Watch & learn
+
+1. **Modern Sim & Tooling Overview:** Watch [Deep-Dive Into Isaac Lab Workflows](https://www.youtube.com/watch?v=_UHxP0FbOws) and [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) so you know what simulator state/errors an AI coding agent should inspect.
+2. **Physical AI Landscape:** Explore the curated walkthroughs on [Physical AI Hub](https://physicalaihub.in/learn.html).
+
 ### Try it
 
 - [ ] **Ex 1 (Read Plugin Structure):** Browse the repo README and plugin categories (MuJoCo sim-only vs Robotics Planning & Control for SO-101 / Franka).

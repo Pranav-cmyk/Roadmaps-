@@ -11,6 +11,12 @@ You chose Sebastian Lague's Unity route to build strong **3D simulation fundamen
 
 **Read / clone:** [Sebastian Lague — YouTube Channel](https://www.youtube.com/c/SebastianLague/videos) · [A* Pathfinding Series (E01)](https://www.youtube.com/watch?v=-L-WgKMFuhE)
 
+### Watch & learn
+
+1. **Structured C# Crash Course:** Follow [Code Monkey — Learn C# Beginner FREE Tutorial Course](https://www.youtube.com/watch?v=pReR6Z9rK-o) (skip straight to classes/events if you already know Python/C).
+2. **Unity Simulation Loop:** Build along with [Code Monkey — Learn Unity Beginner/Intermediate Complete Course](https://www.youtube.com/watch?v=AmGSEH7QcDg) to master `Update()` vs `FixedUpdate()`, `Transform`, and physics bodies.
+3. **Algorithm Inspiration:** Browse [Sebastian Lague — Videos](https://www.youtube.com/c/SebastianLague/videos) to see clean C# simulation visualizers in action.
+
 ### Try it
 
 - [ ] **Ex 1 (Local vs World Vectors):** Spawn a parent cube (robot torso) and child cube (arm). Rotate the parent 45° and log both `child.position` (world) and `child.localPosition` (torso frame) — that's literally **TF2** in ROS 2!

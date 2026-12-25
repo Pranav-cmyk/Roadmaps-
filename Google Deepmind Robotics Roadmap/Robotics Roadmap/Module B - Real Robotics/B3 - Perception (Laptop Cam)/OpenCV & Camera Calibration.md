@@ -9,6 +9,12 @@ Hold a printed **ArUco marker** (known size, say `0.05 m`) in front of your webc
 
 **Read / clone:** [OpenCV (`opencv/opencv`)](https://github.com/opencv/opencv) · [Your Laptop Webcam Works Out-of-the-Box on Linux (`/dev/video0`)]
 
+### Watch & learn
+
+1. **Primary All-in-One Course (Theory + Code, 3h 26m):** Follow Kevin Wood's [OpenCV Python Course — Learn Computer Vision (Beginner to Advanced)](https://www.youtube.com/watch?v=TMqH2fYhxh0) (shared directly with **Gaurav's Track C1.2**!).
+2. **Hands-On Calibration (Laptop Webcam):** Continue straight into Kevin Wood's [OpenCV Python Camera Calibration (Intrinsic, Extrinsic, Distortion)](https://www.youtube.com/watch?v=H5qbRTikxI4) and [Learn Camera Calibration with Python Script](https://www.youtube.com/watch?v=3h7wgR5fYik) using a printed checkerboard.
+3. **Alternative Project Marathons:** Use [OpenCV Course — freeCodeCamp](https://www.youtube.com/watch?v=oXlwWbU8l2o) or [Murtaza's Workshop — Learn OpenCV in 3 Hours](https://www.youtube.com/watch?v=WQeoO7MI0Bs) for extra mini-projects.
+
 ### Try it (Laptop Webcam, ₹0)
 
 - [ ] **Ex 1 (Live Color Tracker):** Track a brightly colored object (bottle cap / sticky note) in HSV color space via webcam and overlay its centroid `(u, v)` + velocity vector.

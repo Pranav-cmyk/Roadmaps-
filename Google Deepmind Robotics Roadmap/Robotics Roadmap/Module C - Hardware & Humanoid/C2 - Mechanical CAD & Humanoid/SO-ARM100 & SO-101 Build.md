@@ -8,6 +8,11 @@ An arm sits bolted to a desk — it **never falls down and shatters \$500 of leg
 
 **Read / clone:** [SO-ARM100 / SO-101 (`TheRobotStudio/SO-ARM100`)](https://github.com/TheRobotStudio/SO-ARM100) · [LeRobot SO-101 Setup Guide](https://huggingface.co/docs/lerobot/en/so101)
 
+### Watch & learn
+
+1. **Full Physical Assembly:** Watch [SO-101 Full Assembly](https://www.youtube.com/watch?v=mFnJjWp-K-A) before ordering a single part so tolerances and cable routing are crystal clear.
+2. **From Build to AI Policy:** Watch [SO-101 + LeRobot + ACT + SmolVLA Full Pipeline](https://www.youtube.com/watch?v=Q4p03s60MQQ) and [No-Code LeRobot + SO-101](https://www.youtube.com/watch?v=7tGT8hqRSAo).
+
 ### Try it — When Funded
 
 - [ ] **Ex 1 (Print/Order + Calibrate):** Assemble leader + follower arms and calibrate zero positions/limits in LeRobot.

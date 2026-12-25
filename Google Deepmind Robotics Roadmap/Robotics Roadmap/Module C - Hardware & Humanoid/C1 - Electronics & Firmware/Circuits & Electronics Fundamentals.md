@@ -8,6 +8,11 @@ A robot actuator pulls high current when stalled. If your wire or battery is too
 
 **Read / clone:** [Falstad Circuit Simulator (Browser)](https://falstad.com/) · [Tinkercad Circuits (Free Arduino/Circuit Sim)](https://www.tinkercad.com/circuits)
 
+### Watch & learn
+
+1. **MIT 6.002 Classic Course:** Watch [Lecture 1: Introduction & Lumped Abstraction](https://www.youtube.com/watch?v=AfQxyVuLeCs), [Lecture 2: Basic Circuit Analysis](https://www.youtube.com/watch?v=2vHGYdepKLw), and [Lecture 10: Op-Amps / Filtering](https://www.youtube.com/watch?v=9RqFFlZgf60) — full syllabus at [MIT OCW 6.002](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/).
+2. **Hands-On Starter (When Funded):** Queue [Paul McWhorter — Arduino Tutorial 1 for Absolute Beginners](https://www.youtube.com/watch?v=fJWR7dBuc18) to bridge theory onto a breadboard.
+
 ### Try it — ₹0 in Browser
 
 - [ ] **Ex 1 (Voltage Divider & Pull-up):** Build a voltage divider in Falstad stepping 5 V down to 3.3 V (safe for RPi 5 GPIO!). Test what happens when you attach a low-resistance load.

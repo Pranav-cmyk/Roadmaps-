@@ -8,6 +8,11 @@ Teaching one robot arm to *"pick up the apple"* from scratch needs thousands of 
 
 **Read / clone:** [Open X-Embodiment (`google-deepmind/open_x_embodiment`)](https://github.com/google-deepmind/open_x_embodiment) · [Official Open X Dataset Colab Notebook](https://github.com/google-deepmind/open_x_embodiment/blob/main/colabs/Open_X_Embodiment_Datasets.ipynb) · [Open X Project Page](https://robotics-transformer-x.github.io/)
 
+### Watch & learn
+
+1. **Why Cross-Embodiment Data Exists:** Watch [What Are Vision-Language-Action Models? (VLA Series Ep. 1)](https://www.youtube.com/watch?v=8dZUOo5xWFw) and [Pi0 — Generalist VLA Policy for Robots (Ep. 2)](https://www.youtube.com/watch?v=ejk6-ffDXFw).
+2. **Dataset Inspection Tool:** Watch [A Gentle Introduction to Rerun](https://www.youtube.com/watch?v=kzafl642qqs) to visualize trajectories, images, and gripper states cleanly.
+
 ### Try it
 
 - [ ] **Ex 1 (Stream in Colab — Don't Fill Your SSD!):** Open the official Colab notebook and stream a small subset of episodes (e.g. BridgeData V2 or Fractal) without downloading terabytes locally!

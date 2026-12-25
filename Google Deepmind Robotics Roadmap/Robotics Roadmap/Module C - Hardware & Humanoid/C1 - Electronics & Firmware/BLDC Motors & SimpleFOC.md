@@ -9,6 +9,11 @@
 
 **Read / clone:** [SimpleFOC (`simplefoc/Arduino-FOC`)](https://github.com/simplefoc/Arduino-FOC) · [SimpleFOC Official Docs](https://docs.simplefoc.com/)
 
+### Watch & learn
+
+1. **BLDC & FOC Theory:** Watch [Field-Oriented Control Training](https://www.youtube.com/watch?v=_6-_jvZe7iA) and [What is FOC?](https://www.youtube.com/watch?v=Nhy6g9wGHow).
+2. **Hands-On SimpleFOC Builds:** Watch [BLDC Position Control with SimpleFOC & ESP32](https://www.youtube.com/watch?v=_VDx6vjQMKs), [Sensorless FOC with SimpleFOC](https://www.youtube.com/watch?v=WQlTYPqzlNI), [Arduino FOC Haptic Control](https://www.youtube.com/watch?v=xTlv1rPEqv4), and [FOC on STM32 From Scratch](https://www.youtube.com/watch?v=AmS22zwl2EA).
+
 ### Try it — Study Now / Build Later
 
 - [ ] **Ex 1 (Theory Now):** Read SimpleFOC's *FOC Theory* intro (`Clarke/Park transforms`, magnetic encoder feedback, voltage vs current torque control).

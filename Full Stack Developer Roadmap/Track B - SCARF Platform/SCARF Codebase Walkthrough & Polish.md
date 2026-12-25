@@ -9,6 +9,11 @@ Focus on the friction points actual clients hit on a phone in the gym:
 
 **Read / clone:** [SCARF Platform Repo](https://github.com/Pranav-cmyk/scarf-platform) · [Your Client Routines (`Routine/`)](../../Routine/)
 
+### Watch & learn
+
+1. **Refresh the Exact SCARF Stack:** Skim [FastAPI + Postgres + SQLAlchemy + Alembic + Docker Compose](https://www.youtube.com/watch?v=JWQEostzy60) and [Setting Up Alembic with SQLAlchemy](https://www.youtube.com/watch?v=nt5sSr1A_qw) while tracing your backend routes.
+2. **Safety Net Before Refactoring:** Watch [Pytest in 90 Minutes](https://www.youtube.com/watch?v=hoWPZMJ03UA) and add smoke tests before polishing.
+
 ### Try it
 
 - [ ] Seed one full 4-week block from Archana's or Harshita's actual markdown routine into SCARF and walk through an entire workout on your phone via local Wi-Fi.

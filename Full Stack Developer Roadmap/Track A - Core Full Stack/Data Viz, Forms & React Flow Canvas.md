@@ -9,6 +9,11 @@ Design every dashboard screen around **one hierarchy**:
 
 **Read / clone:** [React Flow UI Tutorial](https://reactflow.dev/learn/tutorials/getting-started-with-react-flow-components) · [SCARF `ProgramCanvas.tsx` & `CanvasNodes.tsx`](https://github.com/Pranav-cmyk/scarf-platform)
 
+### Watch & learn
+
+1. **React Flow From Scratch:** Watch [React Flow Crash Course](https://www.youtube.com/watch?v=f6kj_GLM_9A) first, then level up to [Master React Flow in 1 Video — Advanced Course](https://www.youtube.com/watch?v=rk_WSjrmHp8) — powers **SCARF's roadmap builder** directly.
+2. **Responsive Dashboard UI:** Pair with [freeCodeCamp React & Tailwind CSS Course](https://www.freecodecamp.org/news/learn-react-and-tailwind-css-for-front-end-development/) for clean filter panels and cards.
+
 ### Try it
 
 - [ ] Inspect how `ProgramCanvas.tsx` saves layout edits with `expected_version` and handles `409 Conflict` cleanly.

@@ -12,6 +12,12 @@ Notice the **chain rule of subscripts**: `cam` cancels `cam`, `torso` cancels `t
 
 **Read / clone:** [3Blue1Brown — Essence of Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) · [Modern Robotics (Lynch & Park, Ch. 3 — Rigid Body Motions)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) · [Robotics Toolbox for Python](https://github.com/petercorke/robotics-toolbox-python)
 
+### Watch & learn
+
+1. **Geometric Intuition First:** Watch the [Essence of Linear Algebra — 3Blue1Brown](https://www.youtube.com/watch?v=fNk_zzaMoSs) playlist so matrices, determinants, and eigenvectors feel like moving 3D space.
+2. **University Rigor (Selective):** Dive into [MIT 18.06 Linear Algebra — Lecture 1 (Gilbert Strang)](https://www.youtube.com/watch?v=J7DzL2_Na80) (and the [18.06SC Course Intro](https://www.youtube.com/watch?v=YeyrH-Oc2p4)) for column spaces, SVD, and least squares.
+3. **Robotics Frame Tie-In:** Immediately connect matrices to rigid-body motion with Kevin Wood's [Kinematics & Dynamics (Theory → ROS 2 Python, 2h 17m)](https://www.youtube.com/watch?v=oMwpsOjmWRM) and [Modern Robotics, Ch. 3: Rigid-Body Motions (Kevin Lynch)](https://www.youtube.com/watch?v=29LhXWjn7Pc).
+
 ### Try it
 
 - [ ] **Ex 1 (Verify Orthogonality):** Write a NumPy function `Rz(theta)` returning a 3×3 rotation matrix. Verify `R.T @ R == I` and `det(R) == +1` for 5 random angles.

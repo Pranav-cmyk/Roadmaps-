@@ -10,6 +10,12 @@ Follow the exact four-service Compose pattern already working in `scarf-platform
 
 **Read / clone:** [SCARF `compose.yaml` & `backend/tests/test_api.py`](https://github.com/Pranav-cmyk/scarf-platform)
 
+### Watch & learn
+
+1. **Docker & Compose:** Start with [Learn Docker — Full DevOps Course (freeCodeCamp 2026)](https://www.youtube.com/watch?v=rjjES5IsPdg) (or [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo)).
+2. **Nginx Reverse Proxy:** Watch [Full NGINX Tutorial — Demo Project with Docker](https://www.youtube.com/watch?v=q8OleYuqntY) and [Configure a Docker Nginx Reverse Proxy](https://www.youtube.com/watch?v=ZmH1L1QeNHk).
+3. **Testing (Pytest + Playwright):** Watch [Pytest Tutorial — freeCodeCamp](https://www.youtube.com/watch?v=cHYq1MRoyI0) (or [Pytest in 90 Min](https://www.youtube.com/watch?v=hoWPZMJ03UA)), and for E2E frontend tests watch [Playwright Tutorial Crash Course with TypeScript](https://www.youtube.com/watch?v=Ov9e_F8I5zc).
+
 ### Try it
 
 - [ ] Run SCARF's backend tests locally (`cd backend && uv run --with pytest --with httpx --with . pytest`) and inspect how test fixtures isolate database state.

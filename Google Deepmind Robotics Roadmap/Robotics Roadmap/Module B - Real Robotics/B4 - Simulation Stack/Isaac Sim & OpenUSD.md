@@ -9,6 +9,11 @@
 
 **Read / clone:** [NVIDIA Robotics Learning Path (Isaac Sim / Lab)](https://www.nvidia.com/en-us/learn/learning-path/robotics/) · [NVIDIA Omniverse / OpenUSD Docs](https://developer.nvidia.com/omniverse) *(from your canvas!)*
 
+### Watch & learn
+
+1. **Structured Setup Path:** Follow the official [NVIDIA Robotics Learning Path](https://www.nvidia.com/en-us/learn/learning-path/robotics/) and [Isaac Lab 3.0 + Isaac Sim Setup Using UV](https://www.youtube.com/watch?v=sKH-3jV8YaM) on your Linux dual-boot.
+2. **ROS 2 Perception Bridge:** Watch [Autonomous Navigation with nvblox, Isaac ROS & Nav2](https://www.youtube.com/watch?v=TDBBP5OYE4Q) to see Isaac Sim camera/LiDAR streams plug straight into ROS 2.
+
 ### Try it
 
 - [ ] **Ex 1 (URDF → USD):** Import your custom arm URDF from [[URDF, TF2 & RViz2]] into Isaac Sim and apply joint position drives.

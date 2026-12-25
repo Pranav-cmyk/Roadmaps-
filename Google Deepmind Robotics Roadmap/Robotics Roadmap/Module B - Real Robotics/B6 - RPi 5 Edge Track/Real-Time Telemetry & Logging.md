@@ -8,6 +8,11 @@ Every humanoid run should leave behind a replayable timeline: timestamps, joint 
 
 **Read / clone:** [Foxglove](https://foxglove.dev/) · [Rerun](https://rerun.io/)
 
+### Watch & learn
+
+1. **Foxglove Web Dashboard:** Watch [Foxglove Visualization — 5-Minute Intro](https://www.youtube.com/watch?v=jtmoPsVd2vg) and [Monitor Your Robots from the Web with Foxglove](https://www.youtube.com/watch?v=S0dwRNwI050) to stream MCAP/live telemetry over Wi-Fi.
+2. **Rerun Multimodal Logs:** Watch [A Gentle Introduction to Rerun](https://www.youtube.com/watch?v=kzafl642qqs) for synchronized camera + IMU + latency timelines.
+
 ### Try it
 
 - [ ] **Ex 1 (Live Remote Stream):** Run `foxglove_bridge` (or Rerun gRPC stream) on your headless **RPi 5** and connect your **LOQ** desktop viewer over LAN!

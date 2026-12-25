@@ -8,6 +8,11 @@ Put a cloth or rope in front of a robot. Its bounding box barely changes while i
 
 **Read / clone:** [TAPNet (`google-deepmind/tapnet`)](https://github.com/google-deepmind/tapnet)
 
+### Watch & learn
+
+1. **Optical Flow & Vision Foundations:** Review [Stanford CS231N (Spring 2025)](https://www.youtube.com/watch?v=Edr4uZFh4EE) on vision architectures and [Advanced Computer Vision with Python — 5 Projects](https://www.youtube.com/watch?v=01sAkU_NvOY) to build intuition for dense frame-to-frame correspondence.
+2. **Segmentation Companion:** Pair tracking points with [Segment Videos Using SAM 2 + Python](https://www.youtube.com/watch?v=E0dErcGdyhU) to see how modern foundation trackers lock onto moving objects.
+
 ### Try it
 
 - [ ] **Ex 1 (Record a Test Clip):** Use your laptop webcam to record a 5-second video waving your hand or moving a mug **briefly behind a book** (occlusion test!).

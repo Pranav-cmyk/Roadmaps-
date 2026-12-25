@@ -10,6 +10,12 @@ In a robot: the **action query** asks *"where is the red block?"*, matches the *
 
 **Read / clone:** [Hugging Face NLP / LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1) *(from your canvas!)* · [LLMs From Scratch video link (your existing note)](../../Foundations/Module%20B/LLMs/LLMS%20from%20scratch.md)
 
+### Watch & learn
+
+1. **Visual Intuition First:** Watch [3Blue1Brown — Transformers, the tech behind LLMs (Deep Learning Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) before reading a single equation.
+2. **Build One From Scratch:** Code along line-by-line with [Andrej Karpathy — Let's Build GPT From Scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY), then watch [Let's Build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) and [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI).
+3. **Optional Scale-Up:** When ready for serious systems intuition, skim [Let's Reproduce GPT-2 (124M)](https://www.youtube.com/watch?v=l8pRSuU81PU).
+
 ### Try it
 
 - [ ] **Ex 1 (Attention in 20 Lines):** Implement single-head **and** causal self-attention in pure PyTorch without `nn.MultiheadAttention`. Print the attention weight matrix and verify rows sum to `1.0`.

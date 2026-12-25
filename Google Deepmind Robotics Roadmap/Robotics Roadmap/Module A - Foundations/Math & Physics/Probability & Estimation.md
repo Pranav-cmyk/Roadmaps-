@@ -13,6 +13,11 @@ It lands much closer to `1.3` because the camera is 4× tighter (`0.01` vs `0.04
 
 **Read / clone:** [Feynman Lectures on Physics — Probability](https://www.feynmanlectures.caltech.edu/) · [Kalman and Bayesian Filters in Python (Interactive Book, free!)](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python) · [Web version of Kalman & Bayesian Filters](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/)
 
+### Watch & learn
+
+1. **Visual Probability & Bayes:** Browse [StatQuest with Josh Starmer — Playlists](https://www.youtube.com/@statquest/playlists) (and the searchable [StatQuest Video Index](https://statquest.org/video-index/)) for distributions, likelihood, and Bayes' rule in crisp 10-minute animations.
+2. **Kalman Filter Step-by-Step:** Watch [Michel van Biezen — The Kalman Filter (1 of 55)](https://www.youtube.com/watch?v=CaCcOwJPytQ) and work through his non-matrix 1D example before coding along in [Kalman and Bayesian Filters in Python](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/).
+
 ### Try it
 
 - [ ] **Ex 1 (Noisy Tracker):** Complete Chapters 1–4 of *Kalman and Bayesian Filters in Python* (Discrete Bayes + 1D Kalman Filter notebooks).

@@ -10,6 +10,11 @@ Modern humanoids split intelligence into two speeds:
 
 **Read / clone:** [Gemini Robotics SDK (`google-deepmind/gemini-robotics-sdk`)](https://github.com/google-deepmind/gemini-robotics-sdk) · [Gemini Robotics Models Overview (2.5, ER 2, On-Device 2)](https://deepmind.google/models/gemini-robotics/) · [OpenVLA (Open 7B VLA)](https://openvla.github.io/) · [Paper (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246) · [RT-2 Paper (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818) · [π0 Paper (arXiv:2410.24164)](https://arxiv.org/abs/2410.24164) · [NVIDIA GR00T N1 Paper (arXiv:2503.14734)](https://arxiv.org/abs/2503.14734) · [SmolVLA Paper (arXiv:2506.01844)](https://arxiv.org/abs/2506.01844)
 
+### Watch & learn
+
+1. **VLA Series (Ep. 1 & 2):** Start with [LLMs Meet Robotics: What Are Vision-Language-Action Models?](https://www.youtube.com/watch?v=8dZUOo5xWFw) and [Pi0 — Generalist VLA Policy for Robots](https://www.youtube.com/watch?v=ejk6-ffDXFw).
+2. **Broader VLA Landscape:** Watch [The Future of Robotics: How VLA Models Work](https://www.youtube.com/watch?v=fRVtOCbOnJI) and [Exploring Vision-Language-Action Models (incl. Pi0.5)](https://www.youtube.com/watch?v=J_M4ctnzYp4) so you can compare Gemini Robotics against open VLAs.
+
 ### Try it
 
 - [ ] **Ex 1 (Explore `gemini-robotics-sdk`):** Read the repo's `examples/` and `safari_sdk/` layout to see how robot observations, task strings, and actions are wrapped and logged (e.g., MCAP!).

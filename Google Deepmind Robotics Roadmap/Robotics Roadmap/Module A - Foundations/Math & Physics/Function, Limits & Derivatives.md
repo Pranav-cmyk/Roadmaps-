@@ -13,6 +13,11 @@ The **chain rule** is literally backpropagation: if motor torque affects velocit
 
 **Read / clone:** [3Blue1Brown — Essence of Calculus](https://www.youtube.com/watch?v=WUvTyaaNkzM&list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) · [Michigan ROB 201 — Calculus for Engineers](https://github.com/Michigan-ROB/ROB201) *(optional reference)*
 
+### Watch & learn
+
+1. **Visual Intuition First:** Watch [Essence of Calculus — 3Blue1Brown](https://www.youtube.com/watch?v=WUvTyaaNkzM) (first chapters) to *see* derivatives and integrals geometrically before touching algebra.
+2. **Worked Classroom Lectures:** Whenever a limit or derivative rule feels fuzzy, follow [Professor Leonard — Calculus 1 Lecture 1.2 (Limits & Techniques)](https://www.youtube.com/watch?v=VSqOZNULRjQ) and [Lecture 4.5 (Fundamental Theorem of Calculus)](https://www.youtube.com/watch?v=xjtEfS0vY2o) — work problems alongside him on pause.
+
 ### Try it — Quick Check / Reinforce
 
 - [x] Complete Stewart basics (Functions, Limits, Differentiation Rules)

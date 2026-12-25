@@ -8,6 +8,11 @@ Learn the 80/20 rule:
 
 **Read / clone:** [Designed to Scale](https://designed-to-scale.vercel.app/)
 
+### Watch & learn
+
+1. **Full Relational & Indexing Course:** Work through [Relational Database Design — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=26ls5lNiijk) (B-tree vs full-text indexes, constraints, denormalization) and [Relational DBMS Course (Transactions & Normalization)](https://www.youtube.com/watch?v=NdeeSEknp58).
+2. **PostgreSQL Deep Dive:** Skim [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) alongside `EXPLAIN ANALYZE` on your real SCARF and Con-Fin-Ops tables.
+
 ### Try it
 
 - [ ] Seed **50,000 synthetic `gate_events`** into PostgreSQL for Gaurav's Startup MVP.

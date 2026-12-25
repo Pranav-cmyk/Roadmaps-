@@ -9,6 +9,11 @@ If Python's garbage collector pauses for 15 ms to free memory, the robot misses 
 
 **Read / clone:** [ROS 2 C++ Pub/Sub Tutorial](https://docs.ros.org/en/jazzy/Tutorials.html) *(Beginner Client Libraries — C++)* · [ROS 2 Composable Nodes & Real-Time Demos](https://docs.ros.org/en/jazzy/Tutorials/Demos.html)
 
+### Watch & learn
+
+1. **Fast C++ Foundations:** If C++ feels rusty, run [C++ Tutorial for Beginners — Full 4h Course (freeCodeCamp)](https://www.youtube.com/watch?v=vLnPwxZdW4Y) and supplement key concepts (pointers, classes, memory, smart pointers) with [The Cherno — Welcome to C++](https://www.youtube.com/watch?v=18c3MTX0PK0) and [How to Properly Setup C++ Projects](https://www.youtube.com/watch?v=5glH8dGoeCA).
+2. **Modern CMake (No Guesswork):** Watch [CMake FULL Practical Guide](https://www.youtube.com/watch?v=IBgfeZME2Vw) followed by [The Only CMake Tutorial You Will Ever Need](https://www.youtube.com/watch?v=A735Y4kMIPM) and [How to: Modern CMake](https://www.youtube.com/watch?v=JnuqMEC7p9E) — everything `ament_cmake` expects will suddenly make sense.
+
 ### Try it
 
 - [ ] **Ex 1 (Port Your ROS 2 Node):** Rewrite your Python joint-angle publisher/subscriber from [[ROS 2 Jazzy Core]] in **C++** using `rclcpp`, `CMakeLists.txt`, and `colcon build`.

@@ -13,6 +13,11 @@ Real robots experience network jitter & packet delay. Running the controller on 
 
 **Read / clone:** [MuJoCo (`google-deepmind/mujoco`)](https://github.com/google-deepmind/mujoco) · [ROS 2 Jazzy Tutorials](https://docs.ros.org/en/jazzy/Tutorials.html)
 
+### Watch & learn
+
+1. **Multi-Machine ROS 2 Basics:** Review [Learn ROS 2 in 1 Hour — Crash Course](https://www.youtube.com/watch?v=0trcdQh0F7I) and [Start Your First ROS 2 Node](https://www.youtube.com/watch?v=c5DRTN2b2kY) (focusing on `ROS_DOMAIN_ID` and DDS discovery).
+2. **Real-Time Transport Comparison:** For non-ROS telemetry (like Gaurav's startup edge box), compare with [How WebSockets Work — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8).
+
 ### Try it — Portfolio Stage 2
 
 - [ ] **Ex 1 (Wire the Loop):** Publish cart-pole or 2-link arm `qpos/qvel` from MuJoCo on LOQ, compute PID torques on RPi 5, and send `ctrl` back to MuJoCo!

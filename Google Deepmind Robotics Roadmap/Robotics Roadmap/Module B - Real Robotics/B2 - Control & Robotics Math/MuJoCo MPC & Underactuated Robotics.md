@@ -8,6 +8,11 @@ When you drive, you **mentally simulate** steering choices over the next 2 secon
 
 **Read / clone:** [MuJoCo MPC / MJPC (`google-deepmind/mujoco_mpc`)](https://github.com/google-deepmind/mujoco_mpc) · [MIT 6.832 Underactuated Robotics (Russ Tedrake — Free Book + Code)](https://underactuated.csail.mit.edu/) · [MIT 6.4210 Robotic Manipulation (Russ Tedrake — Free Book)](https://manipulation.csail.mit.edu/)
 
+### Watch & learn
+
+1. **MIT 6.832 Video Lectures (Russ Tedrake):** Start with [Lecture 1 (Spring 2019)](https://www.youtube.com/watch?v=VeEqtTgDXFc) (or [Spring 2009](https://www.youtube.com/watch?v=Z8oMbOj9IWM)), then [Lecture 2: The Simple Pendulum](https://www.youtube.com/watch?v=-RRYZ-b9NpI) and [Lecture 7: Trajectory Optimization / Underactuated Systems](https://www.youtube.com/watch?v=O_z6su44sIQ) — full free textbook at [underactuated.csail.mit.edu](https://underactuated.csail.mit.edu/).
+2. **Hands-On MuJoCo Context:** Watch [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) and Kevin Wood's [RL for Robotics (MuJoCo + Gymnasium)](https://www.youtube.com/watch?v=bPtiN8MS-LE) before experimenting with `mujoco_mpc`.
+
 ### Try it
 
 - [ ] **Ex 1 (Build & Run MJPC):** Build `mujoco_mpc` on your dual-boot Linux LOQ (follow its CMake/Ninja README) and launch the interactive GUI.

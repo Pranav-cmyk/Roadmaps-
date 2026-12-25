@@ -9,6 +9,11 @@ Before training a deep RL policy to balance a humanoid, understand **classical o
 
 **Read / clone:** [PythonRobotics (PID, LQR, MPC demos)](https://github.com/AtsushiSakai/PythonRobotics) · [MIT Underactuated Robotics — Linear Control & LQR](https://underactuated.csail.mit.edu/)
 
+### Watch & learn
+
+1. **Intuitive PID First:** Watch [Brian Douglas — PID Control: A Brief Introduction](https://www.youtube.com/watch?v=UR0hOmjaHp0), [Simple Examples of PID Control](https://www.youtube.com/watch?v=XfAt6hNV8XM), and [MATLAB — Anti-Windup & Real PID Pitfalls](https://www.youtube.com/watch?v=2L4p18-PaUo).
+2. **State-Space & Control Bootcamp:** Step up with Steve Brunton's [Laplace & Transfer Functions](https://www.youtube.com/watch?v=0mnTByVKqLM), [Observability](https://www.youtube.com/watch?v=iRZmJBcg1ZA), [Sensitivity & Robustness](https://www.youtube.com/watch?v=7lzH-HnUFZg), and [Loop Shaping](https://www.youtube.com/watch?v=sfNwLmgK5sE).
+
 ### Try it
 
 - [ ] **Ex 1 (Tune PID From Scratch):** Write a 1D drone-altitude PID simulator (`m = 1 kg`, gravity `g = 9.81`). Step target `0 → 5 m`: observe pure P (oscillates forever), PD (steady-state droop under gravity!), and PID (zero steady-state error!).

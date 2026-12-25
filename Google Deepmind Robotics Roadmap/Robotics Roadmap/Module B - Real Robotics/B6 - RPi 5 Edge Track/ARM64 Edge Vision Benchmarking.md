@@ -8,6 +8,11 @@ If your vision detector takes **200 ms** on RPi 5 CPU, your robot can only react
 
 **Read / clone:** [OpenCV (`opencv/opencv`)](https://github.com/opencv/opencv) · [Ultralytics YOLO Docs](https://docs.ultralytics.com/quickstart)
 
+### Watch & learn
+
+1. **ONNX & TensorRT Optimization:** Follow [Export Ultralytics YOLO to ONNX, TensorRT & CoreML](https://www.youtube.com/watch?v=KGHYU-MKYeE) and [Choose the Best YOLO Deployment Format](https://www.youtube.com/watch?v=QkCsj2SvZc4).
+2. **GPU/Edge Speedup Deep Dive:** Watch [An Introduction to TensorRT Optimization](https://www.youtube.com/watch?v=RlOhKCEyLOw) — these exact benchmarks directly size the hardware in **Gaurav's Track C2.1**!
+
 ### Try it
 
 - [ ] **Ex 1 (Transfer & Run):** Copy a short webcam video from your LOQ to the RPi 5 via `scp`. Run OpenCV optical flow or ArUco detection on the Pi and measure FPS.

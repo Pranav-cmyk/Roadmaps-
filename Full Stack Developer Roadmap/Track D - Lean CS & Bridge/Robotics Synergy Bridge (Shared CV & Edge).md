@@ -12,6 +12,11 @@ Every hour you spend on **Gaurav's Startup vision & edge stack** directly accele
 
 **Read / clone:** Open [`Roboticist.canvas`](../../Google%20Deepmind%20Robotics%20Roadmap/Roboticist.canvas) · [[02. Capstone Progression (Sim to Humanoid)]]
 
+### Watch & learn
+
+1. **One Vision Pipeline, Two Careers:** Watch Kevin Wood's [OpenCV Python Course (3h 26m)](https://www.youtube.com/watch?v=TMqH2fYhxh0) → [Train YOLOv10 on Custom Dataset](https://www.youtube.com/watch?v=PD3r4EyE8Pk) → [Export YOLO to ONNX & TensorRT](https://www.youtube.com/watch?v=KGHYU-MKYeE) → [Segment Videos Using SAM 2 + Python](https://www.youtube.com/watch?v=E0dErcGdyhU).
+2. **One Edge Box, Two Careers:** Watch [Install ROS 2 Jazzy on Raspberry Pi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o), Kevin Wood's [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw), and [Docker — Full DevOps Course (freeCodeCamp)](https://www.youtube.com/watch?v=rjjES5IsPdg) so your RPi 5 runs both robotics benchmarks and Gaurav's site edge prototypes.
+
 ### Try it
 
 - [ ] Keep **one shared `vision-benchmarks.md`** recording every FPS/latency run on your Lenovo LOQ RTX 4060 and Raspberry Pi 5 — reuse those numbers in *both* Gaurav's hardware spec AND your `robotics-portfolio` README!

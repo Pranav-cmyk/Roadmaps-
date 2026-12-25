@@ -16,6 +16,12 @@
 
 **Read / clone:** [MuJoCo (`google-deepmind/mujoco`)](https://github.com/google-deepmind/mujoco) · [Comprehensive Intro to MuJoCo (from your canvas!)](https://github.com/HaoxiangYou/MujocoTutorials)
 
+### Watch & learn
+
+1. **Zero-to-Working Tutorial:** Start with [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs), [Build a Warehouse Robot on Your Laptop with MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw), and Kevin Wood's [Simulation to Real-World Deployment (MuJoCo + Gymnasium)](https://www.youtube.com/watch?v=bPtiN8MS-LE).
+2. **Sim-to-Real Model Accuracy:** Watch Kevin Wood's [Matching MuJoCo Simulation to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk) right before tuning friction/damping.
+3. **RL Playlist Companion:** Follow the [RL with MuJoCo YouTube Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg) alongside `HaoxiangYou/MujocoTutorials` (and compare with the [CoppeliaSim Tutorial Playlist](https://www.youtube.com/playlist?list=PLc7bpbeTIk74RR8V1yCYnF5MT9KH2D98b)).
+
 ### Try it (Linux LOQ, Fast on CPU)
 
 - [ ] **Ex 1 (Build From Scratch):** Write a `double_pendulum.xml` by hand and drop it into `python -m mujoco.viewer` — poke it with `Ctrl + Right-Click` drag!

@@ -9,6 +9,11 @@ Keep v1 simple and reliable:
 
 **Read / clone:** [SCARF `routers/coaching.py` & `routers/client.py`](https://github.com/Pranav-cmyk/scarf-platform)
 
+### Watch & learn
+
+1. **Real-Time WebSockets in FastAPI:** Follow [The BEST Way to Build Real-Time Notifications (FastAPI)](https://www.youtube.com/watch?v=MFg6Oi805wA) and [How WebSockets Work — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8).
+2. **Secure Authenticated Channels:** Upgrade with [Build a Secure WebSocket System in Python (JWT Auth)](https://www.youtube.com/watch?v=wIbybhfvkVE) so trainer-client threads stay strictly scoped.
+
 ### Try it
 
 - [ ] Design a minimal `session_comments` + `notifications` schema and run the Alembic migration.

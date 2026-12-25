@@ -20,6 +20,11 @@ Put that *same* 1 kg motor at the **ankle** ($r = 0.7\,\text{m}$), and its inert
 
 **Read / clone:** [The Feynman Lectures on Physics (Online, Free)](https://www.feynmanlectures.caltech.edu/) · [Your Legacy Complete Feynman Folder](../../Foundations/Feynman's%20Lectures/) *(archived safely — browse anytime for curiosity)*
 
+### Watch & learn
+
+1. **Mechanics Lectures:** Pair your Feynman reading highlights with [MIT 8.01SC Classical Mechanics — Intro](https://www.youtube.com/watch?v=F3N5EkMX_ks) and [Week 1 (Kinematics & Vectors)](https://www.youtube.com/watch?v=i4u7SZjoAs4) through [Week 3 (Forces & Momentum)](https://www.youtube.com/watch?v=dlJtUvRaGdE).
+2. **Robotics Dynamics Preview:** Once Newtonian force/torque feels intuitive, watch [MIT 6.832 Underactuated Robotics — Lecture 2 (Simple Pendulum)](https://www.youtube.com/watch?v=-RRYZ-b9NpI) to see the exact same physics turn into robot equations of motion.
+
 ### Try it
 
 - [ ] **Ex 1 (Swing Inertia Calc):** Calculate $I = mr^2$ for a 0.5 kg motor at 0.1 m vs 0.6 m from the hip joint. How much extra torque is needed for the same angular acceleration $\ddot{\theta} = 20\,\text{rad/s}^2$?

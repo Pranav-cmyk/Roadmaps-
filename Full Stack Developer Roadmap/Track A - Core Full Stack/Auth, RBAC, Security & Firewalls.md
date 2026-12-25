@@ -9,6 +9,12 @@ Think in **three layers of defense**:
 
 **Read / clone:** [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) · [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) · [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
 
+### Watch & learn
+
+1. **JWT + React + FastAPI:** Follow [FastAPI Part 10: Registration & Login with JWT (Corey Schafer)](https://www.youtube.com/watch?v=Go4wYJJhR3k) and [JWT Auth for React & FastAPI](https://www.youtube.com/watch?v=YpvcqxYiyNE) (plus [FastAPI JWT Authentication 2025](https://www.youtube.com/watch?v=I11jbMOCY0c)).
+2. **Backend Security Full Course:** Watch [Cybersecurity for Back End Developers — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=aFfeYlz90vw) and [OWASP API Security Top 10 Course — freeCodeCamp](https://www.youtube.com/watch?v=YYe0FdfdgDU).
+3. **Database-Layer Isolation:** Watch [PostgreSQL Row-Level Security (RLS) Deep Dive](https://www.youtube.com/watch?v=PdEutzhsrws) for tenant isolation.
+
 ### Try it
 
 - [ ] Review `backend/app/security.py` and `routers/auth.py` in `scarf-platform` and confirm where `JWT_SECRET`, Argon2, and refresh token rotation are enforced.

@@ -13,6 +13,11 @@ You can't see the whole valley (the loss surface), only the slope beneath your b
 
 **Read / clone:** [3Blue1Brown — Essence of Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) · [Learn PyTorch — Module 01: Workflow Fundamentals](https://www.learnpytorch.io/01_pytorch_workflow/)
 
+### Watch & learn
+
+1. **Visual Intuition:** Watch [But what is a neural network? — 3Blue1Brown](https://www.youtube.com/watch?v=aircAruvnKk) and [Sebastian Lague — Neural Network Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c) to see weights, activations, and loss landscapes.
+2. **PyTorch Foundations:** Kick off [PyTorch for Deep Learning & Machine Learning — Full Course (Daniel Bourke / freeCodeCamp, 26h)](https://www.youtube.com/watch?v=V_xro1bcAuA) (or the faster [PyTorch 101 Crash Course](https://www.youtube.com/watch?v=LyJtbe__2i0)) with the companion book at [learnpytorch.io](https://www.learnpytorch.io/).
+
 ### Try it
 
 - [x] Understand Perceptron weights, biases & linear boundaries

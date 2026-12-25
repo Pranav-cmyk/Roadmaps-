@@ -9,6 +9,12 @@ For real-world launch readiness:
 
 **Read / clone:** [SCARF `README.md` & `backend/app/llm.py`](https://github.com/Pranav-cmyk/scarf-platform)
 
+### Watch & learn
+
+1. **Local Ollama + FastAPI Integration:** Follow [Learn Ollama in 15 Minutes](https://www.youtube.com/watch?v=UtSSMs6ObqY), [Build an API with Python (FastAPI + Ollama)](https://www.youtube.com/watch?v=cy6EAp4iNN4), and [Run Ollama + Docker + FastAPI](https://www.youtube.com/watch?v=0c96PQd3nA8).
+2. **RAG / Agent Extension:** Bookmark [Build Your Own Local RAG AI Agent with Python & Ollama](https://www.youtube.com/watch?v=Y6sn-yGhRmI) for grounding workout feedback in each client's history.
+3. **Deploy Behind Nginx:** Follow [NGINX Reverse Proxy via Docker Compose](https://www.youtube.com/watch?v=vwBiffaPl1E).
+
 ### Try it
 
 - [ ] Write a strict Pydantic schema + prompt that drafts a 1-week Deload block from a client's last 3 weeks of fatigue/RPE stats and renders it as a preview before saving.

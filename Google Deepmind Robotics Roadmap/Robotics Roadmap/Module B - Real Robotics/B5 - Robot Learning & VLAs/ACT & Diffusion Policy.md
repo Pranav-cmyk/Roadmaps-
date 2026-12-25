@@ -9,6 +9,11 @@ A student watching a driver drive only sees **center-of-lane** frames. Once the 
 
 **Read / clone:** [ALOHA / ACT Project Page](https://tonyzhaozh.github.io/aloha/) · [Diffusion Policy Project Page](https://diffusion-policy.cs.columbia.edu/) · [LeRobot Policies Docs (ACT, SmolVLA, π₀)](https://huggingface.co/docs/lerobot/en/index)
 
+### Watch & learn
+
+1. **Hands-On ACT Training:** Follow [Train an ACT Policy for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo) step by step (data format → training → rollout).
+2. **Diffusion Policy Intuition:** Pair [Diffusion Models From Scratch (Score-Based)](https://www.youtube.com/watch?v=B4oHJpEJBAA) with [Vision-Language-Action (VLA) Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM) to understand why 50–100 Hz action chunking crushes naive frame-by-frame MSE.
+
 ### Try it
 
 - [ ] **Ex 1 (Read Both Papers):** Read key architecture figures in **ACT (arXiv:2304.13705)** and **Diffusion Policy (arXiv:2303.04137)** — draw both input→output block diagrams in your own words.

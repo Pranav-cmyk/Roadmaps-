@@ -10,6 +10,12 @@
 
 **Read / clone:** [ROS 2 GitHub (`ros2/ros2`)](https://github.com/ros2/ros2) · [Official ROS 2 Jazzy Tutorials](https://docs.ros.org/en/jazzy/Tutorials.html) · [Basic Concepts (Nodes, Topics, Services, Actions)](https://docs.ros.org/en/jazzy/Concepts/Basic.html)
 
+### Watch & learn
+
+1. **Primary Full Course (Theory + Code, 2h 37m):** Follow Kevin Wood's [Learn ROS 2: Beginner to Advanced Course (Concepts and Code)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) — covers Jazzy & Humble end to end in one clean playlist anchor.
+2. **Fast Warm-Up:** If you want a shorter first run, start with [Learn ROS 2 in 1 Hour — Crash Course](https://www.youtube.com/watch?v=0trcdQh0F7I) and [Start Your First ROS 2 Node](https://www.youtube.com/watch?v=c5DRTN2b2kY).
+3. **Deep Project Follow-Up:** Continue with [Articulated Robotics — Playlists](https://www.youtube.com/@ArticulatedRobotics/playlists) (*Getting Ready for ROS* & *Building a Mobile Robot*) and [Building Your First ROS 2 Robot Ep. 2](https://www.youtube.com/watch?v=Yfw8yvkbipw).
+
 ### Try it — Linux LOQ
 
 - [ ] **Ex 1 (CLI Mastery):** Install ROS 2 Jazzy (Ubuntu 24.04 or Docker) and complete the official *Beginner: CLI tools* tutorials (`turtlesim`, `rqt`, `ros2 node/topic/service`).
