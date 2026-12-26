@@ -6,18 +6,16 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] Workspace Reset on Fresh Linux
-	- [ ] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]]
-		- [ ] Set up `~/dev/scarf-platform`, `~/dev/confinops-mvp`, `~/dev/robotics-portfolio`
-		- [ ] Install Docker + Docker Compose, `uv`, Python 3.12, Node 22 & Git
+- [ ] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]] — **Day 1 of 3 (~35 min)**
+	- [ ] Tick `Day 1 — Git Hygiene & Workspace Layout` inside the note
+	- [ ] Done when: `~/dev/scarf-platform`, `confinops-mvp` & `robotics-portfolio` exist with clean `git status` + **Ex 2**
 
 ### Google Deepmind Robotics Roadmap
 
-- [ ] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
-	- [ ] Boot Ubuntu 24.04 LTS dual-boot & verify GPU VRAM via `nvidia-smi`
-	- [ ] Install ROS 2 Jazzy Desktop + confirm SSH access to RPi 5
-- [ ] Kevin Wood — *Getting Started in Robotics*
-	- [ ] [Robotics Software Engineer Roadmap (12m)](https://www.youtube.com/watch?v=fOvvz72rWJo)
+- [ ] **Setup:** [[01. Hardware & Compute Setup (LOQ + RPi 5)]] — **Day 1 of 3 (~35 min)**
+	- [ ] Tick `Day 1 — Workstation Audit & Fast Python Setup` (verify `nvidia-smi` VRAM & webcam `/dev/video0`)
+- [ ] **Module A (Math):** [[Linear Algebra & 3D Transforms]] — **Day 1 of 3 (~35 min)**
+	- [ ] Tick `Day 1 — Vectors, Matrices & Rotations` (3B1B Ch. 1–4 + **Ex 1**)
 
 ### Superhuman Roadmap
 

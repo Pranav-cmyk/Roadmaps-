@@ -6,18 +6,16 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] **Gaurav's Startup (MVP)** — [[C1.1 Real-Name Check-In & Man-Day Engine]]
-	- [ ] Scaffold Con-Fin-Ops FastAPI + SQLAlchemy 2.0 + Alembic + Postgres repo (reuse SCARF pattern!)
-	- [ ] Create `workers`, `shifts` & `man_day_ledger` tables + run first Alembic migration
-	- [ ] Test idempotent check-in endpoint via `/docs`
+- [ ] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]] — **Day 3 of 3 (~45 min) ✅ Finish note!**
+	- [ ] Tick `Day 3 — Shared CV & Robotics Spine Orientation` inside the note
+	- [ ] Done when: You finish the hub's final day — ready for `C1.1` tomorrow!
 
 ### Google Deepmind Robotics Roadmap
 
-- [ ] **Module B (ROS 2):** [[ROS 2 Jazzy Core]]
-	- [ ] Kevin Wood — [Learn ROS 2: Beginner to Advanced](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (second half — actions, params & `colcon`)
-	- [ ] Complete Ex 2 (50 Hz `sin(t)` joint-angle publisher + velocity subscriber)
-- [ ] **Module A (Estimation):** [[Probability & Estimation]]
-	- [ ] Watch [Michel van Biezen — Kalman Filter (1 of 55)](https://www.youtube.com/watch?v=CaCcOwJPytQ) & jot down Predict vs Update loop
+- [ ] **Setup:** [[01. Hardware & Compute Setup (LOQ + RPi 5)]] — **Day 3 of 3 (~30 min) ✅ Finish note!**
+	- [ ] Tick `Day 3 — MuJoCo Viewer & Git Sync Workflow`
+- [ ] **Module A (Math):** [[Linear Algebra & 3D Transforms]] — **Day 3 of 3 (~45 min) ✅ Finish note!**
+	- [ ] Tick `Day 3 — Eigenvalues, SVD & Frame Chaining` (**Ex 2, Ex 3 & Ex 4**)
 
 ### Superhuman Roadmap
 

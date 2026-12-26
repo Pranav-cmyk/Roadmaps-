@@ -6,17 +6,15 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] **Gaurav's Startup (MVP — Shared w/ Robotics!)** — [[C1.2 PPE & Zone Intrusion Vision Pipeline]]
-	- [ ] Run Ultralytics YOLO on webcam (`/dev/video0`) or a 60s construction clip
-	- [ ] Confirm `person` / `hard_hat` / `safety_vest` detections & log ms/frame on RTX 4060
+- [ ] **Gaurav's MVP:** [[C1.1 Real-Name Check-In & Man-Day Engine]] — **Day 1 of 3 (~45 min)**
+	- [ ] Tick `Day 1 — Multi-Tenant Schema & PostgreSQL RLS` inside the note
+	- [ ] Done when: `workers`, `shifts`, `man_day_ledger` + RLS mental model are clear
 
 ### Google Deepmind Robotics Roadmap
 
-- [ ] **Module B (Perception — Shared w/ Gaurav!):** [[OpenCV & Camera Calibration]]
-	- [ ] Kevin Wood — [OpenCV Python Course (3h 26m)](https://www.youtube.com/watch?v=TMqH2fYhxh0) (first ~90 min — frames, transforms, webcam I/O)
-	- [ ] Verify `/dev/video0` feed & record FPS
-- [ ] **Module A (AI):** [[Backprop & Neural Nets (micrograd)]]
-	- [ ] Andrej Karpathy — [Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) (first 45 min, code along by hand)
+- [ ] **Module B (ROS 2):** [[ROS 2 Jazzy Core]] — **Day 1 of 3 (~45 min)**
+	- [ ] Tick `Day 1 — Core Concepts, CLI & First Node` inside the note
+	- [ ] Done when: `turtlesim`, `rqt` & CLI tools run cleanly on your Ubuntu 24.04 LOQ
 
 ### Superhuman Roadmap
 

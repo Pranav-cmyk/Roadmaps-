@@ -6,18 +6,14 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] **Gaurav's Startup (MVP)** — [[C1.2 PPE & Zone Intrusion Vision Pipeline]] & [[C1.3 Closed-Loop Safety Tickets]]
-	- [ ] Add `sv.ByteTrack` + restricted-zone polygon check (`bottom_center` anchor)
-	- [ ] Add 30s `(track_id, violation_type)` cooldown dedup & save annotated JPEG snapshot
-	- [ ] Wire snapshot POST to FastAPI `/api/v1/safety/events`
+- [ ] **Gaurav's MVP:** [[C1.1 Real-Name Check-In & Man-Day Engine]] — **Day 2 of 3 (~45 min)**
+	- [ ] Tick `Day 2 — FastAPI + SQLAlchemy 2 + Alembic` inside the note
+	- [ ] Done when: Idempotent check-in endpoint migrates cleanly and responds in `/docs`
 
 ### Google Deepmind Robotics Roadmap
 
-- [ ] **Module B (Sim):** [[MuJoCo Core & MJCF]]
-	- [ ] Watch [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) & Kevin Wood's [RL for Robotics (MuJoCo + Gymnasium, 19m)](https://www.youtube.com/watch?v=bPtiN8MS-LE)
-	- [ ] Launch your first MJCF model on Linux LOQ
-- [ ] **Module A (AI):** [[Backprop & Neural Nets (micrograd)]]
-	- [ ] Finish scalar autograd pass & verify numerical gradients
+- [ ] **Module B (ROS 2):** [[ROS 2 Jazzy Core]] — **Day 2 of 3 (~55 min)**
+	- [ ] Tick `Day 2 — Pub/Sub, QoS & Workspaces` (Kevin Wood ROS 2 pt. 1 + 50 Hz `sin(t)` pub/sub)
 
 ### Superhuman Roadmap
 

@@ -479,11 +479,11 @@
 		{
 			"id": "w8focussticky000",
 			"type": "text",
-			"text": "### Week 8 Focus (Dec 28 – Jan 3)\n\n- Fresh **Ubuntu 24.04 + ROS 2 Jazzy** setup\n- **SCARF:** local polish + tests\n- **Gaurav MVP:** C1.1 ledger + C1.2 PPE/zone clip\n- **Robotics:** Kevin Wood spine (ROS 2 + OpenCV + MuJoCo)\n\n*Red = active week · Flip to green as you finish*",
+			"text": "### Week 8 Focus (Dec 28 – Jan 3)\n\n**Finish 5 complete notes (Day 1 → final day!):**\n- **Mon–Wed (Dev):** `00. Parallel Execution Hub` (3/3)\n- **Mon–Wed (Rob):** `01. Hardware Setup` (3/3) + `Linear Algebra` (3/3)\n- **Thu–Sat (Dev):** `C1.1 Man-Day Engine` (3/3)\n- **Thu–Sat (Rob):** `ROS 2 Jazzy Core` (3/3)\n\n*Red = active · Flip to green as you finish*",
 			"x": -1120,
 			"y": 3920,
 			"width": 320,
-			"height": 260,
+			"height": 290,
 			"color": "5"
 		},
 		{

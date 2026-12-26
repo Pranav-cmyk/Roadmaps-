@@ -6,16 +6,14 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] **Core Security & Sync:** [[Auth, RBAC, Security & Firewalls]]
-	- [ ] Review OWASP/JWT checklist across **SCARF** & **Con-Fin-Ops** (verify `HttpOnly` cookies, role guards & `.env` secrets ignored by Git)
-	- [ ] Optional: Solve 2 lean DSA problems from [[DSA Interview Track (Lean)]]
+- [ ] **Gaurav's MVP:** [[C1.1 Real-Name Check-In & Man-Day Engine]] — **Day 3 of 3 (~40 min) ✅ Finish note!**
+	- [ ] Tick `Day 3 — Gate Simulator & Anomaly Detection` inside the note
+	- [ ] Done when: Synthetic gate events produce green/red/duplicate anomaly flags
 
 ### Google Deepmind Robotics Roadmap
 
-- [ ] **Module B (Edge):** [[Headless RPi 5 ROS 2 Setup]]
-	- [ ] Match `ROS_DOMAIN_ID` between LOQ & RPi 5 over SSH and verify cross-machine `ros2 topic list`
-- [ ] **Module B (Kinematics):** [[Modern Robotics (Kinematics & Dynamics)]]
-	- [ ] Kevin Wood — [Kinematics & Dynamics (2h 17m)](https://www.youtube.com/watch?v=oMwpsOjmWRM) (first 45 min — frame chains & FK intuition)
+- [ ] **Module B (ROS 2):** [[ROS 2 Jazzy Core]] — **Day 3 of 3 (~45 min) ✅ Finish note!**
+	- [ ] Tick `Day 3 — Bags, Replay & Full Robot Context` (Kevin Wood ROS 2 pt. 2 + `ros2 bag` replay)
 
 ### Superhuman Roadmap
 
