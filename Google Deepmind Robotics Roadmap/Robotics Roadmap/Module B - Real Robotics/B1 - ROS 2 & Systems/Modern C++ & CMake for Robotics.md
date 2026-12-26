@@ -9,16 +9,275 @@ If Python's garbage collector pauses for 15 ms to free memory, the robot misses 
 
 **Read / clone:** [ROS 2 C++ Pub/Sub Tutorial](https://docs.ros.org/en/jazzy/Tutorials.html) *(Beginner Client Libraries — C++)* · [ROS 2 Composable Nodes & Real-Time Demos](https://docs.ros.org/en/jazzy/Tutorials/Demos.html)
 
-### Watch & learn
+### Daily milestones
 
-1. **Fast C++ Foundations:** If C++ feels rusty, run [C++ Tutorial for Beginners — Full 4h Course (freeCodeCamp)](https://www.youtube.com/watch?v=vLnPwxZdW4Y) and supplement key concepts (pointers, classes, memory, smart pointers) with [The Cherno — Welcome to C++](https://www.youtube.com/watch?v=18c3MTX0PK0) and [How to Properly Setup C++ Projects](https://www.youtube.com/watch?v=5glH8dGoeCA).
-2. **Modern CMake (No Guesswork):** Watch [CMake FULL Practical Guide](https://www.youtube.com/watch?v=IBgfeZME2Vw) followed by [The Only CMake Tutorial You Will Ever Need](https://www.youtube.com/watch?v=A735Y4kMIPM) and [How to: Modern CMake](https://www.youtube.com/watch?v=JnuqMEC7p9E) — everything `ament_cmake` expects will suddenly make sense.
+- [ ] **Day 1 (~45 min) — Modern C++ Essentials & Project Setup:** Watch selected sections (pointers/references, classes, destructors/RAII, smart pointers) of [C++ Tutorial for Beginners — Full 4h Course (freeCodeCamp)](https://www.youtube.com/watch?v=vLnPwxZdW4Y), plus [The Cherno — Welcome to C++](https://www.youtube.com/watch?v=18c3MTX0PK0) and [How to Properly Setup C++ Projects](https://www.youtube.com/watch?v=5glH8dGoeCA).
+	- **Learn specifically:** Why `const double&` avoids copies, why `std::unique_ptr` gives zero-overhead deterministic cleanup (RAII), and why real-time loops pre-allocate with `std::array` / `std::vector::reserve` instead of calling `new` every tick.
+	- **Done when:** You can write **Ex 2** (`PIDController` with zero heap allocations in `update()`) cleanly under `-Wall -Wextra -Werror`.
+- [ ] **Day 2 (~45 min) — Modern CMake & `ament_cmake`:** Watch [CMake FULL Practical Guide](https://www.youtube.com/watch?v=IBgfeZME2Vw) (targets, `target_link_libraries`, `find_package`), then skim [The Only CMake Tutorial You Will Ever Need](https://www.youtube.com/watch?v=A735Y4kMIPM) and [How to: Modern CMake](https://www.youtube.com/watch?v=JnuqMEC7p9E) for target-based patterns.
+	- **Learn specifically:** Difference between `add_executable`, `target_include_directories`, `ament_target_dependencies`, and `install(TARGETS ... DESTINATION lib/${PROJECT_NAME})`.
+	- **Done when:** You understand every single line inside the `CMakeLists.txt` for **Ex 1** and `colcon build` passes cleanly.
+- [ ] **Day 3 (~45 min) — Real-Time `rclcpp` Node & Jitter Benchmark:** Port your [[ROS 2 Jazzy Core]] node to C++ and benchmark loop timing against Python.
+	- **Learn specifically:** How `std::chrono::steady_clock` (monotonic!) measures real-time loop jitter, and why p99/max spikes matter more than average latency for balance control.
+	- **Done when:** You complete **Ex 1** and **Ex 3** and record the p50 / p99 / max jitter numbers for Python vs C++.
 
 ### Try it
 
 - [ ] **Ex 1 (Port Your ROS 2 Node):** Rewrite your Python joint-angle publisher/subscriber from [[ROS 2 Jazzy Core]] in **C++** using `rclcpp`, `CMakeLists.txt`, and `colcon build`.
+
+> [!check]- Solution — Ex 1
+> ```bash
+> cd ~/ros2_ws/src
+> ros2 pkg create --build-type ament_cmake joint_sim_cpp --dependencies rclcpp sensor_msgs
+> ```
+>
+> `~/ros2_ws/src/joint_sim_cpp/src/joint_pub.cpp`:
+> ```cpp
+> #include <chrono>
+> #include <cmath>
+> #include <memory>
+> #include "rclcpp/rclcpp.hpp"
+> #include "sensor_msgs/msg/joint_state.hpp"
+>
+> using namespace std::chrono_literals;
+>
+> class JointPub : public rclcpp::Node {
+> public:
+>   JointPub() : Node("joint_pub_cpp"), start_(this->now()) {
+>     pub_ = this->create_publisher<sensor_msgs::msg::JointState>("/sim/joint_states", 10);
+>     msg_.name = {"shoulder_pitch"};
+>     msg_.position.resize(1);
+>     timer_ = this->create_wall_timer(20ms, [this]() { tick(); });  // 50 Hz
+>   }
+>
+> private:
+>   void tick() {
+>     const auto now = this->now();
+>     const double t = (now - start_).seconds();
+>     msg_.header.stamp = now;
+>     msg_.position[0] = std::sin(t);
+>     pub_->publish(msg_);
+>   }
+>
+>   rclcpp::Time start_;
+>   sensor_msgs::msg::JointState msg_;
+>   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr pub_;
+>   rclcpp::TimerBase::SharedPtr timer_;
+> };
+>
+> int main(int argc, char ** argv) {
+>   rclcpp::init(argc, argv);
+>   rclcpp::spin(std::make_shared<JointPub>());
+>   rclcpp::shutdown();
+>   return 0;
+> }
+> ```
+>
+> `~/ros2_ws/src/joint_sim_cpp/src/joint_vel_sub.cpp`:
+> ```cpp
+> #include <memory>
+> #include "rclcpp/rclcpp.hpp"
+> #include "sensor_msgs/msg/joint_state.hpp"
+>
+> class JointVelSub : public rclcpp::Node {
+> public:
+>   JointVelSub() : Node("joint_vel_sub_cpp") {
+>     sub_ = this->create_subscription<sensor_msgs::msg::JointState>(
+>       "/sim/joint_states", 10,
+>       [this](const sensor_msgs::msg::JointState::ConstSharedPtr msg) { cb(msg); });
+>   }
+>
+> private:
+>   void cb(const sensor_msgs::msg::JointState::ConstSharedPtr & msg) {
+>     if (msg->position.empty()) { return; }
+>     const double t = rclcpp::Time(msg->header.stamp).seconds();
+>     const double q = msg->position[0];
+>     if (has_prev_ && (t - prev_t_) > 1e-6) {
+>       const double dt = t - prev_t_;
+>       const double dq_dt = (q - prev_q_) / dt;
+>       if (++count_ % 25 == 0) {
+>         RCLCPP_INFO(this->get_logger(),
+>           "q=%+.3f rad  dq/dt=%+.3f rad/s  dt=%.1f ms", q, dq_dt, dt * 1e3);
+>       }
+>     }
+>     prev_t_ = t;
+>     prev_q_ = q;
+>     has_prev_ = true;
+>   }
+>
+>   bool has_prev_{false};
+>   double prev_t_{0.0}, prev_q_{0.0};
+>   size_t count_{0};
+>   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr sub_;
+> };
+>
+> int main(int argc, char ** argv) {
+>   rclcpp::init(argc, argv);
+>   rclcpp::spin(std::make_shared<JointVelSub>());
+>   rclcpp::shutdown();
+>   return 0;
+> }
+> ```
+>
+> `~/ros2_ws/src/joint_sim_cpp/CMakeLists.txt`:
+> ```cmake
+> cmake_minimum_required(VERSION 3.16)
+> project(joint_sim_cpp)
+>
+> set(CMAKE_CXX_STANDARD 17)
+> set(CMAKE_CXX_STANDARD_REQUIRED ON)
+> if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+>   add_compile_options(-Wall -Wextra -Wpedantic)
+> endif()
+>
+> find_package(ament_cmake REQUIRED)
+> find_package(rclcpp REQUIRED)
+> find_package(sensor_msgs REQUIRED)
+>
+> add_executable(joint_pub src/joint_pub.cpp)
+> ament_target_dependencies(joint_pub rclcpp sensor_msgs)
+>
+> add_executable(joint_vel_sub src/joint_vel_sub.cpp)
+> ament_target_dependencies(joint_vel_sub rclcpp sensor_msgs)
+>
+> install(TARGETS joint_pub joint_vel_sub DESTINATION lib/${PROJECT_NAME})
+> ament_package()
+> ```
+>
+> Build & run:
+> ```bash
+> cd ~/ros2_ws && colcon build --packages-select joint_sim_cpp
+> source install/setup.bash
+> # Terminal A: ros2 run joint_sim_cpp joint_pub
+> # Terminal B: ros2 run joint_sim_cpp joint_vel_sub
+> ```
+> **Expected output:** Compiles with zero warnings; `joint_vel_sub` logs `dt=20.0 ms` and `dq/dt` matching `cos(t)`. Notice `joint_sim_cpp` even interoperates directly with your Python `joint_vel_sub` because both speak DDS `sensor_msgs/msg/JointState`!
+
 - [ ] **Ex 2 (Smart Pointers & Const Ref):** Write a C++ `PIDController` class accepting `const double&` references and storing a pre-allocated buffer (zero `new`/`malloc` inside `update()`!).
+
+> [!check]- Solution — Ex 2
+> Save as `pid_demo.cpp`:
+> ```cpp
+> #include <algorithm>
+> #include <array>
+> #include <cstddef>
+> #include <iostream>
+> #include <memory>
+>
+> template <std::size_t HistorySize = 1024>
+> class PIDController {
+> public:
+>   PIDController(double kp, double ki, double kd, double u_max)
+>     : kp_(kp), ki_(ki), kd_(kd), u_max_(u_max) {}
+>
+>   // Zero heap allocations — safe for 1 kHz real-time loops
+>   double update(const double & target, const double & meas, const double & dt) {
+>     const double err = target - meas;
+>     const double deriv = has_prev_ ? (err - prev_err_) / dt : 0.0;
+>     const double candidate_i = integral_ + err * dt;
+>     const double u_unsat = kp_ * err + ki_ * candidate_i + kd_ * deriv;
+>     const double u = std::clamp(u_unsat, -u_max_, u_max_);
+>
+>     // Conditional integration anti-windup
+>     if (u == u_unsat || (err * u_unsat < 0.0)) {
+>       integral_ = candidate_i;
+>     }
+>     prev_err_ = err;
+>     has_prev_ = true;
+>
+>     // Fixed-size ring buffer on stack/object memory (no push_back / malloc)
+>     error_buf_[head_] = err;
+>     head_ = (head_ + 1) % HistorySize;
+>     return u;
+>   }
+>
+>   const std::array<double, HistorySize> & history() const { return error_buf_; }
+>
+> private:
+>   double kp_, ki_, kd_, u_max_;
+>   double integral_{0.0}, prev_err_{0.0};
+>   bool has_prev_{false};
+>   std::array<double, HistorySize> error_buf_{};
+>   std::size_t head_{0};
+> };
+>
+> int main() {
+>   auto pid = std::make_unique<PIDController<256>>(8.0, 2.0, 1.5, 15.0);
+>   double y = 0.0, v = 0.0;
+>   constexpr double dt = 0.01;
+>   for (int i = 0; i < 400; ++i) {
+>     const double u = pid->update(1.0, y, dt);
+>     v += u * dt;
+>     y += v * dt;
+>     if (i % 100 == 0 || i == 399) {
+>       std::cout << "t=" << i * dt << "s  y=" << y << "  u=" << u << "\n";
+>     }
+>   }
+>   return 0;
+> }
+> ```
+> Compile & run:
+> ```bash
+> g++ -std=c++17 -O2 -Wall -Wextra -Werror pid_demo.cpp -o pid_demo && ./pid_demo
+> ```
+> **Expected output:** `y` converges smoothly from `0.0` to `~1.0` by `t=3.99s` with zero warnings and zero dynamic allocations inside `update()` (you can double-check by verifying no `new`/`malloc`/`push_back` appears inside `update()`).
+
 - [ ] **Ex 3 (Benchmark Loop Jitter):** Measure max/p99 loop latency of a 1 kHz control loop in Python vs C++ over 10,000 ticks and compare worst-case spikes.
+
+> [!check]- Solution — Ex 3
+> `jitter_bench.py`:
+> ```python
+> import time
+> import numpy as np
+>
+> N = 10_000
+> period_ns = 1_000_000  # 1 kHz = 1 ms
+> jitter_us = np.empty(N, dtype=np.float64)
+> next_t = time.perf_counter_ns()
+>
+> for i in range(N):
+>     next_t += period_ns
+>     while time.perf_counter_ns() < next_t:
+>         pass
+>     jitter_us[i] = (time.perf_counter_ns() - next_t) / 1e3
+>
+> print(f"Python | p50={np.percentile(jitter_us, 50):.2f} us  "
+>       f"p99={np.percentile(jitter_us, 99):.2f} us  max={jitter_us.max():.2f} us")
+> ```
+>
+> `jitter_bench.cpp`:
+> ```cpp
+> #include <algorithm>
+> #include <array>
+> #include <chrono>
+> #include <iostream>
+>
+> int main() {
+>   using clock = std::chrono::steady_clock;
+>   constexpr int N = 10000;
+>   constexpr auto period = std::chrono::microseconds(1000);  // 1 kHz
+>   std::array<double, N> jitter_us{};
+>   auto next_t = clock::now();
+>
+>   for (int i = 0; i < N; ++i) {
+>     next_t += period;
+>     while (clock::now() < next_t) {}
+>     jitter_us[i] = std::chrono::duration<double, std::micro>(clock::now() - next_t).count();
+>   }
+>   std::sort(jitter_us.begin(), jitter_us.end());
+>   std::cout << "C++    | p50=" << jitter_us[N / 2]
+>             << " us  p99=" << jitter_us[static_cast<int>(N * 0.99)]
+>             << " us  max=" << jitter_us[N - 1] << " us\n";
+>   return 0;
+> }
+> ```
+>
+> Run both:
+> ```bash
+> python3 jitter_bench.py
+> g++ -std=c++17 -O2 jitter_bench.cpp -o jitter_bench && ./jitter_bench
+> ```
+> **Expected comparison:** On typical non-RT Linux, C++ holds `p50` ~`0.1–0.5 µs` and `p99` ~`1–5 µs`, whereas Python's interpreter overhead/GC raises `p99` and especially worst-case `max` spikes significantly (often 5×–50× higher when allocations occur inside the loop). Try adding `tmp = [0] * 10_000` inside the Python loop to witness GC spikes live!
 
 ---
 
