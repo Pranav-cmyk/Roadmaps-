@@ -479,11 +479,11 @@
 		{
 			"id": "w8focussticky000",
 			"type": "text",
-			"text": "### Week 8 Focus (Dec 28 – Jan 3)\n\n**Finish 5 complete notes (Day 1 → final day!):**\n- **Mon–Wed (Dev):** `00. Parallel Execution Hub` (3/3)\n- **Mon–Wed (Rob):** `01. Hardware Setup` (3/3) + `Linear Algebra` (3/3)\n- **Thu–Sat (Dev):** `C1.1 Man-Day Engine` (3/3)\n- **Thu–Sat (Rob):** `ROS 2 Jazzy Core` (3/3)\n\n*Red = active · Flip to green as you finish*",
+			"text": "### Week 8 Goal (Dec 28 – Jan 3)\n\nGet Ubuntu 24.04 running cleanly and finish **5 notes end-to-end** (no half-done days):\n\n- **Mon–Wed:** `00. Parallel Hub`, `01. Hardware`, `Linear Algebra`\n- **Thu–Sat:** `C1.1 Man-Day Engine`, `ROS 2 Jazzy Core`\n\n**Done when:** `C1.1` gate sim + `ros2 bag` replay both work.",
 			"x": -1120,
 			"y": 3920,
-			"width": 320,
-			"height": 290,
+			"width": 340,
+			"height": 250,
 			"color": "5"
 		},
 		{
