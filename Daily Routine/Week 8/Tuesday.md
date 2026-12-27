@@ -4,11 +4,17 @@
 
 ### Full Stack Developer Roadmap
 
+- [ ] [Scrimba](https://scrimba.com/fullstack-path-c0fullstack)
+	- [ ] Static Pages
+		- [ ] Complete The Module
 - [ ] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]]
 	- [ ] Day 2/3 — Full-stack spine
 
 ### Google Deepmind Robotics Roadmap
 
+- [ ] [Feynman's Lectures Vol 1](https://www.feynmanlectures.caltech.edu/)
+	- [ ] [Probability](https://www.feynmanlectures.caltech.edu/flptapes.html)
+		- [ ] .
 - [ ] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
 	- [ ] Day 2/3 — RPi 5 & ROS 2 Jazzy
 - [ ] [[Linear Algebra & 3D Transforms]]

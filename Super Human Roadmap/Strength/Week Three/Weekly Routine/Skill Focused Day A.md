@@ -63,9 +63,6 @@
 	10% Incline, 7km/h
 	300m
 	.
-	Cycling
-	3min
-	.
 	Loaded Barbell Carries
 	20kg
 	5 Rounds

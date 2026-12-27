@@ -11,17 +11,17 @@
             "id": "3b98cfb803f8a842",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Super Human Roadmap/Superhuman.canvas",
-                "viewState": {
-                  "x": 1239.3031938637778,
-                  "y": 3968.060768358174,
-                  "zoom": -1.323750242677984
-                }
+                "file": "Full Stack Developer Roadmap/00 - Start Here/00. Parallel Execution Hub (SCARF + Gaurav + Robotics).md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "Superhuman"
+              "icon": "lucide-file",
+              "title": "00. Parallel Execution Hub (SCARF + Gaurav + Robotics)"
             }
           }
         ]
@@ -174,6 +174,11 @@
   },
   "active": "3b98cfb803f8a842",
   "lastOpenFiles": [
+    "Daily Routine/Routine.canvas",
+    "Full Stack Developer Roadmap/00 - Start Here/00. Parallel Execution Hub (SCARF + Gaurav + Robotics).md",
+    "Google Deepmind Robotics Roadmap/Roboticist.canvas",
+    "Full Stack Developer Roadmap/Developer.canvas",
+    "Super Human Roadmap/Superhuman.canvas",
     "Super Human Roadmap/Strength/Week Four/Weekly Routine/Skill Focused Day B.md",
     "Super Human Roadmap/Strength/Week Four/Weekly Routine/Skill Focused Day A.md",
     "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body D.md",
@@ -183,8 +188,6 @@
     "Super Human Roadmap/Strength/Week Four/Warm up Blocks/Skill Focused Warmup.md",
     "Super Human Roadmap/Strength/Week Four/Warm up Blocks/Overall Warmup.md",
     "Super Human Roadmap/Strength/Week Three/Warm up Blocks/Overall Warmup.md",
-    "Super Human Roadmap/Superhuman.canvas",
-    "Daily Routine/Routine.canvas",
     "Daily Routine/Week 7/Tuesday.md",
     "Daily Routine/Week 7/Wednesday.md",
     "Daily Routine/Week 7/Sunday.md",
@@ -204,10 +207,7 @@
     "Routine/Sisuu/Roadmap.canvas",
     "_Aa25048",
     "Routine.zip",
-    "Routine/Sisuu/Warm Up Blocks/Lower Body Warm Up.md",
-    "Routine/Sisuu/Warm Up Blocks/Upper Body Warmup.md",
     "Routine/Sisuu/Warm Up Blocks",
-    "Google Deepmind Robotics Roadmap/Roboticist.canvas",
     "ZAa26416",
     "Untitled.base",
     "7Ca23724",
@@ -215,7 +215,6 @@
     "Routine/Archana/Roadmap.canvas",
     "Routine/Sisuu/Hypertrophy/Week Two/Warm up Blocks",
     "Routine/Sisuu/Hypertrophy/Week Six/Warm up Blocks",
-    "Full Stack Developer Roadmap/Developer.canvas",
     "Routine.canvas",
     "Super_Human_Roadmap/Superhuman.canvas",
     "Super_Human_Roadmap/Week Four/Untitled.canvas",
