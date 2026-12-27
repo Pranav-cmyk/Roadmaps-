@@ -1,13 +1,34 @@
-# Deload — Full Body B (Light, 50% Volume)
+.
+### [[Routine/Archana/Strength/Warm up Blocks/Overall Warmup|Overall Warmup]]
+.
 
-### Warmup
-[[Routine/Archana/Strength/Warm up Blocks/Overall Warmup|Overall Warmup]]
+### Light Strength (50% Volume, Zero Failure)
 
-### Light Strength (Crisp Technique, Zero Failure)
-- **Pistol Squat Progression Tree** *(1 step easier than W6)* / **SL RDL** · `2-3/leg`
-- **Elevated Pike Pushups / Light Banded Chin-Ups** · `2-3/3`
-- **Sumo Deadlift (light) / Reverse Nordics (assisted)** · `2-3/3`
-- **Calf / Tibialis** · `2-6/6` · **Light Carries** · `2 rounds`
-
+[Lower Body]
+.
+	Pistol Squat Progression Tree / Single-Leg RDL
+	1 Step Easier Than W6
+	2-3/leg
+	.
+	Sumo Deadlift (Light) / Reverse Nordics (Assisted)
+	2-3/3
+	.
+	Standing Unilateral Calf Raises / Tibialis Raises
+	2-6/6
+	.
+	Loaded Carries (Light)
+	2 Rounds
+.
+[Upper Body]
+.
+	Elevated Pike Pushups / Light Banded Chin-Ups
+	2-3/3
+.
 ### Flexibility Block
-- Butcher's Blocks · Triangle · Side Bend · Bridge Pushups · Weighted Jeffersons (light)
+.
+	Butcher's Blocks
+	Weighted Standing Triangle Stretch
+	Weighted Side Bend
+	Back Bridge Pushups
+	Weighted Jeffersons (Light)
+.

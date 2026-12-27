@@ -1,7 +1,35 @@
-# Overall Warmup (Full Body A & B)
-
-- **General (3 min):** Light jog / skipping / shadow boxing · Walking lunges w/ reach · Soldier's walks
-- **Wrists & Elbows:** Palm rotations · Wrist rotations → raises · Wrist deviations · Elbow presses/circles
-- **Shoulders & Scapula:** Band dislocates · Scapular pushups · Active ↔ passive hangs · Lu raises (light)
-- **Hips & Lower Body:** 90-90 opens · Hip airplanes · ATG split-squat pulses · Cossack squats · Copenhagen plank (10s/side)
-- **Specific:** Mirabai Horschwig squat (`5` reps) · 1 easy ramp set of first squat/push pair
+### General
+.
+	2–3 min Light Jog / Skipping / Shadow Boxing
+	Walking Lunges with Reach
+	Soldier's Walks
+.
+### Mobility
+.
+	[Wrists & Elbows]
+	.
+		Palm Rotations
+		Wrist Rotations into Wrist Raises
+		Wrist Deviations
+		Elbow Presses/ Rotations
+	.
+	[Shoulders & Scapula]
+	.
+		Band Dislocates
+		Scapular Pushups
+		Active to Passive Hangs
+		Lu Raises (Light)
+	.
+	[Hips & Lower Body]
+	.
+		90-90 Opens
+		Hip Airplanes
+		ATG Split-Squat Pulses
+		Cossack Squats
+		Copenhagen Plank (10s/side)
+	.
+### Specific Movement
+.
+	Mirabai Horschwig Squat (5 Reps)
+	1 Easy Ramp Set of First Squat/Push Pair
+.

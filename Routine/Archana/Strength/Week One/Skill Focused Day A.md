@@ -1,25 +1,51 @@
-# Week One — Skill Focused Day A (Base A — 2 RIR)
+.
+### [[Routine/Archana/Strength/Warm up Blocks/Skill Focused Warmup|Skill Focused Warmup]]
+.
 
-> *Odd-week focus: **Planche Leans · Tuck Front Lever · V-Sit (Tuck Assisted) · Human Flags (Ladder)***
+### Upper Body (Base A — 2 RIR)
 
-### Warmup
-[[Routine/Archana/Strength/Warm up Blocks/Skill Focused Warmup|Skill Focused Warmup]]
+[Planche / Front Lever]
+.
+	Planche Leans (Protracted Scapula, Locked Elbows)
+	3-8s
+	.
+	Tuck Front Lever (Band-Assisted if <5s)
+	3-6s
+.
+[Compression — V-Sit]
+.
+	V-Sit (Tuck Assisted)
+	3-5s
+.
+[Human Flag]
+.
+	Human Flags (On Ladder) — Tuck/Straddle Holds (L/R)
+	3-2/side
+.
+[Handstand]
+.
+	Crow → Wall Handstand Hold
+	3-15s
+	.
+	Handstand Scapula Raises
+	2-4
+	.
+	Freestanding Handstand Attempts
+	3 Quality Kick-Ups
+.
+### Lower Body
 
-### Straight-Arm & Static Skills
-
-- **[Planche / Front Lever Pair]**
-  - **Planche Leans** *(protracted scapula, locked elbows, lean further weekly)* · `3-8s`
-  - **Tuck Front Lever** *(depressed shoulders, neutral pelvis — band-assisted if <5s)* · `3-6s`
-- **[Compression — V-Sit]**
-  - **V-Sit (Tuck Assisted)** *(push tall through shoulders, pull knees tight → extend toes)* · `3-5s`
-- **[Lateral Strength — Flag]**
-  - **Human Flags (On Ladder)** *(tuck/straddle holds, alternate L/R sides)* · `3-2/side`
-
-### Handstand Block
-- **Crow → Wall Handstand Hold** (`3-15s`) · **Handstand Scapula Raises** (`2-4`) · **Freestanding Attempts** (`3× quality kick-ups`)
-
-### Lower Body Skill & Power
-- **Pistol Squat Skill Pause** (`2-2/leg`, 2s bottom pause — *5 kg plate-elevated low pistol*)
-
+[Skill & Pause]
+.
+	Pistol Squat Skill Pause (2s Bottom)
+	5 kg Plate-Elevated Low Pistol
+	2-2/leg
+.
 ### Flexibility Block
-- Elevated Pigeon Pose · Frog Stretch · World's Greatest Stretch · Weighted Jeffersons · Passive Hang
+.
+	Elevated Pigeon Pose
+	Frog Stretch
+	World's Greatest Stretch
+	Weighted Jeffersons
+	Passive Hanging
+.

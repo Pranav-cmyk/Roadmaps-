@@ -236,7 +236,7 @@
 		{
 			"id": "archstrnote00001",
 			"type": "text",
-			"text": "### Archana Strength Phase\n**Split:** 2 Full Body + 1 Alternating Skill Day\n\n**Odd Weeks (1, 3, 5) — Skill A:**\n- Planche Leans · Tuck Front Lever\n- V-Sit (Tuck Assisted) · Human Flag (Hold)\n\n**Even Weeks (2, 4, 6) — Skill B:**\n- One-Leg Back Lever · Planche Leans\n- Ring Dips Hold (Bicep Level)\n- V-Sit (Tuck Assisted) · Human Flag (Raises)\n\n**Every Week (Full Body A / B):**\n- Pistol Squat Progression Tree (FB B)\n- Ring Dips Hold (Bicep Level) (FB A)\n\n**Warmups:** `Strength/Warm up Blocks/`",
+			"text": "### Archana Strength Phase\n2 Full Body + 1 Alternating Skill Day\n.\n[Odd Weeks 1, 3, 5 — Skill A]\n\tPlanche Leans / Tuck Front Lever\n\tV-Sit (Tuck Assisted)\n\tHuman Flag (Ladder Holds)\n.\n[Even Weeks 2, 4, 6 — Skill B]\n\tOne-Leg Back Lever / Planche Leans\n\tRing Dips Hold (Bicep Level)\n\tV-Sit (Tuck Assisted)\n\tHuman Flag (Ladder Raises)\n.\n[Every Week — Full Body A / B]\n\tRing Dips Hold (Bicep Level) — FB A\n\tPistol Squat Progression Tree — FB B\n.\nWarmups: Strength/Warm up Blocks/",
 			"x": -150,
 			"y": 2200,
 			"width": 350,
