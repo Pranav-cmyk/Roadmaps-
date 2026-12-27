@@ -1,56 +1,479 @@
 {
-	"nodes":[
-		{"id":"24ce41dc76af5d3a","type":"group","x":240,"y":20,"width":2600,"height":1400,"label":"Hypertrophy"},
-		{"id":"d97b422d8d8942a7","type":"group","x":260,"y":2220,"width":2580,"height":1400,"label":"Strength"},
-		{"id":"2dfafe5967395129","type":"group","x":940,"y":1600,"width":1240,"height":440,"label":"Deload"},
-		{"id":"51ee1c285d198179","type":"group","x":940,"y":3840,"width":1240,"height":440,"label":"Deload"},
-		{"id":"6a86765d5bbb9b39","type":"file","file":"Routine/Archana/Hypertrophy/Deload/Weekly Routine/Lower Body Strength & Power.md","x":1756,"y":1620,"width":404,"height":400},
-		{"id":"7cffe7b4edf9f4ca","type":"file","file":"Routine/Archana/Hypertrophy/Deload/Weekly Routine/Upper Body Strength & Power.md","x":1360,"y":1620,"width":400,"height":400},
-		{"id":"d7aeeab50fed2f37","type":"file","file":"Routine/Archana/Hypertrophy/Deload/Weekly Routine/Full Body Hybrid.md","x":960,"y":1620,"width":400,"height":400},
-		{"id":"7e0ae75db0a2c2ab","type":"file","file":"Routine/Archana/Hypertrophy/Week One/Weekly Routine/Upper Body Strength & Power.md","x":680,"y":40,"width":400,"height":400,"color":"4"},
-		{"id":"e535cc64b5057b6f","type":"file","file":"Routine/Archana/Hypertrophy/Week One/Weekly Routine/Full Body Hybrid.md","x":280,"y":40,"width":400,"height":400,"color":"4"},
-		{"id":"ee1b5c95c73011c5","type":"file","file":"Routine/Archana/Hypertrophy/Week Three/Weekly Routine/Full Body Hybrid.md","x":280,"y":520,"width":400,"height":400,"color":"4"},
-		{"id":"f4c690cb1c6281b0","type":"file","file":"Routine/Archana/Hypertrophy/Week Five/Weekly Routine/Full Body Hybrid.md","x":280,"y":1000,"width":400,"height":400,"color":"4"},
-		{"id":"2449017e21874347","type":"file","file":"Routine/Archana/Strength/Week One/Weekly Routine/Upper Body Strength & Power.md","x":2020,"y":2240,"width":400,"height":400},
-		{"id":"5a58f15a24216112","type":"file","file":"Routine/Archana/Strength/Week One/Weekly Routine/Full Body Hybrid.md","x":2420,"y":2240,"width":400,"height":400},
-		{"id":"80ed33506d80858a","type":"file","file":"Routine/Archana/Hypertrophy/Week Six/Weekly Routine/Upper Body Strength & Power.md","x":2020,"y":1000,"width":400,"height":400,"color":"4"},
-		{"id":"e615bb4d96009bdc","type":"file","file":"Routine/Archana/Hypertrophy/Week Four/Weekly Routine/Upper Body Strength & Power.md","x":2020,"y":520,"width":400,"height":400,"color":"4"},
-		{"id":"84f1a663a7ea60de","type":"file","file":"Routine/Archana/Hypertrophy/Week Six/Weekly Routine/Lower Body Strength & Power.md","x":2420,"y":1000,"width":400,"height":400,"color":"4"},
-		{"id":"20303f1101513cd4","type":"file","file":"Routine/Archana/Hypertrophy/Week Four/Weekly Routine/Lower Body Strength & Power.md","x":2420,"y":520,"width":400,"height":400,"color":"4"},
-		{"id":"16170ec38d13b09b","type":"file","file":"Routine/Archana/Strength/Week Four/Weekly Routine/Upper Body Strength & Power.md","x":2020,"y":2720,"width":400,"height":400},
-		{"id":"79d3b59b55319c4b","type":"file","file":"Routine/Archana/Strength/Week Four/Weekly Routine/Full Body Hybrid.md","x":2420,"y":2720,"width":400,"height":400},
-		{"id":"9536155114e9b974","type":"file","file":"Routine/Archana/Hypertrophy/Week Four/Weekly Routine/Full Body Hybrid.md","x":1620,"y":520,"width":400,"height":400,"color":"4"},
-		{"id":"88b043e0b1c85bd1","type":"file","file":"Routine/Archana/Hypertrophy/Week Six/Weekly Routine/Full Body Hybrid.md","x":1620,"y":1000,"width":400,"height":400},
-		{"id":"d124f580d4232a68","type":"file","file":"Routine/Archana/Hypertrophy/Week Three/Weekly Routine/Lower Body Strength & Power.md","x":1080,"y":520,"width":400,"height":400,"color":"4"},
-		{"id":"e36ee005d3b4e715","type":"file","file":"Routine/Archana/Strength/Week One/Weekly Routine/Upper Body Strength & Power.md","x":680,"y":2240,"width":400,"height":400},
-		{"id":"44bcbea6aa6918b4","type":"file","file":"Routine/Archana/Strength/Week Two/Weekly Routine/Lower Body Strength & Power.md","x":680,"y":2720,"width":400,"height":400},
-		{"id":"6b9ed41d5966cc98","type":"file","file":"Routine/Archana/Hypertrophy/Week Three/Weekly Routine/Upper Body Strength & Power.md","x":680,"y":520,"width":400,"height":400,"color":"4"},
-		{"id":"ea0b3f740123ff7b","type":"file","file":"Routine/Archana/Strength/Week One/Weekly Routine/Lower Body Strength & Power.md","x":280,"y":2240,"width":400,"height":400},
-		{"id":"4e4eff70bd825f97","type":"file","file":"Routine/Archana/Strength/Week Two/Weekly Routine/Upper Body Strength & Power.md","x":280,"y":2720,"width":400,"height":400},
-		{"id":"1307077a9c90a2e4","type":"file","file":"Routine/Archana/Strength/Week Five/Weekly Routine/Upper Body Strength & Power.md","x":280,"y":3200,"width":400,"height":400},
-		{"id":"9ca5d139a26b860c","type":"file","file":"Routine/Archana/Strength/Week Six/Weekly Routine/Upper Body Strength & Power.md","x":2020,"y":3200,"width":400,"height":400},
-		{"id":"72658f122e85b5af","type":"file","file":"Routine/Archana/Strength/Week Six/Weekly Routine/Full Body Hybrid.md","x":2420,"y":3200,"width":400,"height":400},
-		{"id":"876dad45305772c3","type":"file","file":"Routine/Archana/Strength/Week One/Weekly Routine/Lower Body Strength & Power.md","x":1620,"y":2240,"width":400,"height":400},
-		{"id":"f809105fb0f4cda0","type":"file","file":"Routine/Archana/Strength/Week Four/Weekly Routine/Lower Body Strength & Power.md","x":1620,"y":2720,"width":400,"height":400},
-		{"id":"f0ecb2a59dc461c4","type":"file","file":"Routine/Archana/Hypertrophy/Week Five/Weekly Routine/Lower Body Strength & Power.md","x":1080,"y":1000,"width":400,"height":400,"color":"4"},
-		{"id":"b617b2751c28f33d","type":"file","file":"Routine/Archana/Strength/Week One/Weekly Routine/Full Body Hybrid.md","x":1080,"y":2240,"width":400,"height":400},
-		{"id":"52bda23d3692aed1","type":"file","file":"Routine/Archana/Strength/Week Two/Weekly Routine/Full Body Hybrid.md","x":1080,"y":2720,"width":400,"height":400},
-		{"id":"8ac518c9b24955dc","type":"file","file":"Routine/Archana/Hypertrophy/Week Five/Weekly Routine/Upper Body Strength & Power.md","x":680,"y":1000,"width":400,"height":400,"color":"4"},
-		{"id":"e93229c63ddbc088","type":"file","file":"Routine/Archana/Strength/Week Five/Weekly Routine/Lower Body Strength & Power.md","x":680,"y":3200,"width":400,"height":400},
-		{"id":"7653a61386fa5dd6","type":"file","file":"Routine/Archana/Strength/Week Five/Weekly Routine/Full Body Hybrid.md","x":1080,"y":3200,"width":400,"height":400},
-		{"id":"d54c7f41513554de","type":"file","file":"Routine/Archana/Strength/Week Six/Weekly Routine/Lower Body Strength & Power.md","x":1620,"y":3200,"width":400,"height":400},
-		{"id":"331ed2cdee89847e","type":"file","file":"Routine/Archana/Hypertrophy/Week Two/Weekly Routine/Upper Body Strength & Power.md","x":2020,"y":40,"width":400,"height":400,"color":"4"},
-		{"id":"3e30fbd61723e520","type":"file","file":"Routine/Archana/Hypertrophy/Week Two/Weekly Routine/Lower Body Strength & Power.md","x":2420,"y":40,"width":400,"height":400,"color":"4"},
-		{"id":"86de9b24aca8c032","type":"file","file":"Routine/Archana/Hypertrophy/Week Two/Weekly Routine/Full Body Hybrid.md","x":1620,"y":40,"width":400,"height":400,"color":"4"},
-		{"id":"ed0f85e96fb0e85a","type":"file","file":"Routine/Archana/Hypertrophy/Week One/Weekly Routine/Lower Body Strength & Power.md","x":1080,"y":40,"width":400,"height":400,"color":"4"},
-		{"id":"9c8008ded594bcff","type":"file","file":"Routine/Archana/Strength/Deload/Weekly Routine/Full Body Hybrid.md","x":960,"y":3860,"width":400,"height":400},
-		{"id":"d0952ef9e608387a","type":"file","file":"Routine/Archana/Strength/Deload/Weekly Routine/Lower Body Strength & Power.md","x":1360,"y":3860,"width":400,"height":400},
-		{"id":"2b18859db788693b","type":"file","file":"Routine/Archana/Strength/Deload/Weekly Routine/Upper Body Strength & Power.md","x":1760,"y":3860,"width":400,"height":400},
-		{"id":"f594bd13a3b6412b","x":-223,"y":2440,"width":263,"height":200,"type":"text","text":"Consider Adding the Following For Archana's New Routine \n\nPistol Squat Progression Tree"},
-		{"id":"8136d517a09f7674","type":"text","text":"One Leg Back Lever\nTuck Front Lever\nPlanche Leans\nHuman Flags(On Ladder)\nV Sit (Tuck Assisted)\n\nRing Dips Hold(Bicep Level)\n","x":-223,"y":2246,"width":263,"height":194}
+	"nodes": [
+		{
+			"id": "24ce41dc76af5d3a",
+			"type": "group",
+			"x": 240,
+			"y": 20,
+			"width": 2600,
+			"height": 1400,
+			"label": "Hypertrophy"
+		},
+		{
+			"id": "2dfafe5967395129",
+			"type": "group",
+			"x": 940,
+			"y": 1600,
+			"width": 1240,
+			"height": 440,
+			"label": "Deload"
+		},
+		{
+			"id": "6a86765d5bbb9b39",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Deload/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 1756,
+			"y": 1620,
+			"width": 404,
+			"height": 400
+		},
+		{
+			"id": "7cffe7b4edf9f4ca",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Deload/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 1360,
+			"y": 1620,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "d7aeeab50fed2f37",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Deload/Weekly Routine/Full Body Hybrid.md",
+			"x": 960,
+			"y": 1620,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "7e0ae75db0a2c2ab",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week One/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 680,
+			"y": 40,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "e535cc64b5057b6f",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week One/Weekly Routine/Full Body Hybrid.md",
+			"x": 280,
+			"y": 40,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "ee1b5c95c73011c5",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Three/Weekly Routine/Full Body Hybrid.md",
+			"x": 280,
+			"y": 520,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "f4c690cb1c6281b0",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Five/Weekly Routine/Full Body Hybrid.md",
+			"x": 280,
+			"y": 1000,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "80ed33506d80858a",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Six/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 2020,
+			"y": 1000,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "e615bb4d96009bdc",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Four/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 2020,
+			"y": 520,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "84f1a663a7ea60de",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Six/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 2420,
+			"y": 1000,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "20303f1101513cd4",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Four/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 2420,
+			"y": 520,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "9536155114e9b974",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Four/Weekly Routine/Full Body Hybrid.md",
+			"x": 1620,
+			"y": 520,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "88b043e0b1c85bd1",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Six/Weekly Routine/Full Body Hybrid.md",
+			"x": 1620,
+			"y": 1000,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "d124f580d4232a68",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Three/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 1080,
+			"y": 520,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "6b9ed41d5966cc98",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Three/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 680,
+			"y": 520,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "f0ecb2a59dc461c4",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Five/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 1080,
+			"y": 1000,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "8ac518c9b24955dc",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Five/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 680,
+			"y": 1000,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "331ed2cdee89847e",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Two/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 2020,
+			"y": 40,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "3e30fbd61723e520",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Two/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 2420,
+			"y": 40,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "86de9b24aca8c032",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week Two/Weekly Routine/Full Body Hybrid.md",
+			"x": 1620,
+			"y": 40,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "ed0f85e96fb0e85a",
+			"type": "file",
+			"file": "Routine/Archana/Hypertrophy/Week One/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 1080,
+			"y": 40,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "archstrgroup0001",
+			"type": "group",
+			"x": 240,
+			"y": 2200,
+			"width": 1340,
+			"height": 2920,
+			"label": "Strength — 2 Full Body + Alternating Skill Day (6 Weeks)"
+		},
+		{
+			"id": "archstrnote00001",
+			"type": "text",
+			"text": "### Archana Strength Phase\n**Split:** 2 Full Body + 1 Alternating Skill Day\n\n**Odd Weeks (1, 3, 5) — Skill A:**\n- Planche Leans · Tuck Front Lever\n- V-Sit (Tuck Assisted) · Human Flag (Hold)\n\n**Even Weeks (2, 4, 6) — Skill B:**\n- One-Leg Back Lever · Planche Leans\n- Ring Dips Hold (Bicep Level)\n- V-Sit (Tuck Assisted) · Human Flag (Raises)\n\n**Every Week (Full Body A / B):**\n- Pistol Squat Progression Tree (FB B)\n- Ring Dips Hold (Bicep Level) (FB A)\n\n**Warmups:** `Strength/Warm up Blocks/`",
+			"x": -150,
+			"y": 2200,
+			"width": 350,
+			"height": 420,
+			"color": "5"
+		},
+		{
+			"id": "f0131cb870151ee9",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week One/Full Body A.md",
+			"x": 280,
+			"y": 2260,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "161ece42ae9dd9b3",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week One/Full Body B.md",
+			"x": 710,
+			"y": 2260,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "7cb582d2899aa5c5",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week One/Skill Focused Day A.md",
+			"x": 1140,
+			"y": 2260,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "03316e331563cf4b",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Two/Full Body A.md",
+			"x": 280,
+			"y": 2740,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "4d832da535b3f636",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Two/Full Body B.md",
+			"x": 710,
+			"y": 2740,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "9b881aa664a3e644",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Two/Skill Focused Day B.md",
+			"x": 1140,
+			"y": 2740,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "62612823520c0cf8",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Three/Full Body A.md",
+			"x": 280,
+			"y": 3220,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "332f4581b1be030a",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Three/Full Body B.md",
+			"x": 710,
+			"y": 3220,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "bcc1077a6e59621e",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Three/Skill Focused Day A.md",
+			"x": 1140,
+			"y": 3220,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "674363ee0eed9cea",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Four/Full Body A.md",
+			"x": 280,
+			"y": 3700,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "547691fb12d10722",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Four/Full Body B.md",
+			"x": 710,
+			"y": 3700,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "5827098f5afe86d3",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Four/Skill Focused Day B.md",
+			"x": 1140,
+			"y": 3700,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "ddb825c188e81978",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Five/Full Body A.md",
+			"x": 280,
+			"y": 4180,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "9c841af86277ded9",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Five/Full Body B.md",
+			"x": 710,
+			"y": 4180,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "e8bebeb86a0ba2d8",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Five/Skill Focused Day A.md",
+			"x": 1140,
+			"y": 4180,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "fac93c3c90efb795",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Six/Full Body A.md",
+			"x": 280,
+			"y": 4660,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "5f783c33a1687147",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Six/Full Body B.md",
+			"x": 710,
+			"y": 4660,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "fdd627ad94fd23ce",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Week Six/Skill Focused Day B.md",
+			"x": 1140,
+			"y": 4660,
+			"width": 400,
+			"height": 400,
+			"color": "0"
+		},
+		{
+			"id": "archstrdeload001",
+			"type": "group",
+			"x": 240,
+			"y": 5200,
+			"width": 1340,
+			"height": 480,
+			"label": "Strength Deload (Week 7)"
+		},
+		{
+			"id": "6c8790f782fa90ae",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Deload/Full Body A.md",
+			"x": 280,
+			"y": 5240,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "e0fb3ca3a4cc06d5",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Deload/Full Body B.md",
+			"x": 710,
+			"y": 5240,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "b76c3433a60bc955",
+			"type": "file",
+			"file": "Routine/Archana/Strength/Deload/Skill Focused Day (Light).md",
+			"x": 1140,
+			"y": 5240,
+			"width": 400,
+			"height": 400
+		}
 	],
-	"edges":[
-		{"id":"a36522d5fb15f24b","fromNode":"f0ecb2a59dc461c4","fromSide":"left","toNode":"8ac518c9b24955dc","toSide":"right"},
-		{"id":"4b4e5d3ffda35ce4","fromNode":"e615bb4d96009bdc","fromSide":"left","toNode":"9536155114e9b974","toSide":"right"}
+	"edges": [
+		{
+			"id": "a36522d5fb15f24b",
+			"fromNode": "f0ecb2a59dc461c4",
+			"fromSide": "left",
+			"toNode": "8ac518c9b24955dc",
+			"toSide": "right"
+		},
+		{
+			"id": "4b4e5d3ffda35ce4",
+			"fromNode": "e615bb4d96009bdc",
+			"fromSide": "left",
+			"toNode": "9536155114e9b974",
+			"toSide": "right"
+		}
 	]
 }
