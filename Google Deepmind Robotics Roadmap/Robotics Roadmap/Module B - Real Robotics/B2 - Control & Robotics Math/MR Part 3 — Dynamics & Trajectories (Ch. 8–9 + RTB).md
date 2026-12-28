@@ -21,6 +21,7 @@
 - [ ] [8.9. Actuation, Gearing, and Friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) *(in Ch. 8 Autoplay)*
 
 ### Practical Follow-Up — Ch. 8 (`RTB`)
+*Why a robot cares:* Tells you how strong a motor you need to buy so the arm doesn't sag under its own weight (or overheat lifting a mug).
 - [ ] **Run it:** Load `Puma560` (ships with full link masses & inertias), print the torques needed just to **hold still against gravity**, and confirm `M·q̈ + C·q̇ + g == rne`.
 
 > [!check]- Example + Solution — Ch. 8 (Gravity, Mass Matrix & `rne`)

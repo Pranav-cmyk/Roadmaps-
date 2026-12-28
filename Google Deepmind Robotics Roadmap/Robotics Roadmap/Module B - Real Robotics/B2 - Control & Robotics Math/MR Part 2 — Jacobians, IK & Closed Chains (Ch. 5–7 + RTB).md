@@ -81,7 +81,8 @@
 - [ ] [Kinematics of Closed Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/kinematics-of-closed-chains/)
 
 ### Practical Follow-Up — Ch. 7 (NumPy/SciPy)
-- [ ] **Run it:** `RTB` models open/branched trees (not closed loops), so solve a classic 4-bar linkage loop equation in 10 lines with `scipy.optimize.root`.
+*Why a robot cares:* Humanoid ankles and quadruped knees use closed loops — `scipy.optimize.root` is just a tiny solver that nudges angles until the loop gap hits zero (`RTB` only models open/branched trees).
+- [ ] **Run it:** Solve a classic 4-bar linkage loop equation in 10 lines with `scipy.optimize.root`.
 
 > [!check]- Example + Solution — Ch. 7 (4-Bar Loop Closure)
 > ```python

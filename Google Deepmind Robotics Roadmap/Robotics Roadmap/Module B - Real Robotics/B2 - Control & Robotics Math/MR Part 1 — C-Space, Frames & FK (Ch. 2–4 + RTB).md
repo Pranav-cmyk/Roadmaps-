@@ -2,8 +2,8 @@
 
 > **How to use:** Check off **every individual lecture** as you watch it (~5–10 min each), then run the tiny `robotics-toolbox-python` (`RTB`) follow-up right underneath to see the math move.
 
-> [!tip] Vector order cheat-sheet
-> *Modern Robotics* puts angular first: `[ω, v]`. Peter Corke's `RTB` / `spatialmath` puts linear first: `[v, ω]`. Same motion, swapped halves.
+> [!tip] Vector order cheat-sheet & Python basics
+> *Modern Robotics* puts angular first: `[ω, v]`. Peter Corke's `RTB` / `spatialmath` puts linear first: `[v, ω]`. Need the 8 `NumPy`/`Matplotlib` basics first? Skim [[NumPy & Matplotlib — Bare-Minimum Toolkit]].
 
 ---
 
@@ -20,6 +20,7 @@
 - [ ] [2.5. Task Space and Workspace](https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-5-task-space-and-workspace/)
 
 ### Practical Follow-Up — Ch. 2 (`RTB`)
+*Why a robot cares:* Before planning a grab, you have to know which points the arm can actually reach without hitting a joint stop.
 - [ ] **Run it:** Load a 7-joint `Panda` and check its DOF (`panda.n`) and joint limits (`panda.qlim`). Then sample a tiny 2-joint arm's workspace cloud.
 
 > [!check]- Example + Solution — Ch. 2 (DOF & Workspace)

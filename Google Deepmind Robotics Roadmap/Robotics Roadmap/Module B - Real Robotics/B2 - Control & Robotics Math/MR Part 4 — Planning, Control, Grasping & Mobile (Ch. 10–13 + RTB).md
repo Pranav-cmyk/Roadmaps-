@@ -108,6 +108,7 @@
 - [ ] [12.3. Transport of an Assembly](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
 
 ### Practical Follow-Up — Ch. 12 (NumPy / SciPy)
+*Why a robot cares:* Tells you if a grasp will drop or spin the cup when bumped — `scipy.optimize.linprog` simply checks whether your finger forces can cancel out *every* possible nudge.
 - [ ] **Run it:** Test if 4 frictionless finger pushes around a square lock it in **form closure** (change `0.5 → 0.0` to watch it unlock and spin!).
 
 > [!check]- Example + Solution — Ch. 12 (4-Finger Form Closure Check)
