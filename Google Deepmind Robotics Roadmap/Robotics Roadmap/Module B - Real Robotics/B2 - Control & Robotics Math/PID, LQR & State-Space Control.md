@@ -148,4 +148,4 @@ Frontier robots pair low-level classical loops (**PID / LQR**) with learned high
 
 ---
 
-← [[Modern Robotics (Kinematics & Dynamics)]]  |  **Next:** [[PythonRobotics Algorithms]] — See localization, mapping, planning, and control come alive in plain Python.
+← [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB)]] · [[Modern Robotics (Kinematics & Dynamics)]]  |  **Next:** [[PythonRobotics Algorithms]] — See localization, mapping, planning, and control come alive in plain Python.

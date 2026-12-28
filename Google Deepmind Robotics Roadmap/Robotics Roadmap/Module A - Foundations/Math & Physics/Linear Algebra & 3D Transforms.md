@@ -8,13 +8,13 @@ $$p_{\text{world}} = T_{\text{world}\leftarrow\text{torso}} \cdot T_{\text{torso
 Adjacent subscripts cancel (`cam`↔`cam`, `torso`↔`torso`).
 **Quaternions `[w, x, y, z]` vs Euler:** Euler suffers **gimbal lock**; unit quaternions never lock and support smooth SLERP.
 
-**Read / clone:** [3Blue1Brown — Essence of Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) · [Modern Robotics (Lynch & Park, Ch. 3 — Rigid Body Motions)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) · [Robotics Toolbox for Python](https://github.com/petercorke/robotics-toolbox-python)
+**Read / clone:** [3Blue1Brown — Essence of Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) · [Modern Robotics Ch. 2–3 (Northwestern)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) · [Robotics Toolbox for Python (`RTB`)](https://github.com/petercorke/robotics-toolbox-python)
 
 ### Daily milestones
 
 - [ ] **Day 1 (~35 min) — Vectors, Matrices & Rotations:** [3B1B — Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) Ch. 1–4. *Focus:* columns = basis landing, `A @ B` applies `B` first, `R.T @ R == I`, `det(R) == +1`. *Done:* **Ex 1** from scratch.
 - [ ] **Day 2 (~40 min) — 3D, Determinants & Inverses:** 3B1B Ch. 5–7 (optional: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80), [18.06SC Intro](https://www.youtube.com/watch?v=YeyrH-Oc2p4)). *Focus:* `det` = `+1`/`-1`/`0`, `R.T == R⁻¹`. *Done:* invert $T^{-1} = \begin{bmatrix} R^\top & -R^\top p \\ 0 & 1 \end{bmatrix}$ on paper.
-- [ ] **Day 3 (~45 min) — Eigenvectors & SE(3) Chains:** 3B1B Ch. 14 + [Modern Robotics Ch. 3](https://www.youtube.com/watch?v=29LhXWjn7Pc) + transforms part of [Kinematics & Dynamics (2h 17m)](https://www.youtube.com/watch?v=oMwpsOjmWRM). *Focus:* $SE(3)$ chaining, ZYX gimbal lock, eigenvectors. *Done:* **Ex 2–4** + 1-sentence gimbal lock.
+- [ ] **Day 3 (~45 min) — Eigenvectors, SE(3) & `spatialmath`:** 3B1B Ch. 14 + [MR Intro to Rigid-Body Motions](https://modernrobotics.northwestern.edu/nu-gm-book-resource/introduction-to-rigid-body-motions/) + `pip install roboticstoolbox-python`. *Focus:* $SE(3)$ chaining, ZYX gimbal lock, eigenvectors, verifying hand math with `spatialmath.SE3`. *Done:* **Ex 2–5** + start [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]].
 
 ### Try it
 
@@ -94,6 +94,25 @@ Adjacent subscripts cancel (`cam`↔`cam`, `torso`↔`torso`).
 > ```
 > Stretches `λ=3` along `[1,1]/√2` and `λ=1` along `[-1,1]/√2` with zero rotation — same math as principal axes of inertia & PCA.
 
+- [ ] **Ex 5 (`spatialmath` Bridge to MR Ch. 3):** Recreate **Ex 2** in 3D using `SE3` from Peter Corke's `spatialmath` (installed with `roboticstoolbox-python`), inspect `T.inv()`, and compare a smooth quaternion `interp` (SLERP) with Euler interpolation!
+
+> [!check]- Solution — Ex 5
+> ```python
+> import numpy as np
+> from spatialmath import SE3, UnitQuaternion
+>
+> T_wb = SE3.Trans(1.0, 0.5, 0.0) * SE3.Rz(30, unit="deg")
+> T_bt = SE3.Rz(45, unit="deg") * SE3.Trans(0.8, 0.0, 0.0)
+> T_wt = T_wb * T_bt
+> print("Tip (m):", np.round(T_wt.t, 4))             # [1.2071, 1.2727, 0.0]
+> assert np.allclose((T_wt * T_wt.inv()).A, np.eye(4))
+>
+> q0 = UnitQuaternion.RPY(0, 0, 0, unit="deg")
+> q1 = UnitQuaternion.RPY(20, 89, 45, unit="deg")
+> print("Mid SLERP norm:", round(q0.interp(q1, 0.5).norm(), 6))
+> ```
+> **Expected:** `Tip (m): [1.2071 1.2727 0.]` (exact match to Ex 2), `T * T.inv() == I`, and unit quaternion midpoint stays norm `1.0` with no gimbal lock.
+
 ---
 
-← [[Calculus II & Differential Eqs]]  |  **Next:** [[Probability & Estimation]] — Account for noisy sensors using Bayesian belief and Kalman filters.
+← [[Calculus II & Differential Eqs]]  |  **Next (Module B pair):** [[Modern Robotics (Kinematics & Dynamics)]] · **Next (Module A):** [[Probability & Estimation]]

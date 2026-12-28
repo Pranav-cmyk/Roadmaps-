@@ -11,6 +11,8 @@
 
 - [ ] [[ROS 2 Jazzy Core]]
 	- [ ] Day 2/3 — Pub/sub & QoS
+- [ ] [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]]
+	- [ ] Day 2/4 — MR Ch. 3A `SO(3)/SE(3)` + Ex 2
 
 ### Superhuman Roadmap
 

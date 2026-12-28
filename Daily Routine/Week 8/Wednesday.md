@@ -12,7 +12,7 @@
 - [ ] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
 	- [ ] Day 3/3 — MuJoCo & Git sync
 - [ ] [[Linear Algebra & 3D Transforms]]
-	- [ ] Day 3/3 — Eigenvalues & frames
+	- [ ] Day 3/3 — Eigenvalues, frames & `spatialmath` (Ex 5)
 
 ### Superhuman Roadmap
 
