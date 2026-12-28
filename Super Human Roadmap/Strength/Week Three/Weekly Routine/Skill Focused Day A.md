@@ -33,11 +33,12 @@
 	1-2
 	.
 	Elevated Handstand Pushups
+	Parallete Height
 	1-2
 .
 [Decompressions]
 .
-	Hanging
+	One Arm Hanging
 	1-10
 .
 ### Lower Body
@@ -46,13 +47,13 @@
 .
 	4 - Part Chad Vohn Warm up
 	Snatch
-	10/12.5/15
-	3-2/2/2 (Long Bar)
+	Bar/12.5/15
+	3-2/2/2 
 .
 [Strength]
 .
 	Pistol Squats
-	10/15/20
+	5/15/20
 	3-3/2/1
 .
 ### Flexibility Block

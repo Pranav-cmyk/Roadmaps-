@@ -4,18 +4,18 @@ Think of **`NumPy`** as Python's **matrix calculator** and **`Matplotlib`** as i
 
 ### Terms used here
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `np.array` | NumPy vector or matrix (supports real math, unlike plain Python lists) |
-| `@` | Matrix multiply (applies the right transform first, then the left) |
-| `R` / `.T` | Rotation matrix / transpose (swaps rows & columns; undoes a rotation) |
-| `det(R)` | Determinant (checks scaling or mirror flip; `+1` = pure rotation) |
-| `np.allclose` | Checks if two arrays match while ignoring tiny floating-point rounding dust |
-| `rad` / `2π` | Radians (angle unit computers use; `360° = 2π rad`, `180° = π rad`) |
-| `cos`, `sin` | Trig functions turning an angle into `(x, y)` coordinates on a circle |
-| `plt.axis("equal")` | Locks X and Y scale so circles stay round and robot angles look true |
-| `v` / `t` / `r` | Vector (arrow), angle/time step array, and radius from the origin |
-| `FK` | Forward Kinematics (finding hand position from joint angles) |
+| Term / Symbol       | Plain-English meaning                                                       |
+| ------------------- | --------------------------------------------------------------------------- |
+| `np.array`          | NumPy vector or matrix (supports real math, unlike plain Python lists)      |
+| `@`                 | Matrix multiply (applies the right transform first, then the left)          |
+| `R` / `.T`          | Rotation matrix / transpose (swaps rows & columns; undoes a rotation)       |
+| `det(R)`            | Determinant (checks scaling or mirror flip; `+1` = pure rotation)           |
+| `np.allclose`       | Checks if two arrays match while ignoring tiny floating-point rounding dust |
+| `rad` / `2π`        | Radians (angle unit computers use; `360° = 2π rad`, `180° = π rad`)         |
+| `cos`, `sin`        | Trig functions turning an angle into `(x, y)` coordinates on a circle       |
+| `plt.axis("equal")` | Locks X and Y scale so circles stay round and robot angles look true        |
+| `v` / `t` / `r`     | Vector (arrow), angle/time step array, and radius from the origin           |
+| `FK`                | Forward Kinematics (finding hand position from joint angles)                |
 
 ---
 
@@ -44,7 +44,7 @@ pip install numpy matplotlib
 
 ### 3 Fun 2-Minute Mini-Challenges
 
-- [ ] **Mini 1 — Spin an Arrow Like a Robot Arm:** Take an arrow pointing right `[1, 0]`, rotate it `0°, 45°, 90°, 135°, 180°` using `A @ v` (`@` = matrix multiply, `v` = vector), and draw a pinwheel!
+- [x] **Mini 1 — Spin an Arrow Like a Robot Arm:** Take an arrow pointing right `[1, 0]`, rotate it `0°, 45°, 90°, 135°, 180°` using `A @ v` (`@` = matrix multiply, `v` = vector), and draw a pinwheel!
 
 > [!check]- Solution — Mini 1 (Pinwheel)
 > ```python

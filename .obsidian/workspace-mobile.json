@@ -646,9 +646,9 @@
               "state": {
                 "file": "Super Human Roadmap/Superhuman.canvas",
                 "viewState": {
-                  "x": 206.75029266817592,
-                  "y": 3782.538559256104,
-                  "zoom": -1.0069798500704679
+                  "x": 700.5459309027095,
+                  "y": 4105.130102910258,
+                  "zoom": -2.3761108209200295
                 }
               },
               "icon": "lucide-layout-dashboard",
@@ -735,7 +735,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "Daily Routine/Routine.canvas",
+            "file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Skill Focused Day A.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -794,8 +794,19 @@
   "active": "19f88b073705956c",
   "lastOpenFiles": [
     "Daily Routine/Routine.canvas",
+    "Full Stack Developer Roadmap/00 - Start Here/00. Parallel Execution Hub (SCARF + Gaurav + Robotics).md",
+    "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Linear Algebra & 3D Transforms.md",
+    "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/NumPy & Matplotlib — Bare-Minimum Toolkit.md",
+    "Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/01. Hardware & Compute Setup (LOQ + RPi 5).md",
     "Super Human Roadmap/Superhuman.canvas",
+    "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB).md",
+    "Google Deepmind Robotics Roadmap/Roboticist.canvas",
+    "Super Human Roadmap/Strength/Week Three/Warm up Blocks/Overall Warmup.md",
+    "Super Human Roadmap/Strength/Week Three/Warm up Blocks/Skill Focused Warmup.md",
     "Client Routines/Archana/Roadmap.canvas",
+    "Client Routines/Archana/Strength/Week One/Warm up Blocks/Skill Focused Warm up.md",
+    "Client Routines/Archana/Strength/Week One/Warm up Blocks/Hybrid Warm Up.md",
+    "Client Routines/Archana/Strength/Week One/Weekly Routine/Skill Focused Day B.md",
     "Client Routines/Harshita/Strength/Week Two/Weekly Routine/Upper Body Strength & Power.md",
     "Client Routines/Harshita/Strength/Week Two/Weekly Routine/Lower Body Strength & Power.md",
     "Client Routines/Harshita/Strength/Week Two/Weekly Routine/Full Body Hybrid.md",
@@ -817,25 +828,14 @@
     "Client Routines/Harshita/Strength/Week Three/Warm up Blocks",
     "Client Routines/Harshita/Strength/Week Three",
     "Client Routines/Harshita/Strength/Week Six/Weekly Routine/Upper Body Strength & Power.md",
-    "Client Routines/Harshita/Strength/Week Six/Weekly Routine/Lower Body Strength & Power.md",
-    "Client Routines/Harshita/Strength/Week Six/Weekly Routine/Full Body Hybrid.md",
-    "Client Routines/Harshita/Strength/Week Six/Weekly Routine/Active Recovery.md",
     "Client Routines/Harshita/Strength/Week Six/Weekly Routine",
-    "Client Routines/Harshita/Strength/Week Six/Warm up Blocks/Upper Body Warm Up.md",
-    "Client Routines/Harshita/Strength/Week Six/Warm up Blocks/Lower Body Warm Up.md",
-    "Client Routines/Harshita/Strength/Week Six/Warm up Blocks/Hybrid Warm Up.md",
     "Client Routines/Harshita/Strength/Week Six/Warm up Blocks",
     "Client Routines/Harshita/Strength/Week Six",
-    "Client Routines/Harshita/Strength/Week One/Weekly Routine/Upper Body Strength & Power.md",
-    "Client Routines/Harshita/Strength/Week One/Weekly Routine/Lower Body Strength & Power.md",
-    "Client Routines/Harshita/Strength/Week One/Weekly Routine/Full Body Hybrid.md",
-    "Client Routines/Harshita/Strength/Week One/Weekly Routine/Active Recovery.md",
     "Client Routines/Harshita/Strength/Week One/Weekly Routine",
     "Client Routines/Harshita/Roadmap.canvas",
     "Routine/Archana/Roadmap.canvas",
     "Full Stack Developer Roadmap/Developer.canvas",
     "Routine/Harshita/Roadmap.canvas",
-    "Google Deepmind Robotics Roadmap/Roboticist.canvas",
     "Client Base/Clients.canvas",
     "Calisthenics Club/Templates/Superhuman.canvas",
     "1747712478086.jpg"

@@ -39,8 +39,8 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 
 #### Day 1 (~35 min) — Vectors, Matrices & Rotations
 
-- [ ] Watch [3B1B — Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) Ch. 1–4
-- [ ] Run **Ex 1** below (`R.T @ R = I`, `det = +1`)
+- [x] Watch [3B1B — Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) Ch. 1–4
+- [x] Run **Ex 1** below (`R.T @ R = I`, `det = +1`)
 
 > **Why it matters:** Every rotation is a matrix `R`; if it isn't orthogonal (`R.T` = transpose that undoes `R`, `@` = matrix multiply, `I` = identity matrix, `det` = determinant check), rotating an arm accidentally stretches or mirrors it.
 
@@ -63,7 +63,7 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 
 ### Try it (small, visual Python checks)
 
-- [ ] **Ex 1 (Verify Orthogonality):** Write a NumPy function `Rz(theta)` returning a 3×3 rotation matrix `R`. Verify `R.T @ R == I` (`R.T` = transpose, `@` = matrix multiply, `I` = identity) and `det(R) == +1` (`det` = determinant) for 5 random angles.
+- [x] **Ex 1 (Verify Orthogonality):** Write a NumPy function `Rz(theta)` returning a 3×3 rotation matrix `R`. Verify `R.T @ R == I` (`R.T` = transpose, `@` = matrix multiply, `I` = identity) and `det(R) == +1` (`det` = determinant) for 5 random angles.
 
 > **Why a robot cares:** Proves rotating around Z never stretches or mirrors your robot link.
 
