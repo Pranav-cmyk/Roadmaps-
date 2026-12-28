@@ -55,37 +55,6 @@
 	10/15/20
 	3-3/2/1
 .
-### Conditioning Block
-
-[Oxidative Training] 
-.
-	MIIT Conditiong
-	10% Incline, 7km/h
-	300m
-	.
-	Loaded Barbell Carries
-	20kg
-	5 Rounds
-.
-[Glycolitic Training] 
-.
-	HIIT Conditioning
-	10% Incline 15-5-15 km/h
-	200//300//200m
-	.
-	Continous Lunges
-	30 reps
-.
-[Agility Training]
-.
-	Unilateral Forward Jumps/ Explosive Weighted Forwards Jumps
-	10kg
-	1-4//4
-	.
-	Unilateral Sideways Jumps/ Explosive Weighted Sideways Jumps
-	10kg
-	1-4//3
-.
 ### Flexibility Block
 .
 	Elevated Pigeon Pose

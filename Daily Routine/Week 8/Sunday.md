@@ -1,3 +1,7 @@
+### Training
+
+- [ ] Conditioning Blocks from Skill Day A & B before evening swim ([[Super Human Roadmap/Strength/Week Three/Weekly Routine/Roaming Hypertrophy Day|Roaming Hypertrophy Day]])
+
 ### Rest while doing
 
 - [ ] Flip finished Week 8 cards green
