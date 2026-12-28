@@ -1,6 +1,23 @@
 # NumPy & Matplotlib — Bare-Minimum Toolkit (~15 min)
 
-> **No 10-hour course needed.** Think of **`NumPy`** as Python's **matrix calculator** and **`Matplotlib`** as its **graph paper**. Learn just the ~8 commands below and pick up everything else *only when a robot problem asks for it*.
+Think of **`NumPy`** as Python's **matrix calculator** and **`Matplotlib`** as its **graph paper**. Learn just the ~8 commands below and pick up everything else *only when a robot problem asks for it*.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `np.array` | NumPy vector or matrix (supports real math, unlike plain Python lists) |
+| `@` | Matrix multiply (applies the right transform first, then the left) |
+| `R` / `.T` | Rotation matrix / transpose (swaps rows & columns; undoes a rotation) |
+| `det(R)` | Determinant (checks scaling or mirror flip; `+1` = pure rotation) |
+| `np.allclose` | Checks if two arrays match while ignoring tiny floating-point rounding dust |
+| `rad` / `2π` | Radians (angle unit computers use; `360° = 2π rad`, `180° = π rad`) |
+| `cos`, `sin` | Trig functions turning an angle into `(x, y)` coordinates on a circle |
+| `plt.axis("equal")` | Locks X and Y scale so circles stay round and robot angles look true |
+| `v` / `t` / `r` | Vector (arrow), angle/time step array, and radius from the origin |
+| `FK` | Forward Kinematics (finding hand position from joint angles) |
+
+---
 
 ### One-Time Install
 
@@ -27,7 +44,7 @@ pip install numpy matplotlib
 
 ### 3 Fun 2-Minute Mini-Challenges
 
-- [ ] **Mini 1 — Spin an Arrow Like a Robot Arm:** Take an arrow pointing right `[1, 0]`, rotate it `0°, 45°, 90°, 135°, 180°` using `A @ v`, and draw a pinwheel!
+- [ ] **Mini 1 — Spin an Arrow Like a Robot Arm:** Take an arrow pointing right `[1, 0]`, rotate it `0°, 45°, 90°, 135°, 180°` using `A @ v` (`@` = matrix multiply, `v` = vector), and draw a pinwheel!
 
 > [!check]- Solution — Mini 1 (Pinwheel)
 > ```python
@@ -44,9 +61,9 @@ pip install numpy matplotlib
 > plt.axis("equal"); plt.grid(True); plt.legend()
 > plt.title("Same Vector, 5 Rotations"); plt.show()
 > ```
-> **Aha moment:** Every `R @ arrow` keeps length `1.0` — it only spins direction!
+> **Aha moment:** Every `R @ arrow` (`R` = rotation matrix) keeps length `1.0` — it only spins direction!
 
-- [ ] **Mini 2 — Plot a Spiral (Hello, Trajectories!):** Make `t = np.linspace(0, 4*np.pi, 300)`, let radius grow with `t`, and plot a smooth galaxy spiral.
+- [ ] **Mini 2 — Plot a Spiral (Hello, Trajectories!):** Make `t = np.linspace(0, 4*np.pi, 300)` (`t` = angle steps in radians), let radius `r` grow with `t`, and plot a smooth galaxy spiral.
 
 > [!check]- Solution — Mini 2 (Spiral)
 > ```python
@@ -83,7 +100,7 @@ pip install numpy matplotlib
 > plt.axis("equal"); plt.grid(True); plt.legend()
 > plt.title(f"Hand at ({hand[0]:.2f}, {hand[1]:.2f})"); plt.show()
 > ```
-> **Aha moment:** Congrats — you just wrote your first 2-link **Forward Kinematics** visualizer! Now [[Linear Algebra & 3D Transforms]] and [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] will feel effortless.
+> **Aha moment:** Congrats — you just wrote your first 2-link **Forward Kinematics** (`FK`) visualizer! Now [[Linear Algebra & 3D Transforms]] and [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] will feel effortless.
 
 ---
 

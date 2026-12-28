@@ -1,20 +1,59 @@
 # Trainer-Client Comms & Notifications
 
-Anchor feedback directly to **program cards, sessions, and check-ins** instead of external chat apps:
-- **Session-threaded comments** in Postgres (`session_id`, `author_id`, `body`, `created_at`)
-- **Polling or SSE** for v1 notifications before WebSockets
-- **Form-check video links/uploads** with Nginx size caps
+Keep coaching feedback anchored directly to **program cards, sessions, and check-ins** instead of getting buried in external chat apps:
+
+- **Session-threaded comments** saved durably in Postgres (`session_id`, `author_id`, `body`, `created_at`)
+- **Polling or SSE** for v1 unread badges before reaching for WebSockets
+- **Form-check video links/uploads** protected with Nginx size caps
 
 **Read / clone:** [SCARF `routers/coaching.py` & `routers/client.py`](https://github.com/Pranav-cmyk/scarf-platform)
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Polling` | Browser asking `/api/notifications/unread-count` every 30s for new alerts |
+| `SSE` | Server-Sent Events — one-way live stream from server to browser over HTTP |
+| `WebSocket` (`WS`) | Two-way persistent live connection between browser and server |
+| `accept()` / `receive_json` / `WebSocketDisconnect` | FastAPI WebSocket handshake, message reader, and disconnect exception |
+| `JWT` | JSON Web Token — signed login token verified *before* accepting a socket |
+| `FK` (`ForeignKey`) | Database link enforcing valid parent session/user/comment IDs |
+| `ON DELETE CASCADE` | Removing a session automatically cleans up its comments/notifications |
+| `ON DELETE RESTRICT` | Blocks deleting a user who authored comments in the history |
+| `ON DELETE SET NULL` | Keeps a notification intact even if its linked comment is removed |
+| `CheckConstraint` | DB rule enforcing non-empty text and `readiness_score` between `1` and `5` |
+| `partial index` (`postgresql_where`) | Small fast index containing only *unread* notifications (`read_at IS NULL`) |
+| `db.flush()` | Sends SQL to get `comment.id` immediately without ending the transaction yet |
+| `scoping` | Checking `user.id IN (client_id, trainer_id)` so outsiders see `404` |
+| `201` / `403` / `404` | HTTP Created / Forbidden / Not Found (hides private session existence) |
+| `Alembic` / `Pytest` | DB migration tool / Python test runner |
+
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Real-Time Notifications & WS:** [The BEST Way to Build Real-Time Notifications (FastAPI)](https://www.youtube.com/watch?v=MFg6Oi805wA) (~20 min) + [How WebSockets Work — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8) (`accept`, `receive_json`, `WebSocketDisconnect`, ~15 min). *Focus:* polling/SSE vs WS; durable Postgres rows. *Done:* migrate `session_comments` + `notifications` (**Ex 1**).
-- [ ] **Day 2 (~35 min) — Auth Channels & Scoping:** [Build a Secure WebSocket System in Python (JWT Auth)](https://www.youtube.com/watch?v=wIbybhfvkVE) (verify JWT before `accept()`, scope by `(trainer_id, client_id)`). *Focus:* assert `user.id IN (session.client_id, session.trainer_id)` on every route. *Done:* wire Readiness prompt (**Ex 2**) & isolation test (**Ex 3**).
+#### Day 1 (~35 min) — Real-Time Notifications & WS
+
+- [ ] Watch [The BEST Way to Build Real-Time Notifications (FastAPI)](https://www.youtube.com/watch?v=MFg6Oi805wA) (~20 min).
+- [ ] Watch [How WebSockets Work — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8) (`accept`, `receive_json`, `WebSocketDisconnect`, ~15 min).
+- [ ] Compare polling/SSE (simpler one-way alerts) vs WebSockets (two-way chat), keeping durable Postgres rows as truth.
+- [ ] Migrate `session_comments` + `notifications` (**Ex 1**).
+
+> **Why it matters:** Storing notifications in Postgres first ensures a dropped Wi-Fi connection never permanently loses a client's soreness warning or exercise swap request.
+
+#### Day 2 (~35 min) — Auth Channels & Scoping
+
+- [ ] Watch [Build a Secure WebSocket System in Python (JWT Auth)](https://www.youtube.com/watch?v=wIbybhfvkVE) (verify JWT (login token) before `accept()`, scope by `(trainer_id, client_id)`).
+- [ ] Assert `user.id IN (session.client_id, session.trainer_id)` on every comment/notification route.
+- [ ] Wire the Readiness prompt (**Ex 2**) and pass the cross-client isolation test (**Ex 3**).
+
+> **Why it matters:** Checking participation on both reads and writes prevents a third client from peeking at or spoofing someone else's injury or readiness notes.
+
+---
 
 ### Try it
 
-- [ ] Design a minimal `session_comments` + `notifications` schema and run the Alembic migration.
+- [ ] Design a minimal `session_comments` + `notifications` schema (with `CheckConstraint` and a partial unread index) and run the Alembic migration.
 
 > [!check]- Solution — Ex 1 (Schema + Alembic Migration)
 > ```python
@@ -56,7 +95,7 @@ Anchor feedback directly to **program cards, sessions, and check-ins** instead o
 > alembic upgrade head
 > ```
 
-- [ ] Add a **Readiness / Quick Note** prompt at the end of `ClientToday.tsx` that surfaces straight on `TrainerDashboard.tsx` as an unread badge.
+- [ ] Add a **Readiness / Quick Note** prompt at the end of `ClientToday.tsx` that surfaces straight on `TrainerDashboard.tsx` as an unread badge (polling or SSE).
 
 > [!check]- Solution — Ex 2 (`routers/comms.py` + `ReadinessNoteCard`)
 > ```python
@@ -156,7 +195,7 @@ Anchor feedback directly to **program cards, sessions, and check-ins** instead o
 > ```
 > Poll `/api/notifications/unread-count` every 30s (or SSE) and render `{unread > 0 && <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">{unread}</span>}`.
 
-- [ ] Add one Pytest test proving a third unrelated client **cannot** read or post comments on another client's workout session.
+- [ ] Add one Pytest test proving a third unrelated client **cannot** read or post comments on another client's workout session (`403`/`404`).
 
 > [!check]- Solution — Ex 3 (Cross-Client Thread Isolation Pytest)
 > ```python

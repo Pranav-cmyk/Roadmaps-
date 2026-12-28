@@ -1,21 +1,76 @@
 # `dm_control` Suite (`google-deepmind/dm_control`)
 
-DeepMind's classic continuous-control RL benchmark suite: cartpole swing-up, walker, cheetah, quadruped, and humanoid tasks.
+`dm_control` is DeepMind's classic continuous-control **Reinforcement Learning (`RL`)** benchmark suite covering cartpole swing-up, walker, cheetah, quadruped, and humanoid tasks. It gives you clean, predictable physics tasks to test RL algorithms before scaling up to GPU simulators.
+
+---
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `dm_control` | Google DeepMind's Python library wrapping MuJoCo with standard RL benchmark tasks |
+| `RL` | **Reinforcement Learning**: training a policy through trial and error using rewards |
+| `Continuous control` | Outputting smooth real-valued numbers (like motor torques in `[-1, +1]`) instead of discrete left/right clicks |
+| `observation` / `obs_dict` | Dictionary of sensor readings returned each step (`joint_angles`, `joint_velocities`, `torso_height`, etc.) |
+| `action_spec()` / `BoundedArray` | Metadata describing action shape, dtype, and allowed `[-1, +1]` control range |
+| `tolerance()` reward | Smoothly shaped reward in `[0, 1]` giving partial credit as the robot gets closer to the goal |
+| `discount` / `ts.last()` | Future-reward multiplier (`0` on terminal step, usually `1.0`) and flag indicating the episode ended |
+| `MUJOCO_GL=egl` / `glfw` | Graphics backend: headless GPU rendering (`egl`, great for Linux/Colab) vs desktop window (`glfw`) |
+| `PD heuristic` | Simple hand-written controller using **Proportional** (angle error) and **Derivative** (angular speed) terms |
+| `sin_th`, `x_dot`, `th_dot` | Pole tilt sine (`sin θ`), cart horizontal velocity (`ẋ`), and pole angular speed (`θ̇`) |
+| `Rollout` | One full simulated run of a policy from start to episode end |
+| `PPO` / `MlpPolicy` | **Proximal Policy Optimization** RL algorithm using a standard multi-layer perceptron (`MLP`) neural network |
+| `SB3` (`stable-baselines3`) | Popular PyTorch library of ready-to-use RL algorithms |
+| `gymnasium.Env` wrapper | Adapter turning `dm_control`'s dictionary observations into flat vectors that `SB3` expects |
+| `n_steps`, `batch_size`, `total_timesteps` | PPO rollout buffer length before each update (`2048`), minibatch size (`64`), and total sim steps trained (`200_000`) |
+| `deterministic=True` | Uses the policy's mean action (no exploration noise) during evaluation videos |
+| `MP4` / `fps` | Saved video file and its playback frames per second |
+
+---
 
 ### Observation → Policy → Action → Reward
 
-Each task returns observation dicts (`joint_angles`, `joint_velocities`, `torso_height`), takes actions in `[-1, +1]`, and gives dense `tolerance()`-shaped rewards in `[0, 1]`.
+Each task returns observation dicts (`joint_angles`, `joint_velocities`, `torso_height`), takes actions in `[-1, +1]`, and gives dense `tolerance()`-shaped rewards in `[0, 1]` (smooth partial credit instead of all-or-nothing).
 
-**Read / clone:** [`dm_control` (`google-deepmind/dm_control`)](https://github.com/google-deepmind/dm_control) · [Official `dm_control` Tutorial Notebook](https://github.com/google-deepmind/dm_control/blob/main/dm_control/mujoco/tutorial.ipynb)
+---
+
+### Read / clone
+
+- [`dm_control` (`google-deepmind/dm_control`)](https://github.com/google-deepmind/dm_control)
+
+- [Official `dm_control` Tutorial Notebook](https://github.com/google-deepmind/dm_control/blob/main/dm_control/mujoco/tutorial.ipynb)
+
+---
 
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Environment Anatomy:** [RL for Robotics (MuJoCo + Gym)](https://www.youtube.com/watch?v=bPtiN8MS-LE) (obs/action specs), [Tutorial Notebook](https://github.com/google-deepmind/dm_control/blob/main/dm_control/mujoco/tutorial.ipynb) ([`dm_control`](https://github.com/google-deepmind/dm_control)). *Focus:* `time_step.observation`, `[-1,1]` `action_spec()`, `tolerance()` rewards. *Done:* **Ex 1** + **Ex 2** heuristic beats random.
-- [ ] **Day 2 (~45 min) — RL & Rollout Video:** [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw), [David Silver L7](https://www.youtube.com/watch?v=KHZVXao4qXs) (policy gradients), [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg) (1 ep). *Focus:* `gymnasium.Env` wrapper for SB3 PPO + `MUJOCO_GL=egl` rendering. *Done:* **Ex 3** `walker_walk.mp4` saved.
+#### Day 1 (~35 min) — Environment Anatomy
+
+- [ ] Watch [RL for Robotics (MuJoCo + Gym)](https://www.youtube.com/watch?v=bPtiN8MS-LE) (obs/action specs)
+
+- [ ] Work through [Tutorial Notebook](https://github.com/google-deepmind/dm_control/blob/main/dm_control/mujoco/tutorial.ipynb) ([`dm_control`](https://github.com/google-deepmind/dm_control))
+
+- [ ] Complete **Ex 1** and **Ex 2** (PD heuristic beats random)
+
+> **Why it matters:** Inspecting `time_step.observation`, `[-1,1]` `action_spec()`, and `tolerance()` rewards—and beating random with a 3-line controller—proves your environment and signs are correct before spending time on RL.
+
+#### Day 2 (~45 min) — RL & Rollout Video
+
+- [ ] Watch [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw)
+
+- [ ] Watch [David Silver L7](https://www.youtube.com/watch?v=KHZVXao4qXs) (policy gradients)
+
+- [ ] Watch 1 episode from [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg)
+
+- [ ] Complete **Ex 3** (save `walker_walk.mp4`)
+
+> **Why it matters:** Writing a `gymnasium.Env` wrapper lets you plug any `dm_control` task into `SB3` `PPO`, and `MUJOCO_GL=egl` lets you render rollout videos even on headless servers and Colab.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Run Tutorial Notebook):** Run `tutorial.ipynb` locally on Linux (set `MUJOCO_GL=egl` or `glfw`) or on Colab. Inspect `time_step.observation` and `action_spec()`.
+- [ ] **Ex 1 (Run Tutorial Notebook):** Run `tutorial.ipynb` locally on Linux (set `MUJOCO_GL=egl` for headless GPU or `glfw` for a window) or on Colab. Inspect `time_step.observation` and `action_spec()`.
 
 > [!check]- Solution — Ex 1
 > ```bash
@@ -36,7 +91,7 @@ Each task returns observation dicts (`joint_angles`, `joint_velocities`, `torso_
 > ```
 > *Expected:* `BoundedArray(shape=(1,), [-1, 1])`, `position` `(3,)` + `velocity` `(2,)`, reward in `[0, 1]`.
 
-- [ ] **Ex 2 (Hand-Crafted Baseline):** Beat a random policy on `cartpole.balance` or `pendulum.swingup` using a 3-line heuristic controller before training RL.
+- [ ] **Ex 2 (Hand-Crafted Baseline):** Beat a random policy on `cartpole.balance` or `pendulum.swingup` using a 3-line heuristic (`PD`) controller before training RL.
 
 > [!check]- Solution — Ex 2
 > ```python
@@ -65,7 +120,7 @@ Each task returns observation dicts (`joint_angles`, `joint_velocities`, `torso_
 > ```
 > *Expected:* Random ~`100–250`; PD heuristic **`> 950 / 1000`**.
 
-- [ ] **Ex 3 (Train PPO on Walker):** Train a PPO agent on `walker.walk` (or `humanoid.stand` on GPU/Colab) and render an MP4 rollout!
+- [ ] **Ex 3 (Train PPO on Walker):** Train a **PPO** agent on `walker.walk` (or `humanoid.stand` on GPU/Colab) and render an MP4 rollout!
 
 > [!check]- Solution — Ex 3
 > ```bash

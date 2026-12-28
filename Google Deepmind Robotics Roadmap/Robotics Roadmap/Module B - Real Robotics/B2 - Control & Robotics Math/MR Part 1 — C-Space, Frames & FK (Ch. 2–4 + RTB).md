@@ -1,5 +1,35 @@
 # MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)
 
+This note covers Chapters 2–4: describing a robot's joint angles, representing 3D rotations and poses without gimbal lock, and computing where the hand lands. Use the quick glossary below whenever a math symbol or `RTB` function looks unfamiliar.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `RTB` | Robotics Toolbox for Python (`robotics-toolbox-python`) |
+| `spatialmath` | Python math library bundled with `RTB` for 3D rotations and poses |
+| `DOF` | Degrees of freedom — independent numbers needed to describe robot pose |
+| `C-space` | Configuration space — the list of all joint angles describing the robot |
+| `TOC` | Table of contents (the chapter index page on the course site) |
+| `q` / `q1`, `q2` / `qr` | Joint angle(s) / Panda arm's built-in ready pose |
+| `panda.n` / `qlim` | Number of joints (`DOF`) / lower and upper joint angle limits |
+| `rad` / `deg` | Radians / degrees (angle units; `180° = π rad`) |
+| `SO(3)` / `SO3.Exp` | Set of 3D rotation matrices; `Exp` turns axis-angle spin into a rotation |
+| `SE(3)` / `SE3` | Set of 4×4 pose matrices (3D rotation + 3D position) |
+| `R` / `.T` / `@` | 3×3 rotation matrix / transpose (swaps rows and columns) / matrix multiply |
+| `T` / `T.t` / `T0` | 4×4 transform matrix / `[x, y, z]` position inside `T` / home pose at `q = 0` |
+| `ω` (`w`) / `v` | Angular velocity (spin speed/axis) / linear velocity (straight-line speed) |
+| `twist` | Combined spin + linear velocity (`[ω, v]` or `[v, ω]`), or a joint's screw axis |
+| `wrench` | Combined torque + force vector acting on a body |
+| `e^([w] * theta)` / `θ` | Matrix exponential turning spin axis `w` and angle `θ` into a rotation |
+| `Rz`, `Ry` / `Trans`, `tz`, `tx` | Rotate about Z or Y axis / shift in 3D, along Z, or along X |
+| `twists()` | Returns each joint's screw axis (`v`, `w`) and home pose `T0` |
+| `FK` / `fkine()` | Forward Kinematics (`q → T`) — joint angles to hand pose |
+| `PoE` | Product of Exponentials — multiplying joint screw exponentials for FK |
+| `ET` / `Robot` | Elementary Transform (one shift or rotation) / robot built from `ET`s |
+| `2R` / `3R` | 2-joint / 3-joint revolute (rotating) robot arm |
+| `m` | Meters (distance unit) |
+
 > **How to use:** Check off **every individual lecture** as you watch it (~5–10 min each), then run the tiny `robotics-toolbox-python` (`RTB`) follow-up right underneath to see the math move.
 
 > [!tip] Vector order cheat-sheet & Python basics
@@ -9,7 +39,7 @@
 
 ## Chapter 2 — Configuration Space
 
-*Big idea: How many independent numbers do you need to describe where every part of the robot is?*
+*Big idea: How many independent numbers (`DOF` = degrees of freedom) do you need to describe where every part of the robot is? That list of numbers is its `C-space` (configuration space).*
 
 - [ ] [Foundations of Robot Motion](https://modernrobotics.northwestern.edu/nu-gm-book-resource/foundations-of-robot-motion/)
 - [ ] [2.1. Degrees of Freedom of a Rigid Body](https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-1-degrees-of-freedom-of-a-rigid-body/)
@@ -20,8 +50,10 @@
 - [ ] [2.5. Task Space and Workspace](https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-5-task-space-and-workspace/)
 
 ### Practical Follow-Up — Ch. 2 (`RTB`)
+
 *Why a robot cares:* Before planning a grab, you have to know which points the arm can actually reach without hitting a joint stop.
-- [ ] **Run it:** Load a 7-joint `Panda` and check its DOF (`panda.n`) and joint limits (`panda.qlim`). Then sample a tiny 2-joint arm's workspace cloud.
+
+- [ ] **Run it:** Load a 7-joint `Panda` and check its DOF (`panda.n` = joint count) and joint limits (`panda.qlim` = min/max angle in `rad`, radians). Then sample a tiny 2-joint arm's workspace cloud.
 
 > [!check]- Example + Solution — Ch. 2 (DOF & Workspace)
 > ```python
@@ -48,7 +80,7 @@
 
 ## Chapter 3 — Rigid-Body Motions
 
-*Big idea: Represent any 3D orientation (`SO(3)`), pose (`SE(3)`), velocity (twist), or force (wrench) without gimbal lock.*
+*Big idea: Represent any 3D orientation (`SO(3)` = 3D rotation matrices), pose (`SE(3)` = 4×4 rotation + position matrices), velocity (twist = spin `ω` + linear speed `v`), or force (wrench = torque + force) without gimbal lock.*
 
 - [ ] [Introduction to Rigid-Body Motions](https://modernrobotics.northwestern.edu/nu-gm-book-resource/introduction-to-rigid-body-motions/)
 - [ ] [3.2.1. Rotation Matrices (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/)
@@ -63,7 +95,8 @@
 - [ ] [3.4. Wrenches](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 3 TOC)*
 
 ### Practical Follow-Up — Ch. 3 (`spatialmath` + `RTB`)
-- [ ] **Run it:** Use `SO3.Exp` (spin 90° around Z), chain `SE3` frames (world → torso → camera), and print `Puma560`'s joint screw twists.
+
+- [ ] **Run it:** Use `SO3.Exp` (matrix exponential; spin 90° around Z), chain `SE3` frames (world → torso → camera), and print `Puma560`'s joint screw twists (`twists()`). Inside the code, `R.R.T @ R.R` checks orthogonality (`.T` = transpose, swaps rows and columns; `@` = matrix multiply).
 
 > [!check]- Example + Solution — Ch. 3 (Frames, Exp & Twists)
 > ```python
@@ -92,7 +125,7 @@
 
 ## Chapter 4 — Forward Kinematics
 
-*Big idea: Multiply each joint's transform together to find where the hand lands (`q → T`).*
+*Big idea: Multiply each joint's transform together (via `PoE` = Product of Exponentials) to find where the hand lands (`FK`: `q → T`, joint angles to 4×4 hand pose).*
 
 - [ ] [Chapter 4 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-4-autoplay/) *(optional playlist view)*
 - [ ] [4.1.1. Product of Exponentials Formula in the Space Frame](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)
@@ -100,7 +133,8 @@
 - [ ] [Forward Kinematics Example](https://modernrobotics.northwestern.edu/nu-gm-book-resource/forward-kinematics-example/)
 
 ### Practical Follow-Up — Ch. 4 (`RTB`)
-- [ ] **Run it:** Build your own 3-joint arm in 2 lines with `ET`, move it to `[0, 0.5, -0.5]`, and compare with `Panda().fkine()`.
+
+- [ ] **Run it:** Build your own 3-joint arm in 2 lines with `ET` (Elementary Transform — one shift like `tz` or rotation like `Rz`), move it to `[0, 0.5, -0.5]`, and compare with `Panda().fkine()` (computes `FK`).
 
 > [!check]- Example + Solution — Ch. 4 (Build & Move an Arm)
 > ```python

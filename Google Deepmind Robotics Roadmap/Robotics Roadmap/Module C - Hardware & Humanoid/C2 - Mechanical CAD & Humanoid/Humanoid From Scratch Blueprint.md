@@ -1,25 +1,81 @@
 # Humanoid From Scratch Blueprint
 
+This note maps the staged path from free simulation studies to a real bipedal humanoid — dissecting the open-source **Berkeley Humanoid Lite** parts list and setting strict sim-to-real safety gates before you buy a single frame piece.
+
 > **Endgame Milestone** — combine Modules A + B + C into a real bipedal humanoid once funded.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `DOF` / `DoF` | Degrees of Freedom — number of independently controlled joints |
+| `CAD` | Computer-Aided Design — 3D mechanical blueprint (e.g. Onshape) |
+| `URDF` / `MJCF` / `USD` | Standard 3D robot description formats (ROS / MuJoCo / Isaac Sim) |
+| `MuJoCo` / `Isaac Lab` | Physics simulators letting you train and crash-test walking robots for free |
+| `RL` / `PPO` | Reinforcement Learning; Proximal Policy Optimization (common walking-AI algorithm) |
+| `VLM` / `VLA` | Vision-Language Model / Vision-Language-Action model (maps sight + text to motion) |
+| `Sim-to-real` | Training in a physics simulator and transferring that brain onto physical hardware |
+| `Domain randomization` | Randomly varying mass, grip, lag, and pushes in sim so real hardware stays stable |
+| `Underactuated hybrid contact` | Fewer motors than free motions, plus feet suddenly hitting/leaving the floor |
+| `BLDC` / `FOC` | Brushless DC motor / Field-Oriented Control (smooth torque math) |
+| `KV` | Motor speed constant (`RPM per volt`); lower `KV` = more torque per amp |
+| `BOM` | Bill of Materials — complete parts list with quantities and prices |
+| `FDM` / `PLA` / `STL` | 3D printing (fused filament); common rigid plastic; 3D mesh file format |
+| `Cycloidal gearbox` | Compact multi-tooth 3D-printable reducer with low slop and strong shock resistance |
+| `Backlash` (`rad`) | Tiny wiggle/slop inside a gearbox when reversing direction |
+| `AS5600` | 12-bit magnetic rotary angle encoder (`0.088°` steps, non-contact) |
+| `B-G431B-ESC1` | Ready-made STM32G4 motor driver board with FOC + CAN support |
+| `IMU` (`BNO085`) | Inertial Measurement Unit with built-in 3D quaternion orientation fusion |
+| `CAN 2.0` (`1 Mbps`) | Noise-proof twisted-pair robot network linking joints with 2 signal wires |
+| `EMI` | Electromagnetic Interference — electrical noise created by switching motors |
+| `6S LiPo` (`Wh`, `C-rate`) | 6-cell lithium-polymer battery (`22.2 V` nom); energy in watt-hours; burst-current rating |
+| `CoM` | Center of Mass — average balance point of the whole robot |
+| `μ` | Surface friction coefficient (`0.4` slippery tile → `1.2` grippy rubber) |
+| `Kp / Kd` | Joint proportional (stiffness) and derivative (damping) control gains |
+| `p99` | 99th percentile — worst typical peak load, excluding rare 1% glitches |
+| `τ = m · g · r` | Gravity torque (`mass × 9.81 m/s² × horizontal lever arm`) |
+| `I²R` | Heat power wasted inside motor wire resistance |
+| `SO-101` / `lerobot` | Affordable starter desktop robot arm + Hugging Face robot-learning library |
 
 ## Step-by-Step Build Path
 
-1. **Free Today:** Study `berkeley-humanoid-lite` CAD/URDF/MJCF & train a walking policy in **MuJoCo / Isaac Lab**.
-2. **Milestone 1 (~$120):** Build **SO-101** → master servos, calibration, 50 demos & `lerobot` VLA deployment.
-3. **Milestone 2 (~$300–$500):** Build a **3-DOF BLDC leg** on a vertical rail/boom (**SimpleFOC**) → jump/squat safely.
+1. **Free Today:** Study `berkeley-humanoid-lite` CAD/URDF/MJCF (3D blueprint & simulator robot files) & train a walking policy in **MuJoCo / Isaac Lab**.
+2. **Milestone 1 (~$120):** Build **SO-101** → master servos, calibration, 50 demos & `lerobot` VLA (vision-language-action) deployment.
+3. **Milestone 2 (~$300–$500):** Build a **3-DOF BLDC leg** (3-joint brushless leg) on a vertical rail/boom (**SimpleFOC**) → jump/squat safely.
 4. **Milestone 3 (Full Budget):** Full biped (**Berkeley Humanoid Lite** BOM or custom) running sim-to-real RL + VLM/VLA.
 
 **Read / clone:** [Berkeley Humanoid Lite (`HybridRobotics/berkeley-humanoid-lite`)](https://github.com/hybridrobotics/berkeley-humanoid-lite) *(sub-$5k, 3D-printed gearboxes)* · [Assets (Onshape → URDF/MJCF/USD)](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets) · [MuJoCo Menagerie (`google-deepmind/mujoco_menagerie`)](https://github.com/google-deepmind/mujoco_menagerie) *(Unitree G1)*
 
 ### Daily milestones
 
-- [ ] **Day 1 (~45 min) — Whole-Body & Sim-to-Real:** [MIT 6.832 Lec 1](https://www.youtube.com/watch?v=VeEqtTgDXFc) + [RL Backflip Sim-to-Real](https://www.youtube.com/watch?v=cWSTqbt5dyg). *Focus:* underactuated hybrid contact dynamics, domain randomization. *Done:* list **Ex 2** randomization ranges & pass/fail gates.
-- [ ] **Day 2 (~45 min) — Actuator Electronics:** Architecture/power sections of [FOC on STM32](https://www.youtube.com/watch?v=AmS22zwl2EA) + skim [Phil's Lab #65 STM32 PCB](https://www.youtube.com/watch?v=aVUqaB0IMh4). *Focus:* 2-cable (power + CAN) daisy-chained BLDC + FOC + encoder + CAN joint module. *Done:* verify every electronics row in **Ex 1**'s BOM.
-- [ ] **Day 3 (~45 min) — Dissect Humanoid:** Clone [`berkeley-humanoid-lite`](https://github.com/hybridrobotics/berkeley-humanoid-lite) & [`Berkeley-Humanoid-Lite-Assets`](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets); compare hip/ankle mass vs Unitree G1 in [`mujoco_menagerie`](https://github.com/google-deepmind/mujoco_menagerie). *Focus:* `16 kg`, `0.8 m`, 22 DoFs (`10× 6512` legs, `12× 5010` arms), cycloidal stiffness, 200 mm³ FDM parts. *Done:* **Ex 1** BOM table + bent-leg gravity torque check.
+#### Day 1 (~45 min) — Whole-Body & Sim-to-Real
+
+- [ ] Watch [MIT 6.832 Lec 1](https://www.youtube.com/watch?v=VeEqtTgDXFc) + [RL Backflip Sim-to-Real](https://www.youtube.com/watch?v=cWSTqbt5dyg).
+- [ ] *Focus:* underactuated hybrid contact dynamics, domain randomization (testing across randomized physics).
+- [ ] *Done:* list **Ex 2** randomization ranges & pass/fail gates.
+
+> **Why it matters:** Debugging a fall in simulation costs zero dollars; discovering a bad center of mass or weak knee after buying 22 motors is brutal.
+
+#### Day 2 (~45 min) — Actuator Electronics
+
+- [ ] Watch architecture/power sections of [FOC on STM32](https://www.youtube.com/watch?v=AmS22zwl2EA) + skim [Phil's Lab #65 STM32 PCB](https://www.youtube.com/watch?v=aVUqaB0IMh4).
+- [ ] *Focus:* 2-cable (power + CAN) daisy-chained BLDC + FOC + encoder + CAN joint module.
+- [ ] *Done:* verify every electronics row in **Ex 1**'s BOM (parts list).
+
+> **Why it matters:** Clean 2-cable daisy-chaining keeps a 22-joint humanoid from turning into an unmaintainable rat's nest of wires.
+
+#### Day 3 (~45 min) — Dissect Humanoid
+
+- [ ] Clone [`berkeley-humanoid-lite`](https://github.com/hybridrobotics/berkeley-humanoid-lite) & [`Berkeley-Humanoid-Lite-Assets`](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets).
+- [ ] Compare hip/ankle mass vs Unitree G1 in [`mujoco_menagerie`](https://github.com/google-deepmind/mujoco_menagerie).
+- [ ] *Focus:* `16 kg`, `0.8 m`, 22 DoFs (`10× 6512` legs, `12× 5010` arms), cycloidal stiffness, 200 mm³ FDM (3D-printed) parts.
+- [ ] *Done:* **Ex 1** BOM table + bent-leg gravity torque check.
+
+> **Why it matters:** Studying a proven sub-$5k open-source design reveals where you can save money with 3D prints and where you must spend on real hardware.
 
 ### Try it — Do Step 1 Right Now for ₹0
 
-- [ ] **Ex 1 (Dissect the BOM):** Clone `berkeley-humanoid-lite` and list its motor KV, gearbox ratio, IMU, and onboard compute board — *why* did UC Berkeley pick each part?
+- [ ] **Ex 1 (Dissect the BOM):** Clone `berkeley-humanoid-lite` and list its motor KV (RPM per volt speed constant), gearbox ratio, IMU (motion sensor), and onboard compute board — *why* did UC Berkeley pick each part?
 
 > [!check]- Solution — Ex 1
 > **`Berkeley Humanoid Lite` BOM** (`16 kg`, `0.8 m`, `22` DoFs + `2` grippers; `$4,312` US / `$3,236` CN):
@@ -39,7 +95,7 @@
 >
 > **Torque check:** 1 bent leg at `0.15 m` arm → $\tau = 16 \times 9.81 \times 0.15 = \mathbf{23.5\text{ Nm}}$ (`11.8 Nm/leg` two-leg squat); `6512` walking stays **`~30%`** of peak. *(Verify latest gear ratio/STLs in cloned repo.)*
 
-- [ ] **Ex 2 (Sim-First Design Rule):** Never order a single frame part until your *exact* CAD/URDF model walks stably across uneven ground inside **MuJoCo / Isaac Lab** with randomized mass & pushes!
+- [ ] **Ex 2 (Sim-First Design Rule):** Never order a single frame part until your *exact* CAD/URDF (3D blueprint / simulator) model walks stably across uneven ground inside **MuJoCo / Isaac Lab** with randomized mass & pushes!
 
 > [!check]- Solution — Ex 2
 > **Pre-purchase sim-to-real gate (Onshape → URDF/MJCF → MuJoCo / Isaac Lab):**

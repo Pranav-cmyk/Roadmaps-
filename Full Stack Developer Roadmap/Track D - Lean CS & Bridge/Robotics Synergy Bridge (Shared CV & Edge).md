@@ -1,6 +1,6 @@
 # Robotics Synergy Bridge (Shared CV & Edge)
 
-Double-count **Gaurav's Startup vision & edge** work directly into **Google DeepMind Robotics**:
+This bridge lets you double-count **Gaurav's Startup vision & edge** engineering directly into **Google DeepMind Robotics** so you build one clean detector class and reuse it across both web APIs and ROS 2 robots.
 
 | What You Build for Gaurav's Startup | Exact Double-Count in `Roboticist.canvas` |
 |---|---|
@@ -12,14 +12,59 @@ Double-count **Gaurav's Startup vision & edge** work directly into **Google Deep
 
 **Read / clone:** Open [`Roboticist.canvas`](../../Google%20Deepmind%20Robotics%20Roadmap/Roboticist.canvas) · [[02. Capstone Progression (Sim to Humanoid)]]
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `CV` | Computer Vision — teaching software to interpret camera images |
+| `RTSP` | Real-Time Streaming Protocol used by live IP security cameras |
+| `OpenCV` (`bgr8`) | Image library storing color frames in Blue-Green-Red 8-bit format |
+| `YOLO` / `YOLOv10n` | Fast real-time object detector (`n` = nano, smallest/fastest variant) |
+| `PPE` | Personal Protective Equipment (helmets, reflective vests) |
+| `ONNX` | Portable model format running fast across CPUs, GPUs, and Raspberry Pi |
+| `TensorRT` | NVIDIA optimizer accelerating models on your RTX 4060 GPU |
+| `FP16` / `INT8` / `FP32` | Number precision levels (`INT8` smallest/fastest, `FP32` full precision) |
+| `SAM 2` | Segment Anything Model 2 — pixel-accurate video/image masking model |
+| `ARM64` | CPU architecture used by Raspberry Pi 5 (different from x86 laptops) |
+| `RPi 5` / `VRAM` / `RAM` | Raspberry Pi 5 / GPU video memory / system memory |
+| `FPS` / `ms` | Frames Per Second / milliseconds per frame |
+| `p50` / `p95` | Median latency / worst 5% tail latency (catches slow spikes) |
+| `SLA` | Service Level Agreement — target speed limit (here ≤300 ms alerts) |
+| `ROS 2` (`Jazzy`) | Robot Operating System 2 (Jazzy release) — pub/sub robot messaging |
+| `pub/sub` | Publish/Subscribe — sender posts messages to a topic without knowing listeners |
+| `CvBridge` | ROS 2 helper converting `sensor_msgs/Image` into OpenCV numpy arrays |
+| `bbox_xyxy` | Bounding box rectangle `(left, top, right, bottom)` pixel coordinates |
+| `dataclass` | Lightweight typed Python container holding structured detection records |
+| `CMake` | Build tool compiling C++ robotics packages |
+
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~45 min) — One Vision Pipeline:** [OpenCV Python Course (3h 26m)](https://www.youtube.com/watch?v=TMqH2fYhxh0) (~15 min) + [Train YOLOv10 on Custom Dataset](https://www.youtube.com/watch?v=PD3r4EyE8Pk) (~15 min) + [Export YOLO to ONNX & TensorRT](https://www.youtube.com/watch?v=KGHYU-MKYeE) (~15 min; ref: [Segment Videos Using SAM 2 + Python](https://www.youtube.com/watch?v=E0dErcGdyhU)). *Focus:* framework-agnostic `detect(frame_bgr) -> list[Detection]`. *Done:* create `vision-benchmarks.md` (**Ex 1**).
-- [ ] **Day 2 (~40 min) — One Edge Box (RPi 5):** [Install ROS 2 Jazzy on Raspberry Pi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (~15 min) + [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (pub/sub, ~15 min) + [Docker — Full DevOps Course (freeCodeCamp)](https://www.youtube.com/watch?v=rjjES5IsPdg) (ARM64, ~10 min). *Focus:* publish `Detection` dataclasses to ROS 2 without duplicating inference code. *Done:* wrap `PPEDetector` in ROS 2 node (**Ex 2**).
+#### Day 1 (~45 min) — One Vision Pipeline
+
+- [ ] Watch [OpenCV Python Course (3h 26m)](https://www.youtube.com/watch?v=TMqH2fYhxh0) (~15 min).
+- [ ] Watch [Train YOLOv10 on Custom Dataset](https://www.youtube.com/watch?v=PD3r4EyE8Pk) (~15 min).
+- [ ] Watch [Export YOLO to ONNX & TensorRT](https://www.youtube.com/watch?v=KGHYU-MKYeE) (~15 min; ref: [Segment Videos Using SAM 2 + Python](https://www.youtube.com/watch?v=E0dErcGdyhU)).
+- [ ] Keep `detect(frame_bgr) -> list[Detection]` framework-agnostic (zero FastAPI or ROS imports inside the detector).
+- [ ] Create `vision-benchmarks.md` (**Ex 1**).
+
+> **Why it matters:** Decoupling the detector from FastAPI and ROS 2 lets you swap hardware (RTX 4060 ↔ RPi 5) or callers without rewriting AI code.
+
+#### Day 2 (~40 min) — One Edge Box (RPi 5)
+
+- [ ] Watch [Install ROS 2 Jazzy on Raspberry Pi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (~15 min).
+- [ ] Watch [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (pub/sub (publish/subscribe), ~15 min).
+- [ ] Watch [Docker — Full DevOps Course (freeCodeCamp)](https://www.youtube.com/watch?v=rjjES5IsPdg) (ARM64 (Pi CPU architecture), ~10 min).
+- [ ] Publish `Detection` dataclasses to ROS 2 without duplicating inference code (**Ex 2**).
+
+> **Why it matters:** Tracking `p95` tail latency on ARM64 early tells you immediately whether `YOLOv10n` meets Gaurav's ≤300 ms SLA before buying field boxes.
+
+---
 
 ### Try it
 
-- [ ] Keep **one shared `vision-benchmarks.md`** recording every FPS/latency run on your Lenovo LOQ RTX 4060 and Raspberry Pi 5 — reuse those numbers in *both* Gaurav's hardware spec AND your `robotics-portfolio` README!
+- [ ] Keep **one shared `vision-benchmarks.md`** recording every FPS / latency (`p50`, `p95`) run on your Lenovo LOQ RTX 4060 and Raspberry Pi 5 — reuse those numbers in *both* Gaurav's hardware spec AND your `robotics-portfolio` README!
 
 > [!check]- Solution — Ex 1 (`vision-benchmarks.md` + `bench_detector.py`)
 > ```markdown
@@ -47,7 +92,7 @@ Double-count **Gaurav's Startup vision & edge** work directly into **Google Deep
 > ```
 > Track `p95` tail latency against Gaurav's ~300 ms alert SLA.
 
-- [ ] When you wrap YOLO in a ROS 2 node for Robotics B3, reuse the exact detector class you wrote for Gaurav's `C1.2` PPE pipeline.
+- [ ] When you wrap YOLO in a ROS 2 node for Robotics B3, reuse the exact detector class you wrote for Gaurav's `C1.2` PPE (Personal Protective Equipment) pipeline.
 
 > [!check]- Solution — Ex 2 (`shared_vision/detector.py` + ROS 2 Wrapper)
 > ```python

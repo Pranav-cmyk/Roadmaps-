@@ -1,6 +1,7 @@
 # Coaching Analytics & Roadmap Templates
 
-Scale beyond 2 clients (Archana & Harshita) with **reusable templates** and **automated SQLAlchemy red flags** (`backend/app/analytics.py`):
+Scale SCARF beyond 2 clients (Archana & Harshita) by pairing **reusable program templates** with **automated SQLAlchemy red flags** (`backend/app/analytics.py`) so coaching insights appear automatically instead of living in spreadsheets:
+
 - **Adherence %:** completed ÷ scheduled over trailing 14/30 days
 - **Epley e1RM:** `load * (1 + reps / 30)` across weeks
 - **Deload Flag:** RPE up ≥1.5 across 2 consecutive sessions at flat load
@@ -8,14 +9,51 @@ Scale beyond 2 clients (Archana & Harshita) with **reusable templates** and **au
 
 **Read / clone:** [SCARF `backend/app/analytics.py` & `canvas_layout.py`](https://github.com/Pranav-cmyk/scarf-platform) · [App Features.md](../../App%20Features.md)
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Adherence %` | Share of scheduled workouts actually completed over 14/30 days |
+| `Epley e1RM` | Estimated 1-Rep Max formula (`load * (1 + reps / 30)`) tracking strength gain |
+| `RPE` | Rate of Perceived Exertion — 1–10 subjective effort score per set |
+| `Deload Flag` | Early warning that fatigue is rising even though weight stayed flat |
+| `UUID` | Unique random ID; regenerated on clone so templates and copies never collide |
+| `deep copy` | Copying nested dicts/lists cleanly (`deepcopy`) so edits don't mutate the original |
+| `source` / `target` | Start and end node IDs of an arrow (`edge`) on the React Flow canvas |
+| `FILTER (WHERE ...)` | Postgres SQL clause counting/summing only rows matching a condition |
+| `LAG` | SQL window function peeking at the previous session's row for comparison |
+| `snapshot_json` | Frozen copy of logged sets/reps/load/RPE saved when a session finishes |
+| `sparkline` | Tiny inline `<svg>` line chart showing trend direction at a glance |
+| `allowlist` (`response_model`) | Strict output schema permitting *only* approved public fields |
+| `secrets.token_urlsafe(24)` | Cryptographically random URL-safe share token (unguessable) |
+| `KPI` | Key Performance Indicator — headline metric like Adherence % |
+| `404` / `201` | HTTP Not Found (hides private programs) / Created |
+
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Template Cloning:** [Master React Flow in 1 Video — Advanced Course](https://www.youtube.com/watch?v=rk_WSjrmHp8) (custom nodes, edge remapping, JSON import/export). *Focus:* regenerate node UUIDs & remap `source`/`target` IDs to avoid collisions. *Done:* 1-request clone endpoint (**Ex 1**).
-- [ ] **Day 2 (~45 min) — Analytics SQL:** [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (`GROUP BY`, `FILTER (WHERE ...)`, `LAG`, rolling averages). *Focus:* adherence %, Epley e1RM, fatigue flags from `snapshot_json`. *Done:* progression endpoint (**Ex 2**) & public share toggle (**Ex 3**).
+#### Day 1 (~40 min) — Template Cloning
+
+- [ ] Watch [Master React Flow in 1 Video — Advanced Course](https://www.youtube.com/watch?v=rk_WSjrmHp8) (custom nodes, edge remapping, JSON import/export).
+- [ ] Regenerate node UUIDs (unique IDs) and remap edge `source`/`target` IDs so cloned graphs never collide.
+- [ ] Ship the 1-request clone endpoint (**Ex 1**).
+
+> **Why it matters:** If you forget to remap edge IDs when cloning, new arrows silently point back to the template's old workout cards.
+
+#### Day 2 (~45 min) — Analytics SQL
+
+- [ ] Watch [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (`GROUP BY`, `FILTER (WHERE ...)`, `LAG`, rolling averages).
+- [ ] Compute adherence %, Epley e1RM (estimated 1-rep max), and fatigue flags from `snapshot_json`.
+- [ ] Ship the progression endpoint (**Ex 2**) and privacy-safe public share toggle (**Ex 3**).
+
+> **Why it matters:** Returning a strict `PublicShareCard` allowlist guarantees private coaching notes or emails never leak even when new columns are added to `programs`.
+
+---
 
 ### Try it
 
-- [ ] Add a **Clone Program Template** endpoint so duplicating an entire 6-week block for a new client takes 1 click.
+- [ ] Add a **Clone Program Template** endpoint (deep-copying nodes/edges with fresh UUIDs) so duplicating an entire 6-week block for a new client takes 1 click.
 
 > [!check]- Solution — Ex 1 (Deep-Copy Template Cloner)
 > ```python
@@ -76,7 +114,7 @@ Scale beyond 2 clients (Archana & Harshita) with **reusable templates** and **au
 >     return {"id": str(cloned.id), "title": cloned.title, "nodes_copied": len(new_nodes)}
 > ```
 
-- [ ] Plot adherence % and top-3 exercise progression curves on `ProgramProgress.tsx` using real logged `snapshot_json` data.
+- [ ] Plot adherence % and top-3 exercise progression curves (Epley e1RM) on `ProgramProgress.tsx` using real logged `snapshot_json` data.
 
 > [!check]- Solution — Ex 2 (Adherence %, Epley e1RM & Fatigue Flag)
 > ```python
@@ -115,7 +153,7 @@ Scale beyond 2 clients (Archana & Harshita) with **reusable templates** and **au
 > ```
 > Render `Adherence {metrics.adherence_pct}%` KPI + one `<svg>` sparkline per `top_lifts` item with amber badge when `deload_flag` is true.
 
-- [ ] Add an optional **public progress share card** toggle (from your `App Features.md` note!) exposing only chosen milestones — never private notes or body metrics.
+- [ ] Add an optional **public progress share card** toggle (from your `App Features.md` note!) exposing only chosen milestones via an allowlist — never private notes or body metrics.
 
 > [!check]- Solution — Ex 3 (Privacy-Safe Public Share Allowlist)
 > ```python

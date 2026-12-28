@@ -1,12 +1,39 @@
 # MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB)
 
+This note covers Chapters 8–9: computing the motor torques needed to move a heavy robot arm and planning smooth, jerk-free motion curves between poses. Check the table below whenever a dynamics symbol or trajectory function appears.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `RTB` | Robotics Toolbox for Python (`robotics-toolbox-python`) |
+| `spatialmath` | Python library bundled with `RTB` for 3D pose objects (`SE3`) |
+| `τ` (`tau`) | Joint torque vector — twisting effort each motor applies |
+| `q` / `q̇` (`qd`) / `q̈` (`qdd`) | Joint angles / joint speeds / joint accelerations |
+| `qn` / `qr` | Built-in nominal pose (`Puma560`) / ready pose (`Panda`) |
+| `M(q)` / `inertia(q)` | Mass/inertia matrix — how hard it is to accelerate each joint |
+| `C(q, q̇)` / `coriolis(q, qd)` | Coriolis & centrifugal term — forces from links already moving |
+| `g(q)` / `gravload(q)` | Gravity torque — effort needed just to hold still against gravity |
+| `@` | Matrix multiplication operator in Python/NumPy |
+| `rne` | Recursive Newton-Euler — fast inverse dynamics (motion → torques) |
+| `fdyn` | Forward dynamics — simulates motion from torques (torques → motion) |
+| `dt` / `sim.t` / `sim.q` | Time step (seconds) / simulated timestamps / joint angles over time |
+| `J2` | Joint 2 (the shoulder joint on `Puma560`) |
+| `Nm` / `deg` | Newton-meters (torque unit) / degrees (angle unit) |
+| `SE3` / `SE3.Trans` | 4×4 pose matrix object / pure 3D shift transform |
+| `T0`, `T1` / `T.t` | Start and goal 4×4 poses / `[x, y, z]` position inside `T` |
+| `fkine()` / `ik_LM()` | Forward Kinematics (`q → T`) / numerical Inverse Kinematics (`T → q`) |
+| `jtraj` | Joint-space trajectory — smooth curve per joint (hand paths curve) |
+| `ctraj` | Cartesian trajectory — straight-line screw path for the hand |
+| `quintic` | 5th-degree polynomial curve (smooth position, speed, and acceleration) |
+
 > **How to use:** Check off **each lecture video** as you go, then run the short `robotics-toolbox-python` (`RTB`) follow-up to compute real motor torques and smooth arm paths.
 
 ---
 
 ## Chapter 8 — Dynamics of Open Chains
 
-*Big idea: How hard must the motors push to move a real heavy arm? $\tau = M(q)\ddot{q} + C(q,\dot{q})\dot{q} + g(q)$.*
+*Big idea: How hard must the motors push to move a real heavy arm? $\tau = M(q)\ddot{q} + C(q,\dot{q})\dot{q} + g(q)$, where `τ` = motor torque, `M(q)` = mass/inertia matrix, `C` = Coriolis/centrifugal term, `g(q)` = gravity torque, and `q` / `q̇` / `q̈` = joint angle / speed / acceleration.*
 
 - [ ] [Chapter 8 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) *(optional playlist view)*
 - [ ] [8.1. Lagrangian Formulation of Dynamics (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)
@@ -21,8 +48,10 @@
 - [ ] [8.9. Actuation, Gearing, and Friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) *(in Ch. 8 Autoplay)*
 
 ### Practical Follow-Up — Ch. 8 (`RTB`)
+
 *Why a robot cares:* Tells you how strong a motor you need to buy so the arm doesn't sag under its own weight (or overheat lifting a mug).
-- [ ] **Run it:** Load `Puma560` (ships with full link masses & inertias), print the torques needed just to **hold still against gravity**, and confirm `M·q̈ + C·q̇ + g == rne`.
+
+- [ ] **Run it:** Load `Puma560` (ships with full link masses & inertias), print the torques needed just to **hold still against gravity** (`gravload`), and confirm `M·q̈ + C·q̇ + g == rne` (`rne` = fast Recursive Newton-Euler; bonus uses `fdyn` = forward dynamics).
 
 > [!check]- Example + Solution — Ch. 8 (Gravity, Mass Matrix & `rne`)
 > ```python
@@ -50,7 +79,7 @@
 
 ## Chapter 9 — Trajectory Generation
 
-*Big idea: Turn "start here, end there" into a smooth curve with gentle speed and acceleration so motors don't jerk.*
+*Big idea: Turn "start here, end there" into a smooth curve (e.g., a `quintic` 5th-degree polynomial) with gentle speed and acceleration so motors don't jerk.*
 
 - [ ] [Chapter 9 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-9-autoplay/) *(optional playlist view)*
 - [ ] [9.1 and 9.2. Point-to-Point Trajectories (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/)
@@ -61,7 +90,8 @@
 - [ ] [9.4. Time-Optimal Time Scaling (Part 3 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-9-autoplay/) *(in Ch. 9 Autoplay)*
 
 ### Practical Follow-Up — Ch. 9 (`RTB`)
-- [ ] **Run it:** Compare `rtb.jtraj` (smooth bell-shaped joint curve) with `rtb.ctraj` (straight-line hand path). *(See also `quintic_polynomials_planner.py` in [[PythonRobotics Algorithms]]!)*
+
+- [ ] **Run it:** Compare `rtb.jtraj` (joint-space trajectory — smooth bell-shaped joint curve) with `rtb.ctraj` (Cartesian trajectory — straight-line hand path). *(See also `quintic_polynomials_planner.py` in [[PythonRobotics Algorithms]]!)*
 
 > [!check]- Example + Solution — Ch. 9 (`jtraj` vs `ctraj`)
 > ```python

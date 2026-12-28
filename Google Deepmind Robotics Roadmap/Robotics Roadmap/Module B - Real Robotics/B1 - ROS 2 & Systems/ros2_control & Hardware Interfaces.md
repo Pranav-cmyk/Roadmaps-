@@ -1,22 +1,68 @@
 # `ros2_control` & Hardware Interfaces
 
-`ros2_control` lets the same controller drive Gazebo/MuJoCo/Isaac today and real BLDC motors tomorrow by swapping one `HardwareInterface` plugin.
+`ros2_control` separates control math from motor hardware, so the same controller can drive Gazebo, MuJoCo, or Isaac today and real **BLDC** (brushless DC) motors tomorrow by swapping one `HardwareInterface` plugin.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `ros2_control` | ROS 2's standard framework separating controllers from simulators or real motor drivers |
+| `BLDC` | Brushless DC motor — high-efficiency electric actuator used in modern robot joints |
+| `HardwareInterface` / `SystemInterface` | C++ plugin translating generic controller values to a simulator or real motor bus |
+| `state_interfaces` | Read-only sensor measurements exposed by hardware (position, velocity, effort) |
+| `command_interfaces` | Writable motor targets claimed exclusively by one active controller at a time |
+| `read() → update() → write()` | Real-time cycle: read sensors, run controller math, write actuator commands |
+| `controller_manager` | Core node running the loop, loading plugins, and switching controllers live |
+| `YAML` | Human-readable config file listing controllers, update rate (`Hz`), and joint names |
+| `URDF` / `xacro` | Robot description XML and macro tool declaring `<ros2_control>` plugin tags |
+| `RRBot` | Revolute-Revolute Robot — simple 2-joint demo arm bundled with `ros2_control_demos` |
+| `JointStateBroadcaster` | Read-only controller publishing live hardware states to `/joint_states` |
+| `ForwardCommandController` | Pass-through controller writing topic values straight to a command interface |
+| `gz_ros2_control` | Plugin connecting `ros2_control` to Gazebo Sim |
+| `SimpleFOC` | Open-source Field-Oriented Control firmware for smooth BLDC motor control |
+| `CAN` / `SocketCAN` (`can0`) | Controller Area Network — differential wiring bus for motors, exposed as `can0` on Linux |
+| `q` / `dq` / `iq` | Joint angle, joint velocity, and motor quadrature current (proportional to torque) |
+| `cmd_tau_` / `effort` | Commanded joint torque (`τ`, Newton-meters) |
+| `HW_IF_POSITION` / `VELOCITY` / `EFFORT` | Standard `ros2_control` labels naming position, velocity, and torque interfaces |
+| `non-RT` | Non-Real-Time lifecycle hooks (like `on_configure()`) safe for slow OS calls like opening sockets |
+| `watchdog` | Safety timer zeroing motor torque if fresh commands stop arriving (e.g., `> 20 ms` old) |
+| `int16` | 16-bit signed integer packed tightly into CAN bus frames |
+
+---
 
 ### The Driver Pattern
 
-- **Controllers** read `state_interfaces` (pos, vel, torque) and write `command_interfaces` (desired torque/pos).
-- **HardwareInterface** translates those to a simulator API or CAN/USB motor commands.
+- **Controllers** read `state_interfaces` (position, velocity, torque) and write `command_interfaces` (desired torque or position).
+
+- **HardwareInterface** translates those values into a simulator API or **CAN** (Controller Area Network) / USB motor commands.
 
 **Read / clone:** [`ros2_control` Jazzy Getting Started](https://control.ros.org/jazzy/doc/getting_started/getting_started.html) · [`ros2_control` Jazzy Demos (DiffBot, RRBot, 6-DOF)](https://control.ros.org/jazzy/doc/ros2_control_demos/doc/index.html) · [`gz_ros2_control` Integration Docs](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~45 min) — Architecture & Interfaces:** [ros2_control Overview](https://www.youtube.com/watch?v=4QKsDf1c4hc) + [Brian Douglas PID Intro](https://www.youtube.com/watch?v=UR0hOmjaHp0). *Focus:* `read() → update() → write()` loop, `state_interfaces` vs `command_interfaces`. *Done:* **Ex 1** (`RRBot`) lists both controllers `active`.
-- [ ] **Day 2 (~50 min) — YAML & Live Switching:** [ros2_control Hands-On Setup](https://www.youtube.com/watch?v=4VVrTCnxvSw). *Focus:* exclusive command-interface claiming & atomic `switch_controllers`. *Done:* **Ex 2** (`position ↔ velocity` live swap) & **Ex 3** (`SystemInterface` skeleton).
+#### Day 1 (~45 min) — Architecture & Interfaces
+
+- [ ] Watch [ros2_control Overview](https://www.youtube.com/watch?v=4QKsDf1c4hc) + [Brian Douglas PID Intro](https://www.youtube.com/watch?v=UR0hOmjaHp0).
+- [ ] **Focus:** `read() → update() → write()` loop and `state_interfaces` vs `command_interfaces`.
+- [ ] **Done:** **Ex 1** (`RRBot`) lists both controllers `active`.
+
+> **Why it matters:** Once your controller only talks to generic interfaces, sim-to-real hardware swaps stop requiring controller rewrites.
+
+#### Day 2 (~50 min) — YAML & Live Switching
+
+- [ ] Watch [ros2_control Hands-On Setup](https://www.youtube.com/watch?v=4VVrTCnxvSw).
+- [ ] **Focus:** exclusive command-interface claiming & atomic `switch_controllers`.
+- [ ] **Done:** **Ex 2** (`position ↔ velocity` live swap) & **Ex 3** (`SystemInterface` skeleton).
+
+> **Why it matters:** Exclusive ownership guarantees two controllers never fight over the same motor torque at the same millisecond.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Run RRBot Demo):** Install `ros-jazzy-ros2-control` and `ros-jazzy-ros2-controllers`, run the 2-joint `RRBot` demo, and list active controllers with `ros2 control list_controllers`.
+- [ ] **Ex 1 (Run RRBot Demo):** Install `ros-jazzy-ros2-control` and `ros-jazzy-ros2-controllers`, run the 2-joint `RRBot` (Revolute-Revolute Robot) demo, and list active controllers with `ros2 control list_controllers`.
 
 > [!check]- Solution — Ex 1
 > ```bash
@@ -59,7 +105,7 @@
 > ```
 > **Expected:** `Successfully switched controllers` (hardware interface must export both `position` and `velocity` command interfaces).
 
-- [ ] **Ex 3 (Mock vs Sim):** Map out how your future real humanoid's `SimpleFOC`/CAN motor bus would plug into `SystemInterface::read()` and `SystemInterface::write()`.
+- [ ] **Ex 3 (Mock vs Sim):** Map out how your future real humanoid's `SimpleFOC` (BLDC motor firmware) / **CAN** (Controller Area Network) motor bus would plug into `SystemInterface::read()` and `SystemInterface::write()`.
 
 > [!check]- Solution — Ex 3
 > ```cpp

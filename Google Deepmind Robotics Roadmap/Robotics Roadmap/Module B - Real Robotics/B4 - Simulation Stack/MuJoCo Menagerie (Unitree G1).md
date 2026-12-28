@@ -1,23 +1,67 @@
 # MuJoCo Menagerie — 73 Ready Robots (`mujoco_menagerie`)
 
-Curated, physics-tuned MJCF models: **Unitree G1**, **Spot**, **ALOHA**, **Franka Panda**, **SO-101**, and more.
+**MuJoCo Menagerie** is DeepMind's library of ready-made, physics-tuned **MJCF** models of real robots — including **Unitree G1**, **Spot**, **ALOHA**, **Franka Panda**, and **SO-101** — so you don't have to build them from scratch.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `MJCF` | MuJoCo's plain-text XML file format defining a robot's parts, joints, masses, and motors |
+| `DOF` | **Degrees of Freedom** — number of independent directions a joint or robot can move |
+| `Floating base` / `freejoint` | Unbolted robot root (like a humanoid's pelvis) that moves and tilts freely in 3D with **no motor directly attached** |
+| `Fixed-base` | Robot bolted down to a table or floor (like Franka Panda or SO-ARM100) |
+| `Quaternion` | 4-number way to represent 3D rotation without getting stuck at extreme angles (why `freejoint` adds `4` to `nq`, giving `3 + 4 = 7`) |
+| `nq` | Length of position array `qpos` (bigger than `nv` when quaternions are present) |
+| `nv` | Length of velocity array `qvel` (total mechanical DOFs) |
+| `njnt` | Total number of joints in the model |
+| `nu` | Total number of motors / actuators |
+| `ctrlrange` | Min and max allowed motor command (real torque or angle limits) |
+| `Gear ratio` | Multiplier turning small motor spin into stronger, slower joint torque |
+| `Yaw` / `roll` / `pitch` | Turn left-right (`yaw`), tilt sideways (`roll`), nod forward-back (`pitch`) |
+| `CoM` / `subtree_com` | **Center of Mass** — average balance point of the robot's weight (`subtree_com[0]` = whole robot) |
+| `PD control` | Spring-damper torque formula pulling each joint toward a target angle |
+| `Underactuated` | Fewer motors than DOFs — a walking humanoid has 6 unpowered floating-base DOFs, so it must balance using legs/ankles |
+| `Tendon` | Virtual cable coupling two gripper fingers together in MuJoCo |
+| `Nm` / `rad` | Newton-meters (torque/twisting force) and radians (`π rad = 180°`) |
+| `Sim-to-sim` | Testing a policy trained in one simulator (e.g., Isaac Lab) inside a second simulator (e.g., MuJoCo) |
+
+---
 
 ### Anatomy of a Humanoid Model (`unitree_g1/g1.xml`)
 
-- **Floating base (`freejoint`):** 6 DOF (`nq=7` w/ quaternion, `nv=6`) — unactuated pelvis.
-- **Legs:** 6 DOF each (hip yaw/roll/pitch, knee, ankle pitch/roll).
+- **Floating base (`freejoint`):** 6 `DOF` (`nq=7` with quaternion orientation, `nv=6`) — unactuated pelvis.
+- **Legs:** 6 `DOF` each (hip yaw/roll/pitch, knee, ankle pitch/roll).
 - **Waist + Arms:** balance + manipulation. Actuators carry real `ctrlrange` torque limits and gear ratios.
 
 **Read / clone:** [MuJoCo Menagerie (`google-deepmind/mujoco_menagerie`)](https://github.com/google-deepmind/mujoco_menagerie)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Humanoid Anatomy:** [Modern Robotics Ch. 2.2](https://www.youtube.com/watch?v=PCeP30q795g), [Trossen AI MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) (scene loading), clone [mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie). *Focus:* `freejoint` (`nq=7`, `nv=6`) and real `ctrlrange` limits. *Done:* **Ex 1** prints G1 joints, mass, torque limits.
-- [ ] **Day 2 (~45 min) — Sim-to-Sim Control:** [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs) + `unitree_g1/g1.xml`. *Focus:* hip/knee/ankle coupling keeping `subtree_com` over feet. *Done:* **Ex 2** squat + **Ex 3** 3-morphology table.
+#### Day 1 (~35 min) — Humanoid Anatomy
+
+- [ ] Watch [Modern Robotics Ch. 2.2](https://www.youtube.com/watch?v=PCeP30q795g) and [Trossen AI MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) (scene loading), and clone [mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie).
+- [ ] Focus on `freejoint` (`nq=7` position entries with quaternion, `nv=6` velocity DOFs) and real `ctrlrange` torque limits.
+- [ ] Done when **Ex 1** prints G1's joints, total mass, and torque limits.
+
+> **Why it matters:** Seeing `nq > nv` and real `Nm` motor limits in a real humanoid model instantly explains why bipedal robots need different controllers than bolted-down arms.
+
+---
+
+#### Day 2 (~45 min) — Sim-to-Sim Control
+
+- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs) and inspect `unitree_g1/g1.xml`.
+- [ ] Focus on hip/knee/ankle coupling that keeps `subtree_com` (Center of Mass) directly over the feet.
+- [ ] Done when **Ex 2** runs the squat demo and **Ex 3** completes the 3-morphology comparison table.
+
+> **Why it matters:** Even a simple squat falls over in one second if ankle pitch isn't balanced. Watching G1 tip teaches the core intuition behind humanoid locomotion control.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Load Unitree G1):** Clone `mujoco_menagerie` and open `unitree_g1/scene.xml` in MuJoCo viewer. Inspect every joint name, DOF count, mass, and actuator torque limit in Python!
+- [ ] **Ex 1 (Load Unitree G1):** Clone `mujoco_menagerie` and open `unitree_g1/scene.xml` in MuJoCo viewer. Inspect every joint name, `DOF` count (degrees of freedom), mass, and actuator torque limit in Python!
 
 > [!check]- Solution — Ex 1
 > ```bash
@@ -41,7 +85,9 @@ Curated, physics-tuned MJCF models: **Unitree G1**, **Spot**, **ALOHA**, **Frank
 > ```
 > *Expected:* `floating_base_joint` has `nq=7, nv=6` (no actuator), total mass ~35 kg, hip/knee torques highest.
 
-- [ ] **Ex 2 (Make It Squat):** Write a small script sending sinusoidal PD targets to G1's hip pitch, knee, and ankle pitch joints simultaneously — watch its CoM move up/down and notice how quickly it tips when ankles aren't balanced!
+---
+
+- [ ] **Ex 2 (Make It Squat):** Write a small script sending sinusoidal `PD` targets (spring-damper angle targets) to G1's hip pitch, knee, and ankle pitch joints simultaneously — watch its `CoM` (Center of Mass) move up/down and notice how quickly it tips when ankles aren't balanced!
 
 > [!check]- Solution — Ex 2
 > ```python
@@ -94,7 +140,9 @@ Curated, physics-tuned MJCF models: **Unitree G1**, **Spot**, **ALOHA**, **Frank
 > ```
 > *Key:* Removing `ankle_pitch` compensation makes G1 pitch backward and fall in ~1 s.
 
-- [ ] **Ex 3 (Compare 3 Morphologies):** Open **Unitree G1** (humanoid), **Franka Panda** (7-DOF arm), and **SO-ARM100** (low-cost arm) — write down a 5-line comparison of actuators, joint ranges, and total mass.
+---
+
+- [ ] **Ex 3 (Compare 3 Morphologies):** Open **Unitree G1** (humanoid), **Franka Panda** (7-`DOF` arm), and **SO-ARM100** (low-cost arm) — write down a 5-line comparison of actuators, joint ranges, and total mass.
 
 > [!check]- Solution — Ex 3
 > ```python

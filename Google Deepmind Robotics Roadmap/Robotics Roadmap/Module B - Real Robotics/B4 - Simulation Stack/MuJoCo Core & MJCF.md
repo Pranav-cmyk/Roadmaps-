@@ -1,6 +1,33 @@
 # MuJoCo Core & MJCF (`google-deepmind/mujoco`)
 
-DeepMind's fast, exact physics engine powering `dm_control`, `mujoco_mpc`, `mujoco_playground`, and `aloha_sim`. MJCF XML fluency is high-ROI across all of robotics.
+**MuJoCo** is DeepMind's fast, exact physics engine behind `dm_control`, `mujoco_mpc`, `mujoco_playground`, and `aloha_sim`. Learning **MJCF** (its plain-text XML robot format) is one of the highest-return skills in all of robotics.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `MuJoCo` | **Multi-Joint dynamics with Contact** — fast physics simulator built for robots and contacts |
+| `MJCF` | MuJoCo's **XML** file format describing bodies, joints, shapes, gravity, and motors |
+| `dm_control`, `mujoco_mpc`, `mujoco_playground`, `aloha_sim` | DeepMind / open-source robotics toolkits built on top of MuJoCo |
+| `ROI` | Return on Investment — huge payoff for the time spent learning it |
+| `<body>` | Rigid part of a robot (like upper arm or wheel) carrying a coordinate frame, mass, and inertia |
+| `<geom>` | Solid shape attached to a body (capsule, box, sphere, floor plane) used for collisions and drawing |
+| `<site>` | Invisible marker point attached to a body (handy for pivots, grippers, or targets) |
+| `hinge` / `slide` / `free` (`freejoint`) | Joint types: spinning door (`hinge`), linear rail (`slide`), or floating freely in 3D (`free`) |
+| `actuator` / `gear` / `ctrlrange` | Motor entry applying force/torque, scaling multiplier (`gear`), and min/max command limit (`ctrlrange`) |
+| `timestep` / `integrator="RK4"` | Time gap per physics update (e.g., `0.002 s`) and the math stepper (`RK4` = 4th-order Runge-Kutta, extra accurate) |
+| `mj_step` | Function that advances the physics simulation by one `timestep` |
+| `qpos` / `qvel` / `ctrl` | Arrays for joint **positions**, joint **velocities**, and **motor commands** |
+| `PD control` (`kp`, `kd`) | **Proportional-Derivative** spring-damper controller: `kp` pulls toward target, `kd` slows overshoot |
+| `qfrc_bias` | Forces already acting on joints (gravity + spin effects) — adding it cancels gravity droop |
+| `Feedforward` | Pre-computing and adding gravity torque *before* waiting for position error to build up |
+| `solref="timeconst dampratio"` | MuJoCo contact softness tuning: `timeconst` = stiffness/bounce speed, `dampratio` = bounce damping (`1.0` = no bounce) |
+| `friction="slide torsion roll"` | Surface grip values for sliding, twisting in place, and rolling |
+| `Sim-to-real` | Making a controller tuned in simulation behave like real physical hardware |
+| `RL` | **Reinforcement Learning** — training controllers through trial and error |
+| `CPU` | Regular laptop processor — plenty fast for single-robot MuJoCo! |
+
+---
 
 ### MJCF = Tree of Bodies + Joints + Actuators
 
@@ -10,19 +37,50 @@ DeepMind's fast, exact physics engine powering `dm_control`, `mujoco_mpc`, `mujo
   <geom type="capsule" size="0.03 0.2" mass="1.0"/>
 </body>
 ```
-- **Body:** coordinate frame with mass/inertia. **Joint:** motion relative to parent (`hinge`, `slide`, `free`). **Actuator:** applies force/torque/PD control.
+
+- **Body:** coordinate frame with mass/inertia.
+- **Joint:** motion relative to parent (`hinge`, `slide`, `free`).
+- **Actuator:** applies force/torque/PD control (spring-damper motor command).
 
 **Read / clone:** [MuJoCo (`google-deepmind/mujoco`)](https://github.com/google-deepmind/mujoco) · [Comprehensive Intro to MuJoCo (from your canvas!)](https://github.com/HaoxiangYou/MujocoTutorials)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — MJCF Basics:** [Trossen AI MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) (first ~20 min), [MujocoTutorials](https://github.com/HaoxiangYou/MujocoTutorials) (XML examples). *Focus:* `<body>` nesting, `hinge`/`slide`/`free`, `<compiler angle="degree"/>`. *Done:* **Ex 1** double pendulum drags smoothly in `mujoco.viewer`.
-- [ ] **Day 2 (~45 min) — Stepping & PD Control:** [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw), [Sim-to-Real Deployment](https://www.youtube.com/watch?v=bPtiN8MS-LE) (`mj_step` + `ctrl`). *Focus:* `qpos`/`qvel`/`qfrc_bias`, gravity droop without feedforward, timestep stability. *Done:* **Ex 2** holds horizontal with `< 2°` error.
-- [ ] **Day 3 (~45 min) — Contacts & Sim-to-Real:** [Matching MuJoCo to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk), [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg) (ep. 1–2), skim [CoppeliaSim Playlist](https://www.youtube.com/playlist?list=PLc7bpbeTIk74RR8V1yCYnF5MT9KH2D98b), [MuJoCo Docs](https://github.com/google-deepmind/mujoco). *Focus:* `solref="timeconst dampratio"` and `friction="slide torsion roll"`. *Done:* **Ex 3** complete + stiff `solref` timestep trade-off noted.
+#### Day 1 (~40 min) — MJCF Basics
+
+- [ ] Watch [Trossen AI MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs) (first ~20 min) and browse [MujocoTutorials](https://github.com/HaoxiangYou/MujocoTutorials) XML examples.
+- [ ] Focus on `<body>` nesting, `hinge`/`slide`/`free` joints, and `<compiler angle="degree"/>`.
+- [ ] Done when **Ex 1** double pendulum drags smoothly in `mujoco.viewer`.
+
+> **Why it matters:** Being able to read and tweak `MJCF` by hand lets you build quick test rigs in minutes instead of fighting giant CAD exports.
+
+---
+
+#### Day 2 (~45 min) — Stepping & PD Control
+
+- [ ] Watch [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw) and [Sim-to-Real Deployment](https://www.youtube.com/watch?v=bPtiN8MS-LE) (`mj_step` + `ctrl`).
+- [ ] Focus on `qpos` (positions), `qvel` (velocities), `qfrc_bias` (gravity torque), gravity droop without feedforward, and timestep stability.
+- [ ] Done when **Ex 2** holds horizontal with `< 2°` error.
+
+> **Why it matters:** Nearly every real robot arm runs a `PD` loop plus gravity compensation under the hood. Seeing gravity droop disappear when you add `qfrc_bias` makes control theory click forever.
+
+---
+
+#### Day 3 (~45 min) — Contacts & Sim-to-Real
+
+- [ ] Watch [Matching MuJoCo to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk), [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg) (ep. 1–2), skim [CoppeliaSim Playlist](https://www.youtube.com/playlist?list=PLc7bpbeTIk74RR8V1yCYnF5MT9KH2D98b), and bookmark [MuJoCo Docs](https://github.com/google-deepmind/mujoco).
+- [ ] Focus on `solref="timeconst dampratio"` (contact softness/bounciness) and `friction="slide torsion roll"`.
+- [ ] Done when **Ex 3** completes and you note the stiff `solref` vs timestep trade-off.
+
+> **Why it matters:** Bad contact parameters cause jitter, objects sinking into tables, or robots slipping on air — tuning `solref` and `friction` is what keeps sim-to-real honest.
+
+---
 
 ### Try it (Linux LOQ, Fast on CPU)
 
-- [ ] **Ex 1 (Build From Scratch):** Write a `double_pendulum.xml` by hand and drop it into `python -m mujoco.viewer` — poke it with `Ctrl + Right-Click` drag!
+- [ ] **Ex 1 (Build From Scratch):** Write a `double_pendulum.xml` (`MJCF` file) by hand and drop it into `python -m mujoco.viewer` — poke it with `Ctrl + Right-Click` drag!
 
 > [!check]- Solution — Ex 1
 > Save as `double_pendulum.xml`:
@@ -54,7 +112,9 @@ DeepMind's fast, exact physics engine powering `dm_control`, `mujoco_mpc`, `mujo
 > ```
 > *Expected:* Hanging capsules at `z = 1.5 m`; `Ctrl`+right-drag swings chaotically and decays.
 
-- [ ] **Ex 2 (Control Loop in Python):** Step MuJoCo in Python (`mujoco.mj_step`), read `data.qpos`/`data.qvel`, and apply a PD torque controller `ctrl = kp*(target-q) - kd*dq` to hold a 2-link arm straight out horizontally against gravity!
+---
+
+- [ ] **Ex 2 (Control Loop in Python):** Step MuJoCo in Python (`mujoco.mj_step`), read `data.qpos`/`data.qvel` (joint positions & velocities), and apply a `PD` torque controller `ctrl = kp*(target-q) - kd*dq` (spring pull minus damping) to hold a 2-link arm straight out horizontally against gravity!
 
 > [!check]- Solution — Ex 2
 > ```python
@@ -77,7 +137,9 @@ DeepMind's fast, exact physics engine powering `dm_control`, `mujoco_mpc`, `mujo
 > ```
 > *Expected:* Settles at `[90.0, 0.0]` (`err ≈ 0°`). Remove `+ data.qfrc_bias[:2]` to see ~4–8° gravity droop.
 
-- [ ] **Ex 3 (Contact Physics):** Drop a bouncy ball onto a floor plane; tweak `solref` / `friction` attributes and see how contact softness changes bounce height and sliding.
+---
+
+- [ ] **Ex 3 (Contact Physics):** Drop a bouncy ball onto a floor plane; tweak `solref` (contact softness/damping) / `friction` attributes and see how contact softness changes bounce height and sliding.
 
 > [!check]- Solution — Ex 3
 > ```python

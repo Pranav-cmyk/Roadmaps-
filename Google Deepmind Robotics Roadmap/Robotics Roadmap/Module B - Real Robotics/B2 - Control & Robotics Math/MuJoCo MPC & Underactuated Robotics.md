@@ -1,22 +1,73 @@
 # MuJoCo MPC & Underactuated Robotics
 
-Humanoids are **underactuated** (no direct torque on a floating pelvis — motion comes from ground contacts). **MuJoCo MPC (MJPC)** plans real-time receding-horizon walking and manipulation over fast contact physics.
+Humanoids are **underactuated** (they have no motor bolted directly to a floating pelvis — motion comes from ground contacts). **MuJoCo MPC (MJPC)** plans real-time walking and manipulation by simulating ahead over fast contact physics.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Underactuated` | Fewer independent motors than degrees of freedom (e.g., floating-base humanoids) |
+| `MPC` | Model Predictive Control — simulate ahead, run the first tiny step, re-observe, and re-plan |
+| `MJPC` (`mujoco_mpc`) | Google DeepMind's real-time interactive MuJoCo MPC app |
+| `Receding-horizon` | Sliding lookahead window (e.g., always planning the next ~2 s forward) |
+| `Traj Opt` | Trajectory Optimization — solving an entire motion plan mathematically (often offline) |
+| `Phase portrait` | Plot of angle `θ` vs angular velocity `θ̇` showing how motion flows toward or away from balance |
+| `θ` (`th`) / `θ̇` (`thd`) | Pendulum angle (`rad`; `π` = `180°` upright) and angular velocity (`rad/s`) |
+| `Fixed point` | Equilibrium state where the system stays still if left alone (bottom = stable, top = unstable) |
+| `Energy shaping` | Pumping energy in to match the upright energy level instead of fighting gravity head-on |
+| `E` / `E_des` | Current mechanical energy (kinetic + potential) and desired upright energy (`mgl`) |
+| `m` / `l` / `g` / `b` | Mass, pendulum length, gravity (`9.81 m/s²`), and joint damping/friction |
+| `u` / `u_max` | Motor torque (`N·m`) and torque limit (`0.35·mgl`, just 35% of static gravity torque) |
+| `wrap_pi` | Helper wrapping any angle into `[-π, π]` so errors across `±180°` never jump |
+| `PD` / `LQR` | Proportional-Derivative / Linear Quadratic Regulator — local controllers catching near upright |
+| `Cost weights` / `Residuals` | Tunable penalties (`Upright`, `Balance`, `Control`, `Position`) steering MJPC's behavior |
+| `RL` | Reinforcement Learning — trial-and-error policy training (slower than live MJPC tuning) |
+| `Predictive Sampling` | Derivative-free MJPC planner testing noisy action samples and picking the lowest cost |
+| `iLQG` | Iterative Linear Quadratic Gaussian — gradient-based planner producing smoother trajectories |
+| `CMake` / `Ninja` / `-j$(nproc)` | Build generator, fast parallel builder, and flag using all CPU cores |
+| `Acrobot` | Classic 2-link underactuated pendulum with a motor only at the elbow |
+
+---
 
 ### Driving a Car = Model Predictive Control (MPC)
 
-Simulate steering ahead ~2 s, execute the first `0.05 s`, re-observe, and **re-plan** — that receding-horizon loop is **MPC**.
+Simulate steering ahead ~2 s, execute only the first `0.05 s`, re-observe where you ended up, and **re-plan** — that sliding receding-horizon loop is **MPC**.
 
 **Read / clone:** [MuJoCo MPC / MJPC (`google-deepmind/mujoco_mpc`)](https://github.com/google-deepmind/mujoco_mpc) · [MIT 6.832 Underactuated Robotics (Russ Tedrake — Free Book + Code)](https://underactuated.csail.mit.edu/) · [MIT 6.4210 Robotic Manipulation (Russ Tedrake — Free Book)](https://manipulation.csail.mit.edu/)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~50 min) — Underactuated & Phase Portraits:** MIT 6.832 [Lec 1 (2019)](https://www.youtube.com/watch?v=VeEqtTgDXFc) (or [2009](https://www.youtube.com/watch?v=Z8oMbOj9IWM)), [Lec 2 Simple Pendulum](https://www.youtube.com/watch?v=-RRYZ-b9NpI) & Ch. 1–2 of [underactuated.csail.mit.edu](https://underactuated.csail.mit.edu/). *Focus:* underactuation, $(\theta, \dot{\theta})$ fixed points, energy shaping. *Done:* **Ex 3** energy-shaping law sketched from memory.
-- [ ] **Day 2 (~45 min) — Traj Opt & MuJoCo:** [Lec 7 Traj Opt](https://www.youtube.com/watch?v=O_z6su44sIQ) + [Trossen MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs), skim [RL for Robotics](https://www.youtube.com/watch?v=bPtiN8MS-LE). *Focus:* offline traj opt vs receding-horizon MPC. *Done:* **Ex 1** MJPC GUI builds & runs.
-- [ ] **Day 3 (~35 min) — Live Cost Shaping:** Tune task costs on Humanoid/Quadruped (**Ex 2**). *Focus:* `upright`, `velocity`, `control` weight tradeoffs. *Done:* 2 visibly distinct gaits via sliders.
+#### Day 1 (~50 min) — Underactuated & Phase Portraits
+
+- [ ] Watch MIT 6.832 [Lec 1 (2019)](https://www.youtube.com/watch?v=VeEqtTgDXFc) (or [2009](https://www.youtube.com/watch?v=Z8oMbOj9IWM)), [Lec 2 Simple Pendulum](https://www.youtube.com/watch?v=-RRYZ-b9NpI) & read Ch. 1–2 of [underactuated.csail.mit.edu](https://underactuated.csail.mit.edu/).
+- [ ] **Focus:** underactuation, $(\theta, \dot{\theta})$ fixed points, and energy shaping.
+- [ ] **Done:** **Ex 3** energy-shaping law sketched from memory.
+
+> **Why it matters:** Real actuators are weak and humanoids float freely — learning to work *with* natural physics beats trying to overpower gravity.
+
+#### Day 2 (~45 min) — Traj Opt & MuJoCo
+
+- [ ] Watch [Lec 7 Traj Opt](https://www.youtube.com/watch?v=O_z6su44sIQ) + [Trossen MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs), skim [RL for Robotics](https://www.youtube.com/watch?v=bPtiN8MS-LE).
+- [ ] **Focus:** offline **Traj Opt** (trajectory optimization) vs live receding-horizon **MPC**.
+- [ ] **Done:** **Ex 1** **MJPC** GUI builds & runs.
+
+> **Why it matters:** Offline plans break on the first unexpected shove — MJPC shows how fast real-time re-planning recovers instantly.
+
+#### Day 3 (~35 min) — Live Cost Shaping
+
+- [ ] Tune task cost weights on Humanoid or Quadruped (**Ex 2**).
+- [ ] **Focus:** `upright`, `velocity`, and `control` weight tradeoffs.
+- [ ] **Done:** 2 visibly distinct gaits produced live via sliders.
+
+> **Why it matters:** Developing intuition for how cost weights bend behavior pays off immediately when designing RL rewards later in the roadmap.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Build & Run MJPC):** Build `mujoco_mpc` on your dual-boot Linux LOQ (follow its CMake/Ninja README) and launch the interactive GUI.
+- [ ] **Ex 1 (Build & Run MJPC):** Build `mujoco_mpc` on your dual-boot Linux LOQ (follow its **CMake/Ninja** build README) and launch the interactive GUI.
 
 > [!check]- Solution — Ex 1
 > ```bash
@@ -30,7 +81,7 @@ Simulate steering ahead ~2 s, execute the first `0.05 s`, re-observe, and **re-p
 > ```
 > **Expected:** First build fetches deps (~3–8 min). Press `Space` to start/pause; `Ctrl + Right-click` drags/shoves bodies to watch live MPC recovery.
 
-- [ ] **Ex 2 (Play With Cost Weights):** Open the **Humanoid** or **Quadruped** task in MJPC — drag the goal target live and tweak cost weights (e.g., upright torso vs energy) to feel reward shaping *instantly* with zero RL training time!
+- [ ] **Ex 2 (Play With Cost Weights):** Open the **Humanoid** or **Quadruped** task in **MJPC** — drag the goal target live and tweak cost weights (e.g., upright torso vs energy) to feel reward shaping *instantly* with zero **RL** (reinforcement learning) training time!
 
 > [!check]- Solution — Ex 2
 > Run `./bin/mjpc --task="Quadruped Flat"` (or `"Humanoid Walk"`), open **Task / Residuals**:
@@ -40,7 +91,7 @@ Simulate steering ahead ~2 s, execute the first `0.05 s`, re-observe, and **re-p
 >
 > In **Agent**, compare **`Predictive Sampling`** (derivative-free, noisy) vs **`iLQG`** (smooth gradient-based, crisper balancing).
 
-- [ ] **Ex 3 (MIT Ch. 1–3):** Read MIT *Underactuated Robotics* Ch. 1–3 (Pendulum & Acrobot) to understand why *swinging up* uses energy shaping instead of fighting gravity directly.
+- [ ] **Ex 3 (MIT Ch. 1–3):** Read MIT *Underactuated Robotics* Ch. 1–3 (Pendulum & **Acrobot**, 2-link underactuated arm) to understand why *swinging up* uses energy shaping instead of fighting gravity directly.
 
 > [!check]- Solution — Ex 3
 > Energy-shaping swing-up + upright PD/LQR catch with `|u| ≤ 0.35·mgl`:

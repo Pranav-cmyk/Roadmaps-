@@ -1,24 +1,58 @@
 # C# & Simulation Loop (Unity — Lean Intuition Track)
 
-Unity concepts (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, quaternions) map straight to **MuJoCo**, **Isaac Sim**, and **ROS 2 TF2**.
+Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, quaternions) translate directly to **MuJoCo**, **Isaac Sim**, and **ROS 2 TF2** (coordinate-frame tracking).
 
 > **Scope guard:** Skip UI/game-design polish (`Kitchen Chaos`); run MuJoCo in parallel.
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Update()` / `FixedUpdate()` | Render loop (variable speed) vs physics loop (steady fixed tick) |
+| `FPS` | Frames per second (how often the screen redraws) |
+| `Hz` | Ticks per second (e.g., `50 Hz` means 50 physics updates per second) |
+| `dt` | Fixed time step between physics updates (e.g., `0.02 s` at `50 Hz`) |
+| `TF2` | ROS 2 system that tracks where every robot part is in 3D space |
+| `Transform` | An object's 3D pose (position + rotation) relative to its parent |
+| `Rigidbody` | Physics body holding mass, center of mass, and inertia |
+| `Quaternion` | 4-number 3D rotation that avoids gimbal-lock flipping errors |
+| `MonoBehaviour` | Base Unity script class that hooks into `Start`, `Update`, and `FixedUpdate` |
+| `URDF` | Unified Robot Description Format (XML file used by ROS 2) |
+| `MJCF` | MuJoCo XML format describing robot links, joints, and sensors |
+| `Raycast` / `LiDAR` | Straight invisible beam measuring distance to the first hit surface |
+
 ### `Update()` vs `FixedUpdate()`
 
-- `Update()` runs per **render frame** (variable FPS → inconsistent physics).
-- `FixedUpdate()` runs at a **constant tick** (e.g., 50 Hz, `dt = 0.02 s`) — same separation used in MuJoCo, Isaac Sim, and `ros2_control`.
+- `Update()` runs once per **render frame** (variable FPS → inconsistent physics).
+- `FixedUpdate()` runs at a **constant tick** (e.g., 50 Hz, `dt = 0.02 s` fixed time step) — the same separation used in MuJoCo, Isaac Sim, and `ros2_control`.
 
 **Read / clone:** [Sebastian Lague — YouTube Channel](https://www.youtube.com/c/SebastianLague/videos) · [A* Pathfinding Series (E01)](https://www.youtube.com/watch?v=-L-WgKMFuhE)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — C# for Sim:** Classes, structs, methods in [Code Monkey — C# Course](https://www.youtube.com/watch?v=pReR6Z9rK-o). *Focus:* `MonoBehaviour`, value types (`Vector3`, `Quaternion`) vs ref types (`Transform`, `GameObject`). *Done:* **Ex 1** logs world & local positions.
-- [ ] **Day 2 (~45 min) — Unity Loop & Physics:** Transform/`Rigidbody`/`FixedUpdate` in [Code Monkey — Unity Course](https://www.youtube.com/watch?v=AmGSEH7QcDg) + 1 clip on [Sebastian Lague](https://www.youtube.com/c/SebastianLague/videos). *Focus:* fixed physics accumulator (`0.02s`), `localPosition` vs `position` (TF2). *Done:* **Ex 2–3** complete; ready for A* or MuJoCo.
+#### Day 1 (~35 min) — C# for Sim
+
+- [ ] Learn classes, structs, and methods in [Code Monkey — C# Course](https://www.youtube.com/watch?v=pReR6Z9rK-o).
+- [ ] Distinguish `MonoBehaviour` (Unity script base), value types (`Vector3`, `Quaternion` — copied directly), and reference types (`Transform`, `GameObject` — point to scene objects).
+- [ ] Complete **Ex 1** to log both world and local positions.
+
+> **Why it matters:** Every robot simulator passes around 3D positions and rotations; knowing value vs reference types avoids sneaky frame bugs.
+
+#### Day 2 (~45 min) — Unity Loop & Physics
+
+- [ ] Cover `Transform` / `Rigidbody` / `FixedUpdate` in [Code Monkey — Unity Course](https://www.youtube.com/watch?v=AmGSEH7QcDg) + 1 clip on [Sebastian Lague](https://www.youtube.com/c/SebastianLague/videos).
+- [ ] Focus on the fixed physics accumulator (`0.02s` step) and `localPosition` vs `position` (same parent-child idea as `TF2`).
+- [ ] Complete **Ex 2–3**; you are ready for A* or MuJoCo.
+
+> **Why it matters:** Stable control policies depend on deterministic fixed-`dt` physics — never tie forces to screen refresh speed.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Local vs World Vectors):** Spawn a parent cube (robot torso) and child cube (arm). Rotate the parent 45° and log both `child.position` (world) and `child.localPosition` (torso frame) — that's literally **TF2** in ROS 2!
+- [ ] **Ex 1 (Local vs World Vectors):** Spawn a parent cube (robot torso) and child cube (arm). Rotate the parent 45° and log both `child.position` (world frame) and `child.localPosition` (torso frame) — that's literally **TF2** (transform tracking) in ROS 2!
 
 > [!check]- Solution — Ex 1
 > Attach to child cube placed at `(1, 0, 0)` under parent at origin:
@@ -28,7 +62,7 @@ Unity concepts (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, q
 > {
 >     void Start()
 >     {
->         transform.parent.rotation = Quaternion.Euler(0f, 45f, 0f);
+>         transform.parent.rotation = Quaternion.Euler(0f, 45f, 0f);  // rotate torso 45° around Y
 >         Debug.Log($"localPosition (torso frame): {transform.localPosition}");
 >         Debug.Log($"position      (world frame): {transform.position}");
 >     }
@@ -36,7 +70,7 @@ Unity concepts (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, q
 > ```
 > Output: `localPosition = (1.00, 0.00, 0.00)` (unchanged) · `position = (0.71, 0.00, -0.71)` (left-handed Y-up; matches TF2 `lookup_transform("world", "arm")`).
 
-- [ ] **Ex 2 (Break Physics):** Apply a spring force inside `Update()` vs `FixedUpdate()` while varying `Application.targetFrameRate` between 15 and 120 FPS. Observe the instability in `Update()`.
+- [ ] **Ex 2 (Break Physics):** Apply a spring force inside `Update()` vs `FixedUpdate()` while varying `Application.targetFrameRate` between 15 and 120 FPS (frames per second). Observe the instability in `Update()`.
 
 > [!check]- Solution — Ex 2
 > ```csharp
@@ -45,9 +79,9 @@ Unity concepts (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, q
 > public class SpringBreakDemo : MonoBehaviour
 > {
 >     public bool useFixedUpdate = false;
->     public float stiffness = 80f, damping = 1.5f;
+>     public float stiffness = 80f, damping = 1.5f;  // spring pull & drag strength
 >     public int targetFps = 15;
->     private Rigidbody rb;
+>     private Rigidbody rb;  // attached physics body
 >     void Awake()
 >     {
 >         QualitySettings.vSyncCount = 0;
@@ -61,7 +95,7 @@ Unity concepts (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, q
 > ```
 > `Update()` makes the spring 8× stiffer at 120 FPS vs 15 FPS; `FixedUpdate()` stays identical at 50 Hz. *(Older Unity: `rb.velocity`.)*
 
-- [ ] **Ex 3 (Transition Bridge):** Map 5 Unity concepts to their robotics equivalents: `Transform` → TF frame / `mjBody`, `Rigidbody` → link inertia, `ConfigurableJoint` → MJCF joint, `Raycast` → LiDAR beam, `FixedUpdate` → `mj_step`.
+- [ ] **Ex 3 (Transition Bridge):** Map 5 Unity concepts to their robotics equivalents: `Transform` → TF frame / `mjBody`, `Rigidbody` → link inertia, `ConfigurableJoint` → MJCF joint, `Raycast` → LiDAR beam, `FixedUpdate` → `mj_step` (one MuJoCo physics step).
 
 > [!check]- Solution — Ex 3 (Complete Robotics Translation Table)
 > | Unity Concept | ROS 2 / URDF | MuJoCo (MJCF / Python) | What It Actually Represents |

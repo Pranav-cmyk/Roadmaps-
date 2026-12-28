@@ -1,6 +1,7 @@
 # Docker Compose, Nginx & Testing (Pytest)
 
-Mirror `scarf-platform`'s 4-service Compose stack (`docker compose up --build`):
+Mirror `scarf-platform`'s 4-service Compose stack (`docker compose up --build`) so both apps boot identically on your laptop and in production:
+
 1. `postgres` — internal only, persistent volume + healthcheck
 2. `migrate` — one-shot `alembic upgrade head` (no replica races)
 3. `backend` — FastAPI waiting on `migrate`
@@ -8,15 +9,69 @@ Mirror `scarf-platform`'s 4-service Compose stack (`docker compose up --build`):
 
 **Read / clone:** [SCARF `compose.yaml` & `backend/tests/test_api.py`](https://github.com/Pranav-cmyk/scarf-platform)
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Docker Compose` | Tool running multiple containers together from one `compose.yaml` file |
+| `multi-stage build` | Dockerfile technique discarding build tools to keep final images tiny |
+| `volume` | Persistent disk area so database data survives container restarts |
+| `healthcheck` | Periodic probe confirming Postgres is ready to accept connections |
+| `migrate` / `alembic upgrade head` | One-shot container applying all pending database schema updates |
+| `replica race` | Two API containers running migrations at the same instant and crashing |
+| `service_completed_successfully` | Compose wait rule ensuring `backend` waits until `migrate` exits cleanly |
+| `Nginx` / `reverse proxy` | Front-door web server serving static files and forwarding `/api/*` to FastAPI |
+| `same-origin` / `CORS` | Serving UI & API on one domain so browsers don't block cross-origin calls |
+| `limit_req_zone` | Nginx rule throttling requests per IP to slow brute-force logins |
+| `429` | HTTP Too Many Requests — returned when a client trips a rate limit |
+| `client_max_body_size` | Nginx cap blocking oversized file uploads (`10m` = 10 MB) |
+| `X-Content-Type-Options: nosniff` | Header stopping browsers from guessing file types (blocks script sniffing) |
+| `X-Frame-Options: DENY` | Header blocking other sites from embedding your app in an iframe (clickjacking) |
+| `Referrer-Policy` / `Permissions-Policy` | Headers limiting leaked URLs and unused camera/mic/GPS APIs |
+| `Pytest` | Python automated testing framework |
+| `@pytest.fixture` | Reusable helper that creates and cleans up test DBs/clients |
+| `Playwright` | Automated browser tool for end-to-end UI smoke tests |
+| `SQLite` | Lightweight in-memory database used for fast unit tests |
+| `RLS` / `NUMERIC` / `EXPLAIN` | PostgreSQL-only features that require testing against real Postgres |
+| `negative business invariant` | Test proving invalid actions (expired ID, illegal jump) are rejected |
+| `idempotency` | Running the same scan twice produces the exact same result without duplicates |
+| `RA billing` / `paise` | Running Account billing / 1/100th of a Rupee stored as an exact integer |
+| `uv` | Fast Python package and virtual environment runner |
+
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — 4-Service Compose Stack:** [Learn Docker — Full DevOps Course (freeCodeCamp 2026)](https://www.youtube.com/watch?v=rjjES5IsPdg) (or [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo)) (multi-stage, volumes, healthchecks). *Focus:* one-shot `migrate` with `service_completed_successfully`. *Done:* boot stack & inspect `test_api.py` (**Ex 1**).
-- [ ] **Day 2 (~35 min) — Hardened Nginx Proxy:** [Full NGINX Tutorial — Demo Project with Docker](https://www.youtube.com/watch?v=q8OleYuqntY) (~20 min) + [Configure a Docker Nginx Reverse Proxy](https://www.youtube.com/watch?v=ZmH1L1QeNHk) (~15 min). *Focus:* same-origin `/api/*`, `limit_req_zone`, `client_max_body_size`, `nosniff`/`DENY`. *Done:* `nginx -t` passes (**Ex 2**).
-- [ ] **Day 3 (~45 min) — Pytest & Playwright Smoke:** [Pytest Tutorial — freeCodeCamp](https://www.youtube.com/watch?v=cHYq1MRoyI0) (or [Pytest in 90 Min](https://www.youtube.com/watch?v=hoWPZMJ03UA)) (~30 min) + [Playwright Tutorial Crash Course with TypeScript](https://www.youtube.com/watch?v=Ov9e_F8I5zc) (~15 min). *Focus:* DB isolation & negative business invariants. *Done:* 5 core Pytest tests green (**Ex 3**).
+#### Day 1 (~40 min) — 4-Service Compose Stack
+
+- [ ] Watch [Learn Docker — Full DevOps Course (freeCodeCamp 2026)](https://www.youtube.com/watch?v=rjjES5IsPdg) (or [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo)) — multi-stage builds, volumes, healthchecks.
+- [ ] Focus on the one-shot `migrate` service with `service_completed_successfully` (prevents replica races).
+- [ ] Boot the stack and inspect `test_api.py` (**Ex 1**).
+
+> **Why it matters:** A one-shot `migrate` container prevents multiple API workers from colliding when altering database tables on startup.
+
+#### Day 2 (~35 min) — Hardened Nginx Proxy
+
+- [ ] Watch [Full NGINX Tutorial — Demo Project with Docker](https://www.youtube.com/watch?v=q8OleYuqntY) (~20 min).
+- [ ] Watch [Configure a Docker Nginx Reverse Proxy](https://www.youtube.com/watch?v=ZmH1L1QeNHk) (~15 min).
+- [ ] Configure same-origin `/api/*` (avoids CORS pain), `limit_req_zone` (rate limit), `client_max_body_size`, and `nosniff`/`DENY` headers.
+- [ ] Verify `nginx -t` passes (**Ex 2**).
+
+> **Why it matters:** Nginx shields FastAPI from raw internet traffic, stops login brute-forcing with `429`, and keeps cookies same-origin automatically.
+
+#### Day 3 (~45 min) — Pytest & Playwright Smoke
+
+- [ ] Watch [Pytest Tutorial — freeCodeCamp](https://www.youtube.com/watch?v=cHYq1MRoyI0) (or [Pytest in 90 Min](https://www.youtube.com/watch?v=hoWPZMJ03UA)) (~30 min).
+- [ ] Watch [Playwright Tutorial Crash Course with TypeScript](https://www.youtube.com/watch?v=Ov9e_F8I5zc) (~15 min).
+- [ ] Focus on DB isolation & negative business invariants (testing rejected cases), and get 5 core Pytest tests green (**Ex 3**).
+
+> **Why it matters:** Testing failure cases — expired inductions, duplicate scans, illegal ticket jumps — protects billing integrity before a single rupee moves.
+
+---
 
 ### Try it
 
-- [ ] Run SCARF's backend tests locally (`cd backend && uv run --with pytest --with httpx --with . pytest`) and inspect how test fixtures isolate database state.
+- [ ] Run SCARF's backend tests locally (`cd backend && uv run --with pytest --with httpx --with . pytest`) and inspect how test fixtures (`@pytest.fixture`) isolate database state.
 
 > [!check]- Solution — Ex 1 (Run Pytest & `conftest.py` Fixture)
 > ```bash
@@ -95,7 +150,7 @@ Mirror `scarf-platform`'s 4-service Compose stack (`docker compose up --build`):
 > curl -I http://localhost/ | grep -iE "x-content-type-options|x-frame-options|server:"
 > ```
 
-- [ ] Write 5 Pytest tests for Gaurav's Startup covering: valid check-in, expired-induction rejection, duplicate scan idempotency, ticket state transition, and RA-billing math.
+- [ ] Write 5 Pytest tests for Gaurav's Startup covering: valid check-in, expired-induction rejection, duplicate scan idempotency (no double count), ticket state transition, and RA-billing math.
 
 > [!check]- Solution — Ex 3 (`test_confinops_core.py`)
 > ```python

@@ -1,6 +1,33 @@
 # Distributed LOQ ↔ RPi 5 Control Bridge (Stage 2!)
 
-**HIL without buying motors:** your **LOQ** runs **MuJoCo** physics while your **RPi 5** runs the onboard controller over LAN, exposing real network jitter before risking hardware.
+This is **Hardware-in-the-Loop (`HIL`) without buying motors**: your **LOQ** laptop runs **MuJoCo** physics while your **Raspberry Pi 5** runs the onboard controller over your local network (`LAN`). It exposes real Wi-Fi/Ethernet delay and packet jitter before you ever risk physical hardware.
+
+---
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `HIL` | **Hardware-in-the-Loop**: real onboard computer controlling simulated physics to test timing and faults safely |
+| `LOQ` / `RPi 5` | Your Lenovo LOQ workstation (runs MuJoCo physics) and Raspberry Pi 5 (runs the controller) |
+| `LAN` / `SSH` | Local area network (Wi-Fi or Ethernet cable) and remote terminal login (`SSH`) into the headless Pi |
+| `DDS` | **Data Distribution Service**: ROS 2's peer-to-peer messaging layer that streams topics across machines |
+| `ROS_DOMAIN_ID` | Numeric channel (e.g. `42`) isolating your ROS 2 traffic; must match on both LOQ and RPi 5 |
+| `Pub/Sub` | **Publish / Subscribe** messaging pattern: physics publishes `/joint_state`, controller sends back `/joint_cmd` |
+| `QoS` / `BEST_EFFORT` | **Quality of Service** delivery rule; `BEST_EFFORT` (depth 1) drops stale old packets instead of queuing delays |
+| `UDP` / `WebSockets` | Low-latency fire-and-forget network packets (`UDP`, used by DDS) vs browser-friendly TCP streams (`WebSockets`) |
+| `PID` / `MPC` | Classic feedback controller (`PID`: error + slope + integral) and look-ahead optimizer (`MPC`: Model Predictive Control) |
+| `qpos`, `qvel`, `ctrl`, `tau` | Joint positions (`qpos`), velocities (`qvel`), actuator command (`ctrl`), and applied torque (`tau`) |
+| `RTT` | **Round-Trip Time**: total milliseconds from sending `/joint_state` until `/joint_cmd` echoes back |
+| `time.monotonic()` | Stopwatch clock that never jumps backwards (unlike wall-clock time), ideal for measuring latency |
+| `p50` / `p95` / `p99` | Latency percentiles: 50% (median), 95%, and 99% of packets arrive faster than this (shows tail spikes) |
+| `Jitter` | Unpredictable variation in packet arrival delay (Wi-Fi has high jitter; Ethernet is rock steady) |
+| `Watchdog` / `safe-stop` | Safety timer that zeroes motor torque (`ctrl = 0.0`) automatically if commands stop arriving (e.g. `> 250 ms`) |
+| `tc qdisc netem` | Linux network testing command used to inject artificial packet delay (e.g. `300 ms`) to test safety logic |
+| `Float64MultiArray` | Built-in ROS 2 message carrying a flat list of 64-bit floating-point numbers |
+| `rclpy` | ROS 2's official Python client library |
+
+---
 
 ### Split Architecture
 
@@ -10,16 +37,45 @@
                   <-- /joint_cmd   (DDS) ----
 ```
 
-**Read / clone:** [MuJoCo (`google-deepmind/mujoco`)](https://github.com/google-deepmind/mujoco) · [ROS 2 Jazzy Tutorials](https://docs.ros.org/en/jazzy/Tutorials.html)
+---
+
+### Read / clone
+
+- [MuJoCo (`google-deepmind/mujoco`)](https://github.com/google-deepmind/mujoco)
+
+- [ROS 2 Jazzy Tutorials](https://docs.ros.org/en/jazzy/Tutorials.html)
+
+---
 
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Distributed ROS 2 Nodes:** [ROS 2 in 1 Hour](https://www.youtube.com/watch?v=0trcdQh0F7I) (pub/sub & QoS), [First ROS 2 Node](https://www.youtube.com/watch?v=c5DRTN2b2kY), [ROS 2 Jazzy Tutorials](https://docs.ros.org/en/jazzy/Tutorials.html), [MuJoCo](https://github.com/google-deepmind/mujoco). *Focus:* `BEST_EFFORT` QoS (depth 1) to avoid stale queued packets. *Done:* **Ex 1** closed loop stable over LAN.
-- [ ] **Day 2 (~40 min) — Latency & Watchdog:** [WebSockets — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8) (vs UDP/DDS). *Focus:* monotonic RTT echo + watchdog `safe-stop`. *Done:* **Ex 2** Wi-Fi vs Eth RTT plot + **Ex 3** 300 ms fault triggers zero-torque.
+#### Day 1 (~40 min) — Distributed ROS 2 Nodes
+
+- [ ] Watch [ROS 2 in 1 Hour](https://www.youtube.com/watch?v=0trcdQh0F7I) (pub/sub & QoS)
+
+- [ ] Watch [First ROS 2 Node](https://www.youtube.com/watch?v=c5DRTN2b2kY)
+
+- [ ] Browse [ROS 2 Jazzy Tutorials](https://docs.ros.org/en/jazzy/Tutorials.html) and [MuJoCo](https://github.com/google-deepmind/mujoco)
+
+- [ ] Complete **Ex 1** (closed control loop stable over LAN)
+
+> **Why it matters:** Using `BEST_EFFORT` `QoS` (depth 1) prevents stale queued packets from piling up—a real robot must always act on the *newest* sensor state, never a delayed one from 50 ms ago.
+
+#### Day 2 (~40 min) — Latency & Watchdog
+
+- [ ] Watch [WebSockets — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8) (vs UDP/DDS)
+
+- [ ] Complete **Ex 2** (Wi-Fi vs Ethernet RTT plot)
+
+- [ ] Complete **Ex 3** (300 ms network fault triggers zero-torque watchdog)
+
+> **Why it matters:** A monotonic `RTT` echo measures real control jitter, and a watchdog `safe-stop` keeps a real robot from blindly holding dangerous motor torque if the network drops.
+
+---
 
 ### Try it — Portfolio Stage 2
 
-- [ ] **Ex 1 (Wire the Loop):** Publish cart-pole or 2-link arm `qpos/qvel` from MuJoCo on LOQ, compute PID torques on RPi 5, and send `ctrl` back to MuJoCo!
+- [ ] **Ex 1 (Wire the Loop):** Publish cart-pole or 2-link arm `qpos/qvel` (positions/velocities) from MuJoCo on LOQ, compute PID torques on RPi 5, and send `ctrl` (commands) back to MuJoCo!
 
 > [!check]- Solution — Ex 1
 > **1. LOQ (`loq_mujoco_sim.py`):**
@@ -96,7 +152,7 @@
 > ```
 > *Expected:* With `ROS_DOMAIN_ID=42` on both hosts, pole stays upright (`theta ≈ 0.0 rad`) via RPi 5 control.
 
-- [ ] **Ex 2 (Measure Round-Trip Delay):** Stamp messages with timestamps and plot round-trip latency distribution (**Wi-Fi vs Ethernet**).
+- [ ] **Ex 2 (Measure Round-Trip Delay):** Stamp messages with timestamps and plot round-trip latency (`RTT`) distribution (**Wi-Fi vs Ethernet**).
 
 > [!check]- Solution — Ex 2
 > Save `self.rtts_ms` to `rtt_wifi.csv` / `rtt_eth.csv`, then plot:
@@ -115,7 +171,7 @@
 > ```
 > *Expected:* Ethernet `~0.5–1.5 ms` (`p99 < 2 ms`); Wi-Fi `~3–10 ms` with `20–80+ ms` spikes.
 
-- [ ] **Ex 3 (Fault Tolerance):** Unplug/throttle the Pi network for 300 ms — add a **watchdog timeout** in MuJoCo so the robot safely zeroes torque (`safe-stop`) instead of holding a stale dangerous command!
+- [ ] **Ex 3 (Fault Tolerance):** Unplug/throttle the Pi network for 300 ms — add a **watchdog timeout** (auto-stop safety timer) in MuJoCo so the robot safely zeroes torque (`safe-stop`) instead of holding a stale dangerous command!
 
 > [!check]- Solution — Ex 3
 > ```bash

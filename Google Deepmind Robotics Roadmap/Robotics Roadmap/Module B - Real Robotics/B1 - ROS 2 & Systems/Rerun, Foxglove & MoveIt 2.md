@@ -1,18 +1,68 @@
 # Rerun, Foxglove & MoveIt 2
 
-**Rerun** & **Foxglove** give time-synced multimodal debugging; **MoveIt 2** is the open-source standard for collision-free arm motion planning.
+**Rerun** and **Foxglove** let you inspect synced camera, 3D, and motor data on one timeline; **MoveIt 2** is the open-source standard for planning collision-free robot arm motion.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Rerun` | Code-first visualizer for logging 3D clouds, images, and plots onto one synced timeline |
+| `Foxglove` | Desktop/web studio for live ROS 2 telemetry, plotting, and bag replay |
+| `MoveIt 2` | Standard open-source ROS 2 framework for collision-free arm motion planning |
+| `std::cout` | Standard C++ terminal text printing (hard to line up with images or torques) |
+| `t` / `sim_time` | Elapsed simulation timestamp (seconds) syncing every logged panel |
+| `rr.set_time` / `set_time_seconds` | Rerun calls stamping subsequent logs onto a named clock timeline |
+| `DDS` | Data Distribution Service — ROS 2's peer-to-peer layer (multicast often breaks over Wi-Fi) |
+| `foxglove_bridge` / `WebSocket` | ROS 2 node streaming topics over one TCP port (`8765`), bypassing DDS multicast issues |
+| `LAN` / `TCP` / `ufw` | Local Area Network / reliable network transport / Ubuntu Firewall (`8765/tcp`) |
+| `RPi 5` (`<RPI5_IP>`) | Raspberry Pi 5 onboard computer and its local network IP address |
+| `RViz2` | ROS 2's built-in 3D viewer for robot arms, frames, and MoveIt 2 markers |
+| `FCL` | Flexible Collision Library — geometry engine checking link/obstacle collisions |
+| `KDL` / `TRAC-IK` | Inverse Kinematics (IK) solvers finding joint angles for a target gripper pose |
+| `OMPL` | Open Motion Planning Library — randomized path planners used by MoveIt 2 |
+| `RRT-Connect` | Fast two-tree sampling planner growing from start and goal around obstacles |
+| `Time parameterization` | Assigning safe speeds and accelerations to a geometric path |
+| `BGR` / `RGB` | Color order: OpenCV captures Blue-Green-Red; Rerun expects Red-Green-Blue |
+| `R` / `R.T` | 3×3 rotation matrix and its transpose spinning the 3D point cloud |
+| `q` / `rad` | Joint angle in radians (π rad = 180°) |
+
+---
 
 ### Why Time-Synced Replay Saves Weeks
 
-Instead of grepping `std::cout` after a dropped mug, scrub the timeline back to `t = 4.25 s` to inspect **camera frame + torque spike + planned vs actual pose** synced to the millisecond.
+Instead of searching through `std::cout` (raw terminal prints) after a dropped mug, scrub the timeline back to `t = 4.25 s` to inspect **camera frame + torque spike + planned vs actual pose** synced to the millisecond.
 
 **Read / clone:** [Rerun — Fast Multimodal Robotics Visualizer](https://rerun.io/) · [Foxglove — Robot Data & Telemetry Studio](https://foxglove.dev/) · [MoveIt 2 Motion Planning Docs](https://moveit.picknik.ai/)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Rerun Multimodal Logging:** [Intro to Rerun](https://www.youtube.com/watch?v=kzafl642qqs). *Focus:* static vs timeline logs (`rr.set_time`), entity paths (`world/cloud`, `camera/rgb`, `joints/shoulder`). *Done:* **Ex 1** scrubs synced 3D cloud, video, and sine curve.
-- [ ] **Day 2 (~30 min) — Foxglove & Bridge:** [Foxglove 5-Min Intro](https://www.youtube.com/watch?v=jtmoPsVd2vg) + [Web Monitoring](https://www.youtube.com/watch?v=S0dwRNwI050). *Focus:* `foxglove_bridge` WebSocket (`8765`) bypassing multicast DDS issues. *Done:* **Ex 2** plots `/sim/joint_states` live.
-- [ ] **Day 3 (~60 min) — MoveIt 2 Pipeline:** [MoveIt 2 Crash Course](https://www.youtube.com/watch?v=-xDyxxRiW7M) (first 40 min); bookmark [Jazzy Config](https://www.youtube.com/watch?v=c2Cm5bYHNFo) & [Pick & Place](https://www.youtube.com/watch?v=SqVqyGrzpag). *Focus:* FCL collision, KDL/TRAC-IK, OMPL RRT-Connect, time parameterization. *Done:* **Ex 3** Panda plans around collision box.
+#### Day 1 (~35 min) — Rerun Multimodal Logging
+
+- [ ] Watch [Intro to Rerun](https://www.youtube.com/watch?v=kzafl642qqs).
+- [ ] **Focus:** static vs timeline logs (`rr.set_time`), entity paths (`world/cloud`, `camera/rgb`, `joints/shoulder`).
+- [ ] **Done:** **Ex 1** scrubs synced 3D cloud, video, and sine curve.
+
+> **Why it matters:** Seeing video, 3D geometry, and joint plots move together makes perception and timing bugs obvious in seconds.
+
+#### Day 2 (~30 min) — Foxglove & Bridge
+
+- [ ] Watch [Foxglove 5-Min Intro](https://www.youtube.com/watch?v=jtmoPsVd2vg) + [Web Monitoring](https://www.youtube.com/watch?v=S0dwRNwI050).
+- [ ] **Focus:** `foxglove_bridge` **WebSocket** (`8765`) bypassing multicast **DDS** (ROS 2 discovery) issues.
+- [ ] **Done:** **Ex 2** plots `/sim/joint_states` live.
+
+> **Why it matters:** Connecting to a robot over Wi-Fi/LAN without fighting DDS multicast saves major frustration on real hardware like your RPi 5.
+
+#### Day 3 (~60 min) — MoveIt 2 Pipeline
+
+- [ ] Watch [MoveIt 2 Crash Course](https://www.youtube.com/watch?v=-xDyxxRiW7M) (first 40 min); bookmark [Jazzy Config](https://www.youtube.com/watch?v=c2Cm5bYHNFo) & [Pick & Place](https://www.youtube.com/watch?v=SqVqyGrzpag).
+- [ ] **Focus:** **FCL** (collision checks), **KDL/TRAC-IK** (inverse kinematics), **OMPL RRT-Connect** (path planning), and time parameterization.
+- [ ] **Done:** **Ex 3** Panda arm plans cleanly around a collision box.
+
+> **Why it matters:** MoveIt 2 bundles collision checking, IK, and trajectory smoothing — letting you prototype manipulation safely in sim before moving real joints.
+
+---
 
 ### Try it
 
@@ -60,7 +110,7 @@ Instead of grepping `std::cout` after a dropped mug, scrub the timeline back to 
 > ```
 > Run `python3 rerun_demo.py`. **Expected:** Viewer opens with 3 synced panels; scrub `sim_time`.
 
-- [ ] **Ex 2 (Foxglove ROS 2 Bridge):** Connect Foxglove to your running ROS 2 topics via `foxglove_bridge` (works over LAN to your **RPi 5** too!).
+- [ ] **Ex 2 (Foxglove ROS 2 Bridge):** Connect Foxglove to your running ROS 2 topics via `foxglove_bridge` (works over **LAN** [local network] to your **RPi 5** too!).
 
 > [!check]- Solution — Ex 2
 > ```bash
@@ -71,7 +121,7 @@ Instead of grepping `std::cout` after a dropped mug, scrub the timeline back to 
 > ```
 > In Foxglove (`app.foxglove.dev` or desktop): **Open connection → Foxglove WebSocket** → `ws://localhost:8765` (or `ws://<RPI5_IP>:8765`). Add **Plot** (`/sim/joint_states.position[0]`) and **3D** panels. If blocked over LAN: `sudo ufw allow 8765/tcp`.
 
-- [ ] **Ex 3 (MoveIt 2 Quickstart):** Run the MoveIt 2 Panda arm demo in RViz2, drag the interactive 3D gripper marker around an obstacle, and watch **OMPL (RRT-Connect)** solve collision-free joint trajectories!
+- [ ] **Ex 3 (MoveIt 2 Quickstart):** Run the MoveIt 2 Panda arm demo in **RViz2** (ROS 2's 3D viewer), drag the interactive 3D gripper marker around an obstacle, and watch **OMPL (RRT-Connect)** (sampling-based path planner) solve collision-free joint trajectories!
 
 > [!check]- Solution — Ex 3
 > ```bash

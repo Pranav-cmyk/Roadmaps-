@@ -1,15 +1,55 @@
 # SQL Performance & Indexing
 
-Keep **SCARF** and **Gaurav's Startup** (50 sites, millions of events) fast by matching Postgres indexes to query filters:
+Keep **SCARF** and **Gaurav's Startup** (50 sites, millions of events) snappy by matching PostgreSQL indexes to the exact filters your queries run:
+
 - **Equality → Range → Sort:** `INDEX (site_id, timestamp DESC)` beats separate single-column indexes.
-- Run `EXPLAIN ANALYZE` before guessing — watch for **Seq Scan** and **N+1 ORM queries**.
+- Always measure with `EXPLAIN ANALYZE` before guessing — watch for **Seq Scan** and **N+1 ORM queries**.
 
 **Read / clone:** [Designed to Scale](https://designed-to-scale.vercel.app/)
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `B-Tree` | Balanced search tree — Postgres's default sorted index structure |
+| `composite index` | Single index spanning multiple columns in order `(site_id, event_time DESC)` |
+| `cardinality` | Number of distinct values (a 2-value `GREEN`/`RED` column rarely helps alone) |
+| `EXPLAIN ANALYZE` | Runs a SQL query and prints its real plan, rows read, and millisecond time |
+| `BUFFERS` | Option showing how many disk/memory pages the query touched |
+| `Seq Scan` | Sequential Scan — reads every row in the whole table (slow at scale) |
+| `Index Scan` | Uses the B-Tree index to jump straight to matching rows |
+| `Index-Only Scan` | Answers the query purely from the index using `INCLUDE (...)` without reading table rows |
+| `N+1 ORM query` | Performance bug issuing 1 extra DB query per row inside a Python loop |
+| `BIGSERIAL` | Auto-incrementing 64-bit integer primary key |
+| `TIMESTAMPTZ` | Timezone-aware timestamp stored in UTC |
+| `ANALYZE` | Updates table statistics so Postgres's query planner picks the best index |
+| `CONCURRENTLY` | Builds an index online without locking writes on a live table |
+| `autocommit_block()` | Alembic helper required because `CREATE INDEX CONCURRENTLY` cannot run inside a transaction |
+| `DBMS` / `Txns` | Database Management System / Transactions (all-or-nothing DB updates) |
+| `ORM` | Object-Relational Mapper (like SQLAlchemy) |
+
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — B-Trees, Composite Order & Txns:** [Relational Database Design — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=26ls5lNiijk) (indexing/B-tree, ~25 min) + [Relational DBMS Course (Transactions & Normalization)](https://www.youtube.com/watch?v=NdeeSEknp58) (~15 min). *Focus:* Equality → Range → Sort order; skip standalone low-cardinality indexes. *Done:* seed 50k `gate_events` (**Ex 1**).
-- [ ] **Day 2 (~35 min) — `EXPLAIN ANALYZE` Plans:** [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (query planner/indexes). *Focus:* `Seq Scan`, `Buffers`, `rows`, `Execution Time`. *Done:* log before/after ms drop (**Ex 2**).
+#### Day 1 (~40 min) — B-Trees, Composite Order & Txns
+
+- [ ] Watch [Relational Database Design — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=26ls5lNiijk) (indexing / B-Tree (sorted tree index), ~25 min).
+- [ ] Watch [Relational DBMS Course (Transactions & Normalization)](https://www.youtube.com/watch?v=NdeeSEknp58) (~15 min).
+- [ ] Follow the **Equality → Range → Sort** column rule and skip standalone low-cardinality indexes (like `status` alone).
+- [ ] Seed 50k synthetic `gate_events` (**Ex 1**).
+
+> **Why it matters:** Putting the range column (`event_time`) *before* the equality column (`site_id`) forces Postgres to scan far more index entries than necessary.
+
+#### Day 2 (~35 min) — `EXPLAIN ANALYZE` Plans
+
+- [ ] Watch [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (query planner and indexes).
+- [ ] Read `Seq Scan` (full table scan), `Buffers` (pages read), `rows`, and `Execution Time`.
+- [ ] Measure and log your before/after millisecond drop (**Ex 2**).
+
+> **Why it matters:** Guessing at indexes bloats write speed; `EXPLAIN ANALYZE` proves which exact index actually speeds up your query.
+
+---
 
 ### Try it
 
@@ -35,7 +75,7 @@ Keep **SCARF** and **Gaurav's Startup** (50 sites, millions of events) fast by m
 > SELECT count(*) FROM gate_events;
 > ```
 
-- [ ] Run `EXPLAIN ANALYZE` on your daily headcount query *before* and *after* adding `(site_id, event_time DESC)` — record the millisecond drop!
+- [ ] Run `EXPLAIN ANALYZE` (real query timing + plan) on your daily headcount query *before* and *after* adding `(site_id, event_time DESC)` — record the millisecond drop!
 
 > [!check]- Solution — Ex 2 (Before / After `EXPLAIN ANALYZE`)
 > ```sql

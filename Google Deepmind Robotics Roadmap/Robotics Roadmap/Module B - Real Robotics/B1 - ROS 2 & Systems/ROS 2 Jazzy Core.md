@@ -1,20 +1,76 @@
 # ROS 2 Jazzy Core (`ros2/ros2`)
 
-**ROS 2** glues perception, planning, sim, and motors across processes (and across **LOQ ↔ Raspberry Pi 5**).
+**ROS 2** (Robot Operating System 2) connects perception, planning, simulation, and motors across separate programs and computers (such as your **LOQ laptop ↔ Raspberry Pi 5**).
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `ROS 2` | Robot Operating System 2 — middleware gluing robot software modules together |
+| `Jazzy` | ROS 2 Jazzy Jalisco — the Long-Term Support release for Ubuntu 24.04 |
+| `LOQ` / `RPi 5` | Your Linux Lenovo LOQ laptop and Raspberry Pi 5 onboard computer |
+| `Pub/Sub` (`Topic`) | Publish/Subscribe — continuous one-way broadcast stream on a named channel |
+| `Service` (`Req/Res`) | Request/Response — quick one-shot call that waits for one reply |
+| `Action` | Long-running, cancelable task with `Goal`, live `Feedback`, and final `Result` |
+| `RPC` | Remote Procedure Call — asking another program/machine to run one function and return |
+| `Hz` | Hertz (updates per second); `50 Hz` = 50 messages per second (`dt = 20 ms`) |
+| `IMU` | Inertial Measurement Unit — sensor measuring acceleration and rotation rate |
+| `DDS` | Data Distribution Service — underlying peer-to-peer network layer inside ROS 2 |
+| `ROS_DOMAIN_ID` | Integer ID isolating groups of ROS 2 robots sharing the same network |
+| `CLI` | Command-Line Interface — terminal tools like `ros2 topic list` and `ros2 node list` |
+| `rqt_graph` | Visual GUI showing active nodes and the topic arrows linking them |
+| `colcon build` | ROS 2 build tool; `--symlink-install` links Python files so edits apply without rebuilding |
+| `QoS` | Quality of Service — delivery rules trading reliability against latency |
+| `RELIABLE` / `BEST_EFFORT` | QoS modes: resend dropped packets vs skip drops for lower latency |
+| `KEEP_LAST` / `depth` | Queue setting keeping only the newest `depth` messages |
+| `MCAP` | Modern bag-file format used by `ros2 bag` to record and replay messages |
+| `rclpy` | ROS 2's official Python client library |
+| `JointState` | Standard message carrying joint names, positions, velocities, and efforts |
+| `Twist` / `cmd_vel` | Standard velocity command message with linear (`x,y,z`) and angular (`x,y,z`) speeds |
+| `q` / `dq/dt` / `dt` | Joint angle (`rad`) / angular velocity (`rad/s`) / elapsed time between samples |
+| `X11` (`DISPLAY`) | Linux windowing socket mounted into Docker so GUI tools appear on screen |
+
+---
 
 ### Topics vs Services vs Actions
 
-- **Topic (Pub/Sub):** Continuous broadcast streams (camera 30 Hz, IMU 200 Hz, joint states 500 Hz).
-- **Service (Req/Res):** Quick one-shot RPC (e.g., *"reset simulation"*).
+- **Topic (Pub/Sub):** Continuous broadcast streams (camera 30 Hz, **IMU** [inertial sensor] 200 Hz, joint states 500 Hz).
+
+- **Service (Req/Res):** Quick one-shot **RPC** (Remote Procedure Call — e.g., *"reset simulation"*).
+
 - **Action (Goal/Feedback/Result):** Long-running, cancelable tasks with progress feedback (e.g., *"walk to kitchen"*).
 
 **Read / clone:** [ROS 2 GitHub (`ros2/ros2`)](https://github.com/ros2/ros2) · [Official ROS 2 Jazzy Tutorials](https://docs.ros.org/en/jazzy/Tutorials.html) · [Basic Concepts (Nodes, Topics, Services, Actions)](https://docs.ros.org/en/jazzy/Concepts/Basic.html)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~45 min) — CLI & First Node:** [Crash Course](https://www.youtube.com/watch?v=0trcdQh0F7I) (first 30 min) + [First ROS 2 Node](https://www.youtube.com/watch?v=c5DRTN2b2kY). *Focus:* Topics vs Services vs Actions, DDS, `ROS_DOMAIN_ID`, `ros2` CLI. *Done:* **Ex 1** (`turtlesim` + `rqt_graph`) without docs.
-- [ ] **Day 2 (~55 min) — Pub/Sub & QoS:** [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (first ~50 min). *Focus:* `colcon build --symlink-install`, `create_timer`, `RELIABLE` vs `BEST_EFFORT` QoS. *Done:* **Ex 2** (50 Hz pub/sub) & **Ex 3** (QoS `hz`).
-- [ ] **Day 3 (~45 min) — Bags & Composition:** [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (2nd half), skim [Articulated Robotics](https://www.youtube.com/@ArticulatedRobotics/playlists) & [First Robot Ep. 2](https://www.youtube.com/watch?v=Yfw8yvkbipw). *Focus:* `ros2 bag` MCAP recording/replay & launch composition. *Done:* **Ex 4** (replay bag into `joint_vel_sub` with pub stopped).
+#### Day 1 (~45 min) — CLI & First Node
+
+- [ ] Watch [Crash Course](https://www.youtube.com/watch?v=0trcdQh0F7I) (first 30 min) + [First ROS 2 Node](https://www.youtube.com/watch?v=c5DRTN2b2kY).
+- [ ] **Focus:** Topics vs Services vs Actions, **DDS** (ROS 2's messaging layer), `ROS_DOMAIN_ID`, and the `ros2` **CLI** (terminal tools).
+- [ ] **Done:** **Ex 1** (`turtlesim` + `rqt_graph`) completed without docs.
+
+> **Why it matters:** Being fluent with `ros2 node/topic/service` lets you debug any broken robot pipeline in seconds before touching code.
+
+#### Day 2 (~55 min) — Pub/Sub & QoS
+
+- [ ] Watch [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (first ~50 min).
+- [ ] **Focus:** `colcon build --symlink-install`, `create_timer`, and `RELIABLE` vs `BEST_EFFORT` **QoS** (Quality of Service delivery rules).
+- [ ] **Done:** **Ex 2** (50 Hz pub/sub) & **Ex 3** (QoS `hz`).
+
+> **Why it matters:** Mismatched QoS silently drops topics to 0 Hz — knowing why saves hours of debugging cameras and IMUs over Wi-Fi.
+
+#### Day 3 (~45 min) — Bags & Composition
+
+- [ ] Watch [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (2nd half), skim [Articulated Robotics](https://www.youtube.com/@ArticulatedRobotics/playlists) & [First Robot Ep. 2](https://www.youtube.com/watch?v=Yfw8yvkbipw).
+- [ ] **Focus:** `ros2 bag` **MCAP** recording/replay & launch composition.
+- [ ] **Done:** **Ex 4** (replay bag into `joint_vel_sub` with publisher stopped).
+
+> **Why it matters:** Recording real sensor runs lets you debug crashes offline on your desk instead of chasing live hardware bugs.
+
+---
 
 ### Try it — Linux LOQ
 
@@ -41,7 +97,7 @@
 > ```
 > **Expected:** Turtle draws a circle, `bot2` spawns at `(2, 2)`, and `rqt_graph` links CLI publisher → `/turtlesim`.
 
-- [ ] **Ex 2 (First Pub/Sub):** Write a Python publisher sending simulated joint angles (`sin(t)`) at 50 Hz and a subscriber computing angular velocity via finite differences.
+- [ ] **Ex 2 (First Pub/Sub):** Write a Python publisher sending simulated joint angles (`sin(t)`) at 50 Hz (updates/sec) and a subscriber computing angular velocity via finite differences (`(q - prev_q) / dt`).
 
 > [!check]- Solution — Ex 2
 > ```bash
@@ -130,7 +186,7 @@
 > ```
 > **Expected:** `q` in `[-1, +1]`, `dq/dt ≈ cos(t)`, `dt ≈ 20.0 ms`, `ros2 topic hz /sim/joint_states` ≈ `50.0 Hz`.
 
-- [ ] **Ex 3 (Latency & QoS):** Experiment with `RELIABLE` vs `BEST_EFFORT` QoS on a high-rate topic and measure actual Hz with `ros2 topic hz`.
+- [ ] **Ex 3 (Latency & QoS):** Experiment with `RELIABLE` vs `BEST_EFFORT` **QoS** (delivery reliability policy) on a high-rate topic and measure actual Hz with `ros2 topic hz`.
 
 > [!check]- Solution — Ex 3
 > `~/ros2_ws/src/joint_sim/joint_sim/qos_pub.py`:

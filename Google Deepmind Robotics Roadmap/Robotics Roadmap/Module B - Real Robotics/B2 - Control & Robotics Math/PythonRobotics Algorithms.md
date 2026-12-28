@@ -1,18 +1,70 @@
 # PythonRobotics Algorithms (`AtsushiSakai/PythonRobotics`)
 
-Minimal-dependency Python animations of core robotics algorithms — tweak one parameter and watch uncertainty, grids, or tracking react live.
+Minimal-dependency Python animations of core robotics algorithms — tweak one parameter and immediately watch uncertainty, occupancy grids, or path tracking respond live.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Kalman Filter` | Algorithm optimally blending noisy motion predictions with noisy sensor readings |
+| `EKF` | Extended Kalman Filter — nonlinear Kalman version tracking one Gaussian belief |
+| `PF` | Particle Filter — tracks many weighted pose guesses (`NP` particles) at once |
+| `NP` | Number of particles (e.g., `100` hypotheses in the PF script) |
+| `Gaussian` / `multi-modal` | Single bell-curve estimate vs multiple separate location peaks at once |
+| `Q` / `R` | Process noise (motion uncertainty) vs measurement noise (sensor uncertainty) |
+| `xEst` / `PEst` / `xTrue` / `xDR` | Estimated pose, uncertainty covariance, true pose, and dead-reckoning (odometry-only) pose |
+| `z` / `ud` | Noisy sensor reading (`z`) and control input (`ud`) |
+| `px` / `pw` | Particle pose array and each particle's normalized weight |
+| `LiDAR` | Light Detection and Ranging — laser scanner measuring distances around the robot |
+| `Ray-casting` / `occupancy grid` | Tracing beams to mark cells free (`0.0`), unknown (`0.5`), or occupied (`1.0`) |
+| `A*` | Deterministic grid search combining cost-so-far + heuristic for shortest 2D paths |
+| `RRT*` | Optimal Rapidly-exploring Random Tree — sampling planner for continuous/high-DOF spaces |
+| `DOF` | Degrees of Freedom — number of independent axes or joints a robot can move |
+| `rr` / `expand_dis` / `max_iter` | A* robot radius padding / RRT* step extension length / sampling iteration cap |
+| `Pure Pursuit` | Geometric path tracker steering toward a target point ahead on the curve |
+| `L_d = k·v + Lfc` | Lookahead distance scaling with speed `v` (gain `k` + base lookahead `Lfc`) |
+| `CTE` | Cross-Track Error — perpendicular distance from the robot to the desired path |
+| `MPC` | Model Predictive Control — receding-horizon optimizer slowing cleanly ahead of sharp turns |
+| `cvxpy` | Python library solving convex optimization problems (used by MPC) |
+| `yaw` | Robot heading angle on the flat ground plane (`rad`) |
+
+---
 
 **Read / clone:** [PythonRobotics (`AtsushiSakai/PythonRobotics`)](https://github.com/AtsushiSakai/PythonRobotics)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Kalman & Localization:** [What is a Kalman Filter?](https://www.youtube.com/watch?v=CaCcOwJPytQ), [Tracking Example](https://www.youtube.com/watch?v=fwM66qohrJ8) & Predict/Update in [Kalman & Bayesian Filters](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/). *Focus:* `Q` vs `R` gain balance; single-Gaussian EKF vs multi-modal Particle Filter. *Done:* **Ex 1** explains EKF bad-init failure.
-- [ ] **Day 2 (~40 min) — Mapping & Planning:** [Sebastian Lague A*](https://www.youtube.com/watch?v=-L-WgKMFuhE) + `PythonRobotics` mapping/planning scripts. *Focus:* ray-casting occupancy & deterministic `A*` vs sampling `RRT*`. *Done:* **Ex 2** & **Ex 3** runtime/length comparison.
-- [ ] **Day 3 (~35 min) — Path Tracking:** Run both trackers in **Ex 4**. *Focus:* Pure Pursuit lookahead corner-cutting vs receding-horizon MPC. *Done:* **Ex 4** logs speed where cross-track error spikes.
+#### Day 1 (~40 min) — Kalman & Localization
+
+- [ ] Watch [What is a Kalman Filter?](https://www.youtube.com/watch?v=CaCcOwJPytQ), [Tracking Example](https://www.youtube.com/watch?v=fwM66qohrJ8) & Predict/Update in [Kalman & Bayesian Filters](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/).
+- [ ] **Focus:** `Q` vs `R` gain balance; single-Gaussian **EKF** (Extended Kalman Filter) vs multi-modal **PF** (Particle Filter).
+- [ ] **Done:** **Ex 1** explains EKF bad-init failure.
+
+> **Why it matters:** Every robot blends imperfect wheels with noisy sensors — knowing when a single-Gaussian filter diverges avoids catastrophic localization drift.
+
+#### Day 2 (~40 min) — Mapping & Planning
+
+- [ ] Watch [Sebastian Lague A*](https://www.youtube.com/watch?v=-L-WgKMFuhE) + run `PythonRobotics` mapping and planning scripts.
+- [ ] **Focus:** ray-casting occupancy & deterministic `A*` vs sampling `RRT*`.
+- [ ] **Done:** **Ex 2** & **Ex 3** runtime/path-length comparison.
+
+> **Why it matters:** Understanding why `A*` wins on flat 2D grids while `RRT*` scales to 7-DOF arms links directly to Nav2 and MoveIt 2.
+
+#### Day 3 (~35 min) — Path Tracking
+
+- [ ] Run both trackers in **Ex 4**.
+- [ ] **Focus:** **Pure Pursuit** lookahead corner-cutting vs receding-horizon **MPC** (Model Predictive Control).
+- [ ] **Done:** **Ex 4** logs the speed where **CTE** (cross-track error) spikes.
+
+> **Why it matters:** Geometric trackers work great at low speed, but seeing corner-cutting firsthand shows why real autonomous stacks look ahead with MPC.
+
+---
 
 ### Try it — Pick 1 Algorithm Per Week
 
-- [ ] **Ex 1 (Localization):** Run `extended_kalman_filter.py` and `particle_filter.py`. Break the initial pose guess badly — which recovers better?
+- [ ] **Ex 1 (Localization):** Run `extended_kalman_filter.py` (**EKF**) and `particle_filter.py` (**PF**). Break the initial pose guess badly — which recovers better?
 
 > [!check]- Solution — Ex 1
 > ```bash
@@ -40,7 +92,7 @@ Minimal-dependency Python animations of core robotics algorithms — tweak one p
 > ```
 > **Takeaway:** PF's `NP=100` hypotheses recover faster from kidnapped/bad init; EKF diverges or lags (partially helped by larger initial `PEst = np.diag([25, 25, 4, 1])`).
 
-- [ ] **Ex 2 (Mapping):** Run `ray_casting_grid_map.py` and visualize how LiDAR hits mark *occupied* and beams mark *free* space.
+- [ ] **Ex 2 (Mapping):** Run `ray_casting_grid_map.py` and visualize how **LiDAR** (laser scanner) hits mark *occupied* and beams mark *free* space.
 
 > [!check]- Solution — Ex 2
 > ```bash
@@ -59,7 +111,7 @@ Minimal-dependency Python animations of core robotics algorithms — tweak one p
 > ```
 > **Expected:** Rays carve free (`0.0`) up to hits (`1.0`); behind walls stays unknown (`0.5`).
 
-- [ ] **Ex 3 (Planning):** Run `rrt_star.py` vs `a_star.py` on the same obstacle layout — compare speed vs smoothness vs optimality!
+- [ ] **Ex 3 (Planning):** Run `rrt_star.py` (**RRT*** sampling tree) vs `a_star.py` (**A*** grid search) on the same obstacle layout — compare speed vs smoothness vs optimality!
 
 > [!check]- Solution — Ex 3
 > ```bash
@@ -93,7 +145,7 @@ Minimal-dependency Python animations of core robotics algorithms — tweak one p
 > ```
 > **Expected:** `A*` is faster/grid-optimal in 2D; `RRT*` handles continuous/high-DOF spaces without explicit grids.
 
-- [ ] **Ex 4 (Tracking):** Run `pure_pursuit.py` vs `model_predictive_speed_and_steer_control.py` (MPC) on a curvy path and crank the speed up until pure pursuit cuts corners!
+- [ ] **Ex 4 (Tracking):** Run `pure_pursuit.py` vs `model_predictive_speed_and_steer_control.py` (**MPC**, Model Predictive Control) on a curvy path and crank the speed up until pure pursuit cuts corners!
 
 > [!check]- Solution — Ex 4
 > ```bash

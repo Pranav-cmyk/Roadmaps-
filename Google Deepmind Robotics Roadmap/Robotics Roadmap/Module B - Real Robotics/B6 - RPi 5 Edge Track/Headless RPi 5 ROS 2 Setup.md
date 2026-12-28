@@ -1,20 +1,73 @@
 # Headless RPi 5 ROS 2 Setup (Over SSH)
 
-USB-booted, SSH-headless **Raspberry Pi 5** acts as your onboard robot computer (stand-in for a torso Jetson/NUC).
+A USB-booted, **headless** (no monitor/keyboard) **Raspberry Pi 5** acts as your onboard robot computer—a low-cost stand-in for a humanoid's torso Jetson or NUC. This note sets up **ROS 2 Jazzy** on it and verifies multi-machine communication with your LOQ laptop over **`DDS`**.
+
+---
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Headless` | Running a computer without a monitor, keyboard, or mouse—controlled completely remotely |
+| `SSH` | **Secure Shell**: encrypted remote terminal login over your local network |
+| `USB-booted` | Booting Ubuntu from a fast USB SSD instead of a slow, easily corrupted microSD card |
+| `Jetson` / `NUC` | Small onboard computers used inside real robots (NVIDIA Jetson / Intel NUC) |
+| `ROS 2 Jazzy` | Standard robotics middleware release (2024 LTS) pairing well with Ubuntu 24.04 |
+| `ros-jazzy-ros-base` | Minimal command-line ROS 2 install without heavy desktop GUI packages |
+| `setup.bash` | Environment script sourced in `~/.bashrc` so your terminal finds `ros2` commands |
+| `DDS` | **Data Distribution Service**: peer-to-peer networking layer ROS 2 uses to discover nodes automatically |
+| `ROS_DOMAIN_ID` | Numeric group ID (e.g. `42`) isolating your robots; machines must share the same ID to see each other |
+| `LAN` | Local Area Network (your home Wi-Fi router or Ethernet switch) |
+| `Multicast` | Network broadcast method DDS uses by default for auto-discovery (some Wi-Fi routers drop it!) |
+| `Unicast` / `CycloneDDS` | Direct IP-to-IP DDS fallback (`CYCLONEDDS_URI`) when Wi-Fi blocks multicast discovery |
+| `RMW_IMPLEMENTATION` | ROS 2 setting choosing which DDS driver to use (e.g. `rmw_cyclonedds_cpp`) |
+| `ARM64` | 64-bit ARM CPU architecture used by Raspberry Pi 5 |
+| `Docker` (`--net=host --ipc=host`) | Container option sharing the host's network/memory so ROS 2 DDS discovery still works |
+| `talker` / `listener` | Built-in ROS 2 test nodes sending and receiving `"Hello World"` messages |
+| `vcgencmd measure_temp` / `get_throttled` | RPi commands checking CPU temperature (`45–62°C` healthy) and power/thermal throttling (`0x0` = none) |
+| `htop` / `loadavg` | Live terminal monitors for CPU%, RAM usage, and system load |
+
+---
 
 ### Single-Machine vs Distributed DDS
 
-Nodes on the same LAN + `ROS_DOMAIN_ID` auto-discover via **DDS** (no hardcoded IPs):
+Nodes on the same **LAN** + matching **`ROS_DOMAIN_ID`** auto-discover via **DDS** (no hardcoded IPs):
+
 ```bash
 export ROS_DOMAIN_ID=42   # add to ~/.bashrc on BOTH LOQ and RPi 5
 ```
 
-**Read / clone:** [ROS 2 Jazzy Documentation](https://docs.ros.org/en/jazzy/index.html)
+---
+
+### Read / clone
+
+- [ROS 2 Jazzy Documentation](https://docs.ros.org/en/jazzy/index.html)
+
+---
 
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Headless Jazzy Install:** [ROS 2 Jazzy on RPi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (or [Docker RPi Setup](https://www.youtube.com/watch?v=03wKo-riJlA)), [ROS 2 Jazzy Docs](https://docs.ros.org/en/jazzy/index.html). *Focus:* `setup.bash`, matching `ROS_DOMAIN_ID=42`, `ros-jazzy-ros-base`. *Done:* **Ex 1** `ros2 doctor`/`topic list` works via SSH.
-- [ ] **Day 2 (~40 min) — Multi-Machine DDS & Thermals:** [ROS 2 on RPi](https://www.youtube.com/watch?v=8aoFndU7jos), [Learn ROS 2 (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (DDS/discovery chapter). *Focus:* Wi-Fi multicast drops + CycloneDDS unicast peer XML. *Done:* **Ex 2** talker/listener + **Ex 3** load/temp baseline.
+#### Day 1 (~40 min) — Headless Jazzy Install
+
+- [ ] Watch [ROS 2 Jazzy on RPi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (or [Docker RPi Setup](https://www.youtube.com/watch?v=03wKo-riJlA))
+
+- [ ] Browse [ROS 2 Jazzy Docs](https://docs.ros.org/en/jazzy/index.html)
+
+- [ ] Complete **Ex 1** (`ros2 doctor` / `topic list` works via SSH)
+
+> **Why it matters:** Sourcing `setup.bash`, matching `ROS_DOMAIN_ID=42`, and installing slim `ros-jazzy-ros-base` gives you a clean, reproducible onboard computer with zero desktop bloat.
+
+#### Day 2 (~40 min) — Multi-Machine DDS & Thermals
+
+- [ ] Watch [ROS 2 on RPi](https://www.youtube.com/watch?v=8aoFndU7jos)
+
+- [ ] Watch [Learn ROS 2 (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (DDS/discovery chapter)
+
+- [ ] Complete **Ex 2** (`talker`/`listener` across machines) and **Ex 3** (load/temp baseline)
+
+> **Why it matters:** Many Wi-Fi routers silently drop multicast packets; knowing how to switch to a `CycloneDDS` unicast peer XML—and verify you aren't thermal throttling—saves hours of debugging later.
+
+---
 
 ### Try it
 
@@ -36,7 +89,7 @@ export ROS_DOMAIN_ID=42   # add to ~/.bashrc on BOTH LOQ and RPi 5
 > **Docker:** `docker run -it --rm --net=host --ipc=host -e ROS_DOMAIN_ID=42 ros:jazzy-ros-base bash`
 > *Verify:* `ros2 --help` works and `printenv ROS_DOMAIN_ID` prints `42`.
 
-- [ ] **Ex 2 (Cross-Machine Ping):** Run `talker` on LOQ and `listener` on RPi 5 (and vice versa). If multicast fails over Wi-Fi, configure `CYCLONEDDS_URI` or connect with an Ethernet cable!
+- [ ] **Ex 2 (Cross-Machine Ping):** Run `talker` on LOQ and `listener` on RPi 5 (and vice versa). If multicast (Wi-Fi auto-discovery) fails over Wi-Fi, configure `CYCLONEDDS_URI` or connect with an Ethernet cable!
 
 > [!check]- Solution — Ex 2
 > ```bash

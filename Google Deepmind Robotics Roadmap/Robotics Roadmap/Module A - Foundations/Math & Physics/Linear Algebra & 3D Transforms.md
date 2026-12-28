@@ -1,34 +1,71 @@
 # Linear Algebra & 3D Transforms (SO(3) / SE(3))
 
+Linear algebra is how a robot translates positions and orientations between different frames—like turning what a wrist camera sees into coordinates its shoulder can reach. Matrix chains do the conversion, while rotation matrices and quaternions keep 3D spins smooth and distortion-free.
+
 > **First time using `NumPy` or `Matplotlib`?** Skim [[NumPy & Matplotlib — Bare-Minimum Toolkit]] (~15 min) — it's just Python's matrix calculator and graph paper. No separate course needed!
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `SO(3)` / `SE(3)` | Spaces of 3D rotations (`SO(3)`) and 3D poses: rotation + position (`SE(3)`) |
+| `R` | 3×3 rotation matrix (spins directions without stretching or flipping) |
+| `.T` / `ᵀ` | Transpose (swaps rows and columns; for rotations, undoes the spin) |
+| `T` | 4×4 (or 3×3 in 2D) transform matrix (combines rotation + position) |
+| `T⁻¹` | Matrix inverse (reverses a transform, e.g. camera→base to base→camera) |
+| `@` | Matrix multiplication in NumPy (never use `*` for matrices) |
+| `det(R)` | Determinant (checks scaling / mirror flip; `+1` = pure rotation) |
+| `I` | Identity matrix ("do nothing" matrix; `np.eye(3)` in NumPy) |
+| `p` | Position vector (`[x, y, z]`, plus `1` at the end for matrix transforms) |
+| `[w, x, y, z]` | Quaternion (4-number 3D rotation that avoids gimbal lock) |
+| `DOF` / `FK` / `RTB` | Degrees of Freedom / Forward Kinematics / Robotics Toolbox for Python |
+| `λ`, `v` / `PCA` | Eigenvalue (stretch factor) & eigenvector (stretch axis) / Principal Component Analysis |
+
+---
 
 ### Why Robots Need This (10-Second Picture)
 
 A camera sees a mug 30 cm away *from the lens*. Matrix multiplication translates that into coordinates the **shoulder** can reach:
+
 $$p_{\text{world}} = T_{\text{world}\leftarrow\text{torso}} \cdot T_{\text{torso}\leftarrow\text{cam}} \cdot \begin{bmatrix}p_{\text{cam}} \\ 1\end{bmatrix}$$
-Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[w, x, y, z]` avoid **gimbal lock** (where two Euler axes collapse together).
+
+Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[w, x, y, z]` (4-number rotations) avoid **gimbal lock** (where two Euler axes collapse together).
 
 **Watch:** [3Blue1Brown — Essence of Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) · Next step after this note: [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]]
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Vectors, Matrices & Rotations:**
-  - *Watch:* [3B1B — Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) Ch. 1–4.
-  - *Why a robot cares:* Every rotation is a matrix; if it isn't orthogonal (`R.T @ R = I`, `det = +1`), rotating an arm accidentally stretches or mirrors it.
-  - *Try it:* **Ex 1** below.
-- [ ] **Day 2 (~40 min) — 3D, Determinants & Inverses:**
-  - *Watch:* 3B1B Ch. 5–7 *(optional deeper dive: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80))*.
-  - *Why a robot cares:* Flipping a transform (`T⁻¹`) reverses the question — from "where is the camera from the base?" to "where is the base from the camera?"
-  - *Try it:* Write $T^{-1} = \begin{bmatrix} R^\top & -R^\top p \\ 0 & 1 \end{bmatrix}$ on paper once and verify `T @ T⁻¹ == I`.
-- [ ] **Day 3 (~40 min) — Eigenvectors & Chaining Frames:**
-  - *Watch:* 3B1B Ch. 14 (Eigenvectors) + play with **Ex 2–4** below.
-  - *Why a robot cares:* Chaining `T` connects joints to cameras; gimbal lock shows why Euler angles break; eigenvectors show a rigid link's natural spin axes.
-  - *Done:* Open [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] to put this on real robots with `RTB`!
+#### Day 1 (~35 min) — Vectors, Matrices & Rotations
+
+- [ ] Watch [3B1B — Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) Ch. 1–4
+- [ ] Run **Ex 1** below (`R.T @ R = I`, `det = +1`)
+
+> **Why it matters:** Every rotation is a matrix `R`; if it isn't orthogonal (`R.T` = transpose that undoes `R`, `@` = matrix multiply, `I` = identity matrix, `det` = determinant check), rotating an arm accidentally stretches or mirrors it.
+
+#### Day 2 (~40 min) — 3D, Determinants & Inverses
+
+- [ ] Watch 3B1B Ch. 5–7 *(optional deeper dive: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80))*
+- [ ] Write $T^{-1} = \begin{bmatrix} R^\top & -R^\top p \\ 0 & 1 \end{bmatrix}$ (`T⁻¹` = matrix inverse, `p` = position vector) on paper once and verify `T @ T⁻¹ == I`
+
+> **Why it matters:** Flipping a transform (`T⁻¹`) reverses the question — from "where is the camera from the base?" to "where is the base from the camera?"
+
+#### Day 3 (~40 min) — Eigenvectors & Chaining Frames
+
+- [ ] Watch 3B1B Ch. 14 (Eigenvectors)
+- [ ] Play with **Ex 2–4** below
+- [ ] Open [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] to put this on real robots with `RTB` (Robotics Toolbox for Python)!
+
+> **Why it matters:** Chaining `T` connects joints to cameras; gimbal lock shows why Euler angles break; eigenvectors (`v`) show a rigid link's natural spin axes.
+
+---
 
 ### Try it (small, visual Python checks)
 
-- [ ] **Ex 1 (Verify Orthogonality):** Write a NumPy function `Rz(theta)` returning a 3×3 rotation matrix. Verify `R.T @ R == I` and `det(R) == +1` for 5 random angles.
-  *Why a robot cares:* Proves rotating around Z never stretches or mirrors your robot link.
+- [ ] **Ex 1 (Verify Orthogonality):** Write a NumPy function `Rz(theta)` returning a 3×3 rotation matrix `R`. Verify `R.T @ R == I` (`R.T` = transpose, `@` = matrix multiply, `I` = identity) and `det(R) == +1` (`det` = determinant) for 5 random angles.
+
+> **Why a robot cares:** Proves rotating around Z never stretches or mirrors your robot link.
 
 > [!check]- Solution — Ex 1
 > ```python
@@ -47,8 +84,9 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 > ```
 > **What you see:** `det=1.000000` for every angle (`np.allclose` ignores tiny `1e-16` rounding dust).
 
-- [ ] **Ex 2 (Frame Chain):** Build a 2D chain: `world → base (x=1, y=0.5, yaw=30°) → arm_tip (length=0.8, angle=45°)`. Find the tip position with `@` and plot it!
-  *Why a robot cares:* Exact same math a mobile robot arm uses to turn a joint angle into a world `(x, y)` point.
+- [ ] **Ex 2 (Frame Chain):** Build a 2D chain: `world → base (x=1, y=0.5, yaw=30°) → arm_tip (length=0.8, angle=45°)`. Find the tip position with `@` (matrix multiply) and plot it!
+
+> **Why a robot cares:** Exact same math a mobile robot arm uses to turn a joint angle into a world `(x, y)` point.
 
 > [!check]- Solution — Ex 2
 > ```python
@@ -73,8 +111,9 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 > ```
 > **What you see:** `p_tip = [1.2071, 1.2727]` — arm points at `30° + 45° = 75°` automatically!
 
-- [ ] **Ex 3 (Gimbal Lock Demo):** Rotate a vector with `pitch = 90°` and watch changing `roll` and `yaw` do the **exact same thing**.
-  *Why a robot cares:* Proves why Euler angles trap robot wrists and drones — and why real stacks use rotation matrices or quaternions.
+- [ ] **Ex 3 (Gimbal Lock Demo):** Rotate a vector `v` with `pitch = 90°` and watch changing `roll` and `yaw` do the **exact same thing**.
+
+> **Why a robot cares:** Proves why Euler angles trap robot wrists and drones — and why real stacks use rotation matrices or quaternions.
 
 > [!check]- Solution — Ex 3
 > ```python
@@ -93,10 +132,11 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 >     print(f"θ={deg:2d}°  yaw={np.round(via_yaw, 3)}  roll={np.round(via_roll, 3)}")
 >     assert np.allclose(via_yaw, via_roll)
 > ```
-> **What you see:** Both lines print identical vectors — at `pitch = 90°`, `yaw(+θ)` and `roll(-θ)` spin around the same axis (1 DOF lost!).
+> **What you see:** Both lines print identical vectors — at `pitch = 90°`, `yaw(+θ)` and `roll(-θ)` spin around the same axis (1 `DOF` = degree of freedom lost!).
 
 - [ ] **Ex 4 (Eigenvalues Intuition):** Transform a circle by `[[2, 1], [1, 2]]` and plot the two arrows that **only stretch and never rotate**.
-  *Why a robot cares:* Those stretch directions are the exact same math as a robot link's principal spin axes (inertia) and PCA on sensor data.
+
+> **Why a robot cares:** Those stretch directions are the exact same math as a robot link's principal spin axes (inertia) and `PCA` (principal component analysis) on sensor data.
 
 > [!check]- Solution — Ex 4
 > ```python
@@ -111,7 +151,7 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 > plt.plot(circle[0], circle[1], "--", label="unit circle")
 > plt.plot((A @ circle)[0], (A @ circle)[1], label="after A (ellipse)")
 >
-> for lam, v in zip(vals, vecs.T):
+> for lam, v in zip(vals, vecs.T):               # lam = eigenvalue (stretch), v = eigenvector
 >     Av = A @ v
 >     plt.quiver(0, 0, v[0], v[1], angles="xy", scale_units="xy", scale=1, color="black")
 >     plt.quiver(0, 0, Av[0], Av[1], angles="xy", scale_units="xy", scale=1, color="red", alpha=0.6)

@@ -1,45 +1,83 @@
 # Statistics & ML Math (Lean ISLP)
 
-Policy training is applied statistics: overfitting, seed variance, validation splits, and distribution shift.
+Training robot policies is applied statistics: spotting overfitting, measuring seed variance, splitting validation data cleanly, and surviving distribution shift.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `ISLP` | *An Introduction to Statistical Learning with Python* (free book) |
+| `ML` / `PDF` | Machine Learning / downloadable document format for the book |
+| `SE` | Standard Error (typical random wiggle in a measured rate; shrinks as `1/√N`) |
+| `N` | Sample size (number of robot evaluation rollouts/trials) |
+| `p` | True success probability (e.g., `0.6` = succeeds 60% of the time) |
+| `CI` | Confidence Interval (plausible range for the true success rate) |
+| `CV` | Cross-Validation (testing on held-out splits to catch overfitting) |
+| `MSE` | Mean Squared Error (average squared prediction error; lower is better) |
+| `Bias` / `Variance` | Underfitting (too simple) vs overfitting (memorizing random noise) |
+| `Ridge` / `Lasso` | Regularization adding L2 (`weight_decay`) or L1 penalty to prevent overfitting |
+| `AdamW` | Common neural-network optimizer with built-in L2 `weight_decay` |
+| `PCA` / `K-means` | Principal Component Analysis (finds main axes) / clustering algorithm |
+
+---
 
 ## Lean Chapters
 
-- **Ch. 2:** Bias-Variance & train/test error · **Ch. 3–4:** Linear/Logistic regression · **Ch. 5:** CV & bootstrap · **Ch. 6:** Ridge/Lasso (`weight_decay`) · **Ch. 12:** PCA & K-means *(skip Ch. 11 & 13 for now)*.
+- **Ch. 2:** Bias-Variance & train/test error · **Ch. 3–4:** Linear/Logistic regression · **Ch. 5:** `CV` (cross-validation) & bootstrap · **Ch. 6:** Ridge/Lasso (`weight_decay`) · **Ch. 12:** `PCA` & K-means *(skip Ch. 11 & 13 for now)*.
+
+---
 
 ### Is 65% Better Than 55%?
 
-At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \approx 11\%$. Always report confidence intervals across multiple seeds & larger `N`.
+At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \approx 11\%$ (`SE` = standard error). Always report confidence intervals (`CI`) across multiple seeds & larger `N`.
 
 **Read / clone:** [An Introduction to Statistical Learning with Python (ISLP — Free PDF/Labs)](https://www.statlearning.com/)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Bias-Variance & Eval Noise:** [StatQuest — Intro to ML (12m)](https://www.youtube.com/watch?v=Gv9_4yMHFhI) + skim ISLP Ch. 2 ([ISLP PDF/Labs](https://www.statlearning.com/)). *Focus:* train vs test gap & `N=20` coin-flip noise. *Done:* **Ex 1** runs + minimum `N` noted.
-- [ ] **Day 2 (~40 min) — Regularization & CV:** Ridge/Lasso & CV videos via [StatQuest Index](https://statquest.org/video-index/) + least-squares in [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80) (skim ISLP Ch. 3–6). *Focus:* L2 Ridge = `AdamW weight_decay`, CV hygiene. *Done:* **Ex 2** plots U-shaped val MSE.
+#### Day 1 (~35 min) — Bias-Variance & Eval Noise
+
+- [ ] Watch [StatQuest — Intro to ML (12m)](https://www.youtube.com/watch?v=Gv9_4yMHFhI)
+- [ ] Skim `ISLP` Ch. 2 ([ISLP PDF/Labs](https://www.statlearning.com/))
+- [ ] Run **Ex 1** and write down your minimum rollout count `N`
+
+> **Why it matters:** Shows the train vs test gap and why small evals (`N=20`) look like coin-flip noise — keeping you from chasing fake policy gains.
+
+#### Day 2 (~40 min) — Regularization & CV
+
+- [ ] Watch Ridge/Lasso & `CV` videos via [StatQuest Index](https://statquest.org/video-index/)
+- [ ] Watch least-squares in [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80) (skim ISLP Ch. 3–6)
+- [ ] Run **Ex 2** to plot the U-shaped validation `MSE` (mean squared error)
+
+> **Why it matters:** Connects L2 Ridge directly to `AdamW weight_decay` and teaches `CV` (cross-validation) hygiene before training big robot policies.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Eval Noise Simulator):** Simulate two policies with *identical* true success rate `p = 0.6` over `N = 10, 20, 100, 500` trials, repeated 1,000 times. How often does noise fool you into thinking one beats the other by ≥10%?
+- [ ] **Ex 1 (Eval Noise Simulator):** Simulate two policies with *identical* true success rate `p = 0.6` over `N = 10, 20, 100, 500` trials (`N` = rollouts per policy), repeated 1,000 times. How often does noise fool you into thinking one beats the other by ≥10%?
 
 > [!check]- Solution — Ex 1
 > ```python
 > import random
 > rng, p_true, trials = random.Random(42), 0.6, 1000
-> for N in [10, 20, 100, 500]:
+> for N in [10, 20, 100, 500]:  # rollout count per policy
 >     fooled = sum(abs(sum(rng.random() < p_true for _ in range(N)) / N - sum(rng.random() < p_true for _ in range(N)) / N) >= 0.10 for _ in range(trials))
 >     print(f"N={N:3d} rollouts -> fooled by >=10% gap: {fooled / trials * 100:5.1f}%")
 > ```
-> Seed 42: `N=10`: `54.5%` · `N=20`: `45.9%` · `N=100`: `13.4%` · `N=500`: `0.1%`. Use ≥50–100 rollouts (or Wilson/bootstrap CIs).
+> Seed 42: `N=10`: `54.5%` · `N=20`: `45.9%` · `N=100`: `13.4%` · `N=500`: `0.1%`. Use ≥50–100 rollouts (or Wilson/bootstrap `CI`s = confidence intervals).
 
-- [ ] **Ex 2 (Bias-Variance Plot):** Fit polynomial degrees 1, 3, and 15 to noisy sine-wave points. Plot train vs validation MSE to feel overfitting visually.
+- [ ] **Ex 2 (Bias-Variance Plot):** Fit polynomial degrees 1, 3, and 15 to noisy sine-wave points. Plot train vs validation `MSE` (mean squared error) to feel overfitting visually.
 
 > [!check]- Solution — Ex 2
 > ```python
 > import numpy as np, matplotlib.pyplot as plt
 > rng = np.random.default_rng(0)
-> x_tr = np.sort(rng.uniform(-np.pi, np.pi, 20))
+> x_tr = np.sort(rng.uniform(-np.pi, np.pi, 20))  # 20 noisy training points
 > y_tr = np.sin(x_tr) + rng.normal(0, 0.25, size=x_tr.shape)
-> x_va = np.linspace(-np.pi, np.pi, 200)
+> x_va = np.linspace(-np.pi, np.pi, 200)          # 200 held-out validation points
 > y_va = np.sin(x_va) + rng.normal(0, 0.25, size=x_va.shape)
 > mse = lambda a, b: float(np.mean((a - b) ** 2))
 > fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), sharey=True)

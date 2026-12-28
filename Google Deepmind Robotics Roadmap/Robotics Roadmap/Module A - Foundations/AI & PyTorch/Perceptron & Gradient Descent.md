@@ -1,30 +1,64 @@
 # Perceptron & Gradient Descent
 
-Every RL policy and VLA trains the same way: **compute loss → step down $-\nabla L$**.
-- `lr` too tiny → crawls · `lr` too huge → overshoots & diverges · **Momentum / Adam** smooths noisy mini-batches.
+Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action model) trains the same core loop: **compute loss → step down $-\nabla L$** (the downhill slope). Learning rate `lr` too tiny → crawls · `lr` too huge → overshoots & diverges · **Momentum / Adam** smooths noisy mini-batches.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Perceptron` | Single linear neuron: weighted sum plus bias that draws a straight cut |
+| `RL` / `VLA` | Reinforcement Learning policy / Vision-Language-Action robot model |
+| `Loss` (`L`) | Single score measuring how wrong the model's current prediction is |
+| `-∇L` | Negative gradient: direction that lowers loss `L` the fastest |
+| `GD` | Gradient Descent: repeatedly nudging parameters downhill along `-∇L` |
+| `lr` | Learning rate: step size multiplied by the slope on each update |
+| `Momentum` / `Adam` | Optimizers that smooth noisy slopes and adapt step sizes |
+| `w` / `b` | Weight (slope/multiplier) and bias (offset) learned during training |
+| `Tensor` | PyTorch number array (scalar, vector, or grid) that can track slopes |
+| `requires_grad=True` | Flag telling PyTorch to record operations so it can compute gradients |
+| `zero_grad()` / `zero_()` | Clears old gradients before a new backward pass (otherwise they add up) |
+| `torch.no_grad()` | Turns off gradient tracking while updating weights or evaluating |
 
 > Preserves completed `Perceptron.md` (green) and active `Gradient Descent.md` (red).
 
 **Read / clone:** [3Blue1Brown — Essence of Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) · [Learn PyTorch — Module 01: Workflow Fundamentals](https://www.learnpytorch.io/01_pytorch_workflow/)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — NN & GD Visuals:** [3B1B — Neural Networks (19m)](https://www.youtube.com/watch?v=aircAruvnKk) + GD episode in [3B1B Playlist](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) (skim [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c)). *Focus:* linear boundaries, `-∇L`, `lr` stability. *Done:* **Ex 1** runs + explain `lr = 1.05`.
-- [ ] **Day 2 (~45 min) — Manual PyTorch Loop:** First 30m of [PyTorch 101](https://www.youtube.com/watch?v=LyJtbe__2i0) (or Ch. 0–1 of [Bourke 26h](https://www.youtube.com/watch?v=V_xro1bcAuA)) + [Module 01](https://www.learnpytorch.io/01_pytorch_workflow/) ([learnpytorch.io](https://www.learnpytorch.io/)). *Focus:* `requires_grad=True`, `zero_()`, `torch.no_grad()`. *Done:* **Ex 2** recovers `w ≈ 2.5, b ≈ -1.0`.
+#### Day 1 (~35 min) — NN & GD Visuals
+
+- [ ] Watch [3B1B — Neural Networks (19m)](https://www.youtube.com/watch?v=aircAruvnKk) + the GD episode in the [3B1B Playlist](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) (skim [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c)).
+- [ ] Focus on linear decision boundaries, `-∇L` (downhill slope), and `lr` (learning rate) stability.
+- [ ] Run **Ex 1** and explain why `lr = 1.05` bounces out of control.
+
+> **Why it matters:** Watching a single 1D parabola diverge builds instant intuition for picking learning rates on real robot training runs.
+
+#### Day 2 (~45 min) — Manual PyTorch Loop
+
+- [ ] Watch the first 30m of [PyTorch 101](https://www.youtube.com/watch?v=LyJtbe__2i0) (or Ch. 0–1 of [Bourke 26h](https://www.youtube.com/watch?v=V_xro1bcAuA)) + read [Module 01](https://www.learnpytorch.io/01_pytorch_workflow/) ([learnpytorch.io](https://www.learnpytorch.io/)).
+- [ ] Practice `requires_grad=True` (track slopes), `zero_()` (clear old slopes), and `torch.no_grad()` (pause tracking during updates).
+- [ ] Finish **Ex 2** and recover `w ≈ 2.5, b ≈ -1.0`.
+
+> **Why it matters:** Writing the loop with raw tensors once makes bugs like forgetting `zero_grad()` immediately obvious later.
+
+---
 
 ### Try it
 
 - [x] Understand Perceptron weights, biases & linear boundaries
-- [ ] **Ex 1 (Pure Python GD):** Minimize $f(x) = (x - 3)^2 + 5$ with plain Python GD using `lr = 0.01`, `0.5`, and `1.05`. Explain *visually* what happens at `lr = 1.05`!
+
+- [ ] **Ex 1 (Pure Python GD):** Minimize $f(x) = (x - 3)^2 + 5$ with plain Python GD (gradient descent) using `lr = 0.01`, `0.5`, and `1.05`. Explain *visually* what happens at `lr = 1.05`!
 
 > [!check]- Solution — Ex 1
 > ```python
 > f = lambda x: (x - 3.0) ** 2 + 5.0
-> df = lambda x: 2.0 * (x - 3.0)
+> df = lambda x: 2.0 * (x - 3.0)  # exact slope df/dx
 > for lr in [0.01, 0.5, 1.05]:
 >     x, hist = 0.0, [0.0]
 >     for _ in range(10):
->         x -= lr * df(x)
+>         x -= lr * df(x)  # step downhill opposite the slope
 >         hist.append(round(x, 4))
 >     print(f"lr={lr:<4}  first 6={hist[:6]}  step10={hist[-1]}  f={f(x):.3f}")
 > ```
@@ -38,13 +72,13 @@ Every RL policy and VLA trains the same way: **compute loss → step down $-\nab
 > torch.manual_seed(0)
 > X = torch.linspace(-2, 2, 100)
 > y = 2.5 * X - 1.0 + 0.2 * torch.randn_like(X)
-> w, b, lr = torch.zeros((), requires_grad=True), torch.zeros((), requires_grad=True), 0.1
+> w, b, lr = torch.zeros((), requires_grad=True), torch.zeros((), requires_grad=True), 0.1  # raw slope & intercept
 > for step in range(100):
->     loss = ((w * X + b - y) ** 2).mean()
+>     loss = ((w * X + b - y) ** 2).mean()  # MSE loss
 >     if w.grad is not None:
->         w.grad.zero_(); b.grad.zero_()
+>         w.grad.zero_(); b.grad.zero_()  # clear previous gradients
 >     loss.backward()
->     with torch.no_grad():
+>     with torch.no_grad():  # don't track weight update itself
 >         w -= lr * w.grad; b -= lr * b.grad
 >     if step % 25 == 0 or step == 99:
 >         print(f"step={step:3d}  loss={loss.item():.4f}  w={w.item():.3f}  b={b.item():.3f}")

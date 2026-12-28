@@ -1,21 +1,86 @@
 # ACT & Diffusion Policy (Imitation Learning)
 
-**Imitation Learning (Behavior Cloning)** bootstraps dexterous manipulation from human demos without months of reward engineering.
+**Imitation Learning (learning by copying human demos, also called Behavior Cloning)** teaches a robot dexterous manipulation without months of trial-and-error reward engineering. This note explains why naive single-step copying drifts off course and how **ACT** and **Diffusion Policy** fix it by predicting multi-step *chunks* of future actions.
+
+---
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `IL` / `BC` | **Imitation Learning** / **Behavior Cloning**: training a model to copy human demonstration actions from camera and joint inputs |
+| `Covariate shift` | Compounding drift: a tiny mistake pushes the robot into a state never seen in demos, causing bigger mistakes until failure |
+| `ACT` | **Action Chunking with Transformers**: a fast single-pass policy that predicts `k` future actions at once (~5–15 ms) |
+| `CVAE` | **Conditional Variational Autoencoder**: a network module that captures different valid human styles for the same task via a hidden variable `z` |
+| `z ~ N(μ, σ)` | Latent style variable sampled from a bell curve (Gaussian) during training; set to `z = 0` at evaluation for deterministic output |
+| `Transformer` | Sequence neural network using self-attention to combine camera patches, joint angles, and queries into future action chunks |
+| `Action chunking` (`k`, `a_{t:t+k}`) | Predicting the next `k` timesteps of actions in one go instead of only 1 step ahead |
+| `Temporal ensembling` (`exp(-m*i)`) | Exponentially weighted average of overlapping predicted chunks so consecutive motions stay smooth |
+| `RGB` / `ResNet-18` / `patch tokens` | Color camera image fed into a compact vision backbone (`ResNet-18`) and split into feature tokens |
+| `q_t` (`joint_pos`) / `D` | Current robot joint positions at time `t`, and `D` = number of action dimensions (joints + gripper) |
+| `Diffusion Policy` | Policy that turns random noise into a smooth action chunk by iteratively removing noise (denoising) |
+| `T_o`, `T_p`, `T_a` | **Observation horizon** (`T_o` recent frames fed in), **prediction horizon** (`T_p` actions denoised), and **execution horizon** (`T_a` steps actually run before replanning) |
+| `c`, `x_K → x_0`, `eps_theta` | Conditioning features `c`, noisy chunk `x_K` refined to clean chunk `x_0`, and noise-prediction network `eps_theta(x_k, c, k)` |
+| `DDPM` / `DDIM` | Standard and faster step-skipping diffusion denoising samplers |
+| `MSE` | **Mean Squared Error**: averaging loss that blends two valid paths (e.g. go left vs go right) into a bad middle path |
+| `Multimodality` | When more than one distinct action sequence is equally valid (e.g. going around an obstacle left *or* right) |
+| `Markov ambiguity` | A pause where the current state alone doesn't tell a 1-step policy whether to keep waiting or start moving |
+| `VLA` | **Vision-Language-Action** model: combines vision, language instructions, and robot actions in one model |
+| `SO-101` / `LeRobot` | Affordable open-source robot arm (`SO-101`) and Hugging Face's unified PyTorch robot learning library (`LeRobot`) |
+| `pusht` / `aloha_sim` | Built-in simulation benchmarks (pushing a T-block / two-arm tabletop manipulation) |
+| `eval/avg_sum_reward` / `eval/pc_success` | Average total score per episode and percentage of episodes that succeeded |
+| `CUDA` / `GPU` / `Colab` | NVIDIA GPU acceleration (`CUDA`) on a local PC or cloud notebook (`Google Colab`) |
+| `arXiv` | Open-access preprint server hosting research papers (referenced by ID, e.g. `2304.13705`) |
+
+---
 
 ### Covariate Shift (Why Naive Cloning Fails)
 
-A driver who only sees center-lane demos drifts `10 cm`, enters unseen states, makes a small error → `20 cm` → spins out. **ACT** (CVAE + Transformer + action chunking + temporal ensembling) and **Diffusion Policy** (iterative denoising over action chunks) suppress compounding drift.
+A driver who only sees center-lane demos drifts `10 cm`, enters unseen states, makes a small error → `20 cm` → spins out (**covariate shift**, or compounding drift).
 
-**Read / clone:** [ALOHA / ACT Project Page](https://tonyzhaozh.github.io/aloha/) · [Diffusion Policy Project Page](https://diffusion-policy.cs.columbia.edu/) · [LeRobot Policies Docs (ACT, SmolVLA, π₀)](https://huggingface.co/docs/lerobot/en/index)
+**ACT** (CVAE, a style-capturing encoder + Transformer + action chunking + temporal ensembling, which blends overlapping chunks) and **Diffusion Policy** (iterative denoising over action chunks) suppress compounding drift.
+
+---
+
+### Read / clone
+
+- [ALOHA / ACT Project Page](https://tonyzhaozh.github.io/aloha/)
+
+- [Diffusion Policy Project Page](https://diffusion-policy.cs.columbia.edu/)
+
+- [LeRobot Policies Docs (ACT, SmolVLA, π₀)](https://huggingface.co/docs/lerobot/en/index)
+
+---
 
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — ACT & Action Chunking:** [ACT for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo) (first ~25 min), [ALOHA / ACT Project Page](https://tonyzhaozh.github.io/aloha/) (architecture figure). *Focus:* CVAE latent `z` for multimodality + temporal ensembling. *Done:* **Ex 1** ACT diagram + **Ex 2** toy simulation.
-- [ ] **Day 2 (~45 min) — Diffusion Policy & Training:** [Diffusion Models From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) (first 25 min), [VLA Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM), [Diffusion Policy Project Page](https://diffusion-policy.cs.columbia.edu/), [LeRobot Policies Docs](https://huggingface.co/docs/lerobot/en/index). *Focus:* denoising over chunk `T_p` captures multimodal paths MSE averages out. *Done:* **Ex 1** both diagrams + **Ex 3** `k=10` vs `k=50` run launched.
+#### Day 1 (~40 min) — ACT & Action Chunking
+
+- [ ] Watch [ACT for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo) (first ~25 min)
+
+- [ ] Review [ALOHA / ACT Project Page](https://tonyzhaozh.github.io/aloha/) (architecture figure)
+
+- [ ] Complete **Ex 1** (ACT diagram) and **Ex 2** (toy simulation)
+
+> **Why it matters:** The CVAE latent variable `z` captures multimodal human styles (different valid ways to do the same task), and temporal ensembling blends overlapping chunks so the arm moves smoothly without stalling.
+
+#### Day 2 (~45 min) — Diffusion Policy & Training
+
+- [ ] Watch [Diffusion Models From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) (first 25 min)
+
+- [ ] Watch [VLA Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM)
+
+- [ ] Read [Diffusion Policy Project Page](https://diffusion-policy.cs.columbia.edu/) and [LeRobot Policies Docs](https://huggingface.co/docs/lerobot/en/index)
+
+- [ ] Complete **Ex 1** (both diagrams) and launch **Ex 3** (`k=10` vs `k=50` run)
+
+> **Why it matters:** Denoising over an action chunk `T_p` captures sharp multimodal paths (left *or* right around an obstacle) that plain MSE regression blurs together into an invalid average.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Read Both Papers):** Read key architecture figures in **ACT (arXiv:2304.13705)** and **Diffusion Policy (arXiv:2303.04137)** — draw both input→output block diagrams in your own words.
+- [ ] **Ex 1 (Read Both Papers):** Read key architecture figures in **ACT (arXiv:2304.13705)** and **Diffusion Policy (arXiv:2303.04137)** — draw both input→output block diagrams in your own words. *(Both are action-chunking imitation learning policies; contrast single-pass CVAE vs iterative denoising.)*
 
 > [!check]- Solution — Ex 1
 > **ACT (Action Chunking with Transformers):**
@@ -36,7 +101,7 @@ A driver who only sees center-lane demos drifts `10 cm`, enters unseen states, m
 > ```
 > **Contrast:** ACT = single-pass CVAE+Transformer (~5–15 ms); Diffusion = iterative denoising (slower, handles sharp multimodality).
 
-- [ ] **Ex 2 (Compare Action Chunking):** On a toy 1-step vs `k=16` chunk prediction task, explain *why* predicting chunks handles brief hesitations/pauses in human demos much better than single-step prediction!
+- [ ] **Ex 2 (Compare Action Chunking):** On a toy 1-step vs `k=16` chunk prediction task, explain *why* predicting chunks handles brief hesitations/pauses in human demos much better than single-step prediction! *(`k=16` means predicting 16 future steps at once.)*
 
 > [!check]- Solution — Ex 2
 > ```python
@@ -58,7 +123,7 @@ A driver who only sees center-lane demos drifts `10 cm`, enters unseen states, m
 > ```
 > *Why:* Open-loop chunking turns a Markov ambiguity (*wait vs move?*) into a coherent trajectory, cutting compounding drift ~`k×`.
 
-- [ ] **Ex 3 (Train One Policy):** Train **ACT** on a public LeRobot sim dataset (e.g., `pusht` or `aloha_sim` via Colab/RTX 4060) and test chunk sizes `k=10` vs `k=50`.
+- [ ] **Ex 3 (Train One Policy):** Train **ACT** on a public LeRobot sim dataset (e.g., `pusht` or `aloha_sim` via Colab/RTX 4060) and test chunk sizes `k=10` vs `k=50`. *(Compare smoothness, stalls, and success rate.)*
 
 > [!check]- Solution — Ex 3
 > ```bash

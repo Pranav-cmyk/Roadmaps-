@@ -1,20 +1,59 @@
 # SCARF Codebase Walkthrough & Polish
 
-[scarf-platform](https://github.com/Pranav-cmyk/scarf-platform) has `@xyflow/react` program canvas, sequential client **Today** view, frozen `snapshot_json` history, `409` optimistic locking, and Argon2/cookie auth. Fix daily gym UX friction for **Archana & Harshita** first:
+[scarf-platform](https://github.com/Pranav-cmyk/scarf-platform) already includes an `@xyflow/react` program canvas, sequential client **Today** view, frozen `snapshot_json` history, `409` optimistic locking, and Argon2/cookie auth. Before adding new features, polish the daily gym UX (user experience) for **Archana & Harshita**:
+
 - Fast numeric entry for sets/reps/load/RPE
 - Distinct **trainer-private notes** vs **client-visible cues**
 - Clear empty/loading/offline-retry states in `ClientToday.tsx`
 
 **Read / clone:** [SCARF Platform Repo](https://github.com/Pranav-cmyk/scarf-platform) · [Your Client Routines (`Routine/`)](../../Routine/)
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `@xyflow/react` | React Flow library powering SCARF's visual workout block canvas |
+| `snapshot_json` | Frozen copy of sets/reps/load saved at completion so card edits don't alter history |
+| `409` (`optimistic locking`) | HTTP Conflict preventing two open tabs from overwriting each other |
+| `Argon2` | Secure slow password-hashing algorithm |
+| `RPE` | Rate of Perceived Exertion — 1–10 effort rating after a set |
+| `UX` | User Experience — how effortless the app feels one-handed in a gym |
+| `inputMode="decimal"` | HTML attribute opening the phone numeric keypad instead of full QWERTY |
+| `tabular-nums` | CSS rule giving all digits equal width for clean alignment |
+| `sessionStorage` | Temporary browser-tab storage for queuing failed offline taps |
+| `LAN IP` (`192.168.x.x`) | Your laptop's local Wi-Fi address for testing on your phone |
+| `Pytest` | Python automated test runner |
+| `smoke test` | Quick core test proving critical paths don't break |
+| `gh issue create` | GitHub CLI command filing an issue directly from the terminal |
+| `200` / `201` / `204` | HTTP OK / Created / No Content (deleted cleanly) |
+| `Alembic` / `SQLAlchemy` | Database migration tool / Python ORM |
+
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Trace Backend & Migrations:** [FastAPI + Postgres + SQLAlchemy + Alembic + Docker Compose](https://www.youtube.com/watch?v=JWQEostzy60) (~20 min) + [Setting Up Alembic with SQLAlchemy](https://www.youtube.com/watch?v=nt5sSr1A_qw) (~15 min) alongside `scarf-platform/backend/`. *Focus:* where `snapshot_json` freezes & private vs client-visible columns. *Done:* seed 4-week block & run 1 phone workout (**Ex 1**).
-- [ ] **Day 2 (~45 min) — Smoke Tests & Snapshot Safety:** [Pytest in 90 Minutes](https://www.youtube.com/watch?v=hoWPZMJ03UA) (fixtures, API client, assertions, ~45 min). *Focus:* guard `delete card != delete past workout log` in tests. *Done:* file 5 phone UX issues (**Ex 2**) & pass snapshot test (**Ex 3**).
+#### Day 1 (~35 min) — Trace Backend & Migrations
+
+- [ ] Watch [FastAPI + Postgres + SQLAlchemy + Alembic + Docker Compose](https://www.youtube.com/watch?v=JWQEostzy60) (~20 min).
+- [ ] Watch [Setting Up Alembic with SQLAlchemy](https://www.youtube.com/watch?v=nt5sSr1A_qw) (~15 min) alongside `scarf-platform/backend/`.
+- [ ] Trace where `snapshot_json` (frozen workout log) gets saved and confirm private vs client-visible columns.
+- [ ] Seed 1 real 4-week block and run 1 workout on your phone (**Ex 1**).
+
+> **Why it matters:** Testing on your own phone over Wi-Fi exposes tiny gym annoyances (zooming inputs, tiny tap targets) that you never notice on a laptop screen.
+
+#### Day 2 (~45 min) — Smoke Tests & Snapshot Safety
+
+- [ ] Watch [Pytest in 90 Minutes](https://www.youtube.com/watch?v=hoWPZMJ03UA) (fixtures, API client, assertions, ~45 min).
+- [ ] Guard `delete card != delete past workout log` with an automated test.
+- [ ] File 5 phone UX issues (**Ex 2**) and pass the snapshot immutability test (**Ex 3**).
+
+> **Why it matters:** Clients lose trust instantly if rearranging next week's plan erases last week's personal records.
+
+---
 
 ### Try it
 
-- [ ] Seed one full 4-week block from Archana's or Harshita's actual markdown routine into SCARF and walk through an entire workout on your phone via local Wi-Fi.
+- [ ] Seed one full 4-week block from Archana's or Harshita's actual markdown routine into SCARF and walk through an entire workout on your phone via local Wi-Fi (`LAN IP`).
 
 > [!check]- Solution — Ex 1 (4-Week Seed + Phone Test + Numeric Input)
 > ```json
@@ -85,7 +124,7 @@
 >   --body "Logging 4x8 at the same weight should take 1 tap per set, not re-typing load/reps four times."
 > ```
 
-- [ ] Verify that deleting or editing a canvas workout card leaves past completed logs in `ProgramProgress.tsx` completely intact.
+- [ ] Verify that deleting or editing a canvas workout card leaves past completed logs (`snapshot_json`) in `ProgramProgress.tsx` completely intact.
 
 > [!check]- Solution — Ex 3 (Snapshot Immutability Pytest)
 > ```python

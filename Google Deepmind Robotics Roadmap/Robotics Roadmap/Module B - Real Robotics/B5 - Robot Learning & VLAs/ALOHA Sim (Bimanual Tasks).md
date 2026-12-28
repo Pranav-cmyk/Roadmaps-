@@ -1,21 +1,75 @@
 # ALOHA Sim — Bimanual Tabletop Tasks (`aloha_sim`)
 
-Free MuJoCo **bimanual tabletop tasks** (folding, handoffs, peg insertion) with zero hardware cost.
+`aloha_sim` gives you free MuJoCo **bimanual (two-arm) tabletop tasks**—like folding, handoffs, and peg insertion—with zero hardware cost. It lets you practice coordinating 14 simultaneous motor commands in simulation before ever touching a real dual-arm rig.
+
+---
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `MuJoCo` | Fast physics simulator for articulated robots, contacts, and cameras |
+| `Bimanual` | Using two robot arms working together on the same task |
+| `Action Chunking` (`k`) | Predicting a smooth sequence of `k` future actions at once instead of one jittery step at a time |
+| `14-D` action vector | 14 numbers controlling both arms at once: `(6 joints + 1 gripper) × 2 arms` |
+| `RGB` / `480×640×3 uint8` | Color camera image: 480 pixels tall, 640 wide, 3 color channels (Red/Green/Blue), 0–255 integers |
+| `MUJOCO_GL=egl` | Headless GPU rendering mode so MuJoCo can render camera frames without opening a window |
+| `uv` | Fast Python package and virtual environment manager |
+| `ts` (`TimeStep`) | Environment step result holding `observation`, `reward`, and `ts.last()` (episode ended flag) |
+| `action_spec()` | Metadata describing the action array's shape, data type, and safe `[minimum, maximum]` bounds |
+| `Rollout` | Running a policy in the simulator from `reset()` until the task succeeds, fails, or times out |
+| `Multi-seed` | Evaluating across several random starting seeds so luck doesn't skew your success rate |
+| `Eval harness` | Reusable benchmark script that runs many rollouts, logs stats, and saves failure videos |
+| `Hz` / `fps` | Frequency in cycles per second (`Hz`) or video frames per second (`fps`) |
+| `ACT` | **Action Chunking with Transformers**: imitation-learning policy designed for ALOHA two-arm tasks |
+| `MP4` | Compressed video file saved from rendered frames so you can inspect failures visually |
+| `arXiv` | Open-access preprint server hosting research papers (e.g. `2304.13705`) |
+
+---
 
 ### Why Two Arms Are 10× Harder
 
-A `1 cm` timing or pose error during a handoff makes the right arm smash the left. **Action Chunking** predicts a smooth sequence of `k` future actions instead of jittering step by step.
+A `1 cm` timing or pose error during a handoff makes the right arm smash the left. **Action Chunking** (predicting `k` future actions together) gives smooth, coordinated trajectories instead of jittering step by step.
 
-**Read / clone:** [ALOHA Sim (`google-deepmind/aloha_sim`)](https://github.com/google-deepmind/aloha_sim) · [ALOHA & ACT Project Page](https://tonyzhaozh.github.io/aloha/) · [ACT / ALOHA Paper (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705)
+---
+
+### Read / clone
+
+- [ALOHA Sim (`google-deepmind/aloha_sim`)](https://github.com/google-deepmind/aloha_sim)
+
+- [ALOHA & ACT Project Page](https://tonyzhaozh.github.io/aloha/)
+
+- [ACT / ALOHA Paper (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705)
+
+---
 
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Bimanual Framing:** [MIT 6.4210 Lecture 1](https://www.youtube.com/watch?v=QlrRb7X4JvA) (first 25 min), [ALOHA / ACT Page](https://tonyzhaozh.github.io/aloha/), [aloha_sim](https://github.com/google-deepmind/aloha_sim). *Focus:* 14-D synchronization and tabletop camera observations. *Done:* **Ex 1** MP4 saved + **Ex 2** schema printed.
-- [ ] **Day 2 (~40 min) — ACT & Eval Harness:** [ACT for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo), [ACT Paper (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705) (method overview). *Focus:* multi-seed metrics and saving failure MP4s. *Done:* **Ex 3** 10-rollout benchmark + failure videos.
+#### Day 1 (~35 min) — Bimanual Framing
+
+- [ ] Watch [MIT 6.4210 Lecture 1](https://www.youtube.com/watch?v=QlrRb7X4JvA) (first 25 min)
+
+- [ ] Browse [ALOHA / ACT Page](https://tonyzhaozh.github.io/aloha/) and [aloha_sim](https://github.com/google-deepmind/aloha_sim)
+
+- [ ] Complete **Ex 1** (save MP4) and **Ex 2** (print observation/action schema)
+
+> **Why it matters:** Dual-arm tasks require 14-D synchronization across left and right joints plus multi-view tabletop cameras—inspecting exact shapes and bounds first prevents silent indexing bugs.
+
+#### Day 2 (~40 min) — ACT & Eval Harness
+
+- [ ] Watch [ACT for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo)
+
+- [ ] Skim [ACT Paper (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705) (method overview)
+
+- [ ] Complete **Ex 3** (10-rollout benchmark + saved failure videos)
+
+> **Why it matters:** Multi-seed metrics and saved failure MP4s turn "it feels better" into measurable progress and let you immediately see *where* and *why* a handoff failed.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Run `aloha_sim`):** Install `aloha_sim` with `uv`, list all tabletop tasks, and step a scripted/keyboard demo while saving frames to video.
+- [ ] **Ex 1 (Run `aloha_sim`):** Install `aloha_sim` with `uv` (fast Python env manager), list all tabletop tasks, and step a scripted/keyboard demo while saving frames to video.
 
 > [!check]- Solution — Ex 1
 > ```bash
@@ -69,7 +123,7 @@ A `1 cm` timing or pose error during a handoff makes the right arm smash the lef
 > ```
 > *Expected:* Multi-view RGB (typically `480×640×3 uint8`) + 14-D action split `[0..6]` left / `[7..13]` right.
 
-- [ ] **Ex 3 (Benchmark Script):** Write a clean evaluation loop that runs 10 rollouts, logs per-step stats + success rate, and saves failed rollout MP4s for inspection.
+- [ ] **Ex 3 (Benchmark Script):** Write a clean evaluation loop that runs 10 rollouts (full test episodes), logs per-step stats + success rate, and saves failed rollout MP4s for inspection.
 
 > [!check]- Solution — Ex 3
 > ```python

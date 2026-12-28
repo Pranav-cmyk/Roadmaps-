@@ -1,18 +1,85 @@
 # LeRobot Pipeline (`huggingface/lerobot`)
 
-One PyTorch library to **load public datasets, train ACT / Diffusion / SmolVLA, evaluate in sim, and deploy on SO-101**.
+`LeRobot` is a single PyTorch library for **loading public robot datasets, training `ACT` / Diffusion / `SmolVLA`, evaluating in sim, and deploying on a real `SO-101` arm**. Because every policy uses the exact same `LeRobotDataset` format, you can run clean apples-to-apples comparisons instead of rewriting data loaders.
+
+---
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `LeRobot` | Hugging Face's open-source PyTorch library unifying robot datasets, policies, evaluation, and hardware control |
+| `LeRobotDataset` | Standardized dataset schema storing `observation.images.*`, `observation.state`, and `action` |
+| `ACT` / `Diffusion` / `SmolVLA` | Three supported imitation-learning policies: fast CVAE-Transformer (`ACT`), iterative denoising (`Diffusion`), and compact 450M VLA (`SmolVLA`) |
+| `SO-101` | Low-cost open-source 3D-printed robot arm commonly paired with LeRobot |
+| `Parquet` + `MP4` sharding | Storing numbers in compact columnar `Parquet` files and camera video in `MP4` clips for fast streaming |
+| `delta_timestamps` | Relative time offsets used to pull a future chunk of actions (e.g. next 10–50 steps) for each frame |
+| `timestamp` / `episode_index` / `frame_index` | Exact time, episode ID, and frame counter keeping camera frames aligned with joint states and actions |
+| `IL` / `BC` drift | **Imitation Learning** / **Behavior Cloning** compounding drift when small mistakes push a robot off-path |
+| `pc_success` | Percentage of evaluation episodes that successfully completed the task |
+| `FPS` | Frames per second recorded by the dataset cameras and control loop |
+| `VRAM` | Video memory on your GPU (determines maximum batch size and which models fit) |
+| `CUDA` / `HF Hub` | NVIDIA GPU compute backend (`CUDA`) and Hugging Face's cloud model/dataset registry (`HF Hub`) |
+| `Rerun` | Interactive visual debugger for plotting synced video, scalars, and 3D robot data |
+| `pusht` / `aloha_sim` | Built-in simulation tasks (pushing a T-block / two-arm tabletop manipulation) |
+| `Teleop` / `GUI` | **Teleoperation** (human controlling the robot live to record demos) via a graphical interface (`GUI`) |
+| `Ablation` / `Baseline` | Your reference run (`baseline`) vs testing **one** isolated change (`ablation`) to prove what helped |
+| `Fixed-seed eval` | Using the same random starting conditions across runs so policy comparisons are fair |
+| `Checkpoint` | Saved model weights written during training (e.g. `checkpoints/last/pretrained_model`) |
+
+---
 
 ### One Pipeline, Many Policies
 
-ACT, Diffusion Policy, and SmolVLA all share the same `LeRobotDataset` schema (`observation.images.*`, `observation.state`, `action`) for apples-to-apples experiments.
+`ACT`, `Diffusion Policy`, and `SmolVLA` all share the same `LeRobotDataset` schema (`observation.images.*`, `observation.state`, `action`) for apples-to-apples experiments.
 
-**Read / clone:** [LeRobot (`huggingface/lerobot`)](https://github.com/huggingface/lerobot) · [LeRobot Docs](https://huggingface.co/docs/lerobot/en/index) · [Hugging Face Robotics Course (Free, No Hardware Needed!)](https://huggingface.co/learn/robotics-course/en/unit0/1) · [LeRobot Compute & Hardware Guide](https://huggingface.co/docs/lerobot/en/index)
+---
+
+### Read / clone
+
+- [LeRobot (`huggingface/lerobot`)](https://github.com/huggingface/lerobot)
+
+- [LeRobot Docs](https://huggingface.co/docs/lerobot/en/index)
+
+- [Hugging Face Robotics Course (Free, No Hardware Needed!)](https://huggingface.co/learn/robotics-course/en/unit0/1)
+
+- [LeRobot Compute & Hardware Guide](https://huggingface.co/docs/lerobot/en/index)
+
+---
 
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Course Units 0–2 & Dataset:** [HF Robotics Course](https://huggingface.co/learn/robotics-course/en/unit0/1) (Units 0–2), [LeRobot Docs](https://huggingface.co/docs/lerobot/en/index), [huggingface/lerobot](https://github.com/huggingface/lerobot), [Compute Guide](https://huggingface.co/docs/lerobot/en/index). *Focus:* `timestamp`/`episode_index` alignment + VRAM needs. *Done:* **Ex 1** checklist + **Ex 2** ep 0 in Rerun.
-- [ ] **Day 2 (~45 min) — ACT & SmolVLA Pipeline:** [AI Robotics at Home](https://www.youtube.com/watch?v=DeBLc2D6bvg), [SO-101 + LeRobot + ACT + SmolVLA](https://www.youtube.com/watch?v=Q4p03s60MQQ) (eval & failure triage). *Focus:* policy swapping, fixed-seed eval, single-hypothesis tests. *Done:* **Ex 3** baseline vs ablation launched.
-- [ ] **Day 3 (~25 min) — Ecosystem Check:** [No-Code LeRobot + SO-101](https://www.youtube.com/watch?v=7tGT8hqRSAo), [Introducing LeLab](https://www.youtube.com/watch?v=VqyKUuW9V1g). *Focus:* GUI/teleop recording tools for future SO-101. *Done:* **Ex 3** comparison table saved.
+#### Day 1 (~40 min) — Course Units 0–2 & Dataset
+
+- [ ] Complete Units 0–2 of [HF Robotics Course](https://huggingface.co/learn/robotics-course/en/unit0/1)
+
+- [ ] Browse [LeRobot Docs](https://huggingface.co/docs/lerobot/en/index), [huggingface/lerobot](https://github.com/huggingface/lerobot), and [Compute Guide](https://huggingface.co/docs/lerobot/en/index)
+
+- [ ] Finish **Ex 1** (checklist) and **Ex 2** (episode 0 visualized in Rerun)
+
+> **Why it matters:** Checking `timestamp` / `episode_index` alignment and `VRAM` limits up front prevents silent off-by-one bugs and out-of-memory crashes before you launch long training runs.
+
+#### Day 2 (~45 min) — ACT & SmolVLA Pipeline
+
+- [ ] Watch [AI Robotics at Home](https://www.youtube.com/watch?v=DeBLc2D6bvg)
+
+- [ ] Watch [SO-101 + LeRobot + ACT + SmolVLA](https://www.youtube.com/watch?v=Q4p03s60MQQ) (eval & failure triage)
+
+- [ ] Launch **Ex 3** (baseline vs one-change ablation)
+
+> **Why it matters:** Swapping policies cleanly with fixed-seed evals and single-hypothesis tests is how real ML engineers prove a change genuinely improved success rate instead of getting lucky.
+
+#### Day 3 (~25 min) — Ecosystem Check
+
+- [ ] Watch [No-Code LeRobot + SO-101](https://www.youtube.com/watch?v=7tGT8hqRSAo)
+
+- [ ] Watch [Introducing LeLab](https://www.youtube.com/watch?v=VqyKUuW9V1g)
+
+- [ ] Fill out and save your **Ex 3** comparison table
+
+> **Why it matters:** Seeing the GUI and teleop recording ecosystem now prepares you to collect clean demonstrations the day your future `SO-101` hardware arrives.
+
+---
 
 ### Try it — Portfolio Stage 4
 
@@ -23,7 +90,7 @@ ACT, Diffusion Policy, and SmolVLA all share the same `LeRobotDataset` schema (`
 > - **Unit 1 (Datasets):** `observation.images.*`, `observation.state`, `action`; Parquet + MP4 sharding; `delta_timestamps` for chunks.
 > - **Unit 2 (IL):** BC drift, ACT/Diffusion fixes, `pc_success` and avg return eval.
 
-- [ ] **Ex 2 (Inspect a Dataset):** Load a small sim dataset (like `lerobot/pusht` or `aloha_sim`) with `LeRobotDataset` and log 1 episode of camera video + action plots in **Rerun**!
+- [ ] **Ex 2 (Inspect a Dataset):** Load a small sim dataset (like `lerobot/pusht` or `aloha_sim`) with `LeRobotDataset` and log 1 episode of camera video + action plots in **Rerun** (visual timeline viewer)!
 
 > [!check]- Solution — Ex 2
 > ```bash

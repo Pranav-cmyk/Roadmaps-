@@ -1,20 +1,70 @@
 # Strength & Materials for Robots
 
+This note teaches why cross-section shape, material stiffness, and 3D-print layer direction decide whether a robot limb stays rigid and light — or bends and snaps on its first landing impact.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `FBD` | Free-Body Diagram — sketch isolating one part with all forces/torques drawn on it |
+| `σ = P/A` (`σ = F/A`) | Stress — internal force divided by cross-section area (`MPa` = `N/mm²`) |
+| `σ_max` / `σ_y` | Peak stress in the part; yield stress where it permanently bends (vs ultimate = snaps) |
+| `SF` / `FOS` (`σ_y / σ`) | Factor of Safety — how many times stronger than the load (`≥ 2–3` for impacts) |
+| `M = FL` | Bending moment — force (`F`) times lever arm distance (`L`), in `N·m` |
+| `c` (`D_o / 2`) | Distance from the beam's center neutral axis to its outer stressed edge |
+| `I` | Second moment of area — shape stiffness (`bh³/12` rectangle; `π/64 (D_o⁴ - D_i⁴)` tube) |
+| `D_o`, `D_i`, `OD`, `ID`, `t` | Outer diameter, inner diameter, and wall thickness of a hollow tube |
+| `E` | Young's modulus — material stiffness (`GPa`: Al `69 GPa` is ~33× stiffer than PETG `2.1 GPa`) |
+| `δ` / `δ_tip` (`FL³/3EI`) | Sideways tip deflection of a cantilever beam under load (`mm`) |
+| `ρ` (rho) | Material density (`kg/m³`; aluminum `2700` vs PETG `1270`) |
+| `A` | Cross-sectional area carrying the load (`mm²`) |
+| `EI / m` | Specific bending stiffness — stiffness per unit weight (wins dynamic legs) |
+| `6061-T6 Al` | Standard strong, lightweight aluminum alloy for robot frames |
+| `PETG` | Tough, easy-to-print 3D-printer plastic (much flexier than metal/CF) |
+| `CF` | Carbon Fiber — super-stiff, featherweight composite tubes or reinforced nylon |
+| `FDM` / `Anisotropy` | 3D printing; having uneven strength (strong along `X–Y`, weaker across `Z`) |
+| `Z-layer bonds` / `Delaminate` | Glue-like bond between stacked print layers that peels apart under tension |
+| `Perimeters` | Solid outer shell walls of a print (add far more stiffness than interior infill) |
+| `Fillet` (`R`) | Rounded inside corner spreading stress instead of cracking at a sharp notch |
+| `Heat-set insert` | Brass threaded nut melted into plastic so bolts squeeze layers tightly together |
+| `Cantilever` | Beam clamped at one end and pushed at the free tip (like a leg hitting ground) |
+| `Shear` / `Torsion` | Slicing load sliding across a face / twisting load spinning a shaft |
+
 ### Stiffness-to-Weight Wins Dynamic Robots
 
-Doubling beam thickness gives **$2^3 = 8\times$** bending stiffness ($I = bh^3/12$) at `2×` mass — hence **hollow tubes, I-beams, and ribbed pockets**.
+Doubling beam thickness gives **$2^3 = 8\times$** bending stiffness ($I = bh^3/12$, cross-section shape stiffness) at `2×` mass — hence **hollow tubes, I-beams, and ribbed pockets**.
 
 **Read / clone:** *Strength of Materials* (Ugural) & *Materials Science & Engineering* (Callister)
 
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Axial Stress & SF:** Jeff Hanson [Lec 1: Intro to Solids](https://www.youtube.com/watch?v=Y8tXHk3irqE) + [Lec 2: Normal Stress](https://www.youtube.com/watch?v=_muJSo9l18A). *Focus:* FBDs, $\sigma = P/A$, yield vs ultimate, `SF ≥ 2.0–3.0` impact factor. *Done:* compute `σ` & `SF` for a bolt ear + stress-concentration notes.
-- [ ] **Day 2 (~45 min) — Beam Bending:** [Lec 28: Bending & Shear-Moment](https://www.youtube.com/watch?v=fN5np4KzIBE) + Ugural bending chapter. *Focus:* $M=FL$, $\sigma=Mc/I$, $I=\frac{\pi}{64}(D_o^4-D_i^4)$, $\delta=\frac{FL^3}{3EI}$. *Done:* solve **Ex 1** (hollow Al vs solid PETG, same OD & same mass).
-- [ ] **Day 3 (~35 min) — Combined Load & FDM:** [Lec 45: Combined Loading](https://www.youtube.com/watch?v=AR5QCtCSQ14) + Callister anisotropy notes. *Focus:* bending+shear+torsion at bosses, ~2× weaker Z-layer bonds. *Done:* **Ex 2** slicer orientation rule for any bracket.
+#### Day 1 (~40 min) — Axial Stress & SF
+
+- [ ] Watch Jeff Hanson [Lec 1: Intro to Solids](https://www.youtube.com/watch?v=Y8tXHk3irqE) + [Lec 2: Normal Stress](https://www.youtube.com/watch?v=_muJSo9l18A).
+- [ ] *Focus:* FBDs (free-body diagrams), $\sigma = P/A$, yield vs ultimate, `SF ≥ 2.0–3.0` impact factor (safety factor).
+- [ ] *Done:* compute `σ` & `SF` for a bolt ear + stress-concentration notes.
+
+> **Why it matters:** A safety factor of `≥ 2–3` handles sudden landings and shocks that static weight math completely ignores.
+
+#### Day 2 (~45 min) — Beam Bending
+
+- [ ] Watch [Lec 28: Bending & Shear-Moment](https://www.youtube.com/watch?v=fN5np4KzIBE) + Ugural bending chapter.
+- [ ] *Focus:* $M=FL$, $\sigma=Mc/I$, $I=\frac{\pi}{64}(D_o^4-D_i^4)$, $\delta=\frac{FL^3}{3EI}$ (tip bend).
+- [ ] *Done:* solve **Ex 1** (hollow Al vs solid PETG, same OD & same mass).
+
+> **Why it matters:** Running a 2-minute hand calculation shows why plastic legs flex wildly while thin aluminum tubes stay rock solid and lighter.
+
+#### Day 3 (~35 min) — Combined Load & FDM
+
+- [ ] Watch [Lec 45: Combined Loading](https://www.youtube.com/watch?v=AR5QCtCSQ14) + Callister anisotropy (direction-dependent strength) notes.
+- [ ] *Focus:* bending+shear+torsion at bosses, ~2× weaker Z-layer bonds.
+- [ ] *Done:* **Ex 2** slicer orientation rule for any bracket.
+
+> **Why it matters:** Rotating a 3D-printed bracket 90° on the print bed can double its real-world strength for free.
 
 ### Try it (Hand Calc, ₹0)
 
-- [ ] **Ex 1 (Knee Bending Check):** Calculate bending stress on a 30 cm hollow aluminum tube vs solid PETG rod supporting a 150 N impact load at the foot.
+- [ ] **Ex 1 (Knee Bending Check):** Calculate bending stress ($\sigma$) on a 30 cm hollow aluminum tube vs solid PETG (tough 3D-printed plastic) rod supporting a 150 N impact load at the foot.
 
 > [!check]- Solution — Ex 1
 > **Cantilever (`L = 0.30 m`, `F = 150 N`):** $M = FL = \mathbf{45.0\text{ N}\cdot\text{m}}$, $\sigma_{\max} = Mc/I$ ($c = D_o/2$), $\delta = FL^3/(3EI)$.
@@ -28,7 +78,7 @@ Doubling beam thickness gives **$2^3 = 8\times$** bending stiffness ($I = bh^3/1
 >
 > **Result:** Same OD → hollow Al is **`37%` lighter**, **`2.8×` SF**, **`16.5×` stiffer**. Same mass → Al is **`42.1×` stiffer** (`26.4×` $EI/m$) while PETG yields. *(Use Al/CF tubes for long links; FDM for compact housings.)*
 
-- [ ] **Ex 2 (Print Direction Rule):** For a 3D-printed robot bracket, explain which axis must lie flat on the print bed so layer lines don't shear apart under tensile load!
+- [ ] **Ex 2 (Print Direction Rule):** For a 3D-printed robot bracket, explain which axis must lie flat on the print bed so layer lines don't shear apart under tensile (pulling) load!
 
 > [!check]- Solution — Ex 2
 > **Rule:** Orient primary tensile/bending stress **parallel to the bed (`X–Y`)**, never along **`Z`**.

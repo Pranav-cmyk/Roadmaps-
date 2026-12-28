@@ -1,21 +1,57 @@
 # Procedural Physics & Neural Nets (Sebastian Lague)
 
-Scratch-built gravity, boids, and neural nets build intuition for numerical sims, vectors, and how networks bend space.
+Building gravity, boids (flocking swarms), and neural nets from scratch gives you direct intuition for numerical simulations, 2D/3D vectors, and how networks reshape decision space.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `d_safe` | Minimum safe gap between neighboring agents before they push apart |
+| `Boids` | Classic 3-rule swarm model: separation, alignment, cohesion |
+| `dt` | Fixed simulation time step per update (e.g., `0.05 s`) |
+| `L` / `MSE` | Loss (prediction error); `MSE` = Mean Squared Error |
+| `ŷ` | Predicted output from the network (read "y-hat") |
+| `∂L/∂w` | Slope/gradient: how much loss `L` changes when weight `w` nudges up |
+| `lr` | Learning rate: how big a step to take opposite the gradient |
+| `σ` (Sigmoid) | Smooth curve that squashes any number into `(0, 1)` |
+| `δ` (delta) | Local error signal passed backward through a layer |
+| `logits` | Raw, unnormalized class scores before converting to probabilities |
+| `ReLU` | Activation that keeps positive values and turns negatives to `0` |
+| `SGD` / `.backward()` | Stochastic Gradient Descent optimizer / PyTorch auto-gradient call |
 
 ### Boids = Swarm Control
 
-1. **Separation:** repel neighbors closer than $d_{\text{safe}}$ · 2. **Alignment:** match neighbor velocity · 3. **Cohesion:** steer toward group centroid.
+1. **Separation:** repel neighbors closer than $d_{\text{safe}}$ (minimum safe distance)
+2. **Alignment:** match neighbor velocity
+3. **Cohesion:** steer toward group centroid (average neighbor position)
 
 **Read / clone:** [Sebastian Lague — I Tried Coding a Neural Network to Identify Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c) · [Sebastian Lague — Coding Adventures Playlist](https://www.youtube.com/c/SebastianLague/videos)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Scratch NN Visual:** [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c) (pause at gradient steps). *Focus:* weights/biases/activations & `-∂L/∂w` updates. *Done:* hand-trace **Ex 1** (2→2→1).
-- [ ] **Day 2 (~40 min) — Swarms & Rigid-Body Contrast:** 1 sim video on [Sebastian Lague's Channel](https://www.youtube.com/c/SebastianLague/videos) + first 20m of [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs). *Focus:* boids rules + repulsion vs articulated constraint solvers. *Done:* **Ex 2–3** run; spiral loss drops.
+#### Day 1 (~35 min) — Scratch NN Visual
+
+- [ ] Watch [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c) and pause at gradient steps.
+- [ ] Trace weights, biases, activations, and `-∂L/∂w` (negative gradient) updates.
+- [ ] Hand-trace **Ex 1** (a tiny `2→2→1` network).
+
+> **Why it matters:** Working through one update by hand demystifies every deep learning framework before you ever call `.backward()`.
+
+#### Day 2 (~40 min) — Swarms & Rigid-Body Contrast
+
+- [ ] Watch 1 simulation video on [Sebastian Lague's Channel](https://www.youtube.com/c/SebastianLague/videos) + the first 20m of [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs).
+- [ ] Compare simple boids repulsion rules against articulated rigid-body constraint solvers in MuJoCo.
+- [ ] Run **Ex 2–3** and verify the spiral classifier loss drops.
+
+> **Why it matters:** Swarms use soft local forces; robot arms use hard joint constraints — knowing when each fits makes physics debugging much faster.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Watch & Dissect):** Watch Sebastian's Neural Network video and trace **one forward pass + one gradient update** by hand for a 2→2→1 network.
+- [ ] **Ex 1 (Watch & Dissect):** Watch Sebastian's Neural Network video and trace **one forward pass + one gradient update** by hand for a 2→2→1 network (2 inputs, 2 hidden neurons, 1 output).
 
 > [!check]- Solution — Ex 1 (Exact Verified Numbers, Sigmoid + MSE)
 > `x=[1.0, 0.5]`, `y=1.0`, $L=\frac{1}{2}(\hat{y}-y)^2$, `lr=0.5`. Init: `w11=0.4, w12=-0.2, b1=0`, `w21=0.1, w22=0.6, b2=0`, `v1=0.5, v2=-0.5, b3=0`.
@@ -28,16 +64,16 @@ Scratch-built gravity, boids, and neural nets build intuition for numerical sims
 > [!check]- Solution — Ex 2 (50-Agent 2D Boids + Obstacle Avoidance)
 > ```python
 > import numpy as np, matplotlib.pyplot as plt
-> rng, N, dt = np.random.default_rng(1), 50, 0.05
+> rng, N, dt = np.random.default_rng(1), 50, 0.05  # N=agents, dt=time step
 > pos, vel = rng.uniform(-5, 5, (N, 2)), rng.normal(0, 1, (N, 2))
-> obs_c, obs_r = np.array([0.0, 0.0]), 1.6
+> obs_c, obs_r = np.array([0.0, 0.0]), 1.6  # obstacle center & radius
 > def step_boids(pos, vel):
 >     new_vel = vel.copy()
 >     for i in range(N):
 >         d = pos - pos[i]
 >         dist = np.linalg.norm(d, axis=1)
 >         nbrs, close = (dist > 0) & (dist < 2.5), (dist > 0) & (dist < 1.0)
->         acc = np.zeros(2)
+>         acc = np.zeros(2)  # net acceleration
 >         if close.any():
 >             acc -= np.sum(d[close] / (dist[close, None] ** 2 + 1e-4), axis=0) * 1.5
 >         if nbrs.any():
@@ -45,7 +81,7 @@ Scratch-built gravity, boids, and neural nets build intuition for numerical sims
 >         to_obs = pos[i] - obs_c
 >         d_obs = np.linalg.norm(to_obs)
 >         if d_obs < obs_r + 1.2:
->             n = to_obs / (d_obs + 1e-6)
+>             n = to_obs / (d_obs + 1e-6)  # outward unit normal
 >             acc += (n * 4.0 + np.array([-n[1], n[0]]) * 0.8) / max(d_obs - obs_r + 0.1, 0.1)
 >         new_vel[i] += acc * dt
 >         speed = np.linalg.norm(new_vel[i])
@@ -61,13 +97,13 @@ Scratch-built gravity, boids, and neural nets build intuition for numerical sims
 > ```
 > Tangential term (`0.8 * [-ny, nx]`) breaks head-on deadlocks cleanly.
 
-- [ ] **Ex 3 (Bridge to PyTorch):** Rebuild a tiny 2D spiral classifier first using raw NumPy gradients, then in 15 lines of PyTorch — feel how `loss.backward()` automates exactly what you derived.
+- [ ] **Ex 3 (Bridge to PyTorch):** Rebuild a tiny 2D spiral classifier first using raw NumPy gradients, then in 15 lines of PyTorch — feel how `loss.backward()` (automatic backpropagation) automates exactly what you derived.
 
 > [!check]- Solution — Ex 3 (Side-by-Side NumPy vs PyTorch Spiral Classifier)
 > ```python
 > import numpy as np, torch, torch.nn as nn
 > rng = np.random.default_rng(0)
-> N, K = 100, 3
+> N, K = 100, 3  # N points per class, K classes
 > X = np.zeros((N * K, 2), dtype=np.float32)
 > y = np.zeros(N * K, dtype=np.int64)
 > for j in range(K):
@@ -78,8 +114,8 @@ Scratch-built gravity, boids, and neural nets build intuition for numerical sims
 > W1, b1 = 0.1 * rng.normal(size=(2, 64)), np.zeros((1, 64))
 > W2, b2 = 0.1 * rng.normal(size=(64, K)), np.zeros((1, K))
 > for _ in range(800):
->     h = np.maximum(0, X @ W1 + b1)
->     logits = h @ W2 + b2
+>     h = np.maximum(0, X @ W1 + b1)  # ReLU hidden layer
+>     logits = h @ W2 + b2  # raw class scores
 >     exp = np.exp(logits - logits.max(axis=1, keepdims=True))
 >     dlogits = exp / exp.sum(axis=1, keepdims=True)
 >     dlogits[range(len(y)), y] -= 1; dlogits /= len(y)

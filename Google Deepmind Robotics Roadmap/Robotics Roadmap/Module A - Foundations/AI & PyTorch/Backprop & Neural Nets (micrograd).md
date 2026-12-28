@@ -1,38 +1,81 @@
 # Backprop & Neural Nets (micrograd)
 
-Knowing **autograd** turns `NaN` RL torques and vanishing gradients into a 2-minute diagnosis.
+Understanding **autograd** (automatic gradient calculation) turns sudden `NaN` (not-a-number) RL torques and vanishing gradients into a 2-minute diagnosis instead of blind guessing.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Autograd` | Automatic differentiation engine that tracks ops and computes slopes |
+| `NaN` | "Not a Number" — broken float value usually caused by overflow or `/ 0` |
+| `RL` | Reinforcement Learning: training robot policies from trial-and-error rewards |
+| `Gradient` (`dL/da`) | How strongly loss `L` changes when input `a` increases slightly |
+| `Topo sort` | Ordering graph nodes so every output runs backward before its inputs |
+| `.backward()` | Runs the chain rule in reverse from the loss back to every parameter |
+| `+=` (grad sum) | Adds gradients instead of overwriting when one value feeds two branches |
+| `MLP` | Multilayer Perceptron: stack of linear layers plus activations |
+| `Finite difference` | Numerical slope check: `(f(x+eps) - f(x-eps)) / (2*eps)` |
+| `tanh` | S-shaped activation that squashes values into `(-1, 1)` |
+| `ReLU` | Activation that keeps positive numbers and sets negatives to `0` |
+| `LayerNorm` / `||grad||` | Layer normalization (keeps scale steady) / gradient magnitude (length) |
 
 ### Chain Rule as Local Blame
 
-For $L = (a \cdot b + c)^2$, each node only knows its local slope:
-- `+` **copies** upstream gradient to both inputs.
-- `*` **swaps & scales** upstream gradient by the *other* input.
-Multiply local slopes backward from loss to weights.
+For $L = (a \cdot b + c)^2$, each math node only knows its own local slope:
+
+- `+` **copies** the upstream gradient (incoming slope) to both inputs.
+- `*` **swaps & scales** the upstream gradient by the *other* input.
+
+Multiply those local slopes backward from the loss to the weights.
 
 **Read / clone:** [Learn PyTorch — Module 02: Neural Network Classification](https://www.learnpytorch.io/02_pytorch_classification/) *(or [index](https://www.learnpytorch.io/))* · Karpathy's *"Building micrograd"* & *"makemore Part 3/4"* ([[PyTorch Roadmap]])
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~55 min) — Scalar Autograd:** First 55m of [Karpathy — Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) (`Value`, `+`, `*`, `tanh`, topo sort, `.backward()`). *Focus:* `+=` for branching grads & reverse topo order. *Done:* **Ex 1** runs pure Python.
-- [ ] **Day 2 (~45 min) — MLP + Grad Check:** Finish Karpathy's `micrograd` video (Neuron/Layer/MLP + loop). *Focus:* finite-difference checks catching sign/`+=` bugs. *Done:* **Ex 2** max error `< 1e-6`.
-- [ ] **Day 3 (~45 min) — PyTorch & Vanishing Grads:** `nn.Module` & loop sections of [Learn PyTorch in a Day](https://www.youtube.com/watch?v=Z_ikDlimN6A) + [Module 02](https://www.learnpytorch.io/02_pytorch_classification/) ([index](https://www.learnpytorch.io/)). *Focus:* `tanh` saturation (`1 - tanh²(z) → 0`) vs `ReLU` + `LayerNorm`. *Done:* **Ex 3** prints L1 vs L10 grad norms.
+#### Day 1 (~55 min) — Scalar Autograd
+
+- [ ] Watch the first 55m of [Karpathy — Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) (`Value`, `+`, `*`, `tanh`, topo sort, `.backward()`).
+- [ ] Notice why `+=` is required for branching graphs and why backward runs in reverse topological order.
+- [ ] Run **Ex 1** in pure Python.
+
+> **Why it matters:** Once you write 60 lines of scalar autograd yourself, PyTorch's `.backward()` stops feeling like a black box.
+
+#### Day 2 (~45 min) — MLP + Grad Check
+
+- [ ] Finish Karpathy's `micrograd` video (`Neuron` / `Layer` / `MLP` + training loop).
+- [ ] Practice finite-difference checks (numerical slope test) to catch sign errors or missing `+=` bugs.
+- [ ] Complete **Ex 2** with max error `< 1e-6`.
+
+> **Why it matters:** Whenever you write a custom loss or layer in robotics, a finite-difference check proves your gradients are exact.
+
+#### Day 3 (~45 min) — PyTorch & Vanishing Grads
+
+- [ ] Watch the `nn.Module` & training loop sections of [Learn PyTorch in a Day](https://www.youtube.com/watch?v=Z_ikDlimN6A) + skim [Module 02](https://www.learnpytorch.io/02_pytorch_classification/) ([index](https://www.learnpytorch.io/)).
+- [ ] Compare `tanh` saturation (`1 - tanh²(z) → 0`, where slopes die) against `ReLU` + `LayerNorm`.
+- [ ] Run **Ex 3** and print Layer 1 vs Layer 10 gradient norms.
+
+> **Why it matters:** If early layers receive near-zero gradients, your policy network stops learning its visual or state features.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Build micrograd):** Implement a tiny `Value` class supporting `+`, `*`, `tanh`, and `.backward()` in ~60 lines of Python.
+- [ ] **Ex 1 (Build micrograd):** Implement a tiny `Value` class supporting `+`, `*`, `tanh`, and `.backward()` (reverse-mode gradient pass) in ~60 lines of Python.
 
 > [!check]- Solution — Ex 1
 > ```python
 > import math
 > class Value:
 >     def __init__(self, data, _children=(), _op=""):
->         self.data, self.grad = float(data), 0.0
+>         self.data, self.grad = float(data), 0.0  # value and dL/d(self)
 >         self._backward, self._prev, self._op = lambda: None, set(_children), _op
 >     def __add__(self, other):
 >         other = other if isinstance(other, Value) else Value(other)
 >         out = Value(self.data + other.data, (self, other), "+")
 >         def _backward():
->             self.grad += out.grad
+>             self.grad += out.grad  # += avoids overwriting reused nodes
 >             other.grad += out.grad
 >         out._backward = _backward
 >         return out
@@ -50,11 +93,11 @@ Multiply local slopes backward from loss to weights.
 >         t = math.tanh(self.data)
 >         out = Value(t, (self,), "tanh")
 >         def _backward():
->             self.grad += (1.0 - t * t) * out.grad
+>             self.grad += (1.0 - t * t) * out.grad  # local slope of tanh
 >         out._backward = _backward
 >         return out
 >     def backward(self):
->         topo, visited = [], set()
+>         topo, visited = [], set()  # topological build order
 >         def build(v):
 >             if v not in visited:
 >                 visited.add(v)
@@ -62,7 +105,7 @@ Multiply local slopes backward from loss to weights.
 >                     build(child)
 >                 topo.append(v)
 >         build(self)
->         self.grad = 1.0
+>         self.grad = 1.0  # seed dL/dL = 1
 >         for v in reversed(topo):
 >             v._backward()
 > a, b, c = Value(2.0), Value(-3.0), Value(10.0)
@@ -72,7 +115,7 @@ Multiply local slopes backward from loss to weights.
 > ```
 > Output: `L=16.0, dL/da=-24.0, dL/db=16.0, dL/dc=8.0`.
 
-- [ ] **Ex 2 (Gradient Check):** Verify your `.backward()` against finite differences `(f(x+1e-5) - f(x-1e-5)) / 2e-5` on a 3-layer MLP. Max difference should be `< 1e-6`!
+- [ ] **Ex 2 (Gradient Check):** Verify your `.backward()` against finite differences `(f(x+1e-5) - f(x-1e-5)) / 2e-5` (numerical slope check) on a 3-layer MLP (multilayer perceptron). Max difference should be `< 1e-6`!
 
 > [!check]- Solution — Ex 2
 > Run below `Value` from **Ex 1**:
@@ -86,7 +129,7 @@ Multiply local slopes backward from loss to weights.
 > raw = [0.7, -0.4, 0.2, 0.5, -0.8, 0.1]
 > ps = [Value(v) for v in raw]
 > mlp3(ps).backward()
-> eps, max_diff = 1e-5, 0.0
+> eps, max_diff = 1e-5, 0.0  # small nudge for numerical slope
 > for i in range(len(raw)):
 >     rp, rm = raw[:], raw[:]
 >     rp[i] += eps; rm[i] -= eps
@@ -99,7 +142,7 @@ Multiply local slopes backward from loss to weights.
 > ```
 > Verified: `PASS! max_diff = 2.72e-11`.
 
-- [ ] **Ex 3 (Break Vanishing Gradients):** Train a 10-layer MLP with `tanh` vs `ReLU` + `LayerNorm` on two-moons data and print gradient norms of Layer 1 vs Layer 10.
+- [ ] **Ex 3 (Break Vanishing Gradients):** Train a 10-layer MLP with `tanh` vs `ReLU` + `LayerNorm` on two-moons data and print gradient norms (`||grad||`, overall slope magnitude) of Layer 1 vs Layer 10.
 
 > [!check]- Solution — Ex 3
 > ```python
@@ -123,7 +166,7 @@ Multiply local slopes backward from loss to weights.
 >                 nn.init.normal_(m.weight, std=0.4)
 >     nn.functional.cross_entropy(net(X), y).backward()
 >     linears = [m for m in net if isinstance(m, nn.Linear)]
->     g1, g10 = linears[0].weight.grad.norm().item(), linears[-1].weight.grad.norm().item()
+>     g1, g10 = linears[0].weight.grad.norm().item(), linears[-1].weight.grad.norm().item()  # L1 vs L10 grad norms
 >     print(f"{mode:8s}  ||grad L1||={g1:.3e}  ||grad L10||={g10:.3e}  ratio(L1/L10)={g1/max(g10,1e-12):.2e}")
 > ```
 > Deep `tanh` crushes `||grad L1||` by orders of magnitude; `ReLU + LayerNorm` keeps L1 and L10 comparable.

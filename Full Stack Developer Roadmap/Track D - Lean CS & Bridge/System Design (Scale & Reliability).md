@@ -1,20 +1,66 @@
 # System Design (Scale & Reliability)
 
-Pair [Designed to Scale](https://designed-to-scale.vercel.app/) with real problems in both apps:
+Pair [Designed to Scale](https://designed-to-scale.vercel.app/) with real bottlenecks inside both startups so every scaling choice stays grounded in actual traffic numbers instead of hype:
+
 - **Stateless API scaling:** `docker compose up --scale backend=3`
-- **Transactional Outbox + Retries:** Survives ERP/NBFC downtime
-- **Queues & Backpressure:** Keep YOLO/SAM 2 video off FastAPI threads
+- **Transactional Outbox + Retries:** survives ERP/NBFC downtime without losing billing events
+- **Queues & Backpressure:** keep heavy YOLO/SAM 2 video off FastAPI request threads
 
 **Read / clone:** [Designed to Scale](https://designed-to-scale.vercel.app/) · [Google L7 Engineering Lessons (from Routine.canvas)](https://fanout.sh/ai/lessons/math-fundamentals-derivation-rules)
 
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `stateless API` | API storing no session state in RAM so extra copies scale effortlessly |
+| `LB` / `Load Balancer` | Spreads incoming user requests across multiple backend servers |
+| `CDN` | Content Delivery Network — caches static assets/images close to users |
+| `RPS` | Requests Per Second — measure of incoming traffic load |
+| `micro-burst` | Short traffic spike (e.g., 5 buses unloading workers at 8:55 AM) |
+| `PgBouncer` | Connection pooler keeping hundreds of requests from exhausting Postgres connections |
+| `S3` / `R2` (`object storage`) | Cheap cloud file storage for JPEGs/videos (never store blobs in Postgres) |
+| `Presigned URL` | Short-lived upload link letting cameras upload directly to S3/R2, bypassing FastAPI |
+| `TTL` | Time To Live — expiry countdown (`60s TTL` means the link dies after 1 minute) |
+| `backpressure` | Throttling or queuing work so slow video AI doesn't freeze fast API routes |
+| `ACID` | Database guarantee that a transaction commits completely or rolls back cleanly |
+| `Transactional Outbox` | Saving a data row + webhook event in *one* DB transaction so retries survive outages |
+| `FOR UPDATE SKIP LOCKED` | SQL pattern letting multiple workers claim queued rows without duplicating work |
+| `idempotency_key` | Unique ID ensuring retries (`ON CONFLICT DO NOTHING`) never double-count |
+| `exponential backoff` | Increasing retry waits (`2s, 10s, 60s`) so recovering servers aren't flooded |
+| `dead-letter` | Quarantine state after max retries (8 tries) so humans can inspect failed webhooks |
+| `HMAC` | Secret-key signature proving webhook payloads were not tampered with |
+| `ERP` / `NBFC` | Enterprise accounting system (SAP/Oracle) / lending institution |
+| `K8s` / `Kafka` | Kubernetes / distributed event stream (overkill at 50-site scale) |
+| `YOLO` / `SAM 2` | Real-time object detector / heavy segmentation AI model |
+| `Redis` | Fast in-memory key-value store often used for caches or lightweight job queues |
+
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Distributed Building Blocks:** [System Design for Beginners — freeCodeCamp](https://www.youtube.com/watch?v=m8Icp_Cid5o) (LB, cache, replication, queues, ~25 min) + [APIs, Databases, Caching, CDNs & Load Balancing](https://www.youtube.com/watch?v=C842vFY5kRo) (~15 min). *Focus:* back-of-the-envelope math & async vs sync HTTP. *Done:* 50-site load estimate (**Ex 1**).
-- [ ] **Day 2 (~45 min) — Outbox & AI Pipelines:** [Design Software Systems Like a Senior Engineer](https://www.youtube.com/watch?v=soTfFFIQQ8U) (~20 min) + [High-Level System Design by Coding YouTube](https://www.youtube.com/watch?v=FiXOaYnW64w) (uploads, ~15 min) + [AI System Design — 5h Marathon](https://www.youtube.com/watch?v=80R4SksuKzg) (batching, ~10 min) + [Designed to Scale](https://designed-to-scale.vercel.app/). *Focus:* presigned URLs & transactional outbox. *Done:* bottleneck fix architecture (**Ex 2**).
+#### Day 1 (~40 min) — Distributed Building Blocks
+
+- [ ] Watch [System Design for Beginners — freeCodeCamp](https://www.youtube.com/watch?v=m8Icp_Cid5o) (LB (load balancer), cache, replication, queues, ~25 min).
+- [ ] Watch [APIs, Databases, Caching, CDNs & Load Balancing](https://www.youtube.com/watch?v=C842vFY5kRo) (~15 min).
+- [ ] Practice back-of-the-envelope math and async vs sync HTTP tradeoffs.
+- [ ] Complete the 50-site load estimate (**Ex 1**).
+
+> **Why it matters:** A 2-minute RPS and storage calculation stops you from wasting weeks setting up Kubernetes or Kafka when one indexed Postgres box has 10× headroom.
+
+#### Day 2 (~45 min) — Outbox & AI Pipelines
+
+- [ ] Watch [Design Software Systems Like a Senior Engineer](https://www.youtube.com/watch?v=soTfFFIQQ8U) (~20 min).
+- [ ] Watch [High-Level System Design by Coding YouTube](https://www.youtube.com/watch?v=FiXOaYnW64w) (uploads, ~15 min).
+- [ ] Watch [AI System Design — 5h Marathon](https://www.youtube.com/watch?v=80R4SksuKzg) (batching, ~10 min) and skim [Designed to Scale](https://designed-to-scale.vercel.app/).
+- [ ] Architect presigned URLs (direct S3/R2 uploads) + transactional outbox (**Ex 2**).
+
+> **Why it matters:** Direct presigned uploads keep gigabytes of violation JPEGs off FastAPI RAM, and the outbox guarantees an ERP outage never loses a payout event.
+
+---
 
 ### Try it
 
-- [ ] Sketch a 50-site, 50,000-worker load estimate for Gaurav's Startup: peak 8:30–9:30 AM check-in RPS, snapshot JPEG storage per day, and DB rows/month.
+- [ ] Sketch a 50-site, 50,000-worker load estimate for Gaurav's Startup: peak 8:30–9:30 AM check-in RPS (requests per second), snapshot JPEG storage per day, and DB rows/month.
 
 > [!check]- Solution — Ex 1 (50-Site, 50k-Worker Estimate)
 > **Assumptions:** 50 sites × 1,000 workers = **50,000 workers**; 10 cameras/site = **500 cameras**; 26 working days/month.
@@ -31,7 +77,7 @@ Pair [Designed to Scale](https://designed-to-scale.vercel.app/) with real proble
 >
 > No K8s/Kafka needed at 50 sites — 1 indexed PG16 + 2–3 FastAPI replicas + object storage has >10× headroom.
 
-- [ ] Pick one bottleneck in that sketch (e.g., bursty 9 AM gate scans or video snapshot uploads) and design the simplest fix (batch ingestion, object storage presigned URLs, Redis/worker queue).
+- [ ] Pick one bottleneck in that sketch (e.g., bursty 9 AM gate scans or video snapshot uploads) and design the simplest fix (batch ingestion, object storage presigned URLs (short-lived direct upload links), Redis/worker queue).
 
 > [!check]- Solution — Ex 2 (Presigned URLs + Transactional Outbox)
 > ```text

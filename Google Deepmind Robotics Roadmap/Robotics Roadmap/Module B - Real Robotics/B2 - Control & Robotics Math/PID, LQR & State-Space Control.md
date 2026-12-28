@@ -1,23 +1,78 @@
 # PID, LQR & State-Space Control
 
-Frontier robots pair low-level classical loops (**PID / LQR**) with learned high-level policies.
+Frontier robots pair fast, low-level classical loops (**PID** and **LQR**) with learned high-level AI policies for rock-solid balance and tracking.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `PID` | Proportional-Integral-Derivative — classic feedback loop reacting to present, past, and changing error |
+| `P` / `PD` | Proportional-only (oscillates) / Proportional-Derivative (no integral term, so it sags under gravity) |
+| `Kp` / `Ki` / `Kd` | PID tuning gains: `Kp` pushes on current error, `Ki` removes steady offset, `Kd` damps overshoot |
+| `LQR` | Linear Quadratic Regulator — optimal controller solving for feedback gains mathematically |
+| `x` / `u` | System state vector (positions, velocities, angles) and control command (force or torque) |
+| `xᵀ Q x + uᵀ R u` | Quadratic cost balancing tracking error (`x`) against actuator effort (`u`) |
+| `Q` / `R` | Weight matrices: higher `Q` demands tighter tracking; higher `R` favors gentler, cheaper control |
+| `A` / `B` | Linearized dynamics matrices in `ẋ = Ax + Bu`: natural drift (`A`) and control effect (`B`) |
+| `ẋ` | Time derivative of state `x` (rate of change of every state variable) |
+| `K` | Optimal feedback gain matrix used in `u = -Kx` |
+| `LHP` / `Re(eig(A-BK)) < 0` | Left-Half Plane — eigenvalues (poles) with negative real parts mean errors decay safely to zero |
+| `ARE` (`solve_continuous_are`) | Algebraic Riccati Equation — matrix equation SciPy solves to compute LQR's optimal `K` |
+| `droop` (`mg/Kp`) | Steady-state height sag under gravity when a PD controller lacks an integral (`I`) term |
+| `derivative-on-measurement` | Using `-Kd*v` (measured speed) instead of error derivative to avoid spikes when targets jump |
+| `Anti-windup` (`AW`) | Pausing integral buildup when thrust/torque is maxed out, preventing huge overshoot |
+| `u_max` / `u_limit` | Maximum allowed actuator force or thrust (saturation limit) |
+| `m` / `M` / `l` / `g` | Drone or pole mass (`m`), cart mass (`M`), pole length (`l`), gravity (`9.81 m/s²`) |
+| `θ` (`th`) / `θ̇` (`thd`) | Pole angle from straight up (`rad`, `0` = upright) and angular velocity (`rad/s`) |
+| `p` / `pd` / `pdd` | Cart position (`m`), velocity (`m/s`), and acceleration (`m/s²`) |
+| `MPC` | Model Predictive Control — repeatedly optimizing over a future horizon when linear rules break down |
+| `Laplace` / `Transfer Function` | Frequency-domain math turning differential equations into simple input/output ratios |
+| `Observability` | Whether hidden internal states can be inferred from sensor measurements |
+| `Loop Shaping` | Tuning gain across frequencies to balance speed, stability margin, and noise rejection |
+
+---
 
 ### PID vs LQR on a Cart-Pole
 
-- **PID:** Hand-tuned `Kp, Ki, Kd` per error channel.
-- **LQR:** Minimizes $\sum x^\top Q x + u^\top R u$ given `(A, B, Q, R)` → returns the optimal gain matrix `K`.
+- **PID:** Hand-tuned `Kp, Ki, Kd` gains applied to each separate error channel.
+
+- **LQR:** Minimizes $\sum x^\top Q x + u^\top R u$ given `(A, B, Q, R)` → returns the optimal gain matrix `K` (`u = -Kx`).
 
 **Read / clone:** [PythonRobotics (PID, LQR, MPC demos)](https://github.com/AtsushiSakai/PythonRobotics) · [MIT Underactuated Robotics — Linear Control & LQR](https://underactuated.csail.mit.edu/)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — PID & Pitfalls:** [Brian Douglas PID](https://www.youtube.com/watch?v=UR0hOmjaHp0), [PID Examples](https://www.youtube.com/watch?v=XfAt6hNV8XM) & [Anti-Windup](https://www.youtube.com/watch?v=2L4p18-PaUo). *Focus:* P oscillation, PD droop `mg/Kp`, derivative-on-measurement (`-Kd*v`), conditional clamping. *Done:* **Ex 1** (`4.019 m` droop) & **Ex 2** (anti-windup overshoot drop).
-- [ ] **Day 2 (~45 min) — State-Space & Observability:** Brunton [Laplace & Transfer Functions](https://www.youtube.com/watch?v=0mnTByVKqLM) + [Observability](https://www.youtube.com/watch?v=iRZmJBcg1ZA). *Focus:* `ẋ = Ax + Bu`, LHP poles, linearizing `sin(θ) ≈ θ, cos(θ) ≈ 1`. *Done:* derive cart-pole `(A, B)` & confirm Re(eig(`A-BK`)) < 0.
-- [ ] **Day 3 (~40 min) — Robustness & LQR Tuning:** Brunton [Sensitivity & Robustness](https://www.youtube.com/watch?v=7lzH-HnUFZg) + [Loop Shaping](https://www.youtube.com/watch?v=sfNwLmgK5sE). *Focus:* `Q` (tracking) vs `R` (effort/noise). *Done:* **Ex 3** max impulse push logged.
+#### Day 1 (~40 min) — PID & Pitfalls
+
+- [ ] Watch [Brian Douglas PID](https://www.youtube.com/watch?v=UR0hOmjaHp0), [PID Examples](https://www.youtube.com/watch?v=XfAt6hNV8XM) & [Anti-Windup](https://www.youtube.com/watch?v=2L4p18-PaUo).
+- [ ] **Focus:** P oscillation, PD droop `mg/Kp`, derivative-on-measurement (`-Kd*v`), and conditional clamping (anti-windup).
+- [ ] **Done:** **Ex 1** (`4.019 m` droop) & **Ex 2** (anti-windup overshoot drop).
+
+> **Why it matters:** Almost every real drone or robot joint fails first from derivative kick or integral windup — not missing math.
+
+#### Day 2 (~45 min) — State-Space & Observability
+
+- [ ] Watch Brunton [Laplace & Transfer Functions](https://www.youtube.com/watch?v=0mnTByVKqLM) + [Observability](https://www.youtube.com/watch?v=iRZmJBcg1ZA).
+- [ ] **Focus:** `ẋ = Ax + Bu`, **LHP** (left-half-plane) poles, and linearizing `sin(θ) ≈ θ, cos(θ) ≈ 1` near upright.
+- [ ] **Done:** derive cart-pole `(A, B)` & confirm `Re(eig(A-BK)) < 0`.
+
+> **Why it matters:** State-space equations let one matrix law (`u = -Kx`) balance coupled joints simultaneously instead of hand-tuning competing PID loops.
+
+#### Day 3 (~40 min) — Robustness & LQR Tuning
+
+- [ ] Watch Brunton [Sensitivity & Robustness](https://www.youtube.com/watch?v=7lzH-HnUFZg) + [Loop Shaping](https://www.youtube.com/watch?v=sfNwLmgK5sE).
+- [ ] **Focus:** `Q` (tracking error penalty) vs `R` (actuator effort/noise penalty).
+- [ ] **Done:** **Ex 3** max surviving impulse push logged.
+
+> **Why it matters:** Learning how `Q`/`R` tradeoffs shape stiffness directly prepares you for tuning **MPC** costs and **RL** reward functions later.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Tune PID From Scratch):** Write a 1D drone-altitude PID simulator (`m = 1 kg`, gravity `g = 9.81`). Step target `0 → 5 m`: observe pure P (oscillates forever), PD (steady-state droop under gravity!), and PID (zero steady-state error!).
+- [ ] **Ex 1 (Tune PID From Scratch):** Write a 1D drone-altitude **PID** (Proportional-Integral-Derivative) simulator (`m = 1 kg`, gravity `g = 9.81`). Step target `0 → 5 m`: observe pure P (oscillates forever), PD (steady-state droop under gravity!), and PID (zero steady-state error!).
 
 > [!check]- Solution — Ex 1
 > ```python
@@ -52,7 +107,7 @@ Frontier robots pair low-level classical loops (**PID / LQR**) with learned high
 > ```
 > **Expected:** `P` oscillates (peak `5.097 m`), `PD` droops to `4.019 m`, `PID` hits `5.000 m` (peak `5.243 m`).
 
-- [ ] **Ex 2 (Anti-Windup Trap):** Clamp max thrust to `15 N` and watch the `I` term wind up and cause huge overshoot — then add integral clamping!
+- [ ] **Ex 2 (Anti-Windup Trap):** Clamp max thrust to `15 N` and watch the `I` (integral) term wind up and cause huge overshoot — then add integral clamping!
 
 > [!check]- Solution — Ex 2
 > ```python
@@ -90,7 +145,7 @@ Frontier robots pair low-level classical loops (**PID / LQR**) with learned high
 > ```
 > **Expected:** Peak drops from `6.484 m` → `5.202 m` (for `ki=4.0`: `5.800 m` → `5.000 m`).
 
-- [ ] **Ex 3 (LQR Cart-Pole):** Linearize the cart-pole around $\theta = 0$, compute `K` with `scipy.linalg.solve_continuous_are`, and kick the pole with an impulse disturbance. How big a push can LQR survive?
+- [ ] **Ex 3 (LQR Cart-Pole):** Linearize the cart-pole around $\theta = 0$ (straight upright), compute `K` (optimal gain matrix) with `scipy.linalg.solve_continuous_are`, and kick the pole with an impulse disturbance. How big a push can **LQR** survive?
 
 > [!check]- Solution — Ex 3
 > ```python

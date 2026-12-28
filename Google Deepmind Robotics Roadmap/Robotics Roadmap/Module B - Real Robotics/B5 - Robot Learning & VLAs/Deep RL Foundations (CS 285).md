@@ -1,22 +1,101 @@
 # Deep RL Foundations (UC Berkeley CS 285)
 
-Humanoid locomotion and dexterous manipulation policies rely on **deep RL (PPO, SAC)** + **imitation learning** — Sergey Levine's CS 285 is the gold-standard free course.
+Humanoid locomotion and dexterous manipulation policies rely on **deep Reinforcement Learning (`RL`, like `PPO` and `SAC`)** plus **imitation learning**. Sergey Levine's UC Berkeley CS 285 is the gold-standard free course covering the core math and algorithms behind them.
+
+---
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `RL` | **Reinforcement Learning**: training an agent by trial-and-error to maximize cumulative reward |
+| `MDP` | **Markov Decision Process**: the RL loop of state `s` → action `a` → reward `r` → next state `s'` |
+| `obs` / `s` / `a` / `r` | Observation (`obs`) / state `s`, action `a`, and scalar reward `r` received at each timestep |
+| `π_θ(a\|s)` (policy) | Neural network with weights `θ` giving the probability of picking action `a` in state `s` |
+| `J(θ)` / `∇_θ` / `𝔼[...]` | Expected total reward objective, gradient (slope) with respect to weights `θ`, and average (expectation) |
+| `G_t` (return) | Total discounted reward from timestep `t` to the end of the episode (`G_t = r_t + γ r_{t+1} + ...`) |
+| `γ` (gamma) | Discount factor (e.g. `0.99`) weighting immediate rewards slightly more than distant future ones |
+| `V(s)` / `Q(s, a)` | **Value functions**: expected future return starting from state `s` (`V`), or from taking action `a` in `s` (`Q`) |
+| `A_t` / `Â_t` (advantage) | How much better action `a_t` turned out than average in state `s_t`: `r_t + γ V(s_{t+1}) - V(s_t)` |
+| `b` (baseline) | Subtracted reference value (often `V(s)` or mean return) that shrinks noisy gradient variance |
+| `α` / `lr` | Learning rate (step size when updating weights `θ`) |
+| `ε` (`clip(r_t, 1±ε)`) | PPO clip margin preventing any single policy update from changing the policy too drastically |
+| `r_t` (ratio in PPO) | Probability ratio `π_new(a_t\|s_t) / π_old(a_t\|s_t)` measuring how much the action probability shifted |
+| `ℋ(π(·\|s))` (entropy) | Measure of randomness in the policy; encouraging higher entropy keeps the agent exploring |
+| `𝒟` (dataset) | Collection of recorded expert `(state, action)` pairs used in offline imitation learning |
+| `MC` vs `TD` | **Monte Carlo** (wait until episode ends for return `G_t`) vs **Temporal Difference** (bootstrap mid-episode using `V(s_{t+1})`) |
+| `BC` / `DAgger` | **Behavior Cloning** (copy expert offline) / **Dataset Aggregation** (ask expert to label mistakes on the policy's own states) |
+| `Covariate shift` | Drift caused when small errors push a BC policy into states never seen in training demos |
+| `REINFORCE` | Vanilla policy-gradient algorithm that nudges up log-probabilities of actions with high return |
+| `Actor-Critic` | Pairs a policy (**Actor**, picks actions) with a value estimator (**Critic**, judges how good states are) |
+| `PPO` | **Proximal Policy Optimization**: clipped, stable on-policy RL workhorse used in GPU simulators |
+| `SAC` | **Soft Actor-Critic**: sample-efficient off-policy RL with twin Q-networks and entropy bonus (great on real robots) |
+| `On-policy` vs `Off-policy` | Learns only from fresh rollouts of the current policy (`on-policy`) vs reuses old experience from a replay buffer (`off-policy`) |
+| `Replay buffer` | Memory storing past `(s, a, r, s')` transitions so off-policy algorithms like SAC can train on them repeatedly |
+| `Reward hacking` | When RL exploits a loophole in your reward (e.g. diving forward for speed) instead of solving the real task |
+| `Action-rate` / `w_smooth` | Smoothness penalty on sudden torque changes `|du| = |u_t - u_{t-1}|` to stop violent motor jitter |
+| `Nm` | Newton-meter, the SI unit of rotational torque |
+| `Stable-Baselines3` (`SB3`) | Popular PyTorch library of ready-made RL algorithms (skipped in Ex 2 so you learn the mechanics) |
+| `Gymnasium` / `MuJoCo` | Standard Python RL environment interface (`Gymnasium`) and fast physics simulator (`MuJoCo`) |
+| `Ablation` | Controlled experiment flipping or removing one piece (like `w_smooth`) to measure its effect |
+
+---
 
 ### Reward Hacking Is Real
 
-Rewarding *"forward torso velocity"* makes PPO **dive head-first** for a 0.5 s burst. Fix with **alive bonus + upright orientation + energy penalty + action-rate (smoothness) penalty**.
+Rewarding *"forward torso velocity"* makes **PPO** (a clipped RL algorithm) **dive head-first** for a 0.5 s burst (**reward hacking**). Fix it with **alive bonus + upright orientation + energy penalty + action-rate (smoothness) penalty**.
 
-**Read / clone:** [UC Berkeley CS 285 — Deep RL (Sergey Levine)](https://rail.eecs.berkeley.edu/deeprlcourse-fa23/) · [CS 285 Official Course Listing](https://www2.eecs.berkeley.edu/Courses/CS285/)
+---
+
+### Read / clone
+
+- [UC Berkeley CS 285 — Deep RL (Sergey Levine)](https://rail.eecs.berkeley.edu/deeprlcourse-fa23/)
+
+- [CS 285 Official Course Listing](https://www2.eecs.berkeley.edu/Courses/CS285/)
+
+---
 
 ### Daily milestones
 
-- [ ] **Day 1 (~40 min) — Sim-to-Real RL Loop:** [RL for Robotics (MuJoCo + Gymnasium)](https://www.youtube.com/watch?v=bPtiN8MS-LE) (19 min), [RL on Hardware](https://www.youtube.com/watch?v=PTsIg7wUC9U). *Focus:* obs → policy → action → reward → deploy; reward shaping. *Done:* MDP loop sketched + 3 bipedal reward-hacking fixes named.
-- [ ] **Day 2 (~50 min) — Policy Gradients:** [David Silver L1](https://www.youtube.com/watch?v=2pWv7GOvuf0) (Bellman), [L4](https://www.youtube.com/watch?v=PnHCvfgC_ZA) (MC vs TD), [L7](https://www.youtube.com/watch?v=KHZVXao4qXs) (first 35 min: REINFORCE). *Focus:* $\nabla_\theta J(\theta) = \mathbb{E}[\nabla_\theta \log \pi_\theta(a|s)\, \hat{A}_t]$ and baseline variance reduction. *Done:* **Ex 2** solves `CartPole-v1`.
-- [ ] **Day 3 (~50 min) — Frontier RL Courses:** [CS 285 L1](https://www.youtube.com/watch?v=SupFHGbytvA), skim [L19: Control as Inference](https://www.youtube.com/watch?v=MzVlYYGtg0M), [DeepMind x UCL Intro](https://www.youtube.com/watch?v=TCCjZe0y4Qc), [Stanford CS234 L1](https://www.youtube.com/watch?v=WsvFL-LjA6U), [CS 285 Course](https://rail.eecs.berkeley.edu/deeprlcourse-fa23/) · [Listing](https://www2.eecs.berkeley.edu/Courses/CS285/). *Focus:* BC drift, DAgger, PPO clipping, SAC entropy. *Done:* **Ex 1** table + **Ex 3** ablation.
+#### Day 1 (~40 min) — Sim-to-Real RL Loop
+
+- [ ] Watch [RL for Robotics (MuJoCo + Gymnasium)](https://www.youtube.com/watch?v=bPtiN8MS-LE) (19 min)
+
+- [ ] Watch [RL on Hardware](https://www.youtube.com/watch?v=PTsIg7wUC9U)
+
+- [ ] Sketch the MDP loop (`obs → policy → action → reward → deploy`) and name 3 bipedal reward-hacking fixes
+
+> **Why it matters:** Every robotics RL pipeline shares the same loop; catching reward-hacking traps early prevents wasted GPU hours and damaged real motors.
+
+#### Day 2 (~50 min) — Policy Gradients
+
+- [ ] Watch [David Silver L1](https://www.youtube.com/watch?v=2pWv7GOvuf0) (Bellman equation)
+
+- [ ] Watch [L4](https://www.youtube.com/watch?v=PnHCvfgC_ZA) (MC vs TD)
+
+- [ ] Watch [L7](https://www.youtube.com/watch?v=KHZVXao4qXs) (first 35 min: REINFORCE)
+
+- [ ] Complete **Ex 2** (solve `CartPole-v1` with REINFORCE from scratch)
+
+> **Why it matters:** Policy gradients optimize $\nabla_\theta J(\theta) = \mathbb{E}[\nabla_\theta \log \pi_\theta(a|s)\, \hat{A}_t]$ (push up probabilities of better-than-average actions), and subtracting a baseline cuts gradient noise dramatically.
+
+#### Day 3 (~50 min) — Frontier RL Courses
+
+- [ ] Watch [CS 285 L1](https://www.youtube.com/watch?v=SupFHGbytvA) and skim [L19: Control as Inference](https://www.youtube.com/watch?v=MzVlYYGtg0M)
+
+- [ ] Watch [DeepMind x UCL Intro](https://www.youtube.com/watch?v=TCCjZe0y4Qc) and [Stanford CS234 L1](https://www.youtube.com/watch?v=WsvFL-LjA6U)
+
+- [ ] Browse [CS 285 Course](https://rail.eecs.berkeley.edu/deeprlcourse-fa23/) · [Listing](https://www2.eecs.berkeley.edu/Courses/CS285/)
+
+- [ ] Complete **Ex 1** (comparison table) and **Ex 3** (smoothness ablation)
+
+> **Why it matters:** Knowing when to use BC (quick start), DAgger (fix drift), PPO clipping (stable GPU sim), or SAC entropy (sample-efficient real robots) determines how you design every future controller.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Core Lectures):** Watch Lectures on Imitation Learning (BC/DAgger), Policy Gradients, Actor-Critic, and PPO/SAC.
+- [ ] **Ex 1 (Core Lectures):** Watch Lectures on Imitation Learning (BC/DAgger — copying demos vs querying an expert on drift states), Policy Gradients, Actor-Critic, and PPO/SAC.
 
 > [!check]- Solution — Ex 1
 > | Method | Core Update / Objective | On/Off | Strength | Failure Mode |
@@ -86,7 +165,7 @@ Rewarding *"forward torso velocity"* makes PPO **dive head-first** for a 0.5 s b
 > ```
 > *Expected:* `avg50 >= 475.0` around `ep=350–550`.
 
-- [ ] **Ex 3 (Break the Reward):** In any Gymnasium/MuJoCo env, flip or omit the action-smoothness penalty and watch your policy vibrate wildly — then add it back and compare curves!
+- [ ] **Ex 3 (Break the Reward):** In any Gymnasium/MuJoCo env, flip or omit the action-smoothness penalty (`w_smooth`, penalizing abrupt torque jumps) and watch your policy vibrate wildly — then add it back and compare curves!
 
 > [!check]- Solution — Ex 3
 > ```python

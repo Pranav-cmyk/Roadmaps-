@@ -1,20 +1,63 @@
 # Transformers & Attention
 
-**RT-2**, **OpenVLA**, **ACT**, **π0**, and **Gemini Robotics** are Transformers attending over **camera patches + language + joint states**:
+**RT-2**, **OpenVLA**, **ACT**, **π0**, and **Gemini Robotics** are all Transformers attending over **camera patches + language + joint states**:
+
 $$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V$$
-An action **Query** matches a red-block **Key** and reads its 3D location **Value**.
+
+An action **Query** (what the robot asks for) matches a red-block **Key** (labels describing each token) and reads its 3D location **Value** (the payload carried forward).
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Q` / `K` / `V` | Query (what I'm looking for), Key (what I offer), Value (info to copy) |
+| `d_k` / `1/√d_k` | Key vector size / scaling factor that stops dot products from getting too huge |
+| `softmax` | Turns raw match scores into probabilities that sum to `1.0` |
+| `Kᵀ` | Transposed `K` matrix so `Q @ Kᵀ` computes all pairwise match scores |
+| `Causal mask` (`-inf`) | Blocks tokens from peeking into the future (`-inf` becomes `0` after softmax) |
+| `B, T, D, H` | Batch size, sequence length (time tokens), model width, attention heads |
+| `V` (vocab) / `stoi` | Number of unique tokens / string-to-integer lookup table |
+| `Pre-LN` / `LayerNorm` | Normalizing inputs *before* attention/MLP to keep training stable |
+| `Residual` | Skip connection `x + block(x)` that gives gradients a clean highway |
+| `Positional embedding` | Learned tag telling the model where each token sits in sequence order |
+| `AdamW` / `GELU` | Standard Transformer optimizer / smooth nonlinear activation |
+| `RT-2` / `OpenVLA` / `ACT` / `π0` | Modern robot Transformer & VLA (vision-language-action) policy families |
 
 **Read / clone:** [Hugging Face NLP / LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1) · [LLMs From Scratch](../../Foundations/Module%20B/LLMs/LLMS%20from%20scratch.md)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~35 min) — Attention Intuition:** [3B1B — Transformers Ch. 5 (27m)](https://www.youtube.com/watch?v=wjZofJX0v4M) + Ch. 1 of [HF LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1). *Focus:* `Q/K/V`, `-inf` causal mask, $1/\sqrt{d_k}$ scaling. *Done:* **Ex 1 & Ex 3** pass (`row_sum == 1.0`).
-- [ ] **Day 2 (~60 min) — Tiny GPT:** First hour of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY). *Focus:* residual `x + block(ln(x))`, pre-LN, positional embeddings. *Done:* **Ex 2** trains on RTX 4060.
-- [ ] **Day 3 (~35 min) — Tokenization & Systems:** First 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU). *Focus:* binned (RT-2/OpenVLA) vs continuous (ACT/π0) action tokens. *Done:* 2-sentence VLA tokenization summary.
+#### Day 1 (~35 min) — Attention Intuition
+
+- [ ] Watch [3B1B — Transformers Ch. 5 (27m)](https://www.youtube.com/watch?v=wjZofJX0v4M) + Ch. 1 of [HF LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1).
+- [ ] Focus on `Q/K/V`, the `-inf` causal mask (no peeking ahead), and $1/\sqrt{d_k}$ scaling.
+- [ ] Complete **Ex 1 & Ex 3** and confirm every attention row sums to `1.0`.
+
+> **Why it matters:** Attention lets a policy dynamically link a word like "red block" to the exact camera patch showing it.
+
+#### Day 2 (~60 min) — Tiny GPT
+
+- [ ] Watch the first hour of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY).
+- [ ] Focus on residual connections `x + block(ln(x))`, pre-LN (`LayerNorm` before each sub-layer), and positional embeddings (token order info).
+- [ ] Run **Ex 2** to train Tiny GPT on your RTX 4060.
+
+> **Why it matters:** The same 30-line decoder block powers LLMs and modern autoregressive robot action models.
+
+#### Day 3 (~35 min) — Tokenization & Systems
+
+- [ ] Watch the first 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU).
+- [ ] Compare binned action tokens (`RT-2`/`OpenVLA`, discrete buckets) vs continuous action tokens (`ACT`/`π0`, smooth floats).
+- [ ] Write a 2-sentence VLA tokenization summary.
+
+> **Why it matters:** How you turn continuous joint angles into tokens decides whether a robot moves crisply or jitterily.
+
+---
 
 ### Try it
 
-- [ ] **Ex 1 (Attention in 20 Lines):** Implement single-head **and** causal self-attention in pure PyTorch without `nn.MultiheadAttention`. Print the attention weight matrix and verify rows sum to `1.0`.
+- [ ] **Ex 1 (Attention in 20 Lines):** Implement single-head **and** causal (no future peeking) self-attention in pure PyTorch without `nn.MultiheadAttention`. Print the attention weight matrix and verify rows sum to `1.0`.
 
 > [!check]- Solution — Ex 1
 > ```python
@@ -25,13 +68,13 @@ An action **Query** matches a red-block **Key** and reads its 3D location **Valu
 >         self.Wq, self.Wk, self.Wv = nn.Linear(d_model, d_k, bias=False), nn.Linear(d_model, d_k, bias=False), nn.Linear(d_model, d_k, bias=False)
 >         self.causal = causal
 >     def forward(self, x):
->         B, T, _ = x.shape
->         Q, K, V = self.Wq(x), self.Wk(x), self.Wv(x)
->         scores = (Q @ K.transpose(-2, -1)) / math.sqrt(K.shape[-1])
+>         B, T, _ = x.shape  # batch size, sequence length
+>         Q, K, V = self.Wq(x), self.Wk(x), self.Wv(x)  # query, key, value
+>         scores = (Q @ K.transpose(-2, -1)) / math.sqrt(K.shape[-1])  # scaled dot-product match
 >         if self.causal:
->             mask = torch.triu(torch.ones(T, T, device=x.device, dtype=torch.bool), diagonal=1)
->             scores = scores.masked_fill(mask, float("-inf"))
->         weights = F.softmax(scores, dim=-1)
+>             mask = torch.triu(torch.ones(T, T, device=x.device, dtype=torch.bool), diagonal=1)  # future positions
+>             scores = scores.masked_fill(mask, float("-inf"))  # -inf -> 0 after softmax
+>         weights = F.softmax(scores, dim=-1)  # row probabilities sum to 1
 >         return weights @ V, weights
 > torch.manual_seed(0)
 > out, w = SelfAttentionHead(16, 8, causal=True)(torch.randn(1, 5, 16))
@@ -48,10 +91,10 @@ An action **Query** matches a red-block **Key** and reads its 3D location **Valu
 > import torch, torch.nn as nn, torch.nn.functional as F
 > text = open("input.txt", "r", encoding="utf-8").read()
 > chars = sorted(set(text))
-> stoi = {ch: i for i, ch in enumerate(chars)}
+> stoi = {ch: i for i, ch in enumerate(chars)}  # char -> token id
 > data = torch.tensor([stoi[c] for c in text], dtype=torch.long)
 > device = "cuda" if torch.cuda.is_available() else "cpu"
-> V, T, D, H = len(chars), 64, 128, 4
+> V, T, D, H = len(chars), 64, 128, 4  # vocab, context len, width, heads
 > class Block(nn.Module):
 >     def __init__(self):
 >         super().__init__()
@@ -60,8 +103,8 @@ An action **Query** matches a red-block **Key** and reads its 3D location **Valu
 >         self.ff = nn.Sequential(nn.Linear(D, 4 * D), nn.GELU(), nn.Linear(4 * D, D))
 >     def forward(self, x):
 >         mask = torch.triu(torch.ones(x.size(1), x.size(1), device=x.device, dtype=torch.bool), 1)
->         h = self.ln1(x)
->         x = x + self.attn(h, h, h, attn_mask=mask, need_weights=False)[0]
+>         h = self.ln1(x)  # pre-LN before attention
+>         x = x + self.attn(h, h, h, attn_mask=mask, need_weights=False)[0]  # residual add
 >         return x + self.ff(self.ln2(x))
 > m = nn.ModuleDict({"tok": nn.Embedding(V, D), "pos": nn.Embedding(T, D),
 >                    "blocks": nn.Sequential(*[Block() for _ in range(3)]),
@@ -79,7 +122,7 @@ An action **Query** matches a red-block **Key** and reads its 3D location **Valu
 > ```
 > <15s on RTX 4060; loss drops `~4.2 → ~1.6–1.9`.
 
-- [ ] **Ex 3 (Why Scale by √dk?):** Multiply two random Gaussian vectors of dimension `d = 1, 64, 512, 4096`. Observe how variance grows as `d`, pushing `softmax` into flat saturated regions unless divided by $\sqrt{d}$!
+- [ ] **Ex 3 (Why Scale by √dk?):** Multiply two random Gaussian vectors of dimension `d = 1, 64, 512, 4096`. Observe how variance grows as `d`, pushing `softmax` (score-to-probability function) into flat saturated regions unless divided by $\sqrt{d}$!
 
 > [!check]- Solution — Ex 3
 > ```python

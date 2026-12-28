@@ -1,22 +1,63 @@
 # MuJoCo Warp — GPU Parallel Sim (`mujoco_warp`)
 
-Simulates **thousands of robots in parallel on one NVIDIA GPU**, turning weeks of CPU RL training into minutes.
+**MuJoCo Warp** runs **thousands of copies of a MuJoCo robot at the exact same time on one NVIDIA GPU**, turning weeks of slow CPU reinforcement learning into minutes.
+
+### Terms used here
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `mujoco_warp` (`mjw`) | GPU-accelerated version of MuJoCo built with NVIDIA **Warp** kernels |
+| `MJX` / `Isaac Lab` | Two other GPU-parallel physics simulators (`MJX` uses JAX; `Isaac Lab` uses PhysX/USD) |
+| `GPU` vs `CPU` | Laptop `CPU` runs 1 world fast; `GPU` runs 1,000+ worlds side-by-side |
+| `RL` | **Reinforcement Learning** — needs millions of trial-and-error steps to discover good walking or balancing |
+| `steps/s` (throughput) | Total physics steps completed every second across all parallel worlds combined |
+| `nworld` | Number of parallel robot worlds simulated simultaneously on the GPU |
+| `Kernel launch overhead` | Tiny fixed delay every time Python asks the GPU to run a step — wasted when `nworld` is small |
+| `Amortize` | Spread that fixed launch delay over many parallel robots so it stops hurting speed |
+| `JIT` / `warmup` | **Just-In-Time compilation** — first run compiles GPU code slowly; run a few warmup steps before timing! |
+| `wp.synchronize()` | Forces Python to wait until the GPU finishes all queued work so your timer is honest |
+| `VRAM` / `MiB` | Video RAM inside the GPU (`RTX 4060` laptop has `8 GB ≈ 8192 MiB`) |
+| `nvidia-smi` | Linux command showing current GPU memory (`VRAM`) usage |
+| `uv` / `venv` | Fast Python package installer (`uv`) and isolated folder for project libraries (`venv`) |
+
+---
 
 ### Why Throughput = Intelligence
 
-- CPU MuJoCo: ~1,000 steps/s · GPU parallel (`mujoco_warp` / MJX / Isaac Lab): **50,000–500,000+ steps/s**
-More worlds = faster discovery of robust gaits and push-recovery reflexes.
+- `CPU` MuJoCo: ~1,000 steps/s
+- `GPU` parallel (`mujoco_warp` / `MJX` / `Isaac Lab`): **50,000–500,000+ steps/s**
+
+More parallel worlds means faster discovery of robust gaits and push-recovery reflexes.
 
 **Read / clone:** [MuJoCo Warp (`google-deepmind/mujoco_warp`)](https://github.com/google-deepmind/mujoco_warp)
 
+---
+
 ### Daily milestones
 
-- [ ] **Day 1 (~30 min) — GPU Parallel Physics:** [Backflip RL (Isaac Lab vs MuJoCo)](https://www.youtube.com/watch?v=cWSTqbt5dyg), [MuJoCo Warp README](https://github.com/google-deepmind/mujoco_warp). *Focus:* batching `nworld` amortizes kernel launch overhead. *Done:* **Ex 1** max `nworld` under 8 GB VRAM found.
-- [ ] **Day 2 (~35 min) — Speed & Transfer:** [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs). *Focus:* Warp JIT warmup before timing; why tiny `nworld` loses to CPU. *Done:* **Ex 2** CPU vs GPU speedup recorded.
+#### Day 1 (~30 min) — GPU Parallel Physics
+
+- [ ] Watch [Backflip RL (Isaac Lab vs MuJoCo)](https://www.youtube.com/watch?v=cWSTqbt5dyg) and read the [MuJoCo Warp README](https://github.com/google-deepmind/mujoco_warp).
+- [ ] Focus on how batching `nworld` (parallel robot copies) **amortizes** (spreads out) GPU kernel launch overhead.
+- [ ] Done when **Ex 1** finds the highest `nworld` that fits comfortably under `8 GB` `VRAM`.
+
+> **Why it matters:** Running 1 robot on a GPU is often *slower* than a CPU. Finding your laptop's `nworld` sweet spot unlocks massive speedups without crashing out of memory.
+
+---
+
+#### Day 2 (~35 min) — Speed & Transfer
+
+- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs).
+- [ ] Focus on running Warp `JIT` warmup steps before timing, and why tiny `nworld` loses to `CPU`.
+- [ ] Done when **Ex 2** records your `CPU` vs `GPU` speedup factor.
+
+> **Why it matters:** Benchmarking without warmup or `wp.synchronize()` gives fake numbers. Clean timing habits tell you for sure when the GPU is actually saving you hours.
+
+---
 
 ### Try it — RTX 4060 Linux LOQ
 
-- [ ] **Ex 1 (VRAM-Aware Benchmark):** Install `mujoco_warp` in a clean `uv` venv and run a small batch benchmark (`nworld = 64, 256, 1024`). Monitor VRAM with `nvidia-smi` to find your LOQ RTX 4060's sweet spot!
+- [ ] **Ex 1 (VRAM-Aware Benchmark):** Install `mujoco_warp` in a clean `uv` `venv` (isolated Python environment) and run a small batch benchmark (`nworld = 64, 256, 1024`). Monitor `VRAM` (GPU memory) with `nvidia-smi` to find your LOQ RTX 4060's sweet spot!
 
 > [!check]- Solution — Ex 1
 > ```bash
@@ -65,7 +106,9 @@ More worlds = faster discovery of robust gaits and push-recovery reflexes.
 > ```
 > *Expected:* Throughput scales sharply from `64` → `1024`. For Unitree G1 on 8 GB VRAM, keep `nworld <= 1024–2048`.
 
-- [ ] **Ex 2 (CPU vs GPU Speedup):** Time 10,000 total physics steps of a cartpole/humanoid on CPU (`mujoco`) vs GPU (`mujoco_warp`). Record the speedup factor!
+---
+
+- [ ] **Ex 2 (CPU vs GPU Speedup):** Time 10,000 total physics steps of a cartpole/humanoid on `CPU` (`mujoco`) vs `GPU` (`mujoco_warp`). Record the speedup factor!
 
 > [!check]- Solution — Ex 2
 > ```python
