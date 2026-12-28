@@ -1,6 +1,6 @@
 # Modern Robotics + Robotics Toolbox Hub (Ch. 2–13)
 
-> **Daily loop (~40–50 min/day):** Watch 1 short *Modern Robotics* video → run the matching `robotics-toolbox-python` (`RTB`) snippet → complete 1 tiny exercise → check the folded solution. Zero abstract math stranded on paper.
+> **How it works:** Every individual Northwestern *Modern Robotics* lecture (Ch. 2–13) is its own **checkable milestone** inside Parts 1–4 (~5–10 min per video). Right below each chapter, you get a tiny, beginner-friendly **`robotics-toolbox-python` (`RTB`)** follow-up — plus links to **`PythonRobotics`** (`AtsushiSakai/PythonRobotics`) where visual planning/localization scripts shine (Ch. 9, 10, 13).
 
 ### One-Time Setup (Pick Local or Browser)
 
@@ -11,16 +11,16 @@ pip install roboticstoolbox-python[swift] matplotlib
 
 - **Zero-install browser option:** Open the [RTB GitHub README](https://github.com/petercorke/robotics-toolbox-python) → click **JupyterLite** (runs in browser via WebAssembly).
 - **Optional analytic IK extra:** `pip install roboticstoolbox-python[ik]` (adds SymPy).
-- **Lecture hub:** [Northwestern *Modern Robotics* Video & Book Resources](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) · **Code docs:** [RTB Documentation](https://petercorke.github.io/robotics-toolbox-python/) · **Companion notebooks:** [Differential Kinematics Tutorial (`jhavl/dkt`)](https://github.com/jhavl/dkt)
+- **Lecture hub:** [Northwestern *Modern Robotics* Video & Book Resources](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) · **Code docs:** [RTB Documentation](https://petercorke.github.io/robotics-toolbox-python/) · **Algorithm animations:** [[PythonRobotics Algorithms]]
 
-### Complete Ch. 2–13 ↔ `RTB` Map (15 Days Total)
+### Complete Ch. 2–13 Lecture Checklist Map
 
-| Part | MR Chapters | Core Idea (Intuition) | `robotics-toolbox-python` Pairing | Daily Note |
+| Part | Chapters | Individual Lectures | Practical Follow-Up | Note |
 |---|---|---|---|---|
-| **Part 1** (Days 1–4) | **Ch. 2–4** | C-space, DOF, rigid motions `SO(3)/SE(3)`, twists & PoE FK | `SO3`, `SE3`, `UnitQuaternion`, `Twist3`, `ET`/`Robot`, `Panda().fkine()`, `Puma560().twists()`, `plot()` | [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] |
-| **Part 2** (Days 5–8) | **Ch. 5–7** | Jacobians, `τ = JᵀF`, singularities, IK & closed chains | `jacob0()`, `jacobe()`, `manipulability()`, `ik_LM()`, `ikine_LM()`, `ikine_a()`, 4-bar loop closure | [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB)]] |
-| **Part 3** (Days 9–11) | **Ch. 8–9** | Dynamics `M(q)q̈ + Cq̇ + g = τ` & smooth trajectories | `Puma560.inertia()`, `gravload()`, `coriolis()`, `rne()`, `jtraj()`, `ctraj()` | [[MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB)]] |
-| **Part 4** (Days 12–15) | **Ch. 10–13** | Planning, control, grasping closure & wheeled robots | `BinaryOccupancyGrid`, `PRMPlanner`, `RRTPlanner`, `p_servo()`, `gravload` PD, `Bicycle`/`DiffSteer`/`EKF` | [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB)]] |
+| **Part 1** | **Ch. 2–4** | **22** checkable videos (7 + 11 + 4) | `RTB`: DOF/workspace, `SO3.Exp`, `SE3`, `twists()`, `ET`/`fkine()` | [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] |
+| **Part 2** | **Ch. 5–7** | **13** checkable videos (7 + 4 + 2) | `RTB`: `jacob0`, `τ = JᵀF`, `manipulability`, `ik_LM`, `ikine_a` + 4-bar loop | [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB)]] |
+| **Part 3** | **Ch. 8–9** | **18** checkable videos (11 + 7) | `RTB`: `gravload`, `inertia`, `rne`, `fdyn`, `jtraj`/`ctraj` + `PythonRobotics` | [[MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB)]] |
+| **Part 4** | **Ch. 10–13** | **49** checkable videos (11 + 13 + 13 + 12) | `RTB`: `PRMPlanner`, `p_servo` + form closure + `PythonRobotics` (`A*`, `RRT*`, `EKF`) | [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB)]] |
 
 ### Quick Mental Model
 

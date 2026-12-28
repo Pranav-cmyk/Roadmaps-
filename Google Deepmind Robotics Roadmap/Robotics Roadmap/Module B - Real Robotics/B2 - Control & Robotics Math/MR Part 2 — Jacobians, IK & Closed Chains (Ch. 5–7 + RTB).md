@@ -1,95 +1,108 @@
 # MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB)
 
-> **Intuition:** The Jacobian $J(\theta)$ is the gear ratio between joint speed and hand speed — and its transpose $J^\top$ turns desired hand forces straight into motor torques.
+> **How to use:** Check off **each lecture video** one at a time, then run the short `robotics-toolbox-python` (`RTB`) follow-up to see velocities, forces, singularities, and IK in action.
 
-### Daily milestones (4 days · ~40–50 min/day)
+---
 
-- [ ] **Day 5 — Ch. 5A: Space/Body Jacobian & Statics:** Watch [Ch. 5 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-5-autoplay/) (focus on [5.2 Statics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/)). *Focus:* `V = J(θ)θ̇`, `τ = JᵀF` (power in = power out). *Done:* **Ex 1** (`jacob0`/`jacobe` + downward push torque on `Panda`).
-- [ ] **Day 6 — Ch. 5B: Singularities & Manipulability:** Watch 5.3 Singularities & 5.4 Manipulability inside [Ch. 5 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-5-autoplay/). *Focus:* straight-out arm loses reach direction → `det(J)` / `manipulability` collapses to `0`. *Done:* **Ex 2** (compare `manipulability` folded vs straight).
-- [ ] **Day 7 — Ch. 6: Analytic & Numerical Inverse Kinematics:** Watch [Ch. 6 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-6-autoplay/) ([6.2 Numerical IK Part 2](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)). *Focus:* `ik_LM` (damped Newton / Levenberg-Marquardt) vs `ikine_a` (exact closed-form for spherical wrist), multiple seeds & joint limits. *Done:* **Ex 3** (`Panda` pick pose + `Puma560` analytic check).
-- [ ] **Day 8 — Ch. 7: Closed Chains (Why Ankles & Quadrupeds Loop):** Watch [Kinematics of Closed Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/kinematics-of-closed-chains/). *Focus:* loop-closure constraints `f(q) = 0`; *note:* `RTB` models open/branched trees (not closed loops), so real parallel ankles / humanoids use numerical loop constraints here (and MuJoCo equality constraints later in B4). *Done:* **Ex 4** (solve a 4-bar linkage numerically).
+## Chapter 5 — Velocity Kinematics and Statics
 
-### Try it
+*Big idea: The Jacobian $J(\theta)$ links joint speeds to hand speed ($\dot{x} = J\dot{\theta}$), and $J^\top$ turns hand force into motor torques ($\tau = J^\top F$).*
 
-- [ ] **Ex 1 (Ch. 5A — Hand Velocity & Force Duality):** Compute `jacob0(q)` and `jacobe(q)` on `Panda`, then find the joint torques needed to push straight **down** with `10 N` (`F = [0, 0, -10, 0, 0, 0]`, remembering `RTB`'s `[v, ω]` order!).
+- [ ] [Chapter 5 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-5-autoplay/) *(optional playlist view)*
+- [ ] [Velocity Kinematics and Statics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/)
+- [ ] [5.1.1. Space Jacobian](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-1-1-space-jacobian/)
+- [ ] [5.1.2. Body Jacobian](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-5-autoplay/) *(in Ch. 5 Autoplay)*
+- [ ] [5.2. Statics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/)
+- [ ] [5.3. Singularities](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)
+- [ ] [5.4. Manipulability](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/)
 
-> [!check]- Solution — Ex 1
+### Practical Follow-Up — Ch. 5 (`RTB`)
+- [ ] **Run it:** Ask `Panda` how hard each motor must push to press down with `10 N`, and compare `manipulability()` folded (`qr`) vs fully straight (`qz`).
+
+> [!check]- Example + Solution — Ch. 5 (`J`, `τ = JᵀF` & Singularities)
 > ```python
 > import numpy as np
 > import roboticstoolbox as rtb
 >
 > panda = rtb.models.Panda()
-> q = panda.qr
-> J0 = panda.jacob0(q)      # 6x7, rows = [vx, vy, vz, wx, wy, wz]
-> Je = panda.jacobe(q)      # 6x7 in end-effector frame
-> F_world = np.array([0.0, 0.0, -10.0, 0.0, 0.0, 0.0])  # push down 10 N
-> tau = J0.T @ F_world
-> print("J0 shape:", J0.shape, "| Je shape:", Je.shape)
-> print("Joint torques (Nm):", np.round(tau, 3))
-> # Sanity check: if hand moves at V = J0 @ qd, motor power == hand power
-> qd = np.array([0.1, -0.2, 0.0, 0.15, 0.0, 0.1, 0.0])
-> print("Power check | motor:", round(float(tau @ qd), 5), "hand:", round(float(F_world @ (J0 @ qd)), 5))
-> ```
-> **Expected:** Motor power `tau @ qd` matches hand power `F_world @ (J0 @ qd)` to floating-point precision — that's the entire proof of `τ = JᵀF`.
-
-- [ ] **Ex 2 (Ch. 5B — Singularity Detector):** Measure `panda.manipulability(q)` at the ready pose `panda.qr` vs the straight-up singular pose `panda.qz`, and check the smallest singular value of `jacob0`.
-
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
+> J = panda.jacob0(panda.qr)                 # 6x7: rows are [vx, vy, vz, wx, wy, wz]
+> F_down = np.array([0, 0, -10.0, 0, 0, 0])  # push straight down with 10 N
+> tau = J.T @ F_down                         # motor torques required
+> print("Torques (Nm):", np.round(tau, 2))
 >
-> panda = rtb.models.Panda()
-> for name, q in [("qr (ready)", panda.qr), ("qz (straight)", panda.qz)]:
->     m = panda.manipulability(q)
->     s = np.linalg.svd(panda.jacob0(q), compute_uv=False)
->     print(f"{name:14s} | manip={m:.4f} | min_sv={s[-1]:.4e}")
+> # Higher manipulability = easier to move in every direction
+> print("Ready pose manip:   ", round(panda.manipulability(panda.qr), 4))
+> print("Straight pose manip:", round(panda.manipulability(panda.qz), 4))
 > ```
-> **Expected:** `qr` has healthy manipulability and non-zero `min_sv`; `qz` drops near zero — that's why naive `pinv(J)` blows up on straight arms.
+> **What you see:** One line `J.T @ F_down` gives all 7 motor torques, and stretching the arm straight (`qz`) kills manipulability (near a singularity!).
 
-- [ ] **Ex 3 (Ch. 6 — `Panda` Numerical IK + `Puma560` Analytic IK):** Command `Panda` to reach `(0.6, -0.3, 0.1)` pointing straight down using `ik_LM`, then verify with `fkine`. Also compare `Puma560.ikine_LM` vs exact `ikine_a`!
+---
 
-> [!check]- Solution — Ex 3
+## Chapter 6 — Inverse Kinematics
+
+*Big idea: The reverse of FK — pick where you want the hand (`T`), and solve for the joint angles (`q`) that get it there.*
+
+- [ ] [Chapter 6 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-6-autoplay/) *(optional playlist view)*
+- [ ] [Inverse Kinematics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/)
+- [ ] [6.2. Numerical Inverse Kinematics (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/)
+- [ ] [6.2. Numerical Inverse Kinematics (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/)
+
+### Practical Follow-Up — Ch. 6 (`RTB`)
+- [ ] **Run it:** Pick a target pose pointing straight down, solve it numerically on `Panda` (`ik_LM`), and solve it analytically (exact formula!) on `Puma560` (`ikine_a`).
+
+> [!check]- Example + Solution — Ch. 6 (Numerical vs Analytic IK)
 > ```python
 > import numpy as np
 > import roboticstoolbox as rtb
 > from spatialmath import SE3
 >
+> # Numerical IK on 7-DOF Panda (Levenberg-Marquardt = damped Newton-Raphson)
 > panda = rtb.models.Panda()
-> Tep = SE3.Trans(0.6, -0.3, 0.1) * SE3.OA([0, 1, 0], [0, 0, -1])
-> sol = panda.ik_LM(Tep)
-> print("Panda IK ok:", sol.success, "| pos err (mm):", round(float(np.linalg.norm(panda.fkine(sol.q).t - Tep.t) * 1000), 4))
+> goal = SE3.Trans(0.6, -0.3, 0.1) * SE3.OA([0, 1, 0], [0, 0, -1])
+> sol = panda.ik_LM(goal)
+> err_mm = np.linalg.norm(panda.fkine(sol.q).t - goal.t) * 1000
+> print(f"Panda IK success={sol.success} | error={err_mm:.3f} mm")
 >
+> # Analytic (closed-form) IK on 6-DOF Puma560 — choose elbow/wrist branch "lun"
 > puma = rtb.models.DH.Puma560()
-> q_true = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
-> T = puma.fkine(q_true)
+> T = puma.fkine([0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
 > sol_a = puma.ikine_a(T, config="lun")
-> print("Puma analytic ok:", sol_a.success, "| FK err:", f"{np.linalg.norm(puma.fkine(sol_a.q).A - T.A):.2e}")
+> print(f"Puma analytic success={sol_a.success}")
 > ```
-> **Expected:** Both succeed with sub-millimeter error (`ik_LM` solves redundant 7-DOF arms fast; `ikine_a` jumps straight to a chosen elbow/wrist branch `"lun"`).
+> **What you see:** `ik_LM` converges on any arm in a few iterations; `ikine_a` computes an exact closed-form pose for arms with a spherical wrist.
 
-- [ ] **Ex 4 (Ch. 7 — Planar 4-Bar Loop Closure):** Given crank angle `θ1 = 40°` and link lengths `(d=4, a=2, b=4, c=3)`, solve the closed-loop equation $a e^{i\theta_1} + b e^{i\theta_2} = d + c e^{i\theta_3}$ for `(θ2, θ3)` with `scipy.optimize.root`.
+---
 
-> [!check]- Solution — Ex 4
+## Chapter 7 — Kinematics of Closed Chains
+
+*Big idea: Some robots form loops (4-bar linkages, Stewart platforms, parallel humanoid ankles) so their joints must obey a loop-closure equation `f(q) = 0`.*
+
+- [ ] [Chapter 7 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/kinematics-of-closed-chains/) *(single video)*
+- [ ] [Kinematics of Closed Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/kinematics-of-closed-chains/)
+
+### Practical Follow-Up — Ch. 7 (NumPy/SciPy)
+- [ ] **Run it:** `RTB` models open/branched trees (not closed loops), so solve a classic 4-bar linkage loop equation in 10 lines with `scipy.optimize.root`.
+
+> [!check]- Example + Solution — Ch. 7 (4-Bar Loop Closure)
 > ```python
 > import numpy as np
 > from scipy.optimize import root
 >
-> d, a, b, c = 4.0, 2.0, 4.0, 3.0
-> th1 = np.deg2rad(40.0)
+> d, a, b, c = 4.0, 2.0, 4.0, 3.0   # base, crank, coupler, rocker lengths
+> th1 = np.deg2rad(40.0)            # input motor angle
 >
-> def loop_err(angles):
+> def gap(angles):
 >     th2, th3 = angles
 >     return np.array([
->         a * np.cos(th1) + b * np.cos(th2) - d - c * np.cos(th3),
+>         a * np.cos(th1) + b * np.cos(th2) - (d + c * np.cos(th3)),
 >         a * np.sin(th1) + b * np.sin(th2) - c * np.sin(th3),
 >     ])
 >
-> res = root(loop_err, x0=np.deg2rad([30.0, 90.0]))
-> assert res.success and np.linalg.norm(res.fun) < 1e-10
-> print("th2, th3 (deg):", np.round(np.rad2deg(res.x), 2), "| residual:", f"{np.linalg.norm(res.fun):.2e}")
+> res = root(gap, x0=np.deg2rad([30, 90]))
+> print("Closed! th2, th3 (deg):", np.round(np.rad2deg(res.x), 2))
+> print("Tip gap (m):", f"{np.linalg.norm(res.fun):.2e}")
 > ```
-> **Expected:** Converges in a few iterations with loop-closure residual `< 1e-10` — the exact same pattern used for parallel humanoid ankles!
+> **What you see:** When the gap hits `~0`, the loop closes — the exact idea behind parallel humanoid ankles (and MuJoCo equality constraints later in B4!).
 
 ---
 

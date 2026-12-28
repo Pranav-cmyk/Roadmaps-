@@ -5,5 +5,5 @@
 - [ ] Save 1 short clip (`ros2 bag` or `C1.1`)
 - [ ] Push notes & prep Week 9:
 	- [[SCARF Codebase Walkthrough & Polish]] → [[C1.2 PPE & Zone Intrusion Vision Pipeline]]
-	- [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] Day 4/4 (Ch. 4 + `Panda.fkine`) → [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB)]]
+	- [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] Ch. 4 (`4.1.1 → FK Example`) + `RTB` follow-up → [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB)]]
 	- [[OpenCV & Camera Calibration]] → [[Probability & Estimation]]

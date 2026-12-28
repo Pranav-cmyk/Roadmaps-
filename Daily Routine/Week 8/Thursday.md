@@ -12,7 +12,7 @@
 - [ ] [[ROS 2 Jazzy Core]]
 	- [ ] Day 1/3 — CLI & first node
 - [ ] [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]]
-	- [ ] Day 1/4 — MR Ch. 2 C-space + Ex 1
+	- [ ] Ch. 2 lectures (`Foundations → 2.5`) + Ch. 2 `RTB` follow-up
 
 ### Superhuman Roadmap
 

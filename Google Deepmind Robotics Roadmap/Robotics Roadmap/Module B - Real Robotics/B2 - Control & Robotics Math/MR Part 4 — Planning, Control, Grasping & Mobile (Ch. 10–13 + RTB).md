@@ -1,41 +1,72 @@
 # MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB)
 
-> **Intuition:** Everything comes together: find a collision-free path (**Ch. 10**), track it with feedback (**Ch. 11**), hold objects securely (**Ch. 12**), and move a wheeled base through the world (**Ch. 13**).
+> **How to use:** Check off **each lecture video** as you go, then run the matching `RTB` / `PythonRobotics` follow-up to see planning, control, grasping, and mobile robots live.
 
-### Daily milestones (4 days · ~40–50 min/day)
+---
 
-- [ ] **Day 12 — Ch. 10: Motion Planning (`PRM`, `RRT`, Potential Fields):** Watch [Ch. 10 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-10-autoplay/) ([10.1 Overview](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-1-overview-of-motion-planning/), [10.5 PRM](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-5-sampling-methods-for-motion-planning-part-1-of-2/), [10.5 RRT](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-5-sampling-methods-for-motion-planning-part-2-of-2/), [10.6 Potential Fields](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/), [10.7 Optimization](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-7-nonlinear-optimization/)). *Focus:* `PRM` (multi-query roadmap) vs `RRT` (single-query tree) vs potential fields (fast, local minima!). *Done:* **Ex 1** (`BinaryOccupancyGrid` + `PRMPlanner`).
-- [ ] **Day 13 — Ch. 11: Velocity & Torque Robot Control:** Watch [11.1 Overview](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/), [11.3 Velocity Control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-3-of-3/) & [11.4 Torque PID](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/). *Focus:* velocity servo (`rtb.p_servo` + `pinv(J)`), feedforward + error dynamics, critical damping. *Done:* **Ex 2** (resolved-rate `Panda` servo loop without GUI).
-- [ ] **Day 14 — Ch. 12: Grasping, Contacts & Form Closure:** Watch [12.1.1 Contact](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-1-first-order-analysis-of-a-single-contact/), [12.1.2 Rolling/Sliding](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-2-contact-types-rolling-sliding-and-breaking/) & [12.1.7 Form Closure](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-7-form-closure/). *Focus:* a frictionless planar body needs at least **4 contacts** for first-order form closure (wrench matrix rank 3 + positive combination equals 0). *Done:* **Ex 3** (check 4-contact grasp closure in NumPy).
-- [ ] **Day 15 — Ch. 13: Wheeled Mobile Robots & Odometry:** Watch [13.1 Wheeled Mobile Robots](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-1-wheeled-mobile-robots/) & [13.2 Omniwheels](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-2-of-2/). *Focus:* omni vs nonholonomic diff-drive (no sideways slip), wheel odometry drift (solved with `EKF` in `RTB`!). *Done:* **Ex 4** (simulate diff-drive odometry drift).
+## Chapter 10 — Motion Planning
 
-### Try it
+*Big idea: Find a collision-free path from start to goal through cluttered space.*
 
-- [ ] **Ex 1 (Ch. 10 — `PRMPlanner` on an Occupancy Grid):** Build a 20×20 obstacle grid with `BinaryOccupancyGrid`, plan a probabilistic roadmap (`PRMPlanner`), and query a path around the wall from `(2, 2)` to `(17, 17)`.
+- [ ] [Chapter 10 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-10-autoplay/) *(optional playlist view)*
+- [ ] [10.1. Overview of Motion Planning](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-1-overview-of-motion-planning/)
+- [ ] [10.2.1. C-Space Obstacles](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-c-space-obstacles/)
+- [ ] [10.2.3. Graphs and Trees](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-10-autoplay/) *(in Ch. 10 Autoplay)*
+- [ ] [10.2.4. Graph Search](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-4-graph-search/)
+- [ ] [10.3. Complete Path Planners](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-3-complete-path-planners/)
+- [ ] [10.4. Grid Methods for Motion Planning](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-10-autoplay/) *(in Ch. 10 Autoplay)*
+- [ ] [10.5. Sampling Methods for Motion Planning (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-5-sampling-methods-for-motion-planning-part-1-of-2/)
+- [ ] [10.5. Sampling Methods for Motion Planning (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-5-sampling-methods-for-motion-planning-part-2-of-2/)
+- [ ] [10.6. Virtual Potential Fields](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)
+- [ ] [10.7. Nonlinear Optimization](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-7-nonlinear-optimization/)
 
-> [!check]- Solution — Ex 1
+### Practical Follow-Up — Ch. 10 (`RTB` + `PythonRobotics`)
+- [ ] **Run it:** Draw a wall in `RTB`'s `BinaryOccupancyGrid` and let `PRMPlanner` steer around it — then try `a_star.py` / `rrt_star.py` in [[PythonRobotics Algorithms]] to watch the search tree grow live!
+
+> [!check]- Example + Solution — Ch. 10 (`PRMPlanner` Around a Wall)
 > ```python
 > import numpy as np
 > import matplotlib.pyplot as plt
 > from roboticstoolbox.mobile import BinaryOccupancyGrid, PRMPlanner
 >
 > grid = np.zeros((20, 20), dtype=int)
-> grid[4:16, 9:11] = 1  # vertical wall with gaps at top & bottom
+> grid[4:16, 9:11] = 1                    # vertical wall in the middle
 > occ = BinaryOccupancyGrid(grid=grid)
+>
 > prm = PRMPlanner(occ, seed=42)
-> prm.plan(npoints=120)
-> path, status = prm.query(start=(2, 2), goal=(17, 17))
-> print("Path shape:", path.shape, "| waypoints:", len(path))
+> prm.plan(npoints=120)                   # build roadmap of free points
+> path, _ = prm.query(start=(2, 2), goal=(17, 17))
 >
 > occ.plot()
 > plt.plot(path[:, 0], path[:, 1], "r-o", ms=3, lw=2, label="PRM path")
-> plt.legend(); plt.title("MR Ch. 10 — PRM Path Around Wall"); plt.show()
+> plt.legend(); plt.title("MR Ch. 10 — PRM Planner"); plt.show()
 > ```
-> **Expected:** Finds a collision-free path curving around the top or bottom gap of the wall (`npoints=120` runs in a blink).
+> **What you see:** A clean path looping right around the wall without any hand-coded waypoints.
 
-- [ ] **Ex 2 (Ch. 11 — Resolved-Rate Velocity Control with `p_servo`):** Run the exact same resolved-rate feedback loop from the `RTB` README **headless** (no Swift window required) to drive `Panda` to `T0 * SE3.Trans(0.15, -0.1, 0.1)`.
+---
 
-> [!check]- Solution — Ex 2
+## Chapter 11 — Robot Control
+
+*Big idea: Use sensor feedback to shrink tracking error to zero smoothly (no overshoot, no shaking).*
+
+- [ ] [11.1. Control System Overview](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/)
+- [ ] [11.2.1. Error Response](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-1-error-response/)
+- [ ] [11.2.2. Linear Error Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-linear-error-dynamics/)
+- [ ] [11.2.2.1. First-Order Error Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-1-first-order-error-dynamics/)
+- [ ] [11.2.2.2. Second-Order Error Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 11 TOC)*
+- [ ] [11.3. Motion Control with Velocity Inputs (Part 1 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)
+- [ ] [11.3. Motion Control with Velocity Inputs (Part 2 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-2-of-3/)
+- [ ] [11.3. Motion Control with Velocity Inputs (Part 3 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-3-of-3/)
+- [ ] [11.4. Motion Control with Torque or Force Inputs (Part 1 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/)
+- [ ] [11.4. Motion Control with Torque or Force Inputs (Part 2 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 11 TOC)*
+- [ ] [11.4. Motion Control with Torque or Force Inputs (Part 3 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 11 TOC)*
+- [ ] [11.5. Force Control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 11 TOC)*
+- [ ] [11.6. Hybrid Motion-Force Control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-6-hybrid-motion-force-control/)
+
+### Practical Follow-Up — Ch. 11 (`RTB` + PID/LQR)
+- [ ] **Run it:** Drive `Panda`'s hand to a goal pose using `rtb.p_servo` (pure first-order velocity error control — 11.3!), then jump to [[PID, LQR & State-Space Control]] for drone PID & cart-pole LQR.
+
+> [!check]- Example + Solution — Ch. 11 (`p_servo` Velocity Control)
 > ```python
 > import numpy as np
 > import roboticstoolbox as rtb
@@ -44,78 +75,106 @@
 > panda = rtb.models.Panda()
 > q = panda.qr.copy()
 > Tep = SE3.Trans(0.15, -0.1, 0.1) * panda.fkine(q)
-> dt, arrived = 0.05, False
 >
 > for step in range(300):
->     Te = panda.fkine(q)
->     v, arrived = rtb.p_servo(Te, Tep, gain=1.0, threshold=1e-3)
->     qd = np.linalg.pinv(panda.jacobe(q)) @ v
->     q += qd * dt
+>     v, arrived = rtb.p_servo(panda.fkine(q), Tep, gain=1.0, threshold=1e-3)
+>     q += (np.linalg.pinv(panda.jacobe(q)) @ v) * 0.05
 >     if arrived:
 >         break
 >
 > err_mm = np.linalg.norm(panda.fkine(q).t - Tep.t) * 1000
-> print(f"Arrived={arrived} in {step + 1} steps ({(step + 1) * dt:.2f}s) | pos err={err_mm:.3f} mm")
+> print(f"Arrived={arrived} in {step + 1} steps | error={err_mm:.3f} mm")
 > ```
-> **Expected:** Exponentially converges to `< 1 mm` error (smooth velocity decay — no overshoot, pure Ch. 11.3 first-order error dynamics!).
+> **What you see:** Error decays smoothly to `< 1 mm` with zero overshoot — literal Ch. 11.2.2.1 + 11.3 first-order dynamics running on a 7-DOF arm.
 
-- [ ] **Ex 3 (Ch. 12 — Planar Form-Closure Wrench Test):** Given 4 frictionless contact points & inward normals around a unit square (`[-1, 1]²`), build the 3×4 wrench matrix `F = [p×n; n]` and prove (a) `rank(F) == 3` and (b) a strictly positive `k > 0` exists with `F @ k == 0` (meaning the object can't wiggle anywhere!).
+---
 
-> [!check]- Solution — Ex 3
+## Chapter 12 — Grasping and Manipulation
+
+*Big idea: Where should fingers touch an object so it cannot slip or spin out of your grip?*
+
+- [ ] [Grasping and Manipulation](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
+- [ ] [12.1.1. First-Order Analysis of a Single Contact](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-1-first-order-analysis-of-a-single-contact/)
+- [ ] [12.1.2. Contact Types: Rolling, Sliding, and Breaking](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-2-contact-types-rolling-sliding-and-breaking/)
+- [ ] [12.1.3. Multiple Contacts](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-3-multiple-contacts/)
+- [ ] [12.1.6. Planar Graphical Methods (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
+- [ ] [12.1.6. Planar Graphical Methods (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-6-planar-graphical-methods-part-2-of-2/)
+- [ ] [12.1.7. Form Closure](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-7-form-closure/)
+- [ ] [12.2.1. Friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
+- [ ] [12.2.2. Planar Graphical Methods](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-2-planar-graphical-methods/)
+- [ ] [12.2.3. Force Closure](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
+- [ ] [12.2.4. Duality of Force and Motion Freedoms](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
+- [ ] [12.3. Manipulation and the Meter-Stick Trick](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
+- [ ] [12.3. Transport of an Assembly](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
+
+### Practical Follow-Up — Ch. 12 (NumPy / SciPy)
+- [ ] **Run it:** Test if 4 frictionless finger pushes around a square lock it in **form closure** (change `0.5 → 0.0` to watch it unlock and spin!).
+
+> [!check]- Example + Solution — Ch. 12 (4-Finger Form Closure Check)
 > ```python
 > import numpy as np
 > from scipy.optimize import linprog
 >
-> # Offset contacts slightly so normals don't all intersect the origin!
-> pts = np.array([[0.5, -1.0], [1.0, 0.5], [-0.5, 1.0], [-1.0, -0.5]])
-> normals = np.array([[0.0, 1.0], [-1.0, 0.0], [0.0, -1.0], [1.0, 0.0]])  # inward
+> pts = np.array([[0.5, -1], [1, 0.5], [-0.5, 1], [-1, -0.5]], float)
+> normals = np.array([[0, 1], [-1, 0], [0, -1], [1, 0]], float)  # inward
 >
-> # 2D wrench columns: [tau_z = x*ny - y*nx, nx, ny]
 > tau = pts[:, 0] * normals[:, 1] - pts[:, 1] * normals[:, 0]
-> F = np.vstack([tau, normals[:, 0], normals[:, 1]])
-> print("Wrench matrix rank:", np.linalg.matrix_rank(F), "(need 3)")
->
-> # Check if F @ k = 0 has a solution with every k_i >= 1
+> F = np.vstack([tau, normals[:, 0], normals[:, 1]])   # 3x4 wrench matrix
 > res = linprog(np.ones(4), A_eq=F, b_eq=np.zeros(3), bounds=(1.0, None))
-> print("Form closure:", res.success, "| weights k:", np.round(res.x, 3) if res.success else None)
+> print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", res.success)
 > ```
-> **Expected:** `rank = 3`, `Form closure: True`, `weights k = [1., 1., 1., 1.]` (because the offset torques cancel!). Try setting `0.5 → 0.0` and watch form closure **fail** — pure geometry!
+> **What you see:** `Rank: 3 | Form closure: True` — the object can't slide or spin. Change `0.5 → 0.0` and `res.success` flips to `False`!
 
-- [ ] **Ex 4 (Ch. 13 — Diff-Drive Kinematics & Odometry Drift):** Simulate a nonholonomic differential-drive robot (`ẋ = v cos θ, ẏ = v sin θ, θ̇ = ω`) driving a square loop with tiny noisy wheel odometry, and plot true path vs drifted estimate (this is why `RTB`'s `EKF` and `SLAM Toolbox` exist!).
+---
 
-> [!check]- Solution — Ex 4
+## Chapter 13 — Wheeled Mobile Robots
+
+*Big idea: Omniwheels can strafe sideways; cars/diff-drive robots cannot (nonholonomic!). That changes planning, control, and odometry.*
+
+- [ ] [13.1. Wheeled Mobile Robots](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-1-wheeled-mobile-robots/)
+- [ ] [13.2. Omnidirectional Wheeled Mobile Robots (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/)
+- [ ] [13.2. Omnidirectional Wheeled Mobile Robots (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-2-of-2/)
+- [ ] [13.3.1. Modeling of Nonholonomic Wheeled Mobile Robots](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/)
+- [ ] [13.3.2. Controllability of Wheeled Mobile Robots (Part 1 of 4)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-2-controllability-of-wheeled-mobile-robots-part-1-of-4/)
+- [ ] [13.3.2. Controllability of Wheeled Mobile Robots (Part 2 of 4)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 13 TOC)*
+- [ ] [13.3.2. Controllability of Wheeled Mobile Robots (Part 3 of 4)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 13 TOC)*
+- [ ] [13.3.2. Controllability of Wheeled Mobile Robots (Part 4 of 4)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-2-controllability-of-wheeled-mobile-robots-part-4-of-4/)
+- [ ] [13.3.3. Motion Planning for Nonholonomic Mobile Robots](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-3-motion-planning-for-nonholonomic-mobile-robots/)
+- [ ] [13.3.4. Feedback Control for Nonholonomic Mobile Robots](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-4-feedback-control-for-nonholonomic-mobile-robots/)
+- [ ] [13.4. Odometry](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)
+- [ ] [13.5. Mobile Manipulation](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-5-mobile-manipulation/)
+
+### Practical Follow-Up — Ch. 13 (`PythonRobotics` + `RTB`)
+- [ ] **Run it:** Drive a simulated diff-drive robot in a square with tiny wheel noise to feel **odometry drift** — then jump straight to `extended_kalman_filter.py` & `pure_pursuit.py` in [[PythonRobotics Algorithms]]!
+
+> [!check]- Example + Solution — Ch. 13 (Diff-Drive Odometry Drift)
 > ```python
 > import numpy as np
 > import matplotlib.pyplot as plt
 >
-> def step_diffdrive(state, v, w, dt):
->     x, y, th = state
+> def step(s, v, w, dt=0.05):
+>     x, y, th = s
 >     return np.array([x + v * np.cos(th) * dt, y + v * np.sin(th) * dt, th + w * dt])
 >
 > rng = np.random.default_rng(7)
-> dt = 0.05
-> x_true, x_odo = np.zeros(3), np.zeros(3)
-> hist_t, hist_o = [x_true.copy()], [x_odo.copy()]
->
+> s_true, s_odo, t_hist, o_hist = np.zeros(3), np.zeros(3), [], []
 > for _ in range(4):
->     for _ in range(40):  # straight 2 m
->         v, w = 1.0, 0.0
->         x_true = step_diffdrive(x_true, v, w, dt)
->         x_odo = step_diffdrive(x_odo, v + rng.normal(0, 0.05), w + rng.normal(0, 0.04), dt)
->         hist_t.append(x_true.copy()); hist_o.append(x_odo.copy())
->     for _ in range(31):  # ~90 deg turn
->         v, w = 0.0, np.pi / 2 / (31 * dt)
->         x_true = step_diffdrive(x_true, v, w, dt)
->         x_odo = step_diffdrive(x_odo, v + rng.normal(0, 0.02), w + rng.normal(0, 0.06), dt)
->         hist_t.append(x_true.copy()); hist_o.append(x_odo.copy())
+>     for _ in range(40):
+>         s_true = step(s_true, 1.0, 0.0)
+>         s_odo = step(s_odo, 1.0 + rng.normal(0, 0.05), rng.normal(0, 0.04))
+>         t_hist.append(s_true.copy()); o_hist.append(s_odo.copy())
+>     for _ in range(31):
+>         w = (np.pi / 2) / (31 * 0.05)
+>         s_true = step(s_true, 0.0, w)
+>         s_odo = step(s_odo, rng.normal(0, 0.02), w + rng.normal(0, 0.06))
+>         t_hist.append(s_true.copy()); o_hist.append(s_odo.copy())
 >
-> ht, ho = np.array(hist_t), np.array(hist_o)
-> print("Final drift (m):", round(float(np.linalg.norm(ht[-1, :2] - ho[-1, :2])), 3))
-> plt.plot(ht[:, 0], ht[:, 1], lw=2, label="true pose")
-> plt.plot(ho[:, 0], ho[:, 1], "--", lw=2, label="noisy odometry")
-> plt.axis("equal"); plt.grid(True); plt.legend(); plt.title("MR Ch. 13 — Why Odometry Needs EKF"); plt.show()
+> th, oh = np.array(t_hist), np.array(o_hist)
+> print("Drift (m):", round(float(np.linalg.norm(th[-1, :2] - oh[-1, :2])), 3))
+> plt.plot(th[:, 0], th[:, 1], label="true"); plt.plot(oh[:, 0], oh[:, 1], "--", label="noisy odo")
+> plt.axis("equal"); plt.grid(True); plt.legend(); plt.title("Why Odometry Needs EKF"); plt.show()
 > ```
-> **Expected:** True loop closes right back near `(0, 0)` while noisy odometry drifts noticeably — your bridge to [[Probability & Estimation]] and [[SLAM Toolbox & Nav2]]!
+> **What you see:** Tiny wheel noise piles up into a big position error — the exact reason real robots fuse odometry with an **EKF** or **SLAM Toolbox**!
 
 ---
 

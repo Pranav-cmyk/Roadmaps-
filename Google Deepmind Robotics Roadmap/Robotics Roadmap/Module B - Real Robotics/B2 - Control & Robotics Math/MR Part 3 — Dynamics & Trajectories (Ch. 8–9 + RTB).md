@@ -1,18 +1,29 @@
 # MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB)
 
-> **Intuition:** Kinematics says *where* the arm can go; **dynamics** (Ch. 8) tells you *how hard the motors must push* (`τ = M(q)q̈ + C(q,q̇)q̇ + g(q)`), and **trajectories** (Ch. 9) smooth the trip so the motors don't snap or shake.
+> **How to use:** Check off **each lecture video** as you go, then run the short `robotics-toolbox-python` (`RTB`) follow-up to compute real motor torques and smooth arm paths.
 
-### Daily milestones (3 days · ~40–50 min/day)
+---
 
-- [ ] **Day 9 — Ch. 8A: Mass, Coriolis, Gravity & `rne`:** Watch [Ch. 8 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) (Euler-Lagrange & Recursive Newton-Euler). *Focus:* `M(q)` changes with posture (straight arm is heavier to swing!), `g(q)` holds the arm up against gravity, `rne(q, qd, qdd)` computes inverse dynamics in $O(n)$. *Done:* **Ex 1** (verify `M·qdd + C·qd + g == rne` on `Puma560`).
-- [ ] **Day 10 — Ch. 8B: Forward Dynamics & Energy Check:** Watch [8.5 Forward Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/). *Focus:* forward dynamics turns motor torque into acceleration (`q̈ = M⁻¹(τ - Cq̇ - g)`), and a frictionless zero-torque arm must conserve total energy `KE + PE = const`! *Done:* **Ex 2** (verify energy conservation on `Puma560`).
-- [ ] **Day 11 — Ch. 9: Paths, Time Scaling & `jtraj`/`ctraj`:** Watch [Ch. 9 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-9-autoplay/) ([9.1–9.2 Part 1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/), [Part 2](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/)). *Focus:* joint-space quintic (`jtraj`, curved hand path, smooth jerk) vs Cartesian screw path (`ctraj`, straight hand line). *Done:* **Ex 3** (plot both side-by-side).
+## Chapter 8 — Dynamics of Open Chains
 
-### Try it
+*Big idea: How hard must the motors push to move a real heavy arm? $\tau = M(q)\ddot{q} + C(q,\dot{q})\dot{q} + g(q)$.*
 
-- [ ] **Ex 1 (Ch. 8A — Verify the Manipulator Equation):** On `Puma560` (which ships with full inertial parameters), confirm that `M(q) @ qdd + C(q, qd) @ qd + g(q)` equals `puma.rne(q, qd, qdd)` (using `nofriction()` so viscous/Coulomb terms don't muddy the comparison).
+- [ ] [Chapter 8 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) *(optional playlist view)*
+- [ ] [8.1. Lagrangian Formulation of Dynamics (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-1-lagrangian-formulation-of-dynamics-part-1-of-2/)
+- [ ] [8.1. Lagrangian Formulation of Dynamics (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/)
+- [ ] [8.1.3. Understanding the Mass Matrix](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)
+- [ ] [8.2. Dynamics of a Single Rigid Body (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-2-dynamics-of-a-single-rigid-body-part-1-of-2/)
+- [ ] [8.2. Dynamics of a Single Rigid Body (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) *(in Ch. 8 Autoplay)*
+- [ ] [8.3. Newton-Euler Inverse Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)
+- [ ] [8.5. Forward Dynamics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)
+- [ ] [8.6. Dynamics in the Task Space](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) *(in Ch. 8 Autoplay)*
+- [ ] [8.7. Constrained Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-7-constrained-dynamics/)
+- [ ] [8.9. Actuation, Gearing, and Friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-8-autoplay/) *(in Ch. 8 Autoplay)*
 
-> [!check]- Solution — Ex 1
+### Practical Follow-Up — Ch. 8 (`RTB`)
+- [ ] **Run it:** Load `Puma560` (ships with full link masses & inertias), print the torques needed just to **hold still against gravity**, and confirm `M·q̈ + C·q̇ + g == rne`.
+
+> [!check]- Example + Solution — Ch. 8 (Gravity, Mass Matrix & `rne`)
 > ```python
 > import numpy as np
 > import roboticstoolbox as rtb
@@ -22,46 +33,36 @@
 > qd = np.array([0.2, -0.3, 0.4, -0.1, 0.2, 0.0])
 > qdd = np.array([0.5, 0.1, -0.2, 0.3, -0.1, 0.2])
 >
-> M = puma.inertia(q)
-> C = puma.coriolis(q, qd)
-> g = puma.gravload(q)
-> tau_eq = M @ qdd + C @ qd + g
+> g = puma.gravload(q)          # torque just to resist gravity
+> tau_eq = puma.inertia(q) @ qdd + puma.coriolis(q, qd) @ qd + g
 > tau_rne = puma.rne(q, qd, qdd)
-> print("Gravity hold torque (Nm):", np.round(g, 3))
-> print("Max |eq - rne| (Nm):     ", f"{np.max(np.abs(tau_eq - tau_rne)):.2e}")
-> assert np.allclose(tau_eq, tau_rne, atol=1e-4)
+> print("Gravity hold torque (Nm):", np.round(g, 2))
+> print("Match |eq - rne|:", f"{np.max(np.abs(tau_eq - tau_rne)):.2e}")
+>
+> # Bonus (8.5): Drop the arm with zero motor torque for 1 second!
+> sim = puma.fdyn(1.0, q, dt=0.02)
+> print("Simulated steps:", len(sim.t), "| final J2 (deg):", round(np.rad2deg(sim.q[-1, 1]), 1))
 > ```
-> **Expected:** Gravity torque dominates shoulder/elbow (`J2` largest), and `M·qdd + C·qd + g` matches `rne` cleanly!
+> **What you see:** `J2` (shoulder) works hardest against gravity, and the slow Lagrangian sum matches fast recursive Newton-Euler (`rne`)!
 
-- [ ] **Ex 2 (Ch. 8B — Forward Dynamics & Energy Check):** Integrate a frictionless, zero-torque `Puma560` swing for `1.5 s` using `fdyn` and confirm kinetic + potential energy (`½ q̇ᵀ M(q) q̇`) stays roughly constant — the #1 simulator sanity test from Lecture 8.5!
+---
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
->
-> puma = rtb.models.DH.Puma560().nofriction()
-> q0 = np.array([0.0, 0.6, -0.8, 0.0, 0.2, 0.0])
-> sim = puma.fdyn(1.5, q0, dt=0.01)
->
-> def ke(q, qd):
->     return 0.5 * float(qd @ puma.inertia(q) @ qd)
->
-> # Compare KE + work done by gravity torque along the trajectory
-> E_kin = np.array([ke(q, qd) for q, qd in zip(sim.q, sim.qd)])
-> W_grav = np.zeros(len(sim.t))
-> for i in range(1, len(sim.t)):
->     dq = sim.q[i] - sim.q[i - 1]
->     g_mid = 0.5 * (puma.gravload(sim.q[i - 1]) + puma.gravload(sim.q[i]))
->     W_grav[i] = W_grav[i - 1] + float(g_mid @ dq)
-> E_tot = E_kin + W_grav
-> print(f"KE range: {E_kin.min():.2f}..{E_kin.max():.2f} J | Total E drift: {np.ptp(E_tot):.3f} J")
-> ```
-> **Expected:** Kinetic energy surges as the arm drops and slows as it climbs, while `KE + PE` drifts only slightly from integration step size.
+## Chapter 9 — Trajectory Generation
 
-- [ ] **Ex 3 (Ch. 9 — `jtraj` vs `ctraj`):** Move `Panda` from `panda.qr` to a shifted pose `T1 = T0 * SE3.Trans(0.0, 0.35, -0.15)` in 50 steps using both `rtb.jtraj` (joint space) and `rtb.ctraj` (straight Cartesian screw path), and measure the max straight-line deviation of `jtraj`!
+*Big idea: Turn "start here, end there" into a smooth curve with gentle speed and acceleration so motors don't jerk.*
 
-> [!check]- Solution — Ex 3
+- [ ] [Chapter 9 Autoplay](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-9-autoplay/) *(optional playlist view)*
+- [ ] [9.1 and 9.2. Point-to-Point Trajectories (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/)
+- [ ] [9.1 and 9.2. Point-to-Point Trajectories (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/)
+- [ ] [9.3. Polynomial Via Point Trajectories](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-9-autoplay/) *(in Ch. 9 Autoplay)*
+- [ ] [9.4. Time-Optimal Time Scaling (Part 1 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-4-time-optimal-time-scaling-part-1-of-3/)
+- [ ] [9.4. Time-Optimal Time Scaling (Part 2 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-4-time-optimal-time-scaling-part-2-of-3/)
+- [ ] [9.4. Time-Optimal Time Scaling (Part 3 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-9-autoplay/) *(in Ch. 9 Autoplay)*
+
+### Practical Follow-Up — Ch. 9 (`RTB`)
+- [ ] **Run it:** Compare `rtb.jtraj` (smooth bell-shaped joint curve) with `rtb.ctraj` (straight-line hand path). *(See also `quintic_polynomials_planner.py` in [[PythonRobotics Algorithms]]!)*
+
+> [!check]- Example + Solution — Ch. 9 (`jtraj` vs `ctraj`)
 > ```python
 > import numpy as np
 > import matplotlib.pyplot as plt
@@ -74,18 +75,15 @@
 > T1 = SE3.Trans(0.0, 0.35, -0.15) * T0
 > q1 = panda.ik_LM(T1, q0=q0).q
 >
-> jt = rtb.jtraj(q0, q1, 50)
+> jt = rtb.jtraj(q0, q1, 50)                        # joint-space quintic
 > p_joint = np.array([panda.fkine(q).t for q in jt.q])
-> p_cart = np.array([T.t for T in rtb.ctraj(T0, T1, 50)])
-> print("Max joint-vs-straight gap (cm):", round(float(np.max(np.linalg.norm(p_joint - p_cart, axis=1)) * 100), 2))
+> p_cart = np.array([T.t for T in rtb.ctraj(T0, T1, 50)])  # straight screw path
 >
-> plt.plot(p_joint[:, 0], p_joint[:, 1], "o-", ms=3, label="jtraj (joint quintic)")
-> plt.plot(p_cart[:, 0], p_cart[:, 1], "--", lw=2, label="ctraj (screw line)")
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.xlabel("x (m)"); plt.ylabel("y (m)"); plt.title("jtraj vs ctraj (Top View)")
-> plt.show()
+> plt.plot(p_joint[:, 0], p_joint[:, 1], "o-", ms=3, label="jtraj (curved hand)")
+> plt.plot(p_cart[:, 0], p_cart[:, 1], "--", lw=2, label="ctraj (straight hand)")
+> plt.axis("equal"); plt.grid(True); plt.legend(); plt.title("jtraj vs ctraj"); plt.show()
 > ```
-> **Expected:** `ctraj` traces a ruler-straight line; `jtraj` curves outward by several centimeters (and produces smooth bell-shaped `jt.qd` with zero start/end jerk).
+> **What you see:** `jtraj` curves outward but keeps every joint smooth; `ctraj` draws a ruler-straight line (great for welding/wiping).
 
 ---
 
