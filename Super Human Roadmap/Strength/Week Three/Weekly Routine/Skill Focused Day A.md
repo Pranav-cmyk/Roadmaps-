@@ -47,14 +47,14 @@
 .
 	4 - Part Chad Vohn Warm up
 	Snatch
-	Bar/12.5/15
-	3-2/2/2 
+	Bar/5
+	3-3/2/2
 .
 [Strength]
 .
 	Pistol Squats
-	5/15/20
-	3-3/2/1
+	5/10
+	3-3/3/2
 .
 ### Flexibility Block
 .

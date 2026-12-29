@@ -1,7 +1,6 @@
 .
-### [[Client Routines/Archana/Strength/Week One/Weekly Routine/Skill Focused Day B| Skill Focused Warm Up]]
+### [[Client Routines/Archana/Strength/Week One/Warm up Blocks/Skill Focused Warm up| Skill Focused Warm up]]
 .
-
 ### Upper Body
 
 [Static Holds ]

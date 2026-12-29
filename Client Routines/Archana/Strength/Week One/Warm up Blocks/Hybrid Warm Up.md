@@ -18,7 +18,7 @@
 	.
 	[Posterior Chain & Core]
 	.
-		Standing Good Mornings
+		Seated Good Mornings
 		Couch Stretch
 		Cossack Squats
 		Bear Position Pull Throughs
@@ -26,12 +26,13 @@
 	[Ankle]
 	.
 		Gymnast's Walks
+		Tibial Internal Rotation
 	.
 .
 ### Specific Movement 
 .
 	[DNS Star](https://youtu.be/DJ8TzflTuQc?si=kMb5b-UhGnjfhS5O)
 	Shrimp Squats
-	Miraibai Horschwig Squat
+	Miraibai Horschwig Squat 
 .
 	

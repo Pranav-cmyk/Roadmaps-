@@ -7,12 +7,22 @@
 [Upper Body]
 .
 	Weighted Ring Pushups / False Grip Weighted Rows
-	25//25
-	3-3/3/3 // 3/3/3
+	25/35/45//25/35/45
+	3-4/4/3 // 4/4/3
 	.
-	Weighted Dips/ Weighted Chinups
-	35/45/55// 25/25/30
-	3- 3/2/2 // 3/2/2
+	Weighted Dips / Weighted Chinups
+	45/50 // 25/30
+	3- 3/2/1 // 3(Pullups)/3/2
+.
+[Agility Training]
+.
+	Unilateral Forward Jumps/ Explosive Weighted Forwards Jumps
+	10kg
+	1-4//4
+	.
+	Unilateral Sideways Jumps/ Explosive Weighted Sideways Jumps
+	10kg
+	1-4//3
 .
 [Lower Body]
 .

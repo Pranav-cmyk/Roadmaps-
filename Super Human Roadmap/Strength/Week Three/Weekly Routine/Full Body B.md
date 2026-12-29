@@ -11,7 +11,7 @@
 	5/BW
 	2-4/3 // 4(Total)/ 2(Unilateral,  Corner Taps)
 	.
-	Adam Horschwig Rotations / Extended Bear Plank Holds(Hold on to a plate,  rotate to forearms Andry strong )
+	Adam Horschwig Rotations / Weighted Extended Bear Plank Holds
 	10//BW
 	2-2/2 // 5/5
 	.

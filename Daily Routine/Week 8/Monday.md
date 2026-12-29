@@ -7,14 +7,14 @@
 - [x] [Scrimba](https://scrimba.com/fullstack-path-c0fullstack)
 	- [x] Static Pages
 		- [x] Complete The Module
-- [ ] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]]
-	- [ ] Day 1/3 — Git & `~/dev` layout
+- [x] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]]
+	- [x] Day 1/3 — Git & `~/dev` layout
 
 ### Google Deepmind Robotics Roadmap
 
 - [x] [Feynman's Lectures Vol 1](https://www.feynmanlectures.caltech.edu/)
 	- [x] [Probability](https://www.feynmanlectures.caltech.edu/flptapes.html)
-		- [ ] Up To Expected Value of D2
+		- [x] Up To Expected Value of D2
 - [x] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
 	- [x] Day 1/3 — LOQ audit & Python
 - [x] [[Linear Algebra & 3D Transforms]]
@@ -22,6 +22,6 @@
 
 ### Superhuman Roadmap
 
-- [ ] [[Superhuman.canvas]]
+- [x] [[Superhuman.canvas]]
 	- [x] Upper Body Focused Morning Session
-	- [ ] Lower Body Focused Evening Session
+	- [x] Lower Body Focused Evening Session

@@ -13,6 +13,17 @@
 	Red Band/3Fi/1Fi // BW/15/30
 	3-2/2/1 // 3/3/2
 .
+
+[Agility Training]
+.
+	Unilateral Forward Jumps/ Explosive Weighted Forwards Jumps
+	10kg
+	1-4//4
+	.
+	Unilateral Sideways Jumps/ Explosive Weighted Sideways Jumps
+	10kg
+	1-4//3
+.
 [Lower Body]
 .
 	Barbell Squats/Standing Goodmornings

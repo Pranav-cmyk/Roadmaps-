@@ -45,7 +45,7 @@
 		{"id":"5490d37184b1adfc","type":"text","text":"### Amazing Resources/Lessons\n\n- [Google L7 Engineering Resources](https://fanout.sh/ai/lessons/math-fundamentals-derivation-rules)\n- [Andrej Karpathy AI Lecture 2 Hours](https://x.com/LunarResearcher/status/2119437826513137841?a=EvNpcfrOeniz0PgS8fY&s=20)\n- [1000s of Free APIs](https://share.google/c54kzcew8w9Tl0NFW)\n- [Interactive System Design App](https://designed-to-scale.vercel.app/)","x":-1120,"y":2680,"width":270,"height":260},
 		{"id":"2ade7b2fd2d2327a","type":"file","file":"Daily Routine/Week 6/Sunday.md","x":1680,"y":2880,"width":400,"height":400,"color":"4"},
 		{"id":"da3c2ee6cb5f1519","type":"text","text":"Study DSA From This Repo\n[>](https://github.com/liquidslr/leetcode-company-wise-problems)\n\nStudy Robotics\n[>](https://x.com/0xMovez/status/2130802864549187874?a=bi27gdTfGw1Q1tp_1qQ&s=08)","x":-1390,"y":2680,"width":270,"height":260},
-		{"id":"3b1e5ad98132786a","type":"file","file":"Daily Routine/Week 8/Monday.md","x":-722,"y":3360,"width":400,"height":400},
+		{"id":"3b1e5ad98132786a","type":"file","file":"Daily Routine/Week 8/Monday.md","x":-722,"y":3360,"width":400,"height":400,"color":"4"},
 		{"id":"3a962d8120fa1ae3","type":"file","file":"Daily Routine/Week 8/Tuesday.md","x":-322,"y":3360,"width":400,"height":400},
 		{"id":"0bc5ea6096ab5331","type":"file","file":"Daily Routine/Week 8/Wednesday.md","x":79,"y":3360,"width":400,"height":400},
 		{"id":"8c45cc052c919b4d","type":"file","file":"Daily Routine/Week 8/Thursday.md","x":479,"y":3360,"width":400,"height":400},
@@ -53,12 +53,13 @@
 		{"id":"d274d19cb8f36421","type":"file","file":"Daily Routine/Week 8/Saturday.md","x":1279,"y":3360,"width":400,"height":400},
 		{"id":"05fce1ca695ba02e","type":"file","file":"Daily Routine/Week 8/Sunday.md","x":1679,"y":3360,"width":400,"height":400},
 		{"id":"w8focussticky000","type":"text","text":"### Week 8 Goal (Dec 28 – Jan 3)\n\nGet Ubuntu 24.04 running cleanly and finish **5 notes end-to-end** (no half-done days):\n\n- **Mon–Wed:** `00. Parallel Hub`, `01. Hardware`, `Linear Algebra`\n- **Thu–Sat:** `C1.1 Man-Day Engine`, `ROS 2 Jazzy Core`\n\n**Done when:** `C1.1` gate sim + `ros2 bag` replay both work.","x":-1190,"y":3360,"width":340,"height":250},
-		{"id":"termskeyroutine1","type":"text","x":-1880,"y":301,"width":420,"height":620,"color":"5","text":"### Terms & Abbreviations\n\n| Term | Meaning |\n|---|---|\n| `MR` | *Modern Robotics* lectures (Northwestern) |\n| `RTB` | `robotics-toolbox-python` (Peter Corke) |\n| `FK` / `IK` | Forward / Inverse Kinematics |\n| `ROS 2` | Robot Operating System 2 |\n| `CLI` | Command-Line Interface (terminal) |\n| `QoS` | Quality of Service (ROS 2 message delivery rules) |\n| `CV` / `PPE` | Computer Vision / Personal Protective Equipment |\n| `RLS` | Row-Level Security (Postgres tenant isolation) |\n| `API` / `SQL` | App Interface / Database Query Language |\n| `UI` / `CSS` / `JS` | User Interface / Styling / JavaScript |\n| `LOQ` | Lenovo LOQ laptop (Linux dual-boot) |\n| `ISLP` | *Intro to Statistical Learning (Python)* |\n| `SCARF` | Your trainer–client coaching platform |"}
+		{"id":"termskeyroutine1","type":"text","text":"### Terms & Abbreviations\n\n| Term | Meaning |\n|---|---|\n| `MR` | *Modern Robotics* lectures (Northwestern) |\n| `RTB` | `robotics-toolbox-python` (Peter Corke) |\n| `FK` / `IK` | Forward / Inverse Kinematics |\n| `ROS 2` | Robot Operating System 2 |\n| `CLI` | Command-Line Interface (terminal) |\n| `QoS` | Quality of Service (ROS 2 message delivery rules) |\n| `CV` / `PPE` | Computer Vision / Personal Protective Equipment |\n| `RLS` | Row-Level Security (Postgres tenant isolation) |\n| `API` / `SQL` | App Interface / Database Query Language |\n| `UI` / `CSS` / `JS` | User Interface / Styling / JavaScript |\n| `LOQ` | Lenovo LOQ laptop (Linux dual-boot) |\n| `ISLP` | *Intro to Statistical Learning (Python)* |\n| `SCARF` | Your trainer–client coaching platform |","x":-1880,"y":301,"width":420,"height":620,"color":"5"}
 	],
 	"edges":[
 		{"id":"792eab0424731c5a","fromNode":"0918d33896104013","fromSide":"left","toNode":"57d848175dfeb7e6","toSide":"right"},
 		{"id":"798514825e48a7de","fromNode":"bfa697d8ecf891aa","fromSide":"left","toNode":"89728601c21f98f0","toSide":"right"},
 		{"id":"8073452b39c259a8","fromNode":"ae8ea618b82d2133","fromSide":"left","toNode":"257ad9a6015d8d93","toSide":"right"},
-		{"id":"e8b66cabc54c339d","fromNode":"8bd07c08992772b9","fromSide":"right","toNode":"e12cd333534240e4","toSide":"right"}
+		{"id":"e8b66cabc54c339d","fromNode":"8bd07c08992772b9","fromSide":"right","toNode":"e12cd333534240e4","toSide":"right"},
+		{"id":"182be3adab9a09c4","fromNode":"3a962d8120fa1ae3","fromSide":"left","toNode":"3b1e5ad98132786a","toSide":"right"}
 	]
 }
