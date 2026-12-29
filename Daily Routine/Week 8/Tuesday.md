@@ -15,8 +15,9 @@
 - [x] [Feynman's Lectures Vol 1](https://www.feynmanlectures.caltech.edu/)
 	- [x] [Probability](https://www.feynmanlectures.caltech.edu/flptapes.html)
 		- [x] 40 mins in
-- [ ] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
-	- [ ] Ubuntu 26.04 base + GRUB *(rest + RPi 5 → moved to Wednesday)*
+- [x] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
+	- [x] Set up Arch Linux (EndeavourOS + `end-4`)
+	- [x] Download & install Ubuntu 26.04 LTS + ROS 2 Lyrical Luth + GRUB
 - [x] [[Linear Algebra & 3D Transforms]]
 	- [x] Day 2/3 — 3D, det & inverses
 
