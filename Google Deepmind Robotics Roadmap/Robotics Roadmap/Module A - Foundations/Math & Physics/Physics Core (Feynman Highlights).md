@@ -65,17 +65,7 @@ A 1 kg motor at the **hip** ($r = 0.05\,\text{m}$) adds $mr^2 = 0.0025\,\text{kg
 
 > **Why it matters:** Shows why $\tau = r \times F$ (`τ` = torque) and $I = \sum m_i r_i^2$ (`I` = moment of inertia) push humanoid designers to mount heavy motors at the hip.
 
-#### Day 3 (~45 min) — Oscillations & Balance
-
-- [ ] Read Vol 1 Ch. 21–24 highlights
-- [ ] Watch the first 30m of [MIT 6.832 Lec 2](https://www.youtube.com/watch?v=-RRYZ-b9NpI)
-- [ ] Run **Ex 2** and watch the `CoM` (center of mass) cross the foot edge
-
-> **Why it matters:** Connects structural resonance and keeping the `CoM` inside the `support polygon` (foot footprint) so robots stay balanced instead of wobbling or tipping.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Swing Inertia Calc):** Calculate $I = mr^2$ (`I` = moment of inertia) for a 0.5 kg motor at 0.1 m vs 0.6 m from the hip joint. How much extra torque is needed for the same angular acceleration $\ddot{\theta} = 20\,\text{rad/s}^2$ (`θ̈` = angular acceleration)?
 
@@ -84,6 +74,16 @@ A 1 kg motor at the **hip** ($r = 0.05\,\text{m}$) adds $mr^2 = 0.0025\,\text{kg
 > - **Hip ($r = 0.1\,\text{m}$):** $I = 0.0050\,\text{kg}\cdot\text{m}^2$, $\tau = \mathbf{0.100\,\text{N}\cdot\text{m}}$
 > - **Ankle ($r = 0.6\,\text{m}$):** $I = 0.1800\,\text{kg}\cdot\text{m}^2$, $\tau = \mathbf{3.600\,\text{N}\cdot\text{m}}$
 > Moving 6× farther increases $I$ and $\tau$ by **$36\times$** (**`+3.500 N·m`** extra).
+
+#### Day 3 (~45 min) — Oscillations & Balance
+
+- [ ] Read Vol 1 Ch. 21–24 highlights
+- [ ] Watch the first 30m of [MIT 6.832 Lec 2](https://www.youtube.com/watch?v=-RRYZ-b9NpI)
+- [ ] Run **Ex 2** and watch the `CoM` (center of mass) cross the foot edge
+
+> **Why it matters:** Connects structural resonance and keeping the `CoM` inside the `support polygon` (foot footprint) so robots stay balanced instead of wobbling or tipping.
+
+**Try it:**
 
 - [ ] **Ex 2 (Center of Mass):** Compute the 2D Center of Mass (`CoM`) of a simplified 3-link stick-figure humanoid (torso + thigh + shin) in Python and draw the `support polygon` (foot footprint) beneath its feet. Watch when it tips over!
 

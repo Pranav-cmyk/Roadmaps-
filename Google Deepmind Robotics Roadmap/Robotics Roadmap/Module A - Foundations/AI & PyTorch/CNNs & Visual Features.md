@@ -37,17 +37,7 @@ A sliding 3×3 kernel (filter) detects the same feature (e.g., a mug rim) anywhe
 
 > **Why it matters:** Every robot camera stream starts as pixels; sliding filters extract edges and textures without millions of redundant weights.
 
-#### Day 2 (~40 min) — Shape Math & Backbones
-
-- [ ] Watch Lec 1 of [Stanford CS231N (Spring 2025)](https://www.youtube.com/watch?v=Edr4uZFh4EE) + the backbone-freezing part of [PyTorch Transfer Learning](https://www.youtube.com/watch?v=ueLolShyFqs) + [Module 03](https://www.learnpytorch.io/03_pytorch_computer_vision/).
-- [ ] Master the output-size formula $H_{\text{out}} = \lfloor (H + 2p - k)/s \rfloor + 1$ and PyTorch forward hooks.
-- [ ] Run **Ex 2–3** to verify shapes and highlight detected edges/textures.
-
-> **Why it matters:** Most robot policies plug into a pretrained vision backbone — freezing layers and checking tensor shapes saves hours of debugging.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Hand-Code a Filter):** Take a photo from your laptop webcam. Apply a horizontal Sobel kernel, vertical Sobel kernel, and Gaussian blur using pure NumPy/SciPy (or `cv2.filter2D`) and display all three side-by-side.
 
@@ -70,6 +60,16 @@ A sliding 3×3 kernel (filter) detects the same feature (e.g., a mug rim) anywhe
 > plt.tight_layout(); plt.show()
 > ```
 > `sobel_x` catches vertical edges, `sobel_y` horizontal edges, Gaussian blur smooths noise.
+
+#### Day 2 (~40 min) — Shape Math & Backbones
+
+- [ ] Watch Lec 1 of [Stanford CS231N (Spring 2025)](https://www.youtube.com/watch?v=Edr4uZFh4EE) + the backbone-freezing part of [PyTorch Transfer Learning](https://www.youtube.com/watch?v=ueLolShyFqs) + [Module 03](https://www.learnpytorch.io/03_pytorch_computer_vision/).
+- [ ] Master the output-size formula $H_{\text{out}} = \lfloor (H + 2p - k)/s \rfloor + 1$ and PyTorch forward hooks.
+- [ ] Run **Ex 2–3** to verify shapes and highlight detected edges/textures.
+
+> **Why it matters:** Most robot policies plug into a pretrained vision backbone — freezing layers and checking tensor shapes saves hours of debugging.
+
+**Try it:**
 
 - [ ] **Ex 2 (Spatial Math Check):** For an input `(B, 3, 224, 224)` (batch `B`, 3 RGB channels, 224×224 px), compute output shapes after `Conv2d(3, 32, k=7, s=2, p=3)` (`k`=kernel, `s`=stride, `p`=padding) → `MaxPool2d(2)` → `Conv2d(32, 64, k=3, s=1, p=1)`. Verify in PyTorch!
 

@@ -79,35 +79,7 @@ Rewarding *"forward torso velocity"* makes **PPO** (a clipped RL algorithm) **di
 
 > **Why it matters:** Policy gradients optimize $\nabla_\theta J(\theta) = \mathbb{E}[\nabla_\theta \log \pi_\theta(a|s)\, \hat{A}_t]$ (push up probabilities of better-than-average actions), and subtracting a baseline cuts gradient noise dramatically.
 
-#### Day 3 (~50 min) — Frontier RL Courses
-
-- [ ] Watch [CS 285 L1](https://www.youtube.com/watch?v=SupFHGbytvA) and skim [L19: Control as Inference](https://www.youtube.com/watch?v=MzVlYYGtg0M)
-
-- [ ] Watch [DeepMind x UCL Intro](https://www.youtube.com/watch?v=TCCjZe0y4Qc) and [Stanford CS234 L1](https://www.youtube.com/watch?v=WsvFL-LjA6U)
-
-- [ ] Browse [CS 285 Course](https://rail.eecs.berkeley.edu/deeprlcourse-fa23/) · [Listing](https://www2.eecs.berkeley.edu/Courses/CS285/)
-
-- [ ] Complete **Ex 1** (comparison table) and **Ex 3** (smoothness ablation)
-
-> **Why it matters:** Knowing when to use BC (quick start), DAgger (fix drift), PPO clipping (stable GPU sim), or SAC entropy (sample-efficient real robots) determines how you design every future controller.
-
----
-
-### Try it
-
-- [ ] **Ex 1 (Core Lectures):** Watch Lectures on Imitation Learning (BC/DAgger — copying demos vs querying an expert on drift states), Policy Gradients, Actor-Critic, and PPO/SAC.
-
-> [!check]- Solution — Ex 1
-> | Method | Core Update / Objective | On/Off | Strength | Failure Mode |
-> |---|---|---|---|---|
-> | **BC** | $\min_\theta \mathbb{E}_{(s,a)\sim\mathcal{D}}[-\log \pi_\theta(a|s)]$ | Offline | Fast bootstrap | Covariate shift (drift) |
-> | **DAgger** | Query expert on policy states & refit | Iterative | Fixes drift | Needs live expert |
-> | **REINFORCE** | $\theta \leftarrow \theta + \alpha \sum_t \nabla_\theta \log\pi_\theta(a_t|s_t)(G_t - b)$ | On-policy | Unbiased | High variance |
-> | **Actor-Critic** | $A_t = r_t + \gamma V(s_{t+1}) - V(s_t)$ | On-policy | Lower variance | Critic bias/divergence |
-> | **PPO** | $\min(r_t A_t, \text{clip}(r_t, 1\pm\epsilon) A_t)$ | On-policy | Stable in GPU sim | Low sample efficiency |
-> | **SAC** | Twin Q + entropy $\alpha \mathcal{H}(\pi(\cdot|s))$ | Off-policy | Sample-efficient | Tuning-sensitive |
->
-> **Check:** **PPO** dominates GPU sims (cheap parallel rollouts); **SAC** excels on real robots (replay buffer reuse).
+**Try it:**
 
 - [ ] **Ex 2 (REINFORCE From Scratch):** Code a 70-line PyTorch REINFORCE (vanilla policy gradient) agent on `CartPole-v1` — solve it without using Stable-Baselines3!
 
@@ -164,6 +136,34 @@ Rewarding *"forward torso velocity"* makes **PPO** (a clipped RL algorithm) **di
 >     train()
 > ```
 > *Expected:* `avg50 >= 475.0` around `ep=350–550`.
+
+#### Day 3 (~50 min) — Frontier RL Courses
+
+- [ ] Watch [CS 285 L1](https://www.youtube.com/watch?v=SupFHGbytvA) and skim [L19: Control as Inference](https://www.youtube.com/watch?v=MzVlYYGtg0M)
+
+- [ ] Watch [DeepMind x UCL Intro](https://www.youtube.com/watch?v=TCCjZe0y4Qc) and [Stanford CS234 L1](https://www.youtube.com/watch?v=WsvFL-LjA6U)
+
+- [ ] Browse [CS 285 Course](https://rail.eecs.berkeley.edu/deeprlcourse-fa23/) · [Listing](https://www2.eecs.berkeley.edu/Courses/CS285/)
+
+- [ ] Complete **Ex 1** (comparison table) and **Ex 3** (smoothness ablation)
+
+> **Why it matters:** Knowing when to use BC (quick start), DAgger (fix drift), PPO clipping (stable GPU sim), or SAC entropy (sample-efficient real robots) determines how you design every future controller.
+
+**Try it:**
+
+- [ ] **Ex 1 (Core Lectures):** Watch Lectures on Imitation Learning (BC/DAgger — copying demos vs querying an expert on drift states), Policy Gradients, Actor-Critic, and PPO/SAC.
+
+> [!check]- Solution — Ex 1
+> | Method | Core Update / Objective | On/Off | Strength | Failure Mode |
+> |---|---|---|---|---|
+> | **BC** | $\min_\theta \mathbb{E}_{(s,a)\sim\mathcal{D}}[-\log \pi_\theta(a|s)]$ | Offline | Fast bootstrap | Covariate shift (drift) |
+> | **DAgger** | Query expert on policy states & refit | Iterative | Fixes drift | Needs live expert |
+> | **REINFORCE** | $\theta \leftarrow \theta + \alpha \sum_t \nabla_\theta \log\pi_\theta(a_t|s_t)(G_t - b)$ | On-policy | Unbiased | High variance |
+> | **Actor-Critic** | $A_t = r_t + \gamma V(s_{t+1}) - V(s_t)$ | On-policy | Lower variance | Critic bias/divergence |
+> | **PPO** | $\min(r_t A_t, \text{clip}(r_t, 1\pm\epsilon) A_t)$ | On-policy | Stable in GPU sim | Low sample efficiency |
+> | **SAC** | Twin Q + entropy $\alpha \mathcal{H}(\pi(\cdot|s))$ | Off-policy | Sample-efficient | Tuning-sensitive |
+>
+> **Check:** **PPO** dominates GPU sims (cheap parallel rollouts); **SAC** excels on real robots (replay buffer reuse).
 
 - [ ] **Ex 3 (Break the Reward):** In any Gymnasium/MuJoCo env, flip or omit the action-smoothness penalty (`w_smooth`, penalizing abrupt torque jumps) and watch your policy vibrate wildly — then add it back and compare curves!
 

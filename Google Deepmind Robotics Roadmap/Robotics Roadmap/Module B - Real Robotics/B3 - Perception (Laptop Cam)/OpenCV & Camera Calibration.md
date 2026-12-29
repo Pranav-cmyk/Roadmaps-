@@ -52,27 +52,7 @@ An object of real width $W$ at depth (distance) $Z$ spans pixel width $w = f_x \
 
 ---
 
-#### Day 2 (~45 min) — Pinhole & Calibration
-
-- [ ] Watch [Camera Calibration Theory](https://www.youtube.com/watch?v=H5qbRTikxI4) + [Python Script](https://www.youtube.com/watch?v=3h7wgR5fYik).
-- [ ] Focus on `(fx, fy, cx, cy)` inside the camera intrinsics matrix `K`, lens distortion `D`, and keeping `RMS` (average pixel error) `< 0.5 px`.
-- [ ] Done when **Ex 2** saves `camera_calib.npz`.
-
-> **Why it matters:** Every lens bends straight lines slightly and zooms differently. Saving `K` and `D` once lets every later robotics script convert image pixels into trustworthy real-world directions.
-
----
-
-#### Day 3 (~35 min) — 6DoF ArUco `solvePnP`
-
-- [ ] Run **Ex 3** using your saved `camera_calib.npz`.
-- [ ] Focus on how 4 known 3D marker corners + 2D detected pixel corners + `(K, D)` produce `(rvec, tvec)` (rotation + position).
-- [ ] Done when RGB coordinate axes lock onto the tag and `z` (distance) updates smoothly in meters.
-
-> **Why it matters:** `solvePnP` turns a single flat webcam into a real-world 3D pose sensor — essential for robot arm calibration, object picking, and checking if your depth estimates tell the truth.
-
----
-
-### Try it (Laptop Webcam, ₹0)
+**Try it:**
 
 - [ ] **Ex 1 (Live Color Tracker):** Track a brightly colored object (bottle cap / sticky note) in `HSV` color space (separates color from brightness) via webcam and overlay its centroid `(u, v)` (center pixel) + velocity vector.
 
@@ -125,6 +105,24 @@ An object of real width $W$ at depth (distance) $Z$ spans pixel width $w = f_x \
 > cv2.destroyAllWindows()
 > ```
 > Run `python3 hsv_tracker.py`. **Expected:** White mask blob + live centroid `(u, v)` and orange velocity arrow.
+
+#### Day 2 (~45 min) — Pinhole & Calibration
+
+- [ ] Watch [Camera Calibration Theory](https://www.youtube.com/watch?v=H5qbRTikxI4) + [Python Script](https://www.youtube.com/watch?v=3h7wgR5fYik).
+- [ ] Focus on `(fx, fy, cx, cy)` inside the camera intrinsics matrix `K`, lens distortion `D`, and keeping `RMS` (average pixel error) `< 0.5 px`.
+- [ ] Done when **Ex 2** saves `camera_calib.npz`.
+
+> **Why it matters:** Every lens bends straight lines slightly and zooms differently. Saving `K` and `D` once lets every later robotics script convert image pixels into trustworthy real-world directions.
+
+---
+
+#### Day 3 (~35 min) — 6DoF ArUco `solvePnP`
+
+- [ ] Run **Ex 3** using your saved `camera_calib.npz`.
+- [ ] Focus on how 4 known 3D marker corners + 2D detected pixel corners + `(K, D)` produce `(rvec, tvec)` (rotation + position).
+- [ ] Done when RGB coordinate axes lock onto the tag and `z` (distance) updates smoothly in meters.
+
+> **Why it matters:** `solvePnP` turns a single flat webcam into a real-world 3D pose sensor — essential for robot arm calibration, object picking, and checking if your depth estimates tell the truth.
 
 ---
 

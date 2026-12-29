@@ -58,6 +58,62 @@ Modern C++ avoids that with **RAII** (deterministic scope cleanup), stack alloca
 
 > **Why it matters:** A single accidental copy or heap allocation (`new`/`malloc`) inside a 500–1000 Hz loop can stall a real robot joint mid-step.
 
+**Try it:**
+
+- [ ] **Ex 2 (Smart Pointers & Const Ref):** Write a C++ `PIDController` (Proportional-Integral-Derivative feedback loop) class accepting `const double&` references and storing a pre-allocated buffer (zero `new`/`malloc` inside `update()`!).
+
+> [!check]- Solution — Ex 2
+> `pid_demo.cpp`:
+> ```cpp
+> #include <algorithm>
+> #include <array>
+> #include <cstddef>
+> #include <iostream>
+> #include <memory>
+>
+> template <std::size_t HistorySize = 1024>
+> class PIDController {
+> public:
+>   PIDController(double kp, double ki, double kd, double u_max)
+>     : kp_(kp), ki_(ki), kd_(kd), u_max_(u_max) {}
+>   double update(const double & target, const double & meas, const double & dt) {
+>     const double err = target - meas;
+>     const double deriv = has_prev_ ? (err - prev_err_) / dt : 0.0;
+>     const double candidate_i = integral_ + err * dt;
+>     const double u_unsat = kp_ * err + ki_ * candidate_i + kd_ * deriv;
+>     const double u = std::clamp(u_unsat, -u_max_, u_max_);
+>     if (u == u_unsat || (err * u_unsat < 0.0)) integral_ = candidate_i;
+>     prev_err_ = err; has_prev_ = true;
+>     error_buf_[head_] = err;
+>     head_ = (head_ + 1) % HistorySize;
+>     return u;
+>   }
+>   const std::array<double, HistorySize> & history() const { return error_buf_; }
+> private:
+>   double kp_, ki_, kd_, u_max_, integral_{0.0}, prev_err_{0.0};
+>   bool has_prev_{false};
+>   std::array<double, HistorySize> error_buf_{};
+>   std::size_t head_{0};
+> };
+>
+> int main() {
+>   auto pid = std::make_unique<PIDController<256>>(8.0, 2.0, 1.5, 15.0);
+>   double y = 0.0, v = 0.0;
+>   constexpr double dt = 0.01;
+>   for (int i = 0; i < 400; ++i) {
+>     const double u = pid->update(1.0, y, dt);
+>     v += u * dt; y += v * dt;
+>     if (i % 100 == 0 || i == 399)
+>       std::cout << "t=" << i * dt << "s  y=" << y << "  u=" << u << "\n";
+>   }
+>   return 0;
+> }
+> ```
+> ```bash
+> g++ -std=c++17 -O2 -Wall -Wextra -Werror pid_demo.cpp -o pid_demo && ./pid_demo
+> ```
+> **Expected:** Zero warnings, zero heap allocations in `update()`, `y → ~1.0` by `t=3.99s`.
+
 #### Day 2 (~45 min) — Modern CMake & `ament_cmake`
 
 - [ ] Watch [CMake Practical Guide](https://www.youtube.com/watch?v=IBgfeZME2Vw), skim [CMake Tutorial](https://www.youtube.com/watch?v=A735Y4kMIPM) & [Modern CMake](https://www.youtube.com/watch?v=JnuqMEC7p9E).
@@ -66,17 +122,7 @@ Modern C++ avoids that with **RAII** (deterministic scope cleanup), stack alloca
 
 > **Why it matters:** Nearly every C++ robotics library (`rclcpp`, MuJoCo, `ros2_control`) builds with CMake — knowing target wiring saves hours of linker errors.
 
-#### Day 3 (~45 min) — `rclcpp` & Jitter Bench
-
-- [ ] Port your [[ROS 2 Jazzy Core]] Python node to C++ using `rclcpp` (ROS 2 C++ client library) and benchmark loop jitter vs Python.
-- [ ] **Focus:** monotonic `std::chrono::steady_clock` & `p99`/`max` latency spikes.
-- [ ] **Done:** **Ex 1** & **Ex 3** complete with `p50`/`p99`/`max` recorded.
-
-> **Why it matters:** Measuring real tail latency (`p99`/`max`) turns "C++ is faster" from a slogan into hard timing data you can verify on your own machine.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Port Your ROS 2 Node):** Rewrite your Python joint-angle publisher/subscriber from [[ROS 2 Jazzy Core]] in **C++** using `rclcpp` (ROS 2's C++ library), `CMakeLists.txt`, and `colcon build`.
 
@@ -187,59 +233,15 @@ Modern C++ avoids that with **RAII** (deterministic scope cleanup), stack alloca
 > ```
 > **Expected:** Zero warnings; `dt=20.0 ms`, `dq/dt ≈ cos(t)`. Interoperates directly with the Python `joint_vel_sub` over DDS.
 
-- [ ] **Ex 2 (Smart Pointers & Const Ref):** Write a C++ `PIDController` (Proportional-Integral-Derivative feedback loop) class accepting `const double&` references and storing a pre-allocated buffer (zero `new`/`malloc` inside `update()`!).
+#### Day 3 (~45 min) — `rclcpp` & Jitter Bench
 
-> [!check]- Solution — Ex 2
-> `pid_demo.cpp`:
-> ```cpp
-> #include <algorithm>
-> #include <array>
-> #include <cstddef>
-> #include <iostream>
-> #include <memory>
->
-> template <std::size_t HistorySize = 1024>
-> class PIDController {
-> public:
->   PIDController(double kp, double ki, double kd, double u_max)
->     : kp_(kp), ki_(ki), kd_(kd), u_max_(u_max) {}
->   double update(const double & target, const double & meas, const double & dt) {
->     const double err = target - meas;
->     const double deriv = has_prev_ ? (err - prev_err_) / dt : 0.0;
->     const double candidate_i = integral_ + err * dt;
->     const double u_unsat = kp_ * err + ki_ * candidate_i + kd_ * deriv;
->     const double u = std::clamp(u_unsat, -u_max_, u_max_);
->     if (u == u_unsat || (err * u_unsat < 0.0)) integral_ = candidate_i;
->     prev_err_ = err; has_prev_ = true;
->     error_buf_[head_] = err;
->     head_ = (head_ + 1) % HistorySize;
->     return u;
->   }
->   const std::array<double, HistorySize> & history() const { return error_buf_; }
-> private:
->   double kp_, ki_, kd_, u_max_, integral_{0.0}, prev_err_{0.0};
->   bool has_prev_{false};
->   std::array<double, HistorySize> error_buf_{};
->   std::size_t head_{0};
-> };
->
-> int main() {
->   auto pid = std::make_unique<PIDController<256>>(8.0, 2.0, 1.5, 15.0);
->   double y = 0.0, v = 0.0;
->   constexpr double dt = 0.01;
->   for (int i = 0; i < 400; ++i) {
->     const double u = pid->update(1.0, y, dt);
->     v += u * dt; y += v * dt;
->     if (i % 100 == 0 || i == 399)
->       std::cout << "t=" << i * dt << "s  y=" << y << "  u=" << u << "\n";
->   }
->   return 0;
-> }
-> ```
-> ```bash
-> g++ -std=c++17 -O2 -Wall -Wextra -Werror pid_demo.cpp -o pid_demo && ./pid_demo
-> ```
-> **Expected:** Zero warnings, zero heap allocations in `update()`, `y → ~1.0` by `t=3.99s`.
+- [ ] Port your [[ROS 2 Jazzy Core]] Python node to C++ using `rclcpp` (ROS 2 C++ client library) and benchmark loop jitter vs Python.
+- [ ] **Focus:** monotonic `std::chrono::steady_clock` & `p99`/`max` latency spikes.
+- [ ] **Done:** **Ex 1** & **Ex 3** complete with `p50`/`p99`/`max` recorded.
+
+> **Why it matters:** Measuring real tail latency (`p99`/`max`) turns "C++ is faster" from a slogan into hard timing data you can verify on your own machine.
+
+**Try it:**
 
 - [ ] **Ex 3 (Benchmark Loop Jitter):** Measure max/`p99` (worst 1%) loop latency of a 1 kHz control loop in Python vs C++ over 10,000 ticks and compare worst-case spikes.
 

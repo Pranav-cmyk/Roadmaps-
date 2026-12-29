@@ -41,17 +41,7 @@ Keep coaching feedback anchored directly to **program cards, sessions, and check
 
 > **Why it matters:** Storing notifications in Postgres first ensures a dropped Wi-Fi connection never permanently loses a client's soreness warning or exercise swap request.
 
-#### Day 2 (~35 min) — Auth Channels & Scoping
-
-- [ ] Watch [Build a Secure WebSocket System in Python (JWT Auth)](https://www.youtube.com/watch?v=wIbybhfvkVE) (verify JWT (login token) before `accept()`, scope by `(trainer_id, client_id)`).
-- [ ] Assert `user.id IN (session.client_id, session.trainer_id)` on every comment/notification route.
-- [ ] Wire the Readiness prompt (**Ex 2**) and pass the cross-client isolation test (**Ex 3**).
-
-> **Why it matters:** Checking participation on both reads and writes prevents a third client from peeking at or spoofing someone else's injury or readiness notes.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Design a minimal `session_comments` + `notifications` schema (with `CheckConstraint` and a partial unread index) and run the Alembic migration.
 
@@ -94,6 +84,16 @@ Keep coaching feedback anchored directly to **program cards, sessions, and check
 > alembic revision --autogenerate -m "add session comments and notifications"
 > alembic upgrade head
 > ```
+
+#### Day 2 (~35 min) — Auth Channels & Scoping
+
+- [ ] Watch [Build a Secure WebSocket System in Python (JWT Auth)](https://www.youtube.com/watch?v=wIbybhfvkVE) (verify JWT (login token) before `accept()`, scope by `(trainer_id, client_id)`).
+- [ ] Assert `user.id IN (session.client_id, session.trainer_id)` on every comment/notification route.
+- [ ] Wire the Readiness prompt (**Ex 2**) and pass the cross-client isolation test (**Ex 3**).
+
+> **Why it matters:** Checking participation on both reads and writes prevents a third client from peeking at or spoofing someone else's injury or readiness notes.
+
+**Try it:**
 
 - [ ] Add a **Readiness / Quick Note** prompt at the end of `ClientToday.tsx` that surfaces straight on `TrainerDashboard.tsx` as an unread badge (polling or SSE).
 

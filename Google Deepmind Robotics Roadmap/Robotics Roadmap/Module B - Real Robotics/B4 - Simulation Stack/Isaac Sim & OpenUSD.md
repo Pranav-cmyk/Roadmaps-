@@ -53,17 +53,7 @@
 
 ---
 
-#### Day 2 (~40 min) — ROS 2 Bridge & Replicator
-
-- [ ] Watch [nvblox, Isaac ROS & Nav2](https://www.youtube.com/watch?v=TDBBP5OYE4Q) (`OmniGraph` bridge section).
-- [ ] Focus on `isaacsim.ros2.bridge`, `ROS_DOMAIN_ID`, and `omni.replicator.core` generating `RGB` + 2D bounding boxes (`bboxes`).
-- [ ] Done when **Ex 2** measures your live topic `Hz` and **Ex 3** saves 50 randomized frames.
-
-> **Why it matters:** Streaming virtual cameras over `ROS 2` lets you test your exact perception code before buying hardware, and Replicator produces free, perfectly labeled training images with zero manual tagging.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (URDF → USD):** Import your custom arm `URDF` (XML robot description) from [[URDF, TF2 & RViz2]] into Isaac Sim (`USD` scene format) and apply joint position drives (`DriveAPI`).
 
@@ -97,6 +87,14 @@
 >         print("Configured drive:", prim.GetPath())
 > ```
 > *Expected:* Arm spawns fixed; **Play** moves revolute joints smoothly to `30°`. Save as `my_arm.usd`.
+
+#### Day 2 (~40 min) — ROS 2 Bridge & Replicator
+
+- [ ] Watch [nvblox, Isaac ROS & Nav2](https://www.youtube.com/watch?v=TDBBP5OYE4Q) (`OmniGraph` bridge section).
+- [ ] Focus on `isaacsim.ros2.bridge`, `ROS_DOMAIN_ID`, and `omni.replicator.core` generating `RGB` + 2D bounding boxes (`bboxes`).
+- [ ] Done when **Ex 2** measures your live topic `Hz` and **Ex 3** saves 50 randomized frames.
+
+> **Why it matters:** Streaming virtual cameras over `ROS 2` lets you test your exact perception code before buying hardware, and Replicator produces free, perfectly labeled training images with zero manual tagging.
 
 ---
 

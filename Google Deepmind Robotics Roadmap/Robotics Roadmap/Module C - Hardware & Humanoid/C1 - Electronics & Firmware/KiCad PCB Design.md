@@ -58,23 +58,7 @@ Draw the schematic (logical diagram) first, then route copper wide enough for re
 
 > **Why it matters:** Catching a missing power flag or wrong pinout in ERC takes seconds; catching it after ordering boards wastes weeks and money.
 
-#### Day 2 (~55 min) — 2-Layer Layout & DRC
-
-- [ ] Watch [Phil's Lab KiCad 9 (2/2)](https://www.youtube.com/watch?v=igQWdVGZGpI).
-- [ ] *Focus:* tight buck loop, solid bottom `GND` plane, IPC-2221 trace widths, stitching vias.
-- [ ] *Done:* **Ex 1** passes **DRC (Design Rules Check: 0 errors)** & 3D Viewer check.
-
-> **Why it matters:** Wide traces and an unbroken ground plane keep voltage stable and stop fast switching currents from corrupting your sensors.
-
-#### Day 3 (~45 min) — Protection & STM32
-
-- [ ] Watch power/decoupling/SWD/diff-pair sections of [Phil's Lab #65 STM32](https://www.youtube.com/watch?v=aVUqaB0IMh4) + test in [Falstad](https://falstad.com/).
-- [ ] *Focus:* USB/CAN diff pairs (matched noisy-proof traces), clean IMU rails, P-FET vs diode reverse-polarity loss.
-- [ ] *Done:* **Ex 2** verified in Falstad.
-
-> **Why it matters:** Plugging a battery in backward once without protection destroys every board on the robot in a blink.
-
-### Try it (₹0, Software Only)
+**Try it:**
 
 - [ ] **Ex 1 (Blink/Power Board):** Design a tiny 2-layer PCB (printed circuit board) schematic + layout: USB-C 5V → 3.3V buck regulator → LED + ESP32 header. Pass DRC (Design Rule Check) with **0 errors**!
 
@@ -96,6 +80,24 @@ Draw the schematic (logical diagram) first, then route copper wide enough for re
 > | Humanoid leg (`30 A`) | `3 oz` | `30 °C` | **`5.60 mm`** |
 >
 > **3. Layout & DRC gate:** `F.Cu` signals + power polygons, `B.Cu` unbroken `GND` plane; tight `C_in→VIN→SW→L→C_out→GND` hot loop with `≥4` GND vias. JLCPCB/PCBWay mins: trace `≥0.15 mm` (`0.25 mm` default), clearance `≥0.15 mm`, via `0.6/0.3 mm`, edge `≥0.5 mm`, silkscreen `≥0.8/0.15 mm`. Pass **ERC (0 errors)** → fill zones (`B`) → **DRC (0 errors, 0 unconnected)**.
+
+#### Day 2 (~55 min) — 2-Layer Layout & DRC
+
+- [ ] Watch [Phil's Lab KiCad 9 (2/2)](https://www.youtube.com/watch?v=igQWdVGZGpI).
+- [ ] *Focus:* tight buck loop, solid bottom `GND` plane, IPC-2221 trace widths, stitching vias.
+- [ ] *Done:* **Ex 1** passes **DRC (Design Rules Check: 0 errors)** & 3D Viewer check.
+
+> **Why it matters:** Wide traces and an unbroken ground plane keep voltage stable and stop fast switching currents from corrupting your sensors.
+
+#### Day 3 (~45 min) — Protection & STM32
+
+- [ ] Watch power/decoupling/SWD/diff-pair sections of [Phil's Lab #65 STM32](https://www.youtube.com/watch?v=aVUqaB0IMh4) + test in [Falstad](https://falstad.com/).
+- [ ] *Focus:* USB/CAN diff pairs (matched noisy-proof traces), clean IMU rails, P-FET vs diode reverse-polarity loss.
+- [ ] *Done:* **Ex 2** verified in Falstad.
+
+> **Why it matters:** Plugging a battery in backward once without protection destroys every board on the robot in a blink.
+
+**Try it:**
 
 - [ ] **Ex 2 (Reverse Polarity Protection):** Add a P-channel MOSFET (electronic transistor switch) or diode protection circuit in **Falstad** and verify plugging the battery backward doesn't fry the load!
 

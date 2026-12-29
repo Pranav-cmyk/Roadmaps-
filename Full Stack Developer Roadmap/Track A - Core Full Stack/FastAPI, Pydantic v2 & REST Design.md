@@ -53,49 +53,7 @@ class SafetyEventIn(BaseModel):
 
 > **Why it matters:** Strict Pydantic schemas stop malformed camera/gate payloads right at the door so bad data never reaches PostgreSQL or billing math.
 
-#### Day 2 (~35 min) — Typed Dependencies & DB Probes
-
-- [ ] Watch [FastAPI + SQLAlchemy 2 + Alembic + Postgres](https://www.youtube.com/watch?v=gg7AX1iRnmg) (`Annotated[..., Depends(...)]`, routers).
-- [ ] Separate `/api/health` (liveness) vs `/api/ready` (readiness) and keep `deps.py` DRY (Don't Repeat Yourself).
-- [ ] Trace `programs.py`/`coaching.py`/`deps.py` (**Ex 1**) and ship `/api/ready` returning `503` (Service Unavailable) when Postgres is down (**Ex 3**).
-
-> **Why it matters:** Load balancers and Docker need a real DB readiness probe (`SELECT 1`) so they stop sending user traffic to a container that lost its database.
-
----
-
-### Try it
-
-- [ ] Read `backend/app/routers/programs.py` and `coaching.py` in `scarf-platform` and trace how `deps.py` injects the current user and DB session (`Depends`).
-
-> [!check]- Solution — Ex 1 (`deps.py` Injection Pattern)
-> ```bash
-> rg -n "def |Depends\(|409|expected_version" backend/app/deps.py backend/app/routers/programs.py backend/app/routers/coaching.py
-> ```
-> ```python
-> from collections.abc import Generator
-> from typing import Annotated
-> from fastapi import Depends, HTTPException, Request, status
-> from sqlalchemy.orm import Session
-> from app.db import SessionLocal
->
-> def get_db() -> Generator[Session, None, None]:
->     db = SessionLocal()
->     try:
->         yield db
->     finally:
->         db.close()
->
-> DbDep = Annotated[Session, Depends(get_db)]
->
-> def get_current_user(request: Request, db: DbDep):
->     token = request.cookies.get("access_token")
->     if not token:
->         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
->     return _load_user_from_token(token, db)
->
-> CurrentUser = Annotated[object, Depends(get_current_user)]
-> ```
-> **Check:** `db: DbDep` + `user: CurrentUser` (no raw `SessionLocal()`), ownership in `WHERE`, `expected_version` raises `409`, logic in services.
+**Try it:**
 
 - [ ] Build a clean `/api/events` POST + GET endpoint in FastAPI using strict Pydantic v2 validation and verify `/docs` (OpenAPI interactive UI) rejects `confidence=1.5` with `422` (Validation Error).
 
@@ -161,6 +119,48 @@ class SafetyEventIn(BaseModel):
 > curl -i -X POST http://localhost:8000/api/events -H "Content-Type: application/json" \
 >   -d '{"site_id":"site-a","camera_id":"cam-01","violation_type":"no_helmet","confidence":0.92,"snapshot_url":"https://cdn.example.invalid/snap1.jpg"}' # 201
 > ```
+
+#### Day 2 (~35 min) — Typed Dependencies & DB Probes
+
+- [ ] Watch [FastAPI + SQLAlchemy 2 + Alembic + Postgres](https://www.youtube.com/watch?v=gg7AX1iRnmg) (`Annotated[..., Depends(...)]`, routers).
+- [ ] Separate `/api/health` (liveness) vs `/api/ready` (readiness) and keep `deps.py` DRY (Don't Repeat Yourself).
+- [ ] Trace `programs.py`/`coaching.py`/`deps.py` (**Ex 1**) and ship `/api/ready` returning `503` (Service Unavailable) when Postgres is down (**Ex 3**).
+
+> **Why it matters:** Load balancers and Docker need a real DB readiness probe (`SELECT 1`) so they stop sending user traffic to a container that lost its database.
+
+**Try it:**
+
+- [ ] Read `backend/app/routers/programs.py` and `coaching.py` in `scarf-platform` and trace how `deps.py` injects the current user and DB session (`Depends`).
+
+> [!check]- Solution — Ex 1 (`deps.py` Injection Pattern)
+> ```bash
+> rg -n "def |Depends\(|409|expected_version" backend/app/deps.py backend/app/routers/programs.py backend/app/routers/coaching.py
+> ```
+> ```python
+> from collections.abc import Generator
+> from typing import Annotated
+> from fastapi import Depends, HTTPException, Request, status
+> from sqlalchemy.orm import Session
+> from app.db import SessionLocal
+>
+> def get_db() -> Generator[Session, None, None]:
+>     db = SessionLocal()
+>     try:
+>         yield db
+>     finally:
+>         db.close()
+>
+> DbDep = Annotated[Session, Depends(get_db)]
+>
+> def get_current_user(request: Request, db: DbDep):
+>     token = request.cookies.get("access_token")
+>     if not token:
+>         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+>     return _load_user_from_token(token, db)
+>
+> CurrentUser = Annotated[object, Depends(get_current_user)]
+> ```
+> **Check:** `db: DbDep` + `user: CurrentUser` (no raw `SessionLocal()`), ownership in `WHERE`, `expected_version` raises `409`, logic in services.
 
 - [ ] Add a `/api/ready` endpoint that executes `SELECT 1` on PostgreSQL and returns `503` (Service Unavailable) if the DB is unreachable.
 

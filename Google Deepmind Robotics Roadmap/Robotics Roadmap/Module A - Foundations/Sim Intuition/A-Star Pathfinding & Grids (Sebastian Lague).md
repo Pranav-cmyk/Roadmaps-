@@ -33,25 +33,7 @@
 
 > **Why it matters:** Seeing `g(n)` guarantee the shortest path while `h(n)` aims the search makes `ROS 2 Nav2` feel transparent instead of magical.
 
-#### Day 2 (~45 min) — Heap Speedup
-
-- [ ] Watch [E03: Implementation](https://www.youtube.com/watch?v=mZfyt03LDH4) + [E04: Heap Optimization](https://www.youtube.com/watch?v=3Dw5d7PlcTM).
-- [ ] Compare a plain list scan (`O(V²)`, slow as map size `V` grows) against a `heapq` min-heap (`O(log V)` per push/pop).
-- [ ] Finish **Ex 1–2** and print expanded-node counts for `h=0`, `h`, and `5h`.
-
-> **Why it matters:** Real robot maps have thousands of cells; swapping a linear scan for a heap keeps planning fast enough to run live.
-
-#### Day 3 (~35 min) — Nav2 Costmaps
-
-- [ ] Watch the first 10m of [E10: Threading](https://www.youtube.com/watch?v=TFyEWDMQUKc) + the costmap section of [Articulated Robotics — Nav2](https://www.youtube.com/watch?v=jkoGkAd0GYk).
-- [ ] Inflate obstacles by `robot_radius + margin` (padding every wall so the robot center stays safe).
-- [ ] Finish **Ex 3** so the planned path curves cleanly around corners with clearance.
-
-> **Why it matters:** A grid planner treats the robot as a single dot unless you inflate obstacles to match the robot's physical footprint.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Watch + Implement):** Follow Sebastian Lague's A* E01–E03 in Unity *or* implement A* on a 20×20 NumPy occupancy grid (0 = free, 1 = wall) in Python.
 
@@ -91,6 +73,16 @@
 > ```
 > Output: `length = 19.31`, `expanded = 94` on 400 cells.
 
+#### Day 2 (~45 min) — Heap Speedup
+
+- [ ] Watch [E03: Implementation](https://www.youtube.com/watch?v=mZfyt03LDH4) + [E04: Heap Optimization](https://www.youtube.com/watch?v=3Dw5d7PlcTM).
+- [ ] Compare a plain list scan (`O(V²)`, slow as map size `V` grows) against a `heapq` min-heap (`O(log V)` per push/pop).
+- [ ] Finish **Ex 1–2** and print expanded-node counts for `h=0`, `h`, and `5h`.
+
+> **Why it matters:** Real robot maps have thousands of cells; swapping a linear scan for a heap keeps planning fast enough to run live.
+
+**Try it:**
+
 - [ ] **Ex 2 (Compare Heuristics):** Run your A* with (a) `h = 0` (Dijkstra, blind shortest-path search), (b) Manhattan/Euclidean `h` (straight-line/grid distance estimate), and (c) `h * 5` (weighted/greedy, trades optimality for speed). Log **nodes expanded** and **path length** for each!
 
 > [!check]- Solution — Ex 2
@@ -101,6 +93,16 @@
 >     print(f"{label:16s}: expanded={expanded:3d}  path_len={length:.2f}")
 > ```
 > Verified: `Dijkstra (h=0)`: `333`, `19.31` · `Euclidean (w=1)`: `94`, `19.31` (3.5× fewer, optimal) · `Greedy (w=5)`: `82`, `20.49` (suboptimal).
+
+#### Day 3 (~35 min) — Nav2 Costmaps
+
+- [ ] Watch the first 10m of [E10: Threading](https://www.youtube.com/watch?v=TFyEWDMQUKc) + the costmap section of [Articulated Robotics — Nav2](https://www.youtube.com/watch?v=jkoGkAd0GYk).
+- [ ] Inflate obstacles by `robot_radius + margin` (padding every wall so the robot center stays safe).
+- [ ] Finish **Ex 3** so the planned path curves cleanly around corners with clearance.
+
+> **Why it matters:** A grid planner treats the robot as a single dot unless you inflate obstacles to match the robot's physical footprint.
+
+**Try it:**
 
 - [ ] **Ex 3 (Inflation Radius):** Robots aren't 1-pixel dots! Inflate every obstacle cell by 1–2 cells (just like **Nav2 costmaps**, padded safety maps) and watch the planner safely hug corners with clearance.
 

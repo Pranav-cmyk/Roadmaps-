@@ -45,17 +45,7 @@ More parallel worlds means faster discovery of robust gaits and push-recovery re
 
 ---
 
-#### Day 2 (~35 min) — Speed & Transfer
-
-- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs).
-- [ ] Focus on running Warp `JIT` warmup steps before timing, and why tiny `nworld` loses to `CPU`.
-- [ ] Done when **Ex 2** records your `CPU` vs `GPU` speedup factor.
-
-> **Why it matters:** Benchmarking without warmup or `wp.synchronize()` gives fake numbers. Clean timing habits tell you for sure when the GPU is actually saving you hours.
-
----
-
-### Try it — RTX 4060 Linux LOQ
+**Try it:**
 
 - [ ] **Ex 1 (VRAM-Aware Benchmark):** Install `mujoco_warp` in a clean `uv` `venv` (isolated Python environment) and run a small batch benchmark (`nworld = 64, 256, 1024`). Monitor `VRAM` (GPU memory) with `nvidia-smi` to find your LOQ RTX 4060's sweet spot!
 
@@ -105,6 +95,14 @@ More parallel worlds means faster discovery of robust gaits and push-recovery re
 >     print(f"nworld={nworld:4d} | {(nworld * 200) / dt:10,.0f} steps/s | {dt:.3f}s | vram={vram_mb()} MiB")
 > ```
 > *Expected:* Throughput scales sharply from `64` → `1024`. For Unitree G1 on 8 GB VRAM, keep `nworld <= 1024–2048`.
+
+#### Day 2 (~35 min) — Speed & Transfer
+
+- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs).
+- [ ] Focus on running Warp `JIT` warmup steps before timing, and why tiny `nworld` loses to `CPU`.
+- [ ] Done when **Ex 2** records your `CPU` vs `GPU` speedup factor.
+
+> **Why it matters:** Benchmarking without warmup or `wp.synchronize()` gives fake numbers. Clean timing habits tell you for sure when the GPU is actually saving you hours.
 
 ---
 

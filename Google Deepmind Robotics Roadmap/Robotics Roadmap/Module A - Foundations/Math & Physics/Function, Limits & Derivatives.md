@@ -35,17 +35,7 @@ Derivatives measure how fast a robot quantity changes: velocity is $\dot{\theta}
 
 > **Why it matters:** Builds intuition for `dθ/dt` (rate of change of angle) as local sensitivity — the exact chain rule behind neural-network backprop.
 
-#### Day 2 (~35 min) — Limits, Integrals & Stopping
-
-- [ ] Watch the first 25m of [Prof. Leonard — Calc 1 Lec 1.2](https://www.youtube.com/watch?v=VSqOZNULRjQ)
-- [ ] Skim [Lec 4.5 (FTC)](https://www.youtube.com/watch?v=xjtEfS0vY2o) (optional: [ROB 201](https://github.com/Michigan-ROB/ROB201))
-- [ ] Run **Ex 1–2** and confirm 2× speed = 4× stopping distance
-
-> **Why it matters:** Links the `FTC` (Fundamental Theorem of Calculus) to real safety limits: $t_{\text{stop}} = v_0/a_{\max}$ and $d_{\text{stop}} = v_0^2/(2a_{\max})$ (`v₀` = starting speed, `a_max` = max braking).
-
----
-
-### Try it — Quick Check / Reinforce
+**Try it:**
 
 - [x] Complete Stewart basics (Functions, Limits, Differentiation Rules)
 
@@ -66,6 +56,16 @@ Derivatives measure how fast a robot quantity changes: velocity is $\dot{\theta}
 > plt.grid(True); plt.legend(); plt.show()
 > ```
 > At `t = 0.7` (`true = 0.339934285800`): `h=1e-1` → `err=2.26e-03`, `h=1e-4` → `err=2.27e-09`, `h=1e-8` → `err=4.75e-10` (rounding floor near `h ≈ ε^(1/3) ≈ 6e-6`, where `ε` = float rounding precision).
+
+#### Day 2 (~35 min) — Limits, Integrals & Stopping
+
+- [ ] Watch the first 25m of [Prof. Leonard — Calc 1 Lec 1.2](https://www.youtube.com/watch?v=VSqOZNULRjQ)
+- [ ] Skim [Lec 4.5 (FTC)](https://www.youtube.com/watch?v=xjtEfS0vY2o) (optional: [ROB 201](https://github.com/Michigan-ROB/ROB201))
+- [ ] Run **Ex 1–2** and confirm 2× speed = 4× stopping distance
+
+> **Why it matters:** Links the `FTC` (Fundamental Theorem of Calculus) to real safety limits: $t_{\text{stop}} = v_0/a_{\max}$ and $d_{\text{stop}} = v_0^2/(2a_{\max})$ (`v₀` = starting speed, `a_max` = max braking).
+
+**Try it:**
 
 - [ ] **Ex 2 (Robot Stopping Distance):** Given max deceleration $a_{\max} = 3\,\text{m/s}^2$, write a function that predicts stopping time and distance from initial speed $v_0$.
 

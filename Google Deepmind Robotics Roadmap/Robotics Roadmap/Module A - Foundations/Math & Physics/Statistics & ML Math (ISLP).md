@@ -45,17 +45,7 @@ At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \
 
 > **Why it matters:** Shows the train vs test gap and why small evals (`N=20`) look like coin-flip noise — keeping you from chasing fake policy gains.
 
-#### Day 2 (~40 min) — Regularization & CV
-
-- [ ] Watch Ridge/Lasso & `CV` videos via [StatQuest Index](https://statquest.org/video-index/)
-- [ ] Watch least-squares in [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80) (skim ISLP Ch. 3–6)
-- [ ] Run **Ex 2** to plot the U-shaped validation `MSE` (mean squared error)
-
-> **Why it matters:** Connects L2 Ridge directly to `AdamW weight_decay` and teaches `CV` (cross-validation) hygiene before training big robot policies.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Eval Noise Simulator):** Simulate two policies with *identical* true success rate `p = 0.6` over `N = 10, 20, 100, 500` trials (`N` = rollouts per policy), repeated 1,000 times. How often does noise fool you into thinking one beats the other by ≥10%?
 
@@ -68,6 +58,16 @@ At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \
 >     print(f"N={N:3d} rollouts -> fooled by >=10% gap: {fooled / trials * 100:5.1f}%")
 > ```
 > Seed 42: `N=10`: `54.5%` · `N=20`: `45.9%` · `N=100`: `13.4%` · `N=500`: `0.1%`. Use ≥50–100 rollouts (or Wilson/bootstrap `CI`s = confidence intervals).
+
+#### Day 2 (~40 min) — Regularization & CV
+
+- [ ] Watch Ridge/Lasso & `CV` videos via [StatQuest Index](https://statquest.org/video-index/)
+- [ ] Watch least-squares in [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80) (skim ISLP Ch. 3–6)
+- [ ] Run **Ex 2** to plot the U-shaped validation `MSE` (mean squared error)
+
+> **Why it matters:** Connects L2 Ridge directly to `AdamW weight_decay` and teaches `CV` (cross-validation) hygiene before training big robot policies.
+
+**Try it:**
 
 - [ ] **Ex 2 (Bias-Variance Plot):** Fit polynomial degrees 1, 3, and 15 to noisy sine-wave points. Plot train vs validation `MSE` (mean squared error) to feel overfitting visually.
 

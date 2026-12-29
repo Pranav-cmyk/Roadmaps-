@@ -44,25 +44,7 @@ Minimal-dependency Python animations of core robotics algorithms — tweak one p
 
 > **Why it matters:** Every robot blends imperfect wheels with noisy sensors — knowing when a single-Gaussian filter diverges avoids catastrophic localization drift.
 
-#### Day 2 (~40 min) — Mapping & Planning
-
-- [ ] Watch [Sebastian Lague A*](https://www.youtube.com/watch?v=-L-WgKMFuhE) + run `PythonRobotics` mapping and planning scripts.
-- [ ] **Focus:** ray-casting occupancy & deterministic `A*` vs sampling `RRT*`.
-- [ ] **Done:** **Ex 2** & **Ex 3** runtime/path-length comparison.
-
-> **Why it matters:** Understanding why `A*` wins on flat 2D grids while `RRT*` scales to 7-DOF arms links directly to Nav2 and MoveIt 2.
-
-#### Day 3 (~35 min) — Path Tracking
-
-- [ ] Run both trackers in **Ex 4**.
-- [ ] **Focus:** **Pure Pursuit** lookahead corner-cutting vs receding-horizon **MPC** (Model Predictive Control).
-- [ ] **Done:** **Ex 4** logs the speed where **CTE** (cross-track error) spikes.
-
-> **Why it matters:** Geometric trackers work great at low speed, but seeing corner-cutting firsthand shows why real autonomous stacks look ahead with MPC.
-
----
-
-### Try it — Pick 1 Algorithm Per Week
+**Try it:**
 
 - [ ] **Ex 1 (Localization):** Run `extended_kalman_filter.py` (**EKF**) and `particle_filter.py` (**PF**). Break the initial pose guess badly — which recovers better?
 
@@ -91,6 +73,16 @@ Minimal-dependency Python animations of core robotics algorithms — tweak one p
 > EOF
 > ```
 > **Takeaway:** PF's `NP=100` hypotheses recover faster from kidnapped/bad init; EKF diverges or lags (partially helped by larger initial `PEst = np.diag([25, 25, 4, 1])`).
+
+#### Day 2 (~40 min) — Mapping & Planning
+
+- [ ] Watch [Sebastian Lague A*](https://www.youtube.com/watch?v=-L-WgKMFuhE) + run `PythonRobotics` mapping and planning scripts.
+- [ ] **Focus:** ray-casting occupancy & deterministic `A*` vs sampling `RRT*`.
+- [ ] **Done:** **Ex 2** & **Ex 3** runtime/path-length comparison.
+
+> **Why it matters:** Understanding why `A*` wins on flat 2D grids while `RRT*` scales to 7-DOF arms links directly to Nav2 and MoveIt 2.
+
+**Try it:**
 
 - [ ] **Ex 2 (Mapping):** Run `ray_casting_grid_map.py` and visualize how **LiDAR** (laser scanner) hits mark *occupied* and beams mark *free* space.
 
@@ -144,6 +136,16 @@ Minimal-dependency Python animations of core robotics algorithms — tweak one p
 > EOF
 > ```
 > **Expected:** `A*` is faster/grid-optimal in 2D; `RRT*` handles continuous/high-DOF spaces without explicit grids.
+
+#### Day 3 (~35 min) — Path Tracking
+
+- [ ] Run both trackers in **Ex 4**.
+- [ ] **Focus:** **Pure Pursuit** lookahead corner-cutting vs receding-horizon **MPC** (Model Predictive Control).
+- [ ] **Done:** **Ex 4** logs the speed where **CTE** (cross-track error) spikes.
+
+> **Why it matters:** Geometric trackers work great at low speed, but seeing corner-cutting firsthand shows why real autonomous stacks look ahead with MPC.
+
+**Try it:**
 
 - [ ] **Ex 4 (Tracking):** Run `pure_pursuit.py` vs `model_predictive_speed_and_steer_control.py` (**MPC**, Model Predictive Control) on a curvy path and crank the speed up until pure pursuit cuts corners!
 

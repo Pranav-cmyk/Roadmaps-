@@ -58,9 +58,7 @@ $$X = \frac{(u - c_x) Z}{f_x}, \quad Y = \frac{(v - c_y) Z}{f_y}, \quad Z = Z$$
 
 > **Why it matters:** A robot arm moves in 3D meters, not 2D pixels. Knowing how to lift pixels into 3D — *and* when single-camera depth gets tricked by glass or mirrors — bridges vision directly to grasping.
 
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (2D → 3D Deprojection):** Combine your calibrated camera matrix `K` (focal lengths & optical center) with a quick **monocular depth map** (distance estimated from one webcam snapshot of your desk) to plot a rough **3D point cloud** in Rerun/Open3D!
 

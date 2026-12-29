@@ -57,15 +57,7 @@ Linux (RPi 5) has millisecond scheduling jitter (unpredictable timing delays). A
 
 > **Why it matters:** A single `delay(500)` makes your robot completely deaf to E-stops and falling tilt sensors for half a second.
 
-#### Day 3 (~35 min) — MicroPython & Telemetry
-
-- [ ] Watch [ESP32 & MicroPython (Thonny)](https://www.youtube.com/watch?v=U-_W2WzajPY) + [MicroPython Projects](https://www.youtube.com/watch?v=7FinwfZxsLk).
-- [ ] *Focus:* rapid MicroPython bring-up (`I2C`, UDP) vs C++ (`arduino-esp32`) kHz loops.
-- [ ] *Done:* **Ex 2** I2C IMU → UDP sender + receiver ready to flash.
-
-> **Why it matters:** MicroPython gets sensors talking in minutes, while C++ scales cleanly when your control loop needs kilohertz speed.
-
-### Try it — Once Funded / Tinkercad Now
+**Try it:**
 
 - [ ] **Ex 1 (In Tinkercad Now):** Write a non-blocking `millis()` (clock-based, non-freezing) PWM + button debounce sketch (never use `delay()` in robot firmware!).
 
@@ -107,6 +99,16 @@ Linux (RPi 5) has millisecond scheduling jitter (unpredictable timing delays). A
 > }
 > ```
 > Unsigned subtraction `(now - lastEdgeMs)` wraps mod $2^{32}$, staying rollover-safe past `49.7` days — never use `now >= last + interval`.
+
+#### Day 3 (~35 min) — MicroPython & Telemetry
+
+- [ ] Watch [ESP32 & MicroPython (Thonny)](https://www.youtube.com/watch?v=U-_W2WzajPY) + [MicroPython Projects](https://www.youtube.com/watch?v=7FinwfZxsLk).
+- [ ] *Focus:* rapid MicroPython bring-up (`I2C`, UDP) vs C++ (`arduino-esp32`) kHz loops.
+- [ ] *Done:* **Ex 2** I2C IMU → UDP sender + receiver ready to flash.
+
+> **Why it matters:** MicroPython gets sensors talking in minutes, while C++ scales cleanly when your control loop needs kilohertz speed.
+
+**Try it:**
 
 - [ ] **Ex 2 (Once Bought):** Read an IMU (motion sensor) over I2C (2-wire bus) on ESP32 and stream orientation packets over Wi-Fi/UDP (fast fire-and-forget packets) to your LOQ!
 

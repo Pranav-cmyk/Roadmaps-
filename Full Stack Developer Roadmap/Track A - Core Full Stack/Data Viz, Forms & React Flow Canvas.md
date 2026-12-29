@@ -43,18 +43,7 @@ SCARF uses `@xyflow/react` for interactive workout planning, while Gaurav's Comm
 
 > **Why it matters:** Optimistic locking (`409`) stops two open browser tabs from silently wiping out each other's program edits.
 
-#### Day 2 (~45 min) — Serialization & Dashboards
-
-- [ ] Watch [Master React Flow in 1 Video — Advanced Course](https://www.youtube.com/watch?v=rk_WSjrmHp8) (custom handles/persistence, ~25 min).
-- [ ] Read [freeCodeCamp React & Tailwind CSS Course](https://www.freecodecamp.org/news/learn-react-and-tailwind-css-for-front-end-development/) (grids/filters, ~20 min).
-- [ ] Build the 3-tier Command Center with URL-synced `useSearchParams` (shareable URL filters).
-- [ ] Ship the KPI grid + trend chart (**Ex 2**) and filter bar (**Ex 3**).
-
-> **Why it matters:** Storing filters in the URL means refreshing the page or pasting a link to Gaurav opens the exact same site, trade, and date window.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Inspect how `ProgramCanvas.tsx` saves layout edits with `expected_version` (optimistic locking) and handles `409 Conflict` cleanly.
 
@@ -90,6 +79,17 @@ SCARF uses `@xyflow/react` for interactive workout planning, while Gaurav's Comm
 > }
 > ```
 > On `409`, show a reload banner instead of overwriting another tab's edits.
+
+#### Day 2 (~45 min) — Serialization & Dashboards
+
+- [ ] Watch [Master React Flow in 1 Video — Advanced Course](https://www.youtube.com/watch?v=rk_WSjrmHp8) (custom handles/persistence, ~25 min).
+- [ ] Read [freeCodeCamp React & Tailwind CSS Course](https://www.freecodecamp.org/news/learn-react-and-tailwind-css-for-front-end-development/) (grids/filters, ~20 min).
+- [ ] Build the 3-tier Command Center with URL-synced `useSearchParams` (shareable URL filters).
+- [ ] Ship the KPI grid + trend chart (**Ex 2**) and filter bar (**Ex 3**).
+
+> **Why it matters:** Storing filters in the URL means refreshing the page or pasting a link to Gaurav opens the exact same site, trade, and date window.
+
+**Try it:**
 
 - [ ] Build a reusable responsive KPI (Key Performance Indicator) Card grid + a 30-day attendance trend chart (mock JSON first, swap to live FastAPI endpoint next!).
 

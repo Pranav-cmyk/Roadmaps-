@@ -59,29 +59,7 @@
 
 > **Why it matters:** Checking `timestamp` / `episode_index` alignment and `VRAM` limits up front prevents silent off-by-one bugs and out-of-memory crashes before you launch long training runs.
 
-#### Day 2 (~45 min) — ACT & SmolVLA Pipeline
-
-- [ ] Watch [AI Robotics at Home](https://www.youtube.com/watch?v=DeBLc2D6bvg)
-
-- [ ] Watch [SO-101 + LeRobot + ACT + SmolVLA](https://www.youtube.com/watch?v=Q4p03s60MQQ) (eval & failure triage)
-
-- [ ] Launch **Ex 3** (baseline vs one-change ablation)
-
-> **Why it matters:** Swapping policies cleanly with fixed-seed evals and single-hypothesis tests is how real ML engineers prove a change genuinely improved success rate instead of getting lucky.
-
-#### Day 3 (~25 min) — Ecosystem Check
-
-- [ ] Watch [No-Code LeRobot + SO-101](https://www.youtube.com/watch?v=7tGT8hqRSAo)
-
-- [ ] Watch [Introducing LeLab](https://www.youtube.com/watch?v=VqyKUuW9V1g)
-
-- [ ] Fill out and save your **Ex 3** comparison table
-
-> **Why it matters:** Seeing the GUI and teleop recording ecosystem now prepares you to collect clean demonstrations the day your future `SO-101` hardware arrives.
-
----
-
-### Try it — Portfolio Stage 4
+**Try it:**
 
 - [ ] **Ex 1 (Start HF Robotics Course):** Complete Unit 0–2 of Hugging Face's free Robotics Course.
 
@@ -119,6 +97,18 @@
 > ```
 > *Expected:* Rerun displays PushT frames synced with `action/x,y` and `state/agent_x,y`.
 
+#### Day 2 (~45 min) — ACT & SmolVLA Pipeline
+
+- [ ] Watch [AI Robotics at Home](https://www.youtube.com/watch?v=DeBLc2D6bvg)
+
+- [ ] Watch [SO-101 + LeRobot + ACT + SmolVLA](https://www.youtube.com/watch?v=Q4p03s60MQQ) (eval & failure triage)
+
+- [ ] Launch **Ex 3** (baseline vs one-change ablation)
+
+> **Why it matters:** Swapping policies cleanly with fixed-seed evals and single-hypothesis tests is how real ML engineers prove a change genuinely improved success rate instead of getting lucky.
+
+**Try it:**
+
 - [ ] **Ex 3 (Train & Beat Baseline):** Train **ACT** (local RTX 4060 or Colab), evaluate 20 sim rollouts, record failure videos, and try ONE hypothesis to improve success rate (more demos, longer training, or image augmentation)!
 
 > [!check]- Solution — Ex 3
@@ -137,6 +127,16 @@
 > |---|---|---|---|---|
 > | `act_baseline` | 20k steps | `_ / 20` | `_` | e.g. T-block overshoot |
 > | `act_50k` | 50k steps (same seed/data) | `_ / 20` | `_` | compare! |
+
+#### Day 3 (~25 min) — Ecosystem Check
+
+- [ ] Watch [No-Code LeRobot + SO-101](https://www.youtube.com/watch?v=7tGT8hqRSAo)
+
+- [ ] Watch [Introducing LeLab](https://www.youtube.com/watch?v=VqyKUuW9V1g)
+
+- [ ] Fill out and save your **Ex 3** comparison table
+
+> **Why it matters:** Seeing the GUI and teleop recording ecosystem now prepares you to collect clean demonstrations the day your future `SO-101` hardware arrives.
 
 ---
 

@@ -54,23 +54,7 @@ Stalled actuators pull high current (`I`); weak wires/batteries **sag voltage** 
 
 > **Why it matters:** Knowing how resistance drops voltage under load stops mystery Raspberry Pi resets when motors stall.
 
-#### Day 2 (~40 min) — Filtering & H-Bridge
-
-- [ ] Finish [Lec 2](https://www.youtube.com/watch?v=2vHGYdepKLw), then watch [Lec 10: Op-Amps/Filtering](https://www.youtube.com/watch?v=9RqFFlZgf60).
-- [ ] *Focus:* RC low-pass filters, op-amp buffers, 4-switch motor reversal.
-- [ ] *Done:* **Ex 2** H-bridge in [Falstad](https://falstad.com/) runs fwd/rev/brake with zero shoot-through (shorting power straight to ground).
-
-> **Why it matters:** Filtering tames noisy sensor lines, and understanding H-bridges prevents blowing motor drivers the first time you reverse direction.
-
-#### Day 3 (~25 min) — Hardware Prep
-
-- [ ] Watch [Paul McWhorter Arduino #1](https://www.youtube.com/watch?v=fJWR7dBuc18) + sketch LED circuit in [Tinkercad Circuits](https://www.tinkercad.com/circuits).
-- [ ] *Focus:* breadboard rails, LED current-limiting resistors, `3.3 V` vs `5 V` pin limits.
-- [ ] *Done:* explain unloaded divider & buffered `3.3 V` interface from memory.
-
-> **Why it matters:** Mixing up `5 V` and `3.3 V` pins is the fastest way to permanently kill a Raspberry Pi or ESP32.
-
-### Try it — ₹0 in Browser
+**Try it:**
 
 - [ ] **Ex 1 (Voltage Divider & Pull-up):** Build a voltage divider (two resistors stepping voltage down) in Falstad stepping 5 V down to 3.3 V (safe for RPi 5 GPIO!). Test what happens when you attach a low-resistance load (`R_L`).
 
@@ -93,6 +77,16 @@ Stalled actuators pull high current (`I`); weak wires/batteries **sag voltage** 
 >
 > **Rule:** Keep $R_L \ge 10 R_{\text{th}}$ (`<10%` sag) or $100 R_{\text{th}}$ (`<1%`). Never power a load from a divider — use an op-amp buffer or `3.3 V` buck.
 
+#### Day 2 (~40 min) — Filtering & H-Bridge
+
+- [ ] Finish [Lec 2](https://www.youtube.com/watch?v=2vHGYdepKLw), then watch [Lec 10: Op-Amps/Filtering](https://www.youtube.com/watch?v=9RqFFlZgf60).
+- [ ] *Focus:* RC low-pass filters, op-amp buffers, 4-switch motor reversal.
+- [ ] *Done:* **Ex 2** H-bridge in [Falstad](https://falstad.com/) runs fwd/rev/brake with zero shoot-through (shorting power straight to ground).
+
+> **Why it matters:** Filtering tames noisy sensor lines, and understanding H-bridges prevents blowing motor drivers the first time you reverse direction.
+
+**Try it:**
+
 - [ ] **Ex 2 (H-Bridge Direction):** Build a 4-switch H-bridge (reversing switch matrix) in Falstad to spin a DC motor forward, reverse, and brake!
 
 > [!check]- Solution — Ex 2
@@ -107,6 +101,14 @@ Stalled actuators pull high current (`I`); weak wires/batteries **sag voltage** 
 > | **SHOOT-THROUGH** | ON | — | ON | — | `+12 V → GND` short | **Forbidden — destroys PSU/FETs** |
 >
 > **Brake vs coast:** Shorting `A–B` feeds back-EMF ($V_{\text{bemf}} = K_e\omega$) across $R_m$, giving opposing torque $\tau = K_t V_{\text{bemf}} / R_m$. Real MOSFET H-bridges need **`100–500 ns` dead-time** per leg.
+
+#### Day 3 (~25 min) — Hardware Prep
+
+- [ ] Watch [Paul McWhorter Arduino #1](https://www.youtube.com/watch?v=fJWR7dBuc18) + sketch LED circuit in [Tinkercad Circuits](https://www.tinkercad.com/circuits).
+- [ ] *Focus:* breadboard rails, LED current-limiting resistors, `3.3 V` vs `5 V` pin limits.
+- [ ] *Done:* explain unloaded divider & buffered `3.3 V` interface from memory.
+
+> **Why it matters:** Mixing up `5 V` and `3.3 V` pins is the fastest way to permanently kill a Raspberry Pi or ESP32.
 
 ---
 

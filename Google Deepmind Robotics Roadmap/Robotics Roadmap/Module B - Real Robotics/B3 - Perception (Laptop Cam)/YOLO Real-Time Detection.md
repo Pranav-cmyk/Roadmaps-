@@ -54,27 +54,7 @@ Robots need semantic perception — knowing *what* is in front of them (*"cup", 
 
 ---
 
-#### Day 2 (~40 min) — ONNX & Edge Bench
-
-- [ ] Watch [Export YOLO to ONNX & TensorRT](https://www.youtube.com/watch?v=KGHYU-MKYeE).
-- [ ] Focus on `onnxruntime`/`TensorRT`/`NCNN` speedups and how `imgsz` (`640` vs `320`) scales `FLOPs` (total math work).
-- [ ] Done when **Ex 2** records PyTorch vs `ONNX` CPU latency.
-
-> **Why it matters:** Real robots rarely carry a gaming GPU. Exporting to `ONNX` and tuning `imgsz` lets the exact same trained model run fast on a tiny Raspberry Pi 5.
-
----
-
-#### Day 3 (~35 min) — ROS 2 Perception Node
-
-- [ ] Wrap your detector in a `ROS 2` node (**Ex 3**).
-- [ ] Focus on sending compact detection JSON messages instead of heavy raw video over Wi-Fi / Pi.
-- [ ] Done when `/perception/detections` appears live in Foxglove or Rerun.
-
-> **Why it matters:** Splitting perception into a `ROS 2` topic decouples your camera from your controller — any planner or visualizer can subscribe without touching your YOLO code.
-
----
-
-### Try it — Laptop Webcam + RPi 5 Ready
+**Try it:**
 
 - [ ] **Ex 1 (Live Webcam Inference):** Run a lightweight `YOLO` nano model (`det` + `pose` — boxes plus skeleton keypoints) on your LOQ RTX 4060 via webcam and log `FPS` (frames/sec) and inference `ms` (delay).
 
@@ -121,6 +101,24 @@ Robots need semantic perception — knowing *what* is in front of them (*"cup", 
 > cv2.destroyAllWindows()
 > ```
 > **Expected:** RTX 4060 `det + pose` ~`10–25 ms` total (capped by 30 FPS webcam; first frame slower from CUDA warmup).
+
+#### Day 2 (~40 min) — ONNX & Edge Bench
+
+- [ ] Watch [Export YOLO to ONNX & TensorRT](https://www.youtube.com/watch?v=KGHYU-MKYeE).
+- [ ] Focus on `onnxruntime`/`TensorRT`/`NCNN` speedups and how `imgsz` (`640` vs `320`) scales `FLOPs` (total math work).
+- [ ] Done when **Ex 2** records PyTorch vs `ONNX` CPU latency.
+
+> **Why it matters:** Real robots rarely carry a gaming GPU. Exporting to `ONNX` and tuning `imgsz` lets the exact same trained model run fast on a tiny Raspberry Pi 5.
+
+---
+
+#### Day 3 (~35 min) — ROS 2 Perception Node
+
+- [ ] Wrap your detector in a `ROS 2` node (**Ex 3**).
+- [ ] Focus on sending compact detection JSON messages instead of heavy raw video over Wi-Fi / Pi.
+- [ ] Done when `/perception/detections` appears live in Foxglove or Rerun.
+
+> **Why it matters:** Splitting perception into a `ROS 2` topic decouples your camera from your controller — any planner or visualizer can subscribe without touching your YOLO code.
 
 ---
 

@@ -49,17 +49,7 @@
 
 ---
 
-#### Day 2 (~45 min) — Sim-to-Sim Control
-
-- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs) and inspect `unitree_g1/g1.xml`.
-- [ ] Focus on hip/knee/ankle coupling that keeps `subtree_com` (Center of Mass) directly over the feet.
-- [ ] Done when **Ex 2** runs the squat demo and **Ex 3** completes the 3-morphology comparison table.
-
-> **Why it matters:** Even a simple squat falls over in one second if ankle pitch isn't balanced. Watching G1 tip teaches the core intuition behind humanoid locomotion control.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Load Unitree G1):** Clone `mujoco_menagerie` and open `unitree_g1/scene.xml` in MuJoCo viewer. Inspect every joint name, `DOF` count (degrees of freedom), mass, and actuator torque limit in Python!
 
@@ -84,6 +74,14 @@
 >     print(f"A {i:2d} {name:28s} [{lo:6.1f}, {hi:6.1f}]")
 > ```
 > *Expected:* `floating_base_joint` has `nq=7, nv=6` (no actuator), total mass ~35 kg, hip/knee torques highest.
+
+#### Day 2 (~45 min) — Sim-to-Sim Control
+
+- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs) and inspect `unitree_g1/g1.xml`.
+- [ ] Focus on hip/knee/ankle coupling that keeps `subtree_com` (Center of Mass) directly over the feet.
+- [ ] Done when **Ex 2** runs the squat demo and **Ex 3** completes the 3-morphology comparison table.
+
+> **Why it matters:** Even a simple squat falls over in one second if ankle pitch isn't balanced. Watching G1 tip teaches the core intuition behind humanoid locomotion control.
 
 ---
 

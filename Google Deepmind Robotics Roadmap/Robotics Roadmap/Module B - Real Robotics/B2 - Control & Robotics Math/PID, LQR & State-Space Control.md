@@ -52,25 +52,7 @@ Frontier robots pair fast, low-level classical loops (**PID** and **LQR**) with 
 
 > **Why it matters:** Almost every real drone or robot joint fails first from derivative kick or integral windup — not missing math.
 
-#### Day 2 (~45 min) — State-Space & Observability
-
-- [ ] Watch Brunton [Laplace & Transfer Functions](https://www.youtube.com/watch?v=0mnTByVKqLM) + [Observability](https://www.youtube.com/watch?v=iRZmJBcg1ZA).
-- [ ] **Focus:** `ẋ = Ax + Bu`, **LHP** (left-half-plane) poles, and linearizing `sin(θ) ≈ θ, cos(θ) ≈ 1` near upright.
-- [ ] **Done:** derive cart-pole `(A, B)` & confirm `Re(eig(A-BK)) < 0`.
-
-> **Why it matters:** State-space equations let one matrix law (`u = -Kx`) balance coupled joints simultaneously instead of hand-tuning competing PID loops.
-
-#### Day 3 (~40 min) — Robustness & LQR Tuning
-
-- [ ] Watch Brunton [Sensitivity & Robustness](https://www.youtube.com/watch?v=7lzH-HnUFZg) + [Loop Shaping](https://www.youtube.com/watch?v=sfNwLmgK5sE).
-- [ ] **Focus:** `Q` (tracking error penalty) vs `R` (actuator effort/noise penalty).
-- [ ] **Done:** **Ex 3** max surviving impulse push logged.
-
-> **Why it matters:** Learning how `Q`/`R` tradeoffs shape stiffness directly prepares you for tuning **MPC** costs and **RL** reward functions later.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Tune PID From Scratch):** Write a 1D drone-altitude **PID** (Proportional-Integral-Derivative) simulator (`m = 1 kg`, gravity `g = 9.81`). Step target `0 → 5 m`: observe pure P (oscillates forever), PD (steady-state droop under gravity!), and PID (zero steady-state error!).
 
@@ -144,6 +126,24 @@ Frontier robots pair fast, low-level classical loops (**PID** and **LQR**) with 
 > plt.show()
 > ```
 > **Expected:** Peak drops from `6.484 m` → `5.202 m` (for `ki=4.0`: `5.800 m` → `5.000 m`).
+
+#### Day 2 (~45 min) — State-Space & Observability
+
+- [ ] Watch Brunton [Laplace & Transfer Functions](https://www.youtube.com/watch?v=0mnTByVKqLM) + [Observability](https://www.youtube.com/watch?v=iRZmJBcg1ZA).
+- [ ] **Focus:** `ẋ = Ax + Bu`, **LHP** (left-half-plane) poles, and linearizing `sin(θ) ≈ θ, cos(θ) ≈ 1` near upright.
+- [ ] **Done:** derive cart-pole `(A, B)` & confirm `Re(eig(A-BK)) < 0`.
+
+> **Why it matters:** State-space equations let one matrix law (`u = -Kx`) balance coupled joints simultaneously instead of hand-tuning competing PID loops.
+
+#### Day 3 (~40 min) — Robustness & LQR Tuning
+
+- [ ] Watch Brunton [Sensitivity & Robustness](https://www.youtube.com/watch?v=7lzH-HnUFZg) + [Loop Shaping](https://www.youtube.com/watch?v=sfNwLmgK5sE).
+- [ ] **Focus:** `Q` (tracking error penalty) vs `R` (actuator effort/noise penalty).
+- [ ] **Done:** **Ex 3** max surviving impulse push logged.
+
+> **Why it matters:** Learning how `Q`/`R` tradeoffs shape stiffness directly prepares you for tuning **MPC** costs and **RL** reward functions later.
+
+**Try it:**
 
 - [ ] **Ex 3 (LQR Cart-Pole):** Linearize the cart-pole around $\theta = 0$ (straight upright), compute `K` (optimal gain matrix) with `scipy.linalg.solve_continuous_are`, and kick the pole with an impulse disturbance. How big a push can **LQR** survive?
 

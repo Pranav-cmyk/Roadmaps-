@@ -51,18 +51,7 @@ This bridge lets you double-count **Gaurav's Startup vision & edge** engineering
 
 > **Why it matters:** Decoupling the detector from FastAPI and ROS 2 lets you swap hardware (RTX 4060 ↔ RPi 5) or callers without rewriting AI code.
 
-#### Day 2 (~40 min) — One Edge Box (RPi 5)
-
-- [ ] Watch [Install ROS 2 Jazzy on Raspberry Pi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (~15 min).
-- [ ] Watch [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (pub/sub (publish/subscribe), ~15 min).
-- [ ] Watch [Docker — Full DevOps Course (freeCodeCamp)](https://www.youtube.com/watch?v=rjjES5IsPdg) (ARM64 (Pi CPU architecture), ~10 min).
-- [ ] Publish `Detection` dataclasses to ROS 2 without duplicating inference code (**Ex 2**).
-
-> **Why it matters:** Tracking `p95` tail latency on ARM64 early tells you immediately whether `YOLOv10n` meets Gaurav's ≤300 ms SLA before buying field boxes.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Keep **one shared `vision-benchmarks.md`** recording every FPS / latency (`p50`, `p95`) run on your Lenovo LOQ RTX 4060 and Raspberry Pi 5 — reuse those numbers in *both* Gaurav's hardware spec AND your `robotics-portfolio` README!
 
@@ -91,6 +80,17 @@ This bridge lets you double-count **Gaurav's Startup vision & edge** engineering
 >     print(f"p50={p50:.1f} ms | p95={p95:.1f} ms | mean_FPS={1000.0 / arr.mean():.1f}")
 > ```
 > Track `p95` tail latency against Gaurav's ~300 ms alert SLA.
+
+#### Day 2 (~40 min) — One Edge Box (RPi 5)
+
+- [ ] Watch [Install ROS 2 Jazzy on Raspberry Pi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (~15 min).
+- [ ] Watch [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (pub/sub (publish/subscribe), ~15 min).
+- [ ] Watch [Docker — Full DevOps Course (freeCodeCamp)](https://www.youtube.com/watch?v=rjjES5IsPdg) (ARM64 (Pi CPU architecture), ~10 min).
+- [ ] Publish `Detection` dataclasses to ROS 2 without duplicating inference code (**Ex 2**).
+
+> **Why it matters:** Tracking `p95` tail latency on ARM64 early tells you immediately whether `YOLOv10n` meets Gaurav's ≤300 ms SLA before buying field boxes.
+
+**Try it:**
 
 - [ ] When you wrap YOLO in a ROS 2 node for Robotics B3, reuse the exact detector class you wrote for Gaurav's `C1.2` PPE (Personal Protective Equipment) pipeline.
 

@@ -55,19 +55,7 @@ A `1 cm` timing or pose error during a handoff makes the right arm smash the lef
 
 > **Why it matters:** Dual-arm tasks require 14-D synchronization across left and right joints plus multi-view tabletop cameras—inspecting exact shapes and bounds first prevents silent indexing bugs.
 
-#### Day 2 (~40 min) — ACT & Eval Harness
-
-- [ ] Watch [ACT for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo)
-
-- [ ] Skim [ACT Paper (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705) (method overview)
-
-- [ ] Complete **Ex 3** (10-rollout benchmark + saved failure videos)
-
-> **Why it matters:** Multi-seed metrics and saved failure MP4s turn "it feels better" into measurable progress and let you immediately see *where* and *why* a handoff failed.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Run `aloha_sim`):** Install `aloha_sim` with `uv` (fast Python env manager), list all tabletop tasks, and step a scripted/keyboard demo while saving frames to video.
 
@@ -122,6 +110,18 @@ A `1 cm` timing or pose error during a handoff makes the right arm smash the lef
 >     print(f"  [{i:2d}] {name:16s} [{act_spec.minimum[i]:6.2f}, {act_spec.maximum[i]:6.2f}]")
 > ```
 > *Expected:* Multi-view RGB (typically `480×640×3 uint8`) + 14-D action split `[0..6]` left / `[7..13]` right.
+
+#### Day 2 (~40 min) — ACT & Eval Harness
+
+- [ ] Watch [ACT for SO-101 with LeRobot](https://www.youtube.com/watch?v=-tkEMLOLEwo)
+
+- [ ] Skim [ACT Paper (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705) (method overview)
+
+- [ ] Complete **Ex 3** (10-rollout benchmark + saved failure videos)
+
+> **Why it matters:** Multi-seed metrics and saved failure MP4s turn "it feels better" into measurable progress and let you immediately see *where* and *why* a handoff failed.
+
+**Try it:**
 
 - [ ] **Ex 3 (Benchmark Script):** Write a clean evaluation loop that runs 10 rollouts (full test episodes), logs per-step stats + success rate, and saves failed rollout MP4s for inspection.
 

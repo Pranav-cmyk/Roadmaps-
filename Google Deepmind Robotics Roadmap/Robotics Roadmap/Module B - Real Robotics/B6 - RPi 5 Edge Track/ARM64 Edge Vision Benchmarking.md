@@ -55,19 +55,7 @@ At **200 ms**, RPi 5 CPU reacts at **5 Hz** (blind for 0.2 s between frames). Dr
 
 > **Why it matters:** `FP32 → INT8` and `640 → 320` trade a small accuracy drop for a huge memory-bandwidth and latency speedup—measuring an OpenCV baseline first gives you a real-world ceiling on the Pi.
 
-#### Day 2 (~40 min) — Profiling & Write-Up
-
-- [ ] Watch [TensorRT Optimization Intro](https://www.youtube.com/watch?v=RlOhKCEyLOw) (compare ONNX CPU vs GPU TRT)
-
-- [ ] Complete **Ex 2** (ONNX benchmark table with warmup-excluded `mean`/`p95`, FPS, MB, `vcgencmd measure_temp`)
-
-- [ ] Complete **Ex 3** (add benchmark write-up to your portfolio README)
-
-> **Why it matters:** Recording warmup-excluded `mean`/`p95` latency, model size, and CPU temperature proves your vision pipeline fits a `< 50 ms` robotics budget instead of guessing.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Transfer & Run):** Copy a short webcam video from your LOQ to the RPi 5 via `scp` (SSH file copy). Run OpenCV optical flow or ArUco (square tracking marker) detection on the Pi and measure FPS.
 
@@ -97,6 +85,18 @@ At **200 ms**, RPi 5 CPU reacts at **5 Hz** (blind for 0.2 s between frames). Dr
 > print(f"Frames={n_frames} | {elapsed:.2f}s | FPS={n_frames/elapsed:.1f} | Lat={1000*elapsed/n_frames:.1f} ms | Markers={total_markers}")
 > ```
 > *Expected:* **25–50+ FPS** (`< 30 ms/frame`) at `640×480` on RPi 5 CPU.
+
+#### Day 2 (~40 min) — Profiling & Write-Up
+
+- [ ] Watch [TensorRT Optimization Intro](https://www.youtube.com/watch?v=RlOhKCEyLOw) (compare ONNX CPU vs GPU TRT)
+
+- [ ] Complete **Ex 2** (ONNX benchmark table with warmup-excluded `mean`/`p95`, FPS, MB, `vcgencmd measure_temp`)
+
+- [ ] Complete **Ex 3** (add benchmark write-up to your portfolio README)
+
+> **Why it matters:** Recording warmup-excluded `mean`/`p95` latency, model size, and CPU temperature proves your vision pipeline fits a `< 50 ms` robotics budget instead of guessing.
+
+**Try it:**
 
 - [ ] **Ex 2 (Model Benchmark Table):** Benchmark your ONNX nano YOLO model at `imgsz=640`, `imgsz=320`, and `INT8` (8-bit quantized, if supported) on the RPi 5 CPU. Record: *Model Size (MB)*, *Latency (ms)*, *FPS*, and *CPU Temp (°C)*.
 

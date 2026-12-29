@@ -57,19 +57,7 @@ export ROS_DOMAIN_ID=42   # add to ~/.bashrc on BOTH LOQ and RPi 5
 
 > **Why it matters:** Sourcing `setup.bash`, matching `ROS_DOMAIN_ID=42`, and installing slim `ros-jazzy-ros-base` gives you a clean, reproducible onboard computer with zero desktop bloat.
 
-#### Day 2 (~40 min) — Multi-Machine DDS & Thermals
-
-- [ ] Watch [ROS 2 on RPi](https://www.youtube.com/watch?v=8aoFndU7jos)
-
-- [ ] Watch [Learn ROS 2 (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (DDS/discovery chapter)
-
-- [ ] Complete **Ex 2** (`talker`/`listener` across machines) and **Ex 3** (load/temp baseline)
-
-> **Why it matters:** Many Wi-Fi routers silently drop multicast packets; knowing how to switch to a `CycloneDDS` unicast peer XML—and verify you aren't thermal throttling—saves hours of debugging later.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Install ROS 2 on RPi 5):** Run ROS 2 Jazzy natively (Ubuntu 24.04) or in a Docker container on your USB-booted RPi 5 over SSH.
 
@@ -88,6 +76,18 @@ export ROS_DOMAIN_ID=42   # add to ~/.bashrc on BOTH LOQ and RPi 5
 > ```
 > **Docker:** `docker run -it --rm --net=host --ipc=host -e ROS_DOMAIN_ID=42 ros:jazzy-ros-base bash`
 > *Verify:* `ros2 --help` works and `printenv ROS_DOMAIN_ID` prints `42`.
+
+#### Day 2 (~40 min) — Multi-Machine DDS & Thermals
+
+- [ ] Watch [ROS 2 on RPi](https://www.youtube.com/watch?v=8aoFndU7jos)
+
+- [ ] Watch [Learn ROS 2 (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (DDS/discovery chapter)
+
+- [ ] Complete **Ex 2** (`talker`/`listener` across machines) and **Ex 3** (load/temp baseline)
+
+> **Why it matters:** Many Wi-Fi routers silently drop multicast packets; knowing how to switch to a `CycloneDDS` unicast peer XML—and verify you aren't thermal throttling—saves hours of debugging later.
+
+**Try it:**
 
 - [ ] **Ex 2 (Cross-Machine Ping):** Run `talker` on LOQ and `listener` on RPi 5 (and vice versa). If multicast (Wi-Fi auto-discovery) fails over Wi-Fi, configure `CYCLONEDDS_URI` or connect with an Ethernet cable!
 

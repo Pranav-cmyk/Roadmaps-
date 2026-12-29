@@ -56,19 +56,7 @@ Log timestamps, joint targets vs actuals, battery/temp, and camera frames so cra
 
 > **Why it matters:** Streaming `foxglove_bridge` on `:8765` gives you live health gauges from a headless Pi—and knowing why `MCAP` beats older SQLite bags avoids broken logs on sudden power loss.
 
-#### Day 2 (~30 min) — Rerun & Replay
-
-- [ ] Watch [Rerun Intro](https://www.youtube.com/watch?v=kzafl642qqs)
-
-- [ ] Browse [Rerun Docs](https://rerun.io/) (gRPC & `.rrd`)
-
-- [ ] Complete **Ex 3** (replay peak-error frame beside `/joint_cmd`)
-
-> **Why it matters:** Recording your Stage 2 bridge into `MCAP` and querying exact timestamps in Python turns debugging into repeatable evidence rather than guesswork.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Live Remote Stream):** Run `foxglove_bridge` (or Rerun gRPC stream) on your headless **RPi 5** and connect your **LOQ** desktop viewer over LAN!
 
@@ -138,6 +126,18 @@ Log timestamps, joint targets vs actuals, battery/temp, and camera frames so cra
 > rclpy.spin(HealthPublisher())
 > ```
 > Bind Foxglove Plot/Gauge panels to `/rpi_health.data` (or use `diagnostic_msgs/DiagnosticArray` for typed numeric fields).
+
+#### Day 2 (~30 min) — Rerun & Replay
+
+- [ ] Watch [Rerun Intro](https://www.youtube.com/watch?v=kzafl642qqs)
+
+- [ ] Browse [Rerun Docs](https://rerun.io/) (gRPC & `.rrd`)
+
+- [ ] Complete **Ex 3** (replay peak-error frame beside `/joint_cmd`)
+
+> **Why it matters:** Recording your Stage 2 bridge into `MCAP` and querying exact timestamps in Python turns debugging into repeatable evidence rather than guesswork.
+
+**Try it:**
 
 - [ ] **Ex 3 (Record & Replay):** Record a 60-second session from your Stage 2 bridge (`LOQ ↔ RPi 5`) into an `MCAP`/bag file and inspect the exact frame where disturbance recovery peaked.
 

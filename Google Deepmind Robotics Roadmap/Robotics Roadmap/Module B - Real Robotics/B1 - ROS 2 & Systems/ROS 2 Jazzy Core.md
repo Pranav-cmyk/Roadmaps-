@@ -54,25 +54,7 @@
 
 > **Why it matters:** Being fluent with `ros2 node/topic/service` lets you debug any broken robot pipeline in seconds before touching code.
 
-#### Day 2 (~55 min) — Pub/Sub & QoS
-
-- [ ] Watch [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (first ~50 min).
-- [ ] **Focus:** `colcon build --symlink-install`, `create_timer`, and `RELIABLE` vs `BEST_EFFORT` **QoS** (Quality of Service delivery rules).
-- [ ] **Done:** **Ex 2** (50 Hz pub/sub) & **Ex 3** (QoS `hz`).
-
-> **Why it matters:** Mismatched QoS silently drops topics to 0 Hz — knowing why saves hours of debugging cameras and IMUs over Wi-Fi.
-
-#### Day 3 (~45 min) — Bags & Composition
-
-- [ ] Watch [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (2nd half), skim [Articulated Robotics](https://www.youtube.com/@ArticulatedRobotics/playlists) & [First Robot Ep. 2](https://www.youtube.com/watch?v=Yfw8yvkbipw).
-- [ ] **Focus:** `ros2 bag` **MCAP** recording/replay & launch composition.
-- [ ] **Done:** **Ex 4** (replay bag into `joint_vel_sub` with publisher stopped).
-
-> **Why it matters:** Recording real sensor runs lets you debug crashes offline on your desk instead of chasing live hardware bugs.
-
----
-
-### Try it — Linux LOQ
+**Try it:**
 
 - [ ] **Ex 1 (CLI Mastery):** Install ROS 2 Jazzy (Ubuntu 24.04 or Docker) and complete the official *Beginner: CLI tools* tutorials (`turtlesim`, `rqt`, `ros2 node/topic/service`).
 
@@ -96,6 +78,16 @@
 > rqt_graph
 > ```
 > **Expected:** Turtle draws a circle, `bot2` spawns at `(2, 2)`, and `rqt_graph` links CLI publisher → `/turtlesim`.
+
+#### Day 2 (~55 min) — Pub/Sub & QoS
+
+- [ ] Watch [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (first ~50 min).
+- [ ] **Focus:** `colcon build --symlink-install`, `create_timer`, and `RELIABLE` vs `BEST_EFFORT` **QoS** (Quality of Service delivery rules).
+- [ ] **Done:** **Ex 2** (50 Hz pub/sub) & **Ex 3** (QoS `hz`).
+
+> **Why it matters:** Mismatched QoS silently drops topics to 0 Hz — knowing why saves hours of debugging cameras and IMUs over Wi-Fi.
+
+**Try it:**
 
 - [ ] **Ex 2 (First Pub/Sub):** Write a Python publisher sending simulated joint angles (`sin(t)`) at 50 Hz (updates/sec) and a subscriber computing angular velocity via finite differences (`(q - prev_q) / dt`).
 
@@ -236,6 +228,16 @@
 > ros2 topic hz /imu/sim_rate --qos-reliability reliable     # incompatible QoS -> 0 msgs
 > ```
 > **Expected:** Matching QoS hits ~200 Hz (`BEST_EFFORT` lowers Wi-Fi/Pi jitter); `BEST_EFFORT` pub + `RELIABLE` sub logs a warning and delivers 0 messages.
+
+#### Day 3 (~45 min) — Bags & Composition
+
+- [ ] Watch [Kevin Wood ROS 2 Course](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (2nd half), skim [Articulated Robotics](https://www.youtube.com/@ArticulatedRobotics/playlists) & [First Robot Ep. 2](https://www.youtube.com/watch?v=Yfw8yvkbipw).
+- [ ] **Focus:** `ros2 bag` **MCAP** recording/replay & launch composition.
+- [ ] **Done:** **Ex 4** (replay bag into `joint_vel_sub` with publisher stopped).
+
+> **Why it matters:** Recording real sensor runs lets you debug crashes offline on your desk instead of chasing live hardware bugs.
+
+**Try it:**
 
 - [ ] **Ex 4 (ROS 2 Bag):** Record 10 seconds with `ros2 bag record -a`, kill the publisher, and replay it into your subscriber!
 

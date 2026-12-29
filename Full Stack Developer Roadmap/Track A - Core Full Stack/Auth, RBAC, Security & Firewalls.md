@@ -51,26 +51,7 @@ SCARF uses **Argon2id** password hashing, a short-lived JWT access cookie, and a
 
 > **Why it matters:** Storing tokens in `HttpOnly` cookies instead of `localStorage` keeps a single frontend bug from handing out account takeovers.
 
-#### Day 2 (~45 min) — API Security Top 10 & HMAC
-
-- [ ] Watch [OWASP API Security Top 10 Course — freeCodeCamp](https://www.youtube.com/watch?v=YYe0FdfdgDU) (BOLA/IDOR (reading another tenant's records), auth, ~25 min).
-- [ ] Watch [Cybersecurity for Back End Developers — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=aFfeYlz90vw) (secrets/input hardening, ~20 min).
-- [ ] Focus on blocking cross-site BOLA/IDOR and verifying webhook signatures with `hmac.compare_digest` (constant-time compare).
-- [ ] Ship the RBAC Pytest (**Ex 2**) and HMAC verifier (**Ex 3**).
-
-> **Why it matters:** BOLA is the #1 real-world API breach, and unsigned gate webhooks let anyone inject fake paid worker shifts.
-
-#### Day 3 (~25 min) — Postgres RLS Defense-in-Depth
-
-- [ ] Watch [PostgreSQL Row-Level Security (RLS) Deep Dive](https://www.youtube.com/watch?v=PdEutzhsrws) (`ENABLE ROW LEVEL SECURITY`, `CREATE POLICY`).
-- [ ] Treat RLS (DB-enforced row filter) as a safety net in case a route forgets `.where(site_id == ...)`.
-- [ ] Write a 4-line `current_setting('app.site_id')` RLS policy.
-
-> **Why it matters:** Even a tired developer forgetting one `WHERE` clause cannot leak Site B's rows when PostgreSQL enforces isolation itself.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Review `backend/app/security.py` and `routers/auth.py` in `scarf-platform` and confirm where `JWT_SECRET`, Argon2 (password hash), and refresh token rotation are enforced.
 
@@ -83,6 +64,17 @@ SCARF uses **Argon2id** password hashing, a short-lived JWT access cookie, and a
 > 3. Cookies: `httponly=True`, `samesite="lax"`, `secure=settings.cookie_secure`.
 > 4. Hashed refresh token in DB; `/refresh` revokes old + issues new atomically; `/logout` revokes.
 > 5. `jwt.decode(token, secret, algorithms=["HS256"])` pinned explicitly.
+
+#### Day 2 (~45 min) — API Security Top 10 & HMAC
+
+- [ ] Watch [OWASP API Security Top 10 Course — freeCodeCamp](https://www.youtube.com/watch?v=YYe0FdfdgDU) (BOLA/IDOR (reading another tenant's records), auth, ~25 min).
+- [ ] Watch [Cybersecurity for Back End Developers — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=aFfeYlz90vw) (secrets/input hardening, ~20 min).
+- [ ] Focus on blocking cross-site BOLA/IDOR and verifying webhook signatures with `hmac.compare_digest` (constant-time compare).
+- [ ] Ship the RBAC Pytest (**Ex 2**) and HMAC verifier (**Ex 3**).
+
+> **Why it matters:** BOLA is the #1 real-world API breach, and unsigned gate webhooks let anyone inject fake paid worker shifts.
+
+**Try it:**
 
 - [ ] Write a Pytest security test verifying **Site A's safety officer** receives `403` (Forbidden) / `404` (Not Found) when requesting **Site B's** violation snapshots or RA billing (Running Account) logs.
 
@@ -158,6 +150,14 @@ SCARF uses **Argon2id** password hashing, a short-lived JWT access cookie, and a
 > assert r.status_code == 201
 > ```
 > `hmac.compare_digest` blocks timing attacks; signing `timestamp + "." + raw_body` blocks replays.
+
+#### Day 3 (~25 min) — Postgres RLS Defense-in-Depth
+
+- [ ] Watch [PostgreSQL Row-Level Security (RLS) Deep Dive](https://www.youtube.com/watch?v=PdEutzhsrws) (`ENABLE ROW LEVEL SECURITY`, `CREATE POLICY`).
+- [ ] Treat RLS (DB-enforced row filter) as a safety net in case a route forgets `.where(site_id == ...)`.
+- [ ] Write a 4-line `current_setting('app.site_id')` RLS policy.
+
+> **Why it matters:** Even a tired developer forgetting one `WHERE` clause cannot leak Site B's rows when PostgreSQL enforces isolation itself.
 
 ---
 

@@ -57,6 +57,25 @@ This note explains how **brushless motors (BLDC)** paired with smart **Field-Ori
 
 > **Why it matters:** Separating magnet-push current (`i_d`) from spinning force (`i_q`) lets a robot command exact joint torque instead of blindly guessing speed.
 
+**Try it:**
+
+- [ ] **Ex 1 (Theory Now):** Read SimpleFOC's *FOC Theory* intro (`Clarke/Park transforms`, magnetic encoder feedback, voltage vs current torque control — comparing open-loop voltage estimates against shunt-measured amps).
+
+> [!check]- Solution — Ex 1
+> **1. FOC pipeline (`abc → αβ → dq`, $\theta_e = p \cdot \theta_{\text{mech}}$, $p$ = pole pairs):**
+> $$\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix} = \frac{2}{3}\begin{bmatrix} 1 & -\frac{1}{2} & -\frac{1}{2} \\ 0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}, \qquad \begin{bmatrix} i_d \\ i_q \end{bmatrix} = \begin{bmatrix} \cos\theta_e & \sin\theta_e \\ -\sin\theta_e & \cos\theta_e \end{bmatrix}\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix}$$
+> - **d-axis ($i_d$):** Radial flux (heat, zero torque) → target **`i_d = 0`**.
+> - **q-axis ($i_q$):** 90° ahead (tangential force) → **$\tau = K_t \cdot i_q$**.
+> - **Numeric check (`I_peak = 2.0 A`, `θ_e = 30°`, 90° lead):** `i_a = 2 cos(120°) = -1.000 A`, `i_b = 2 cos(0°) = +2.000 A`, `i_c = 2 cos(240°) = -1.000 A` (sum `0`) → Clarke: `i_α = -1.000 A`, `i_β = +1.732 A` → Park: `i_d = 0.000 A`, **`i_q = +2.000 A`**. Inverse Park maps `(V_d, V_q) → (V_α, V_β) →` **SVPWM** 3-phase duty cycles.
+> **2. Magnetic encoder (`AS5600`):** `12-bit` = `4096` counts/rev = **`0.0879°` (`0.001534 rad`)**; diametric magnet centered `0.5–3 mm` above IC.
+> **3. Torque modes:**
+>
+> | SimpleFOC Mode | Shunts? | Best For | Tradeoff |
+> |---|---|---|---|
+> | `TorqueControlType::voltage` | No | High-$R$ gimbal (`>5 Ω`), slow haptics | Ignores back-EMF & $R$ drift |
+> | `TorqueControlType::dc_current` | 1 low-side | Mid-power BLDC | Assumes $i_d \approx 0$ |
+> | `TorqueControlType::foc_current` | 2–3 inline/low-side | **Humanoids / QDD** (`M6C12`, `5010`) | Independent PI on `i_d = 0` & `i_q = τ/K_t` |
+
 #### Day 2 (~45 min) — SimpleFOC Hardware
 
 - [ ] Read [SimpleFOC Docs](https://docs.simplefoc.com/) (*FOC Theory*, *Torque Control*).
@@ -75,24 +94,7 @@ This note explains how **brushless motors (BLDC)** paired with smart **Field-Ori
 
 > **Why it matters:** Turning a motor into a tunable virtual spring and damper is the exact same core idea used in compliant humanoid legs and grippers.
 
-### Try it — Study Now / Build Later
-
-- [ ] **Ex 1 (Theory Now):** Read SimpleFOC's *FOC Theory* intro (`Clarke/Park transforms`, magnetic encoder feedback, voltage vs current torque control — comparing open-loop voltage estimates against shunt-measured amps).
-
-> [!check]- Solution — Ex 1
-> **1. FOC pipeline (`abc → αβ → dq`, $\theta_e = p \cdot \theta_{\text{mech}}$, $p$ = pole pairs):**
-> $$\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix} = \frac{2}{3}\begin{bmatrix} 1 & -\frac{1}{2} & -\frac{1}{2} \\ 0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}, \qquad \begin{bmatrix} i_d \\ i_q \end{bmatrix} = \begin{bmatrix} \cos\theta_e & \sin\theta_e \\ -\sin\theta_e & \cos\theta_e \end{bmatrix}\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix}$$
-> - **d-axis ($i_d$):** Radial flux (heat, zero torque) → target **`i_d = 0`**.
-> - **q-axis ($i_q$):** 90° ahead (tangential force) → **$\tau = K_t \cdot i_q$**.
-> - **Numeric check (`I_peak = 2.0 A`, `θ_e = 30°`, 90° lead):** `i_a = 2 cos(120°) = -1.000 A`, `i_b = 2 cos(0°) = +2.000 A`, `i_c = 2 cos(240°) = -1.000 A` (sum `0`) → Clarke: `i_α = -1.000 A`, `i_β = +1.732 A` → Park: `i_d = 0.000 A`, **`i_q = +2.000 A`**. Inverse Park maps `(V_d, V_q) → (V_α, V_β) →` **SVPWM** 3-phase duty cycles.
-> **2. Magnetic encoder (`AS5600`):** `12-bit` = `4096` counts/rev = **`0.0879°` (`0.001534 rad`)**; diametric magnet centered `0.5–3 mm` above IC.
-> **3. Torque modes:**
->
-> | SimpleFOC Mode | Shunts? | Best For | Tradeoff |
-> |---|---|---|---|
-> | `TorqueControlType::voltage` | No | High-$R$ gimbal (`>5 Ω`), slow haptics | Ignores back-EMF & $R$ drift |
-> | `TorqueControlType::dc_current` | 1 low-side | Mid-power BLDC | Assumes $i_d \approx 0$ |
-> | `TorqueControlType::foc_current` | 2–3 inline/low-side | **Humanoids / QDD** (`M6C12`, `5010`) | Independent PI on `i_d = 0` & `i_q = τ/K_t` |
+**Try it:**
 
 - [ ] **Ex 2 (First Funded Actuator):** Spin a single gimbal BLDC motor + magnetic encoder (`AS5600`) with SimpleFOC in **torque mode** — feel virtual springs & dampers with your bare hand!
 

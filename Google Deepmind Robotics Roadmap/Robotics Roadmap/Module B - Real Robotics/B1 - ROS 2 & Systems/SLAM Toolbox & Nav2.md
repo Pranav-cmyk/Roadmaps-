@@ -50,25 +50,7 @@ Master the two core mobile-robot loops: **"Where am I and what does the map look
 
 > **Why it matters:** Separating `map → odom` from `odom → base_link` is the core contract of ROS 2 localization — getting it wrong breaks every planner.
 
-#### Day 2 (~50 min) — AMCL, Costmaps & Nav2
-
-- [ ] Watch [Articulated Robotics Nav2](https://www.youtube.com/watch?v=jkoGkAd0GYk).
-- [ ] **Focus:** static/obstacle/inflation layers, `robot_radius`, `inflation_radius`, `cost_scaling_factor`, and `NavigateToPose`.
-- [ ] **Done:** **Ex 2** (2D Goal Pose) & **Ex 3** (box replan).
-
-> **Why it matters:** Most real-world Nav2 "getting stuck" bugs come from poorly tuned costmap inflation radii — not broken planners.
-
-#### Day 3 (~20 min) — GPU 3D Mapping Preview
-
-- [ ] Watch [nvblox + Isaac ROS + Nav2](https://www.youtube.com/watch?v=TDBBP5OYE4Q).
-- [ ] **Focus:** 3D **ESDF/TSDF** (signed distance grids) vs flat 2D occupancy grids.
-- [ ] **Done:** explain in 2 sentences how `nvblox` plugs into Nav2.
-
-> **Why it matters:** Wheeled robots live on flat 2D floors, but humanoids and manipulators need 3D distance fields to avoid overhanging tables and stairs.
-
----
-
-### Try it (100% Simulation, ₹0)
+**Try it:**
 
 - [ ] **Ex 1 (Build a Map):** Launch a simulated differential-drive robot (Gazebo/TurtleBot3 or Isaac Sim) with `slam_toolbox`, teleop (keyboard-drive) it around a room with keyboard, and save the `.pgm`/`.yaml` map!
 
@@ -86,6 +68,16 @@ Master the two core mobile-robot loops: **"Where am I and what does the map look
 > mkdir -p ~/maps && ros2 run nav2_map_server map_saver_cli -f ~/maps/my_map  # Terminal E
 > ```
 > **Expected:** `my_map.pgm` (white=free, black=wall, gray=unknown) + `my_map.yaml` (`resolution: 0.05`). Always pass `use_sim_time:=true` to avoid TF extrapolation errors.
+
+#### Day 2 (~50 min) — AMCL, Costmaps & Nav2
+
+- [ ] Watch [Articulated Robotics Nav2](https://www.youtube.com/watch?v=jkoGkAd0GYk).
+- [ ] **Focus:** static/obstacle/inflation layers, `robot_radius`, `inflation_radius`, `cost_scaling_factor`, and `NavigateToPose`.
+- [ ] **Done:** **Ex 2** (2D Goal Pose) & **Ex 3** (box replan).
+
+> **Why it matters:** Most real-world Nav2 "getting stuck" bugs come from poorly tuned costmap inflation radii — not broken planners.
+
+**Try it:**
 
 - [ ] **Ex 2 (Autonomous Nav2 Goal):** Load your saved map, launch **Nav2** (Navigation2), click **2D Goal Pose** in **RViz2** (ROS 2 3D viewer), and watch the robot plan and drive there.
 
@@ -114,6 +106,14 @@ Master the two core mobile-robot loops: **"Where am I and what does the map look
 > ros2 param set /global_costmap/global_costmap inflation_layer.inflation_radius 0.55
 > ```
 > In RViz2 (`/local_costmap/costmap`): too large (`1.2 m` in `1.0 m` gap) freezes/recovers; too small (`< robot_radius` ≈ `0.22 m`) clips corners; sweet spot ≈ `2 × robot_radius` (`0.45–0.55 m`, `cost_scaling_factor: 3.0–5.0`). Save in Nav2 params YAML.
+
+#### Day 3 (~20 min) — GPU 3D Mapping Preview
+
+- [ ] Watch [nvblox + Isaac ROS + Nav2](https://www.youtube.com/watch?v=TDBBP5OYE4Q).
+- [ ] **Focus:** 3D **ESDF/TSDF** (signed distance grids) vs flat 2D occupancy grids.
+- [ ] **Done:** explain in 2 sentences how `nvblox` plugs into Nav2.
+
+> **Why it matters:** Wheeled robots live on flat 2D floors, but humanoids and manipulators need 3D distance fields to avoid overhanging tables and stairs.
 
 ---
 

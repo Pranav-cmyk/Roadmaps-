@@ -4,20 +4,15 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] [[C1.1 Real-Name Check-In & Man-Day Engine]]
-	- [ ] Day 3/3 — Gate sim & anomalies
+- [ ] [[C1.1 Real-Name Check-In & Man-Day Engine]] — Day 3/3
 
 ### Google Deepmind Robotics Roadmap
 
-- [ ] [[ROS 2 Jazzy Core]]
-	- [ ] Day 3/3 — Bags (recordings) & replay
-
-- [ ] [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]]
-	- [ ] Ch. 3 lectures (`3.3.2 → 3.4`: twists & wrenches) + Ch. 3 `RTB` follow-up
+- [ ] [[ROS 2 Jazzy Core]] — Day 3/3
+- [ ] [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] — Ch. 3 (`3.3.2 → 3.4`)
 
 ### Superhuman Roadmap
 
 - [ ] [[Superhuman.canvas]]
 	- [ ] Morning Session
 	- [ ] Evening Session
-

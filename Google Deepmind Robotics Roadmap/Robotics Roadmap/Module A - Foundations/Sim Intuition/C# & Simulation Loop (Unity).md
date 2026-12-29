@@ -40,17 +40,7 @@ Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`,
 
 > **Why it matters:** Every robot simulator passes around 3D positions and rotations; knowing value vs reference types avoids sneaky frame bugs.
 
-#### Day 2 (~45 min) — Unity Loop & Physics
-
-- [ ] Cover `Transform` / `Rigidbody` / `FixedUpdate` in [Code Monkey — Unity Course](https://www.youtube.com/watch?v=AmGSEH7QcDg) + 1 clip on [Sebastian Lague](https://www.youtube.com/c/SebastianLague/videos).
-- [ ] Focus on the fixed physics accumulator (`0.02s` step) and `localPosition` vs `position` (same parent-child idea as `TF2`).
-- [ ] Complete **Ex 2–3**; you are ready for A* or MuJoCo.
-
-> **Why it matters:** Stable control policies depend on deterministic fixed-`dt` physics — never tie forces to screen refresh speed.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Local vs World Vectors):** Spawn a parent cube (robot torso) and child cube (arm). Rotate the parent 45° and log both `child.position` (world frame) and `child.localPosition` (torso frame) — that's literally **TF2** (transform tracking) in ROS 2!
 
@@ -69,6 +59,16 @@ Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`,
 > }
 > ```
 > Output: `localPosition = (1.00, 0.00, 0.00)` (unchanged) · `position = (0.71, 0.00, -0.71)` (left-handed Y-up; matches TF2 `lookup_transform("world", "arm")`).
+
+#### Day 2 (~45 min) — Unity Loop & Physics
+
+- [ ] Cover `Transform` / `Rigidbody` / `FixedUpdate` in [Code Monkey — Unity Course](https://www.youtube.com/watch?v=AmGSEH7QcDg) + 1 clip on [Sebastian Lague](https://www.youtube.com/c/SebastianLague/videos).
+- [ ] Focus on the fixed physics accumulator (`0.02s` step) and `localPosition` vs `position` (same parent-child idea as `TF2`).
+- [ ] Complete **Ex 2–3**; you are ready for A* or MuJoCo.
+
+> **Why it matters:** Stable control policies depend on deterministic fixed-`dt` physics — never tie forces to screen refresh speed.
+
+**Try it:**
 
 - [ ] **Ex 2 (Break Physics):** Apply a spring force inside `Update()` vs `FixedUpdate()` while varying `Application.targetFrameRate` between 15 and 120 FPS (frames per second). Observe the instability in `Update()`.
 

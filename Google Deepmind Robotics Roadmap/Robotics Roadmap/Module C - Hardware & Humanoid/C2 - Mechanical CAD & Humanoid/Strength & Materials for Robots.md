@@ -54,15 +54,7 @@ Doubling beam thickness gives **$2^3 = 8\times$** bending stiffness ($I = bh^3/1
 
 > **Why it matters:** Running a 2-minute hand calculation shows why plastic legs flex wildly while thin aluminum tubes stay rock solid and lighter.
 
-#### Day 3 (~35 min) — Combined Load & FDM
-
-- [ ] Watch [Lec 45: Combined Loading](https://www.youtube.com/watch?v=AR5QCtCSQ14) + Callister anisotropy (direction-dependent strength) notes.
-- [ ] *Focus:* bending+shear+torsion at bosses, ~2× weaker Z-layer bonds.
-- [ ] *Done:* **Ex 2** slicer orientation rule for any bracket.
-
-> **Why it matters:** Rotating a 3D-printed bracket 90° on the print bed can double its real-world strength for free.
-
-### Try it (Hand Calc, ₹0)
+**Try it:**
 
 - [ ] **Ex 1 (Knee Bending Check):** Calculate bending stress ($\sigma$) on a 30 cm hollow aluminum tube vs solid PETG (tough 3D-printed plastic) rod supporting a 150 N impact load at the foot.
 
@@ -77,6 +69,16 @@ Doubling beam thickness gives **$2^3 = 8\times$** bending stiffness ($I = bh^3/1
 > | **Solid PETG** (same `117.1 g`, `OD 19.78`) | `117.1 g` | `307.2 mm²` | `7,511 mm⁴` | **`59.24 MPa`** | **`0.84`** *(**FAIL**)* | **`85.58 mm`** (`42.1×`) |
 >
 > **Result:** Same OD → hollow Al is **`37%` lighter**, **`2.8×` SF**, **`16.5×` stiffer**. Same mass → Al is **`42.1×` stiffer** (`26.4×` $EI/m$) while PETG yields. *(Use Al/CF tubes for long links; FDM for compact housings.)*
+
+#### Day 3 (~35 min) — Combined Load & FDM
+
+- [ ] Watch [Lec 45: Combined Loading](https://www.youtube.com/watch?v=AR5QCtCSQ14) + Callister anisotropy (direction-dependent strength) notes.
+- [ ] *Focus:* bending+shear+torsion at bosses, ~2× weaker Z-layer bonds.
+- [ ] *Done:* **Ex 2** slicer orientation rule for any bracket.
+
+> **Why it matters:** Rotating a 3D-printed bracket 90° on the print bed can double its real-world strength for free.
+
+**Try it:**
 
 - [ ] **Ex 2 (Print Direction Rule):** For a 3D-printed robot bracket, explain which axis must lie flat on the print bed so layer lines don't shear apart under tensile (pulling) load!
 

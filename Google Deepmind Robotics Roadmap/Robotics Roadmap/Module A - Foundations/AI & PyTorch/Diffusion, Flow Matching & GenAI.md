@@ -33,25 +33,7 @@ A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid.
 
 > **Why it matters:** Human demonstrations are messy and multimodal — averaging two good trajectories often produces a bad one.
 
-#### Day 2 (~45 min) — DDPM & Flow Matching
-
-- [ ] Watch [Diffusion Math](https://www.youtube.com/watch?v=HoKDTa5jHvg) ($\epsilon_\theta$, noise predictor) + skim [Score-Based From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) + [π0 Paper](https://arxiv.org/abs/2410.24164).
-- [ ] Focus on the straight linear path $x_t = (1-t)z + t x_{\text{data}}$ and velocity target $v^* = x_{\text{data}} - z$.
-- [ ] Run **Ex 2** so 500 generated samples split cleanly into `-1` and `+1`.
-
-> **Why it matters:** Flow matching turns hard multi-step denoising into straight paths, making real-time robot control much faster.
-
-#### Day 3 (~30 min) — Robot Action Policies & VLAs
-
-- [ ] Watch [VLA Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM) + skim figures in [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/) ([arXiv:2303.04137](https://arxiv.org/abs/2303.04137)).
-- [ ] Focus on action chunking (predicting e.g. 16 future steps at once) + 5–10 denoising steps for 50–100 Hz control.
-- [ ] Check done: you're ready for [[ROS 2 Jazzy Core]].
-
-> **Why it matters:** Chunking actions keeps motions smooth while fast denoising lets a heavy model command real hardware at high rates.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Multimodal Failure Demo):** Create a 1D dataset where half the targets are `-1` and half are `+1` for input `x=0`. Train a tiny MSE MLP (Mean Squared Error multilayer perceptron) and watch it stubbornly output `0`.
 
@@ -69,6 +51,16 @@ A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid.
 > print(f"MSE prediction = {mlp(torch.zeros(1, 1)).item():+.4f}  (loss = {loss.item():.4f})")
 > ```
 > Output: `pred ≈ 0.00`, `loss ≈ 1.00` — MSE always minimizes to $\mathbb{E}[Y] = 0$.
+
+#### Day 2 (~45 min) — DDPM & Flow Matching
+
+- [ ] Watch [Diffusion Math](https://www.youtube.com/watch?v=HoKDTa5jHvg) ($\epsilon_\theta$, noise predictor) + skim [Score-Based From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) + [π0 Paper](https://arxiv.org/abs/2410.24164).
+- [ ] Focus on the straight linear path $x_t = (1-t)z + t x_{\text{data}}$ and velocity target $v^* = x_{\text{data}} - z$.
+- [ ] Run **Ex 2** so 500 generated samples split cleanly into `-1` and `+1`.
+
+> **Why it matters:** Flow matching turns hard multi-step denoising into straight paths, making real-time robot control much faster.
+
+**Try it:**
 
 - [ ] **Ex 2 (1D Toy DDPM / Flow Matching):** Train a tiny 3-layer network to reverse Gaussian noise (or learn a velocity field $v_\theta(x_t, t)$ from noise to data) on the exact same `{-1, +1}` dataset (or 2D spiral). Plot 500 generated samples — verify both modes survive!
 
@@ -96,6 +88,14 @@ A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid.
 > plt.hist(samples, bins=40); plt.title("1D Flow Matching Samples (Both Modes Survive!)"); plt.show()
 > ```
 > Expect ~240–260 samples near `-1` and `+1`, ~0 near `0` (same straight-path objective as **π0**).
+
+#### Day 3 (~30 min) — Robot Action Policies & VLAs
+
+- [ ] Watch [VLA Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM) + skim figures in [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/) ([arXiv:2303.04137](https://arxiv.org/abs/2303.04137)).
+- [ ] Focus on action chunking (predicting e.g. 16 future steps at once) + 5–10 denoising steps for 50–100 Hz control.
+- [ ] Check done: you're ready for [[ROS 2 Jazzy Core]].
+
+> **Why it matters:** Chunking actions keeps motions smooth while fast denoising lets a heavy model command real hardware at high rates.
 
 ---
 

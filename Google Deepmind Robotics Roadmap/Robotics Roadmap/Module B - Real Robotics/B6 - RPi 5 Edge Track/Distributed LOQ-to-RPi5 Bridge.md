@@ -61,19 +61,7 @@ This is **Hardware-in-the-Loop (`HIL`) without buying motors**: your **LOQ** lap
 
 > **Why it matters:** Using `BEST_EFFORT` `QoS` (depth 1) prevents stale queued packets from piling up—a real robot must always act on the *newest* sensor state, never a delayed one from 50 ms ago.
 
-#### Day 2 (~40 min) — Latency & Watchdog
-
-- [ ] Watch [WebSockets — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8) (vs UDP/DDS)
-
-- [ ] Complete **Ex 2** (Wi-Fi vs Ethernet RTT plot)
-
-- [ ] Complete **Ex 3** (300 ms network fault triggers zero-torque watchdog)
-
-> **Why it matters:** A monotonic `RTT` echo measures real control jitter, and a watchdog `safe-stop` keeps a real robot from blindly holding dangerous motor torque if the network drops.
-
----
-
-### Try it — Portfolio Stage 2
+**Try it:**
 
 - [ ] **Ex 1 (Wire the Loop):** Publish cart-pole or 2-link arm `qpos/qvel` (positions/velocities) from MuJoCo on LOQ, compute PID torques on RPi 5, and send `ctrl` (commands) back to MuJoCo!
 
@@ -151,6 +139,18 @@ This is **Hardware-in-the-Loop (`HIL`) without buying motors**: your **LOQ** lap
 > rclpy.spin(RPiController())
 > ```
 > *Expected:* With `ROS_DOMAIN_ID=42` on both hosts, pole stays upright (`theta ≈ 0.0 rad`) via RPi 5 control.
+
+#### Day 2 (~40 min) — Latency & Watchdog
+
+- [ ] Watch [WebSockets — FastAPI & Python](https://www.youtube.com/watch?v=jQMl8E9hUp8) (vs UDP/DDS)
+
+- [ ] Complete **Ex 2** (Wi-Fi vs Ethernet RTT plot)
+
+- [ ] Complete **Ex 3** (300 ms network fault triggers zero-torque watchdog)
+
+> **Why it matters:** A monotonic `RTT` echo measures real control jitter, and a watchdog `safe-stop` keeps a real robot from blindly holding dangerous motor torque if the network drops.
+
+**Try it:**
 
 - [ ] **Ex 2 (Measure Round-Trip Delay):** Stamp messages with timestamps and plot round-trip latency (`RTT`) distribution (**Wi-Fi vs Ethernet**).
 

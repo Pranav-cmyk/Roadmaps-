@@ -41,17 +41,7 @@ Keep **SCARF** and **Gaurav's Startup** (50 sites, millions of events) snappy by
 
 > **Why it matters:** Putting the range column (`event_time`) *before* the equality column (`site_id`) forces Postgres to scan far more index entries than necessary.
 
-#### Day 2 (~35 min) — `EXPLAIN ANALYZE` Plans
-
-- [ ] Watch [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (query planner and indexes).
-- [ ] Read `Seq Scan` (full table scan), `Buffers` (pages read), `rows`, and `Execution Time`.
-- [ ] Measure and log your before/after millisecond drop (**Ex 2**).
-
-> **Why it matters:** Guessing at indexes bloats write speed; `EXPLAIN ANALYZE` proves which exact index actually speeds up your query.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Seed **50,000 synthetic `gate_events`** into PostgreSQL for Gaurav's Startup MVP.
 
@@ -74,6 +64,16 @@ Keep **SCARF** and **Gaurav's Startup** (50 sites, millions of events) snappy by
 > ANALYZE gate_events;
 > SELECT count(*) FROM gate_events;
 > ```
+
+#### Day 2 (~35 min) — `EXPLAIN ANALYZE` Plans
+
+- [ ] Watch [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (query planner and indexes).
+- [ ] Read `Seq Scan` (full table scan), `Buffers` (pages read), `rows`, and `Execution Time`.
+- [ ] Measure and log your before/after millisecond drop (**Ex 2**).
+
+> **Why it matters:** Guessing at indexes bloats write speed; `EXPLAIN ANALYZE` proves which exact index actually speeds up your query.
+
+**Try it:**
 
 - [ ] Run `EXPLAIN ANALYZE` (real query timing + plan) on your daily headcount query *before* and *after* adding `(site_id, event_time DESC)` — record the millisecond drop!
 

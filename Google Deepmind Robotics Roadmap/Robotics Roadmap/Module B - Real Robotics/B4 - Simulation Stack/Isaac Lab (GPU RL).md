@@ -48,17 +48,7 @@ Fixed friction (`0.8`), zero motor lag, and clean sensors yield fragile policies
 
 ---
 
-#### Day 2 (~45 min) — Workflows & Transfer
-
-- [ ] Watch [Isaac Lab Workflows](https://www.youtube.com/watch?v=_UHxP0FbOws), [Backflip RL (Isaac Lab vs MuJoCo)](https://www.youtube.com/watch?v=cWSTqbt5dyg), and [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs).
-- [ ] Focus on `EventCfg` domain randomization (random pushes/friction) and transferring a trained policy into MuJoCo.
-- [ ] Done when **Ex 2** recovers from random pushes and **Ex 3** logs your 5-line LOQ comparison.
-
-> **Why it matters:** A policy that only balances in a calm room is brittle. Perturbing it during playback and cross-testing in another simulator proves whether it truly learned balance or just memorized one path.
-
----
-
-### Try it — Tune `--num_envs` For Your RTX 4060 VRAM
+**Try it:**
 
 - [ ] **Ex 1 (Cartpole / Ant RL):** Train a built-in starter `RL` environment in Isaac Lab with a small env count (e.g. `num_envs=256` or `512` to stay safely inside `VRAM`, GPU memory) and watch the reward curve climb.
 
@@ -70,6 +60,14 @@ Fixed friction (`0.8`), zero motor lag, and clean sensors yield fragile policies
 > ```
 > *Ant:* `--task=Isaac-Ant-v0 --num_envs=256 --max_iterations=500`. Check VRAM with `nvidia-smi`.
 > *Expected:* ~10k–40k+ FPS, rising `Mean reward`, checkpoint at `logs/rsl_rl/cartpole/<timestamp>/model_149.pt`.
+
+#### Day 2 (~45 min) — Workflows & Transfer
+
+- [ ] Watch [Isaac Lab Workflows](https://www.youtube.com/watch?v=_UHxP0FbOws), [Backflip RL (Isaac Lab vs MuJoCo)](https://www.youtube.com/watch?v=cWSTqbt5dyg), and [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs).
+- [ ] Focus on `EventCfg` domain randomization (random pushes/friction) and transferring a trained policy into MuJoCo.
+- [ ] Done when **Ex 2** recovers from random pushes and **Ex 3** logs your 5-line LOQ comparison.
+
+> **Why it matters:** A policy that only balances in a calm room is brittle. Perturbing it during playback and cross-testing in another simulator proves whether it truly learned balance or just memorized one path.
 
 ---
 

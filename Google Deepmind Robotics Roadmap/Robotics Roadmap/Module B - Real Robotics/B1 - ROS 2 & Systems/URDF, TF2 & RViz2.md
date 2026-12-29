@@ -49,25 +49,7 @@ Query `gripper_tip` in `camera_optical_frame`, and **TF2** chains every timestam
 
 > **Why it matters:** Every simulator, motion planner, and visualizer in ROS 2 reads the exact same URDF — one typo in mass or joint axis breaks everything downstream.
 
-#### Day 2 (~45 min) — TF2 & `robot_state_publisher`
-
-- [ ] Watch [TF/TF2 Explained](https://www.youtube.com/watch?v=_t4HZ8r_qFM) + [URDF TFs with RSP](https://www.youtube.com/watch?v=V_C8Cmv4fgk).
-- [ ] **Focus:** single-parent tree, `/tf` vs `/tf_static`, and camera **optical frame** (`Z` fwd, `X` right, `Y` down).
-- [ ] **Done:** **Ex 2** `view_frames` shows one root tree down to `camera_optical_frame`.
-
-> **Why it matters:** 80% of "my robot's camera points backward" bugs come from forgetting the `REP-103` optical frame rotation.
-
-#### Day 3 (~35 min) — Xacro & URDF vs MJCF
-
-- [ ] Watch [URDF, Xacro & tf2](https://www.youtube.com/watch?v=tEVa6h8OxgQ).
-- [ ] **Focus:** `check_urdf`, `tf2_echo`, and **URDF** vs MuJoCo **MJCF** (XML format).
-- [ ] **Done:** **Ex 3** complete (3 differences memorized).
-
-> **Why it matters:** ROS 2 stacks speak URDF/xacro while RL simulators like MuJoCo speak MJCF — knowing how they differ prevents silent angle-unit and inertia bugs.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Build a 3-Link Arm URDF):** Create a `my_arm.urdf` with base + 2 revolute (hinge) joints + a camera link, and drag sliders in `joint_state_publisher_gui` inside **RViz2** (ROS 2 3D viewer).
 
@@ -123,6 +105,16 @@ Query `gripper_tip` in `camera_optical_frame`, and **TF2** chains every timestam
 > ```
 > **Expected:** `check_urdf` succeeds with `root Link: base_link`; add **TF** in RViz2 and drag sliders.
 
+#### Day 2 (~45 min) — TF2 & `robot_state_publisher`
+
+- [ ] Watch [TF/TF2 Explained](https://www.youtube.com/watch?v=_t4HZ8r_qFM) + [URDF TFs with RSP](https://www.youtube.com/watch?v=V_C8Cmv4fgk).
+- [ ] **Focus:** single-parent tree, `/tf` vs `/tf_static`, and camera **optical frame** (`Z` fwd, `X` right, `Y` down).
+- [ ] **Done:** **Ex 2** `view_frames` shows one root tree down to `camera_optical_frame`.
+
+> **Why it matters:** 80% of "my robot's camera points backward" bugs come from forgetting the `REP-103` optical frame rotation.
+
+**Try it:**
+
 - [ ] **Ex 2 (Inspect the TF Tree):** Generate a live **TF** (coordinate-frame) graph PDF (`ros2 run tf2_tools view_frames`) and verify there are no disconnected roots or cycles.
 
 > [!check]- Solution — Ex 2
@@ -134,6 +126,16 @@ Query `gripper_tip` in `camera_optical_frame`, and **TF2** chains every timestam
 > ls -la frames_*.pdf && xdg-open frames_*.pdf
 > ```
 > **Expected:** Chain `base_link → link_1 → link_2 → camera_link → camera_optical_frame` (revolute on `/tf`, fixed on `/tf_static`). At zero angles, `tf2_echo` translation = `[0.030, 0.000, 0.800]`.
+
+#### Day 3 (~35 min) — Xacro & URDF vs MJCF
+
+- [ ] Watch [URDF, Xacro & tf2](https://www.youtube.com/watch?v=tEVa6h8OxgQ).
+- [ ] **Focus:** `check_urdf`, `tf2_echo`, and **URDF** vs MuJoCo **MJCF** (XML format).
+- [ ] **Done:** **Ex 3** complete (3 differences memorized).
+
+> **Why it matters:** ROS 2 stacks speak URDF/xacro while RL simulators like MuJoCo speak MJCF — knowing how they differ prevents silent angle-unit and inertia bugs.
+
+**Try it:**
 
 - [ ] **Ex 3 (URDF → MJCF Awareness):** Compare a simple URDF side-by-side with a MuJoCo XML (`.xml` **MJCF**, MuJoCo's native format) file from `mujoco_menagerie` — list 3 differences (e.g., collision/inertial defaults, actuator definitions, closed kinematic loops).
 

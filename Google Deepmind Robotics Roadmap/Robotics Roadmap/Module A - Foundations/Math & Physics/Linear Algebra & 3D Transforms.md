@@ -44,24 +44,7 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 
 > **Why it matters:** Every rotation is a matrix `R`; if it isn't orthogonal (`R.T` = transpose that undoes `R`, `@` = matrix multiply, `I` = identity matrix, `det` = determinant check), rotating an arm accidentally stretches or mirrors it.
 
-#### Day 2 (~40 min) — 3D, Determinants & Inverses
-
-- [x] Watch 3B1B Ch. 5–7 *(optional deeper dive: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80))*
-- [x] Write $T^{-1} = \begin{bmatrix} R^\top & -R^\top p \\ 0 & 1 \end{bmatrix}$ (`T⁻¹` = matrix inverse, `p` = position vector) on paper once and verify `T @ T⁻¹ == I`
-
-> **Why it matters:** Flipping a transform (`T⁻¹`) reverses the question — from "where is the camera from the base?" to "where is the base from the camera?"
-
-#### Day 3 (~40 min) — Eigenvectors & Chaining Frames
-
-- [ ] Watch 3B1B Ch. 14 (Eigenvectors)
-- [ ] Play with **Ex 2–4** below
-- [ ] Open [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] to put this on real robots with `RTB` (Robotics Toolbox for Python)!
-
-> **Why it matters:** Chaining `T` connects joints to cameras; gimbal lock shows why Euler angles break; eigenvectors (`v`) show a rigid link's natural spin axes.
-
----
-
-### Try it (small, visual Python checks)
+**Try it:**
 
 - [x] **Ex 1 (Verify Orthogonality):** Write a NumPy function `Rz(theta)` returning a 3×3 rotation matrix `R`. Verify `R.T @ R == I` (`R.T` = transpose, `@` = matrix multiply, `I` = identity) and `det(R) == +1` (`det` = determinant) for 5 random angles.
 
@@ -83,6 +66,23 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 >     print(f"theta={np.rad2deg(ang):6.1f}°  det={np.linalg.det(R):.6f}")
 > ```
 > **What you see:** `det=1.000000` for every angle (`np.allclose` ignores tiny `1e-16` rounding dust).
+
+#### Day 2 (~40 min) — 3D, Determinants & Inverses
+
+- [x] Watch 3B1B Ch. 5–7 *(optional deeper dive: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80))*
+- [x] Write $T^{-1} = \begin{bmatrix} R^\top & -R^\top p \\ 0 & 1 \end{bmatrix}$ (`T⁻¹` = matrix inverse, `p` = position vector) on paper once and verify `T @ T⁻¹ == I`
+
+> **Why it matters:** Flipping a transform (`T⁻¹`) reverses the question — from "where is the camera from the base?" to "where is the base from the camera?"
+
+#### Day 3 (~40 min) — Eigenvectors & Chaining Frames
+
+- [ ] Watch 3B1B Ch. 14 (Eigenvectors)
+- [ ] Play with **Ex 2–4** below
+- [ ] Open [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] to put this on real robots with `RTB` (Robotics Toolbox for Python)!
+
+> **Why it matters:** Chaining `T` connects joints to cameras; gimbal lock shows why Euler angles break; eigenvectors (`v`) show a rigid link's natural spin axes.
+
+**Try it:**
 
 - [ ] **Ex 2 (Frame Chain):** Build a 2D chain: `world → base (x=1, y=0.5, yaw=30°) → arm_tip (length=0.8, angle=45°)`. Find the tip position with `@` (matrix multiply) and plot it!
 

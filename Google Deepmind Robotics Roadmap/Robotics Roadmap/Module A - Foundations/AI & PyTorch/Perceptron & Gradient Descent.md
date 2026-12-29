@@ -35,17 +35,7 @@ Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action
 
 > **Why it matters:** Watching a single 1D parabola diverge builds instant intuition for picking learning rates on real robot training runs.
 
-#### Day 2 (~45 min) — Manual PyTorch Loop
-
-- [ ] Watch the first 30m of [PyTorch 101](https://www.youtube.com/watch?v=LyJtbe__2i0) (or Ch. 0–1 of [Bourke 26h](https://www.youtube.com/watch?v=V_xro1bcAuA)) + read [Module 01](https://www.learnpytorch.io/01_pytorch_workflow/) ([learnpytorch.io](https://www.learnpytorch.io/)).
-- [ ] Practice `requires_grad=True` (track slopes), `zero_()` (clear old slopes), and `torch.no_grad()` (pause tracking during updates).
-- [ ] Finish **Ex 2** and recover `w ≈ 2.5, b ≈ -1.0`.
-
-> **Why it matters:** Writing the loop with raw tensors once makes bugs like forgetting `zero_grad()` immediately obvious later.
-
----
-
-### Try it
+**Try it:**
 
 - [x] Understand Perceptron weights, biases & linear boundaries
 
@@ -63,6 +53,16 @@ Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action
 >     print(f"lr={lr:<4}  first 6={hist[:6]}  step10={hist[-1]}  f={f(x):.3f}")
 > ```
 > Output: `lr=0.01` crawls (`step10=0.5488`) · `lr=0.5` hits `x=3.0` in 1 step · `lr=1.05` diverges (`step10=-4.7812`). Each step scales error $(x-3)$ by $(1 - 2\cdot\text{lr}) = -1.1$: flips across the parabola and grows 10% per bounce.
+
+#### Day 2 (~45 min) — Manual PyTorch Loop
+
+- [ ] Watch the first 30m of [PyTorch 101](https://www.youtube.com/watch?v=LyJtbe__2i0) (or Ch. 0–1 of [Bourke 26h](https://www.youtube.com/watch?v=V_xro1bcAuA)) + read [Module 01](https://www.learnpytorch.io/01_pytorch_workflow/) ([learnpytorch.io](https://www.learnpytorch.io/)).
+- [ ] Practice `requires_grad=True` (track slopes), `zero_()` (clear old slopes), and `torch.no_grad()` (pause tracking during updates).
+- [ ] Finish **Ex 2** and recover `w ≈ 2.5, b ≈ -1.0`.
+
+> **Why it matters:** Writing the loop with raw tensors once makes bugs like forgetting `zero_grad()` immediately obvious later.
+
+**Try it:**
 
 - [ ] **Ex 2 (Noisy Linear Fit):** Fit $y = 2.5x - 1$ to noisy points using a manual PyTorch training loop (`forward → loss → zero_grad → backward → step`). Do **not** use `torch.nn.Linear` on your first try — use raw `w` and `b` tensors with `requires_grad=True`.
 

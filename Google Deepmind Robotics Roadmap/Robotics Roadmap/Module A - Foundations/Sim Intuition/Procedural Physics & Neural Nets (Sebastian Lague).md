@@ -39,17 +39,7 @@ Building gravity, boids (flocking swarms), and neural nets from scratch gives yo
 
 > **Why it matters:** Working through one update by hand demystifies every deep learning framework before you ever call `.backward()`.
 
-#### Day 2 (~40 min) — Swarms & Rigid-Body Contrast
-
-- [ ] Watch 1 simulation video on [Sebastian Lague's Channel](https://www.youtube.com/c/SebastianLague/videos) + the first 20m of [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs).
-- [ ] Compare simple boids repulsion rules against articulated rigid-body constraint solvers in MuJoCo.
-- [ ] Run **Ex 2–3** and verify the spiral classifier loss drops.
-
-> **Why it matters:** Swarms use soft local forces; robot arms use hard joint constraints — knowing when each fits makes physics debugging much faster.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Watch & Dissect):** Watch Sebastian's Neural Network video and trace **one forward pass + one gradient update** by hand for a 2→2→1 network (2 inputs, 2 hidden neurons, 1 output).
 
@@ -58,6 +48,16 @@ Building gravity, boids (flocking swarms), and neural nets from scratch gives yo
 > - **Forward ($\sigma$):** $z_1=0.3000 \Rightarrow a_1=0.5744$ · $z_2=0.4000 \Rightarrow a_2=0.5987$ · $z_3=-0.0121 \Rightarrow \hat{y}=0.4970$ · $L=0.1265$.
 > - **Backward:** $\delta_3=-0.1258$ · $\partial L/\partial v=[-0.0722, -0.0753]$ · $\delta_1=-0.0154, \delta_2=+0.0151$ · $\partial L/\partial w_{11}=-0.0154, w_{12}=-0.0077, w_{21}=+0.0151, w_{22}=+0.0076$.
 > - **After 1 step:** `v1=0.5361, v2=-0.4624, b3=0.0629, w11=0.4077, w12=-0.1962, w21=0.0924, w22=0.5962` → $\hat{y}: 0.4970 \to 0.5245$, $L: 0.1265 \to 0.1130$.
+
+#### Day 2 (~40 min) — Swarms & Rigid-Body Contrast
+
+- [ ] Watch 1 simulation video on [Sebastian Lague's Channel](https://www.youtube.com/c/SebastianLague/videos) + the first 20m of [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs).
+- [ ] Compare simple boids repulsion rules against articulated rigid-body constraint solvers in MuJoCo.
+- [ ] Run **Ex 2–3** and verify the spiral classifier loss drops.
+
+> **Why it matters:** Swarms use soft local forces; robot arms use hard joint constraints — knowing when each fits makes physics debugging much faster.
+
+**Try it:**
 
 - [ ] **Ex 2 (Mini Swarm / Gravity):** Code a 2D 50-agent Boids simulation (or 3-body gravity simulation) in Unity or Python/Pygame. Add an obstacle circle and observe how local repulsion breaks deadlocks.
 

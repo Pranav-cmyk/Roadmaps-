@@ -44,24 +44,7 @@ $$m\ddot{x} + c\dot{x} + kx = 0$$
 
 > **Why it matters:** Turns a 2nd-order `ODE` (ordinary differential equation) into a 2-number state $[\theta, \dot{\theta}]$ (`θ` = angle, `θ̇` = speed) and shows why naive Euler explodes in physics sims.
 
-#### Day 2 (~35 min) — Integration & Taylor Series
-
-- [ ] Watch the first 20m of [Prof. Leonard — Calc 2 Lec 7.1](https://www.youtube.com/watch?v=EOwjiFpDY_s)
-- [ ] Skim [Lec 9.2 (Series)](https://www.youtube.com/watch?v=DGcWMdW-72M) + the 3B1B Taylor episode above
-- [ ] Write a 2-line explanation of $\sin(\theta) \approx \theta$ for small angles
-
-> **Why it matters:** Explains why Euler has $O(dt)$ error while `RK4` (4th-order Runge-Kutta) shrinks error as $O(dt^4)$ as time step `dt` gets smaller.
-
-#### Day 3 (~45 min) — Phase Portraits & Damping
-
-- [ ] Watch the first 35m of [MIT 6.832 — Lec 2 (Simple Pendulum)](https://www.youtube.com/watch?v=-RRYZ-b9NpI)
-- [ ] Run **Ex 2–3** and verify critical damping $c = 2\sqrt{km}$
-
-> **Why it matters:** Connects underdamped, critically damped, and overdamped `PD` (spring-damper) response to real robot motion and nonlinear pendulum period shifts.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (30 lines of Python):** Simulate a mass-spring-damper ($m=1, k=10$) (`m` = mass, `k` = stiffness) with **Euler** vs **semi-implicit Euler** (`v` updated *before* `x`) for 10 seconds at `dt=0.05` (time step). Plot total energy $E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2$ — watch Euler explode while semi-implicit stays bounded!
 
@@ -91,6 +74,23 @@ $$m\ddot{x} + c\dot{x} + kx = 0$$
 > plt.legend(); plt.grid(True); plt.show()
 > ```
 > Explicit Euler blows up `5.00 → 697.82 J`; semi-implicit stays bounded (`max = 5.43 J`, `E_end = 4.82 J`).
+
+#### Day 2 (~35 min) — Integration & Taylor Series
+
+- [ ] Watch the first 20m of [Prof. Leonard — Calc 2 Lec 7.1](https://www.youtube.com/watch?v=EOwjiFpDY_s)
+- [ ] Skim [Lec 9.2 (Series)](https://www.youtube.com/watch?v=DGcWMdW-72M) + the 3B1B Taylor episode above
+- [ ] Write a 2-line explanation of $\sin(\theta) \approx \theta$ for small angles
+
+> **Why it matters:** Explains why Euler has $O(dt)$ error while `RK4` (4th-order Runge-Kutta) shrinks error as $O(dt^4)$ as time step `dt` gets smaller.
+
+#### Day 3 (~45 min) — Phase Portraits & Damping
+
+- [ ] Watch the first 35m of [MIT 6.832 — Lec 2 (Simple Pendulum)](https://www.youtube.com/watch?v=-RRYZ-b9NpI)
+- [ ] Run **Ex 2–3** and verify critical damping $c = 2\sqrt{km}$
+
+> **Why it matters:** Connects underdamped, critically damped, and overdamped `PD` (spring-damper) response to real robot motion and nonlinear pendulum period shifts.
+
+**Try it:**
 
 - [ ] **Ex 2 (Damping Tuning):** Test $c = 0$ (undamped), $c = 2$ (underdamped), $c = 2\sqrt{km}$ (critically damped), and $c = 15$ (overdamped) (`c` = damping). Which one reaches the target fastest *without* overshoot?
 

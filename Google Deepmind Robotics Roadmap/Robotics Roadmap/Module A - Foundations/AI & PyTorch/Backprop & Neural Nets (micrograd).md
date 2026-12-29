@@ -42,25 +42,7 @@ Multiply those local slopes backward from the loss to the weights.
 
 > **Why it matters:** Once you write 60 lines of scalar autograd yourself, PyTorch's `.backward()` stops feeling like a black box.
 
-#### Day 2 (~45 min) — MLP + Grad Check
-
-- [ ] Finish Karpathy's `micrograd` video (`Neuron` / `Layer` / `MLP` + training loop).
-- [ ] Practice finite-difference checks (numerical slope test) to catch sign errors or missing `+=` bugs.
-- [ ] Complete **Ex 2** with max error `< 1e-6`.
-
-> **Why it matters:** Whenever you write a custom loss or layer in robotics, a finite-difference check proves your gradients are exact.
-
-#### Day 3 (~45 min) — PyTorch & Vanishing Grads
-
-- [ ] Watch the `nn.Module` & training loop sections of [Learn PyTorch in a Day](https://www.youtube.com/watch?v=Z_ikDlimN6A) + skim [Module 02](https://www.learnpytorch.io/02_pytorch_classification/) ([index](https://www.learnpytorch.io/)).
-- [ ] Compare `tanh` saturation (`1 - tanh²(z) → 0`, where slopes die) against `ReLU` + `LayerNorm`.
-- [ ] Run **Ex 3** and print Layer 1 vs Layer 10 gradient norms.
-
-> **Why it matters:** If early layers receive near-zero gradients, your policy network stops learning its visual or state features.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Build micrograd):** Implement a tiny `Value` class supporting `+`, `*`, `tanh`, and `.backward()` (reverse-mode gradient pass) in ~60 lines of Python.
 
@@ -115,6 +97,16 @@ Multiply those local slopes backward from the loss to the weights.
 > ```
 > Output: `L=16.0, dL/da=-24.0, dL/db=16.0, dL/dc=8.0`.
 
+#### Day 2 (~45 min) — MLP + Grad Check
+
+- [ ] Finish Karpathy's `micrograd` video (`Neuron` / `Layer` / `MLP` + training loop).
+- [ ] Practice finite-difference checks (numerical slope test) to catch sign errors or missing `+=` bugs.
+- [ ] Complete **Ex 2** with max error `< 1e-6`.
+
+> **Why it matters:** Whenever you write a custom loss or layer in robotics, a finite-difference check proves your gradients are exact.
+
+**Try it:**
+
 - [ ] **Ex 2 (Gradient Check):** Verify your `.backward()` against finite differences `(f(x+1e-5) - f(x-1e-5)) / 2e-5` (numerical slope check) on a 3-layer MLP (multilayer perceptron). Max difference should be `< 1e-6`!
 
 > [!check]- Solution — Ex 2
@@ -141,6 +133,16 @@ Multiply those local slopes backward from the loss to the weights.
 > print(f"PASS! max_diff = {max_diff:.2e}")
 > ```
 > Verified: `PASS! max_diff = 2.72e-11`.
+
+#### Day 3 (~45 min) — PyTorch & Vanishing Grads
+
+- [ ] Watch the `nn.Module` & training loop sections of [Learn PyTorch in a Day](https://www.youtube.com/watch?v=Z_ikDlimN6A) + skim [Module 02](https://www.learnpytorch.io/02_pytorch_classification/) ([index](https://www.learnpytorch.io/)).
+- [ ] Compare `tanh` saturation (`1 - tanh²(z) → 0`, where slopes die) against `ReLU` + `LayerNorm`.
+- [ ] Run **Ex 3** and print Layer 1 vs Layer 10 gradient norms.
+
+> **Why it matters:** If early layers receive near-zero gradients, your policy network stops learning its visual or state features.
+
+**Try it:**
 
 - [ ] **Ex 3 (Break Vanishing Gradients):** Train a 10-layer MLP with `tanh` vs `ReLU` + `LayerNorm` on two-moons data and print gradient norms (`||grad||`, overall slope magnitude) of Layer 1 vs Layer 10.
 

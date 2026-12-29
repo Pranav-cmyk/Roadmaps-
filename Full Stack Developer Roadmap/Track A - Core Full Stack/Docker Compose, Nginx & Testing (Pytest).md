@@ -50,26 +50,7 @@ Mirror `scarf-platform`'s 4-service Compose stack (`docker compose up --build`) 
 
 > **Why it matters:** A one-shot `migrate` container prevents multiple API workers from colliding when altering database tables on startup.
 
-#### Day 2 (~35 min) — Hardened Nginx Proxy
-
-- [ ] Watch [Full NGINX Tutorial — Demo Project with Docker](https://www.youtube.com/watch?v=q8OleYuqntY) (~20 min).
-- [ ] Watch [Configure a Docker Nginx Reverse Proxy](https://www.youtube.com/watch?v=ZmH1L1QeNHk) (~15 min).
-- [ ] Configure same-origin `/api/*` (avoids CORS pain), `limit_req_zone` (rate limit), `client_max_body_size`, and `nosniff`/`DENY` headers.
-- [ ] Verify `nginx -t` passes (**Ex 2**).
-
-> **Why it matters:** Nginx shields FastAPI from raw internet traffic, stops login brute-forcing with `429`, and keeps cookies same-origin automatically.
-
-#### Day 3 (~45 min) — Pytest & Playwright Smoke
-
-- [ ] Watch [Pytest Tutorial — freeCodeCamp](https://www.youtube.com/watch?v=cHYq1MRoyI0) (or [Pytest in 90 Min](https://www.youtube.com/watch?v=hoWPZMJ03UA)) (~30 min).
-- [ ] Watch [Playwright Tutorial Crash Course with TypeScript](https://www.youtube.com/watch?v=Ov9e_F8I5zc) (~15 min).
-- [ ] Focus on DB isolation & negative business invariants (testing rejected cases), and get 5 core Pytest tests green (**Ex 3**).
-
-> **Why it matters:** Testing failure cases — expired inductions, duplicate scans, illegal ticket jumps — protects billing integrity before a single rupee moves.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Run SCARF's backend tests locally (`cd backend && uv run --with pytest --with httpx --with . pytest`) and inspect how test fixtures (`@pytest.fixture`) isolate database state.
 
@@ -107,6 +88,17 @@ Mirror `scarf-platform`'s 4-service Compose stack (`docker compose up --build`) 
 >     app.dependency_overrides.clear()
 > ```
 > For PG-only features (RLS, `NUMERIC`, `EXPLAIN`), set `TEST_DATABASE_URL` to a throwaway Postgres container with rolled-back transactions.
+
+#### Day 2 (~35 min) — Hardened Nginx Proxy
+
+- [ ] Watch [Full NGINX Tutorial — Demo Project with Docker](https://www.youtube.com/watch?v=q8OleYuqntY) (~20 min).
+- [ ] Watch [Configure a Docker Nginx Reverse Proxy](https://www.youtube.com/watch?v=ZmH1L1QeNHk) (~15 min).
+- [ ] Configure same-origin `/api/*` (avoids CORS pain), `limit_req_zone` (rate limit), `client_max_body_size`, and `nosniff`/`DENY` headers.
+- [ ] Verify `nginx -t` passes (**Ex 2**).
+
+> **Why it matters:** Nginx shields FastAPI from raw internet traffic, stops login brute-forcing with `429`, and keeps cookies same-origin automatically.
+
+**Try it:**
 
 - [ ] Add Nginx security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `client_max_body_size` cap, and rate-limit zones on `/api/auth/login`).
 
@@ -149,6 +141,16 @@ Mirror `scarf-platform`'s 4-service Compose stack (`docker compose up --build`) 
 > docker compose exec frontend nginx -t
 > curl -I http://localhost/ | grep -iE "x-content-type-options|x-frame-options|server:"
 > ```
+
+#### Day 3 (~45 min) — Pytest & Playwright Smoke
+
+- [ ] Watch [Pytest Tutorial — freeCodeCamp](https://www.youtube.com/watch?v=cHYq1MRoyI0) (or [Pytest in 90 Min](https://www.youtube.com/watch?v=hoWPZMJ03UA)) (~30 min).
+- [ ] Watch [Playwright Tutorial Crash Course with TypeScript](https://www.youtube.com/watch?v=Ov9e_F8I5zc) (~15 min).
+- [ ] Focus on DB isolation & negative business invariants (testing rejected cases), and get 5 core Pytest tests green (**Ex 3**).
+
+> **Why it matters:** Testing failure cases — expired inductions, duplicate scans, illegal ticket jumps — protects billing integrity before a single rupee moves.
+
+**Try it:**
 
 - [ ] Write 5 Pytest tests for Gaurav's Startup covering: valid check-in, expired-induction rejection, duplicate scan idempotency (no double count), ticket state transition, and RA-billing math.
 

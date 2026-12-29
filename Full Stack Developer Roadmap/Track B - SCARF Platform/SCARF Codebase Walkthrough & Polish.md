@@ -41,17 +41,7 @@
 
 > **Why it matters:** Testing on your own phone over Wi-Fi exposes tiny gym annoyances (zooming inputs, tiny tap targets) that you never notice on a laptop screen.
 
-#### Day 2 (~45 min) — Smoke Tests & Snapshot Safety
-
-- [ ] Watch [Pytest in 90 Minutes](https://www.youtube.com/watch?v=hoWPZMJ03UA) (fixtures, API client, assertions, ~45 min).
-- [ ] Guard `delete card != delete past workout log` with an automated test.
-- [ ] File 5 phone UX issues (**Ex 2**) and pass the snapshot immutability test (**Ex 3**).
-
-> **Why it matters:** Clients lose trust instantly if rearranging next week's plan erases last week's personal records.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Seed one full 4-week block from Archana's or Harshita's actual markdown routine into SCARF and walk through an entire workout on your phone via local Wi-Fi (`LAN IP`).
 
@@ -97,6 +87,16 @@
 > />
 > ```
 > `text-base` (16px) prevents iOS auto-zoom; `inputMode="decimal"` opens the numeric keypad.
+
+#### Day 2 (~45 min) — Smoke Tests & Snapshot Safety
+
+- [ ] Watch [Pytest in 90 Minutes](https://www.youtube.com/watch?v=hoWPZMJ03UA) (fixtures, API client, assertions, ~45 min).
+- [ ] Guard `delete card != delete past workout log` with an automated test.
+- [ ] File 5 phone UX issues (**Ex 2**) and pass the snapshot immutability test (**Ex 3**).
+
+> **Why it matters:** Clients lose trust instantly if rearranging next week's plan erases last week's personal records.
+
+**Try it:**
 
 - [ ] Write down the top 5 UX annoyances you hit while logging sets/reps one-handed and turn them into GitHub Issues on `scarf-platform`.
 

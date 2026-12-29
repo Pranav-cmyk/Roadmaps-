@@ -47,23 +47,7 @@ I2C (short-range 2-wire sensor bus) fails past ~30 cm near noisy BLDC (brushless
 
 > **Why it matters:** Raw IMUs either drift sideways (gyro alone) or jitter wildly on every footstep (accel alone) — sensor fusion fixes both.
 
-#### Day 2 (~45 min) — Filter Math & Bias
-
-- [ ] Read *Kalman Filter Math* & *EKF* in [Kalman & Bayesian Filters in Python](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/).
-- [ ] *Focus:* `[θ, b]` bias state, adaptive `R` when `|‖a‖ - 1g| > thresh`, `120 Ω`-terminated CAN EMI (electromagnetic noise) rejection.
-- [ ] *Done:* **Ex 2** achieves `<0.5°` RMS under shakes and recovers bias.
-
-> **Why it matters:** Real robots constantly shake and bump into things; adaptive `R` stops a landing jolt from fooling your robot into thinking it tipped over.
-
-#### Day 3 (~25 min) — Closing the Loop
-
-- [ ] Watch [Brian Douglas — PID Control](https://www.youtube.com/watch?v=UR0hOmjaHp0).
-- [ ] *Focus:* why unfiltered IMU jitter breaks the `D` (derivative) term; clean fusion for calm balance loops.
-- [ ] *Done:* trace `IMU → filter → CAN → 1 kHz PID/RL` from memory.
-
-> **Why it matters:** Even the best PID or RL controller violently vibrates if you feed raw, unfiltered sensor noise into its velocity/derivative terms.
-
-### Try it — When Hardware Arrives
+**Try it:**
 
 - [ ] **Ex 1 (Complementary Filter):** Fuse gyroscope (smooth short-term, drifts long-term) + accelerometer (noisy short-term, knows gravity long-term) on a real IMU (motion sensor): `angle = 0.98*(angle + gyro*dt) + 0.02*accel_angle`!
 
@@ -89,6 +73,16 @@ I2C (short-range 2-wire sensor bus) fails past ~30 cm near noisy BLDC (brushless
 > // acc_pitch = atan2f(-ax, sqrtf(ay * ay + az * az));
 > ```
 > Subtract startup static gyro bias (`~500` stationary samples); `atan2` avoids `asin` NaNs across `±180°`.
+
+#### Day 2 (~45 min) — Filter Math & Bias
+
+- [ ] Read *Kalman Filter Math* & *EKF* in [Kalman & Bayesian Filters in Python](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/).
+- [ ] *Focus:* `[θ, b]` bias state, adaptive `R` when `|‖a‖ - 1g| > thresh`, `120 Ω`-terminated CAN EMI (electromagnetic noise) rejection.
+- [ ] *Done:* **Ex 2** achieves `<0.5°` RMS under shakes and recovers bias.
+
+> **Why it matters:** Real robots constantly shake and bump into things; adaptive `R` stops a landing jolt from fooling your robot into thinking it tipped over.
+
+**Try it:**
 
 - [ ] **Ex 2 (Upgrade to EKF):** Replace your complementary filter with the **EKF** (Extended Kalman Filter) you wrote in [[Probability & Estimation]] and compare tilt accuracy while shaking the sensor!
 
@@ -132,6 +126,14 @@ I2C (short-range 2-wire sensor bus) fails past ~30 cm near noisy BLDC (brushless
 > print(f"Estimated bias @ 10s:  {math.degrees(x1):.2f}°/s (true: 2.50°/s)")
 > ```
 > **Verified output:** Gyro-only **`25.31°`** drift · Complementary (`α=0.98`) **`1.31°`** RMS · Non-adaptive KF **`2.82°`** RMS · **Adaptive EKF `0.44°` RMS** (`3×` better!), bias **`2.67°/s`** vs `2.50°/s`. *(For 3D, use unit quaternion `[w,x,y,z]` + `[bx,by,bz]` to avoid gimbal lock.)*
+
+#### Day 3 (~25 min) — Closing the Loop
+
+- [ ] Watch [Brian Douglas — PID Control](https://www.youtube.com/watch?v=UR0hOmjaHp0).
+- [ ] *Focus:* why unfiltered IMU jitter breaks the `D` (derivative) term; clean fusion for calm balance loops.
+- [ ] *Done:* trace `IMU → filter → CAN → 1 kHz PID/RL` from memory.
+
+> **Why it matters:** Even the best PID or RL controller violently vibrates if you feed raw, unfiltered sensor noise into its velocity/derivative terms.
 
 ---
 

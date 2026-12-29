@@ -64,21 +64,7 @@ A driver who only sees center-lane demos drifts `10 cm`, enters unseen states, m
 
 > **Why it matters:** The CVAE latent variable `z` captures multimodal human styles (different valid ways to do the same task), and temporal ensembling blends overlapping chunks so the arm moves smoothly without stalling.
 
-#### Day 2 (~45 min) — Diffusion Policy & Training
-
-- [ ] Watch [Diffusion Models From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) (first 25 min)
-
-- [ ] Watch [VLA Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM)
-
-- [ ] Read [Diffusion Policy Project Page](https://diffusion-policy.cs.columbia.edu/) and [LeRobot Policies Docs](https://huggingface.co/docs/lerobot/en/index)
-
-- [ ] Complete **Ex 1** (both diagrams) and launch **Ex 3** (`k=10` vs `k=50` run)
-
-> **Why it matters:** Denoising over an action chunk `T_p` captures sharp multimodal paths (left *or* right around an obstacle) that plain MSE regression blurs together into an invalid average.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Read Both Papers):** Read key architecture figures in **ACT (arXiv:2304.13705)** and **Diffusion Policy (arXiv:2303.04137)** — draw both input→output block diagrams in your own words. *(Both are action-chunking imitation learning policies; contrast single-pass CVAE vs iterative denoising.)*
 
@@ -122,6 +108,20 @@ A driver who only sees center-lane demos drifts `10 cm`, enters unseen states, m
 > print("k=16 after 16 steps:  ", round(float(chunk_16[-1]), 3), "(EXITED pause)")
 > ```
 > *Why:* Open-loop chunking turns a Markov ambiguity (*wait vs move?*) into a coherent trajectory, cutting compounding drift ~`k×`.
+
+#### Day 2 (~45 min) — Diffusion Policy & Training
+
+- [ ] Watch [Diffusion Models From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) (first 25 min)
+
+- [ ] Watch [VLA Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM)
+
+- [ ] Read [Diffusion Policy Project Page](https://diffusion-policy.cs.columbia.edu/) and [LeRobot Policies Docs](https://huggingface.co/docs/lerobot/en/index)
+
+- [ ] Complete **Ex 1** (both diagrams) and launch **Ex 3** (`k=10` vs `k=50` run)
+
+> **Why it matters:** Denoising over an action chunk `T_p` captures sharp multimodal paths (left *or* right around an obstacle) that plain MSE regression blurs together into an invalid average.
+
+**Try it:**
 
 - [ ] **Ex 3 (Train One Policy):** Train **ACT** on a public LeRobot sim dataset (e.g., `pusht` or `aloha_sim` via Colab/RTX 4060) and test chunk sizes `k=10` vs `k=50`. *(Compare smoothness, stalls, and success rate.)*
 

@@ -62,19 +62,7 @@
 
 > **Why it matters:** Tuning `nworld` (parallel worlds) to your GPU `VRAM` and setting `JAX_DEFAULT_MATMUL_PRECISION=highest` lets you train real manipulation policies in minutes right on a laptop GPU.
 
-#### Day 2 (~45 min) — Humanoid DR & Push Recovery
-
-- [ ] Watch [Matching MuJoCo to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk)
-
-- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs)
-
-- [ ] Complete **Ex 2** (G1 DR table) and **Ex 3** (push-recovery % sweep)
-
-> **Why it matters:** Domain Randomization (`DR`: friction, mass, `COM`, `kp`/`kd`, delay, pushes) is what separates a brittle simulation demo from a humanoid that recovers when kicked in the real world.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Train `SO101PickCube`!):** Follow the repo README quickstart (`uvx ... playground[rl] train rsl_rl --env=SO101PickCube --overrides='{"nworld": 64}'`) right on your LOQ and view your policy! *(`nworld=64` runs 64 parallel simulation copies.)*
 
@@ -88,6 +76,18 @@
 > ```
 > Play back the checkpoint in `logs/` using `--play_only` or the `eval` subcommand (`--help`).
 > *Expected:* Reward climbs once reaching/lifting is discovered; VRAM stays `< 4 GB` on RTX 4060 at `nworld=64`.
+
+#### Day 2 (~45 min) — Humanoid DR & Push Recovery
+
+- [ ] Watch [Matching MuJoCo to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk)
+
+- [ ] Watch [Isaac Lab to MuJoCo Transfer](https://www.youtube.com/watch?v=hiiomyYTpEs)
+
+- [ ] Complete **Ex 2** (G1 DR table) and **Ex 3** (push-recovery % sweep)
+
+> **Why it matters:** Domain Randomization (`DR`: friction, mass, `COM`, `kp`/`kd`, delay, pushes) is what separates a brittle simulation demo from a humanoid that recovers when kicked in the real world.
+
+**Try it:**
 
 - [ ] **Ex 2 (Humanoid Milestone — Portfolio Stage 3!):** Load `G1JoystickFlatTerrain` (or train on **Colab T4/L4 GPU** if VRAM-limited locally), inspect the reward terms in the source code, and document *every single* domain randomization (`DR`) parameter used!
 

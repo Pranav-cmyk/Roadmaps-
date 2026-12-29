@@ -81,9 +81,7 @@
 
 > **Why it matters:** Seeing how `SDK` wrappers pack observations, task strings, and actions into `MCAP` logs—and measuring backbone latency—prepares you to deploy and debug real VLA loops.
 
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Explore `gemini-robotics-sdk`):** Read the repo's `examples/` and `safari_sdk/` layout to see how robot observations, task strings, and actions are wrapped and logged (e.g., `MCAP`, a timestamped replay log format!).
 

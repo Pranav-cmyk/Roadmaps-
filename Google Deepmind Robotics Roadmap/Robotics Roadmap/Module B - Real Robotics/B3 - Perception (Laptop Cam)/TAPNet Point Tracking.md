@@ -50,27 +50,7 @@ For cloth or rope (soft, bendy **deformable objects**), a bounding box barely mo
 
 ---
 
-#### Day 2 (~45 min) — TAPIR & SAM 2
-
-- [ ] Watch [SAM 2 Video Segmentation](https://www.youtube.com/watch?v=E0dErcGdyhU) (mask tracking in video) + run **Ex 2**.
-- [ ] Focus on array shapes & coordinate order: `video [T,H,W,3]`, `query_points [N,3] (t,y,x)`, `tracks [N,T,2] (x,y)`, `occlusion [N,T]`.
-- [ ] Done when **Ex 2** saves `tapir_tracks.npz`.
-
-> **Why it matters:** Coordinate-order mismatches (`(t, y, x)` going in vs `(x, y)` coming out) are the #1 silent bug in vision code — locking down the tensor shapes now saves hours of debugging later.
-
----
-
-#### Day 3 (~25 min) — Occlusion Audit
-
-- [ ] Run **Ex 3** over your saved `tapir_tracks.npz` tracks.
-- [ ] Focus on `occluded` flags and post-occlusion re-lock drift (does the dot snap back onto the handle or slide off?).
-- [ ] Done when % occluded and re-lock status are logged for every point.
-
-> **Why it matters:** A robot controller shouldn't blindly trust a guessed point while it's hidden. Checking visibility flags lets your policy wait, slow down, or re-observe when confidence drops.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Record a Test Clip):** Use your laptop webcam to record a 5-second video waving your hand or moving a mug **briefly behind a book** (an **occlusion** test where the object gets blocked from view!).
 
@@ -106,6 +86,24 @@ For cloth or rope (soft, bendy **deformable objects**), a bounding box barely mo
 > python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:', int(c.get(7)), 'shape:', int(c.get(3)), 'x', int(c.get(4)))"
 > ```
 > **Expected:** `frames: 100 shape: 640 x 360`.
+
+#### Day 2 (~45 min) — TAPIR & SAM 2
+
+- [ ] Watch [SAM 2 Video Segmentation](https://www.youtube.com/watch?v=E0dErcGdyhU) (mask tracking in video) + run **Ex 2**.
+- [ ] Focus on array shapes & coordinate order: `video [T,H,W,3]`, `query_points [N,3] (t,y,x)`, `tracks [N,T,2] (x,y)`, `occlusion [N,T]`.
+- [ ] Done when **Ex 2** saves `tapir_tracks.npz`.
+
+> **Why it matters:** Coordinate-order mismatches (`(t, y, x)` going in vs `(x, y)` coming out) are the #1 silent bug in vision code — locking down the tensor shapes now saves hours of debugging later.
+
+---
+
+#### Day 3 (~25 min) — Occlusion Audit
+
+- [ ] Run **Ex 3** over your saved `tapir_tracks.npz` tracks.
+- [ ] Focus on `occluded` flags and post-occlusion re-lock drift (does the dot snap back onto the handle or slide off?).
+- [ ] Done when % occluded and re-lock status are logged for every point.
+
+> **Why it matters:** A robot controller shouldn't blindly trust a guessed point while it's hidden. Checking visibility flags lets your policy wait, slow down, or re-observe when confidence drops.
 
 ---
 

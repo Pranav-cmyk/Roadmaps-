@@ -40,17 +40,7 @@ Real robots (**Berkeley Humanoid Lite**, **SO-101**) start in **CAD** (3D mechan
 
 > **Why it matters:** Simulators behave wildly wrong if link mass or inertia is guessed — accurate CAD density transfers cleanly to sim-to-real.
 
-#### Day 3 (~35 min) — CAD → URDF/MJCF
-
-- [ ] Watch the first 20m of [Onshape Prototwin](https://www.youtube.com/watch?v=BQ3qsnO2RfY) + browse [Berkeley Humanoid Lite Assets](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets).
-- [ ] Map Mate Connectors → `<joint origin>`, simplified collision meshes (fast snag-free contact shapes), and the `URDF`/`MJCF`/`USD` trio.
-- [ ] Finish **Ex 3** tracing CAD → MJCF XML.
-
-> **Why it matters:** Understanding how mechanical assemblies turn into simulator XML saves hours when importing custom grippers or arms.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Browser Mastery):** Complete Onshape's *CAD Basics* path (Sketches, Extrude, Constraints, Assemblies, Revolute Mates).
 
@@ -65,6 +55,16 @@ Real robots (**Berkeley Humanoid Lite**, **SO-101**) start in **CAD** (3D mechan
 
 > [!check]- Solution — Ex 2 (Reference Dimensions & Inertia Sanity Check)
 > Two links: `L = 200 mm`, `width = 24 mm`, `thickness = 12 mm`, pivot holes `Ø6 mm`. Compare `6061 Aluminum` (~2,700 kg/m³) vs `ABS/PLA` (~1,040–1,240 kg/m³) in **Display mass properties** (mass ~2.2–2.6× heavier; CoM near `(100 mm, 0, 0)`; take inertia about the **joint Mate Connector**). Hand check (`m=0.15 kg`, `L=0.20 m` pivoted at end): $I_z \approx \frac{1}{3}mL^2 = \mathbf{0.0020\,\text{kg}\cdot\text{m}^2}$.
+
+#### Day 3 (~35 min) — CAD → URDF/MJCF
+
+- [ ] Watch the first 20m of [Onshape Prototwin](https://www.youtube.com/watch?v=BQ3qsnO2RfY) + browse [Berkeley Humanoid Lite Assets](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets).
+- [ ] Map Mate Connectors → `<joint origin>`, simplified collision meshes (fast snag-free contact shapes), and the `URDF`/`MJCF`/`USD` trio.
+- [ ] Finish **Ex 3** tracing CAD → MJCF XML.
+
+> **Why it matters:** Understanding how mechanical assemblies turn into simulator XML saves hours when importing custom grippers or arms.
+
+**Try it:**
 
 - [ ] **Ex 3 (Study Real Humanoid CAD):** Inspect the repo structure of `Berkeley-Humanoid-Lite-Assets` to see how a real open-source humanoid converts Onshape assemblies into **URDF & MJCF** files for MuJoCo and Isaac Sim.
 

@@ -47,49 +47,7 @@ Simulate steering ahead ~2 s, execute only the first `0.05 s`, re-observe where 
 
 > **Why it matters:** Real actuators are weak and humanoids float freely — learning to work *with* natural physics beats trying to overpower gravity.
 
-#### Day 2 (~45 min) — Traj Opt & MuJoCo
-
-- [ ] Watch [Lec 7 Traj Opt](https://www.youtube.com/watch?v=O_z6su44sIQ) + [Trossen MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs), skim [RL for Robotics](https://www.youtube.com/watch?v=bPtiN8MS-LE).
-- [ ] **Focus:** offline **Traj Opt** (trajectory optimization) vs live receding-horizon **MPC**.
-- [ ] **Done:** **Ex 1** **MJPC** GUI builds & runs.
-
-> **Why it matters:** Offline plans break on the first unexpected shove — MJPC shows how fast real-time re-planning recovers instantly.
-
-#### Day 3 (~35 min) — Live Cost Shaping
-
-- [ ] Tune task cost weights on Humanoid or Quadruped (**Ex 2**).
-- [ ] **Focus:** `upright`, `velocity`, and `control` weight tradeoffs.
-- [ ] **Done:** 2 visibly distinct gaits produced live via sliders.
-
-> **Why it matters:** Developing intuition for how cost weights bend behavior pays off immediately when designing RL rewards later in the roadmap.
-
----
-
-### Try it
-
-- [ ] **Ex 1 (Build & Run MJPC):** Build `mujoco_mpc` on your dual-boot Linux LOQ (follow its **CMake/Ninja** build README) and launch the interactive GUI.
-
-> [!check]- Solution — Ex 1
-> ```bash
-> sudo apt update && sudo apt install -y \
->   cmake ninja-build git libgl1-mesa-dev libxinerama-dev \
->   libxcursor-dev libxi-dev libxrandr-dev libxxf86vm-dev
-> git clone https://github.com/google-deepmind/mujoco_mpc && cd mujoco_mpc
-> mkdir -p build && cd build
-> cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build . --target mjpc -j$(nproc)
-> ./bin/mjpc
-> ```
-> **Expected:** First build fetches deps (~3–8 min). Press `Space` to start/pause; `Ctrl + Right-click` drags/shoves bodies to watch live MPC recovery.
-
-- [ ] **Ex 2 (Play With Cost Weights):** Open the **Humanoid** or **Quadruped** task in **MJPC** — drag the goal target live and tweak cost weights (e.g., upright torso vs energy) to feel reward shaping *instantly* with zero **RL** (reinforcement learning) training time!
-
-> [!check]- Solution — Ex 2
-> Run `./bin/mjpc --task="Quadruped Flat"` (or `"Humanoid Walk"`), open **Task / Residuals**:
-> 1. **5× `Upright`, low `Control`:** Stiff level torso, aggressive stomping, high torque spikes.
-> 2. **5× `Control`:** Softer, lower-power steps; yields more under pushes.
-> 3. **Zero `Position`, keep `Upright` + `Balance`:** Balances in place (test with `Ctrl + Right-click`).
->
-> In **Agent**, compare **`Predictive Sampling`** (derivative-free, noisy) vs **`iLQG`** (smooth gradient-based, crisper balancing).
+**Try it:**
 
 - [ ] **Ex 3 (MIT Ch. 1–3):** Read MIT *Underactuated Robotics* Ch. 1–3 (Pendulum & **Acrobot**, 2-link underactuated arm) to understand why *swinging up* uses energy shaping instead of fighting gravity directly.
 
@@ -125,6 +83,50 @@ Simulate steering ahead ~2 s, execute only the first `0.05 s`, re-observe where 
 > plt.suptitle("Energy-Shaping Swing-Up + Upright Catch"); plt.show()
 > ```
 > **Takeaway:** With only 35% of static gravity torque, $u \propto (E_{\text{des}} - E)\dot{\theta}$ pumps up to `180°` and hands off to local stabilization.
+
+#### Day 2 (~45 min) — Traj Opt & MuJoCo
+
+- [ ] Watch [Lec 7 Traj Opt](https://www.youtube.com/watch?v=O_z6su44sIQ) + [Trossen MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs), skim [RL for Robotics](https://www.youtube.com/watch?v=bPtiN8MS-LE).
+- [ ] **Focus:** offline **Traj Opt** (trajectory optimization) vs live receding-horizon **MPC**.
+- [ ] **Done:** **Ex 1** **MJPC** GUI builds & runs.
+
+> **Why it matters:** Offline plans break on the first unexpected shove — MJPC shows how fast real-time re-planning recovers instantly.
+
+**Try it:**
+
+- [ ] **Ex 1 (Build & Run MJPC):** Build `mujoco_mpc` on your dual-boot Linux LOQ (follow its **CMake/Ninja** build README) and launch the interactive GUI.
+
+> [!check]- Solution — Ex 1
+> ```bash
+> sudo apt update && sudo apt install -y \
+>   cmake ninja-build git libgl1-mesa-dev libxinerama-dev \
+>   libxcursor-dev libxi-dev libxrandr-dev libxxf86vm-dev
+> git clone https://github.com/google-deepmind/mujoco_mpc && cd mujoco_mpc
+> mkdir -p build && cd build
+> cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build . --target mjpc -j$(nproc)
+> ./bin/mjpc
+> ```
+> **Expected:** First build fetches deps (~3–8 min). Press `Space` to start/pause; `Ctrl + Right-click` drags/shoves bodies to watch live MPC recovery.
+
+#### Day 3 (~35 min) — Live Cost Shaping
+
+- [ ] Tune task cost weights on Humanoid or Quadruped (**Ex 2**).
+- [ ] **Focus:** `upright`, `velocity`, and `control` weight tradeoffs.
+- [ ] **Done:** 2 visibly distinct gaits produced live via sliders.
+
+> **Why it matters:** Developing intuition for how cost weights bend behavior pays off immediately when designing RL rewards later in the roadmap.
+
+**Try it:**
+
+- [ ] **Ex 2 (Play With Cost Weights):** Open the **Humanoid** or **Quadruped** task in **MJPC** — drag the goal target live and tweak cost weights (e.g., upright torso vs energy) to feel reward shaping *instantly* with zero **RL** (reinforcement learning) training time!
+
+> [!check]- Solution — Ex 2
+> Run `./bin/mjpc --task="Quadruped Flat"` (or `"Humanoid Walk"`), open **Task / Residuals**:
+> 1. **5× `Upright`, low `Control`:** Stiff level torso, aggressive stomping, high torque spikes.
+> 2. **5× `Control`:** Softer, lower-power steps; yields more under pushes.
+> 3. **Zero `Position`, keep `Upright` + `Balance`:** Balances in place (test with `Ctrl + Right-click`).
+>
+> In **Agent**, compare **`Predictive Sampling`** (derivative-free, noisy) vs **`iLQG`** (smooth gradient-based, crisper balancing).
 
 ---
 

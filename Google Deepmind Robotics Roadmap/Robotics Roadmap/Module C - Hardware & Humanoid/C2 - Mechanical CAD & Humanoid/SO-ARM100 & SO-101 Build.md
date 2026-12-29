@@ -54,15 +54,7 @@ A desk-bolted arm **never falls and shatters \$500 of legs** while debugging pol
 
 > **Why it matters:** Clean calibration ensures the follower mirrors your exact hand angles with zero buzzing or inverted joints.
 
-#### Day 3 (~50 min) — Record → ACT → Deploy
-
-- [ ] Watch [SO-101 + LeRobot + ACT + SmolVLA](https://www.youtube.com/watch?v=Q4p03s60MQQ).
-- [ ] *Focus:* matching camera names/res, FPS (frames per second) cadence report, ACT chunks vs `aloha_sim`.
-- [ ] *Done:* **Ex 2** command sheet & 20-trial eval protocol ready.
-
-> **Why it matters:** Mismatched camera names or low frame rates are the #1 reason trained policies work in simulation yet fumble on the real desk.
-
-### Try it — When Funded
+**Try it:**
 
 - [ ] **Ex 1 (Print/Order + Calibrate):** Assemble leader (hand controller) + follower (motorized) arms and calibrate zero positions/limits in LeRobot.
 
@@ -90,6 +82,16 @@ A desk-bolted arm **never falls and shatters \$500 of legs** while debugging pol
 >   --teleop.type=so101_leader  --teleop.port=/dev/ttyACM1 --teleop.id=my_so101_leader
 > ```
 > **PASS:** follower mirrors leader smoothly with zero buzz, jumps, or inverted joints.
+
+#### Day 3 (~50 min) — Record → ACT → Deploy
+
+- [ ] Watch [SO-101 + LeRobot + ACT + SmolVLA](https://www.youtube.com/watch?v=Q4p03s60MQQ).
+- [ ] *Focus:* matching camera names/res, FPS (frames per second) cadence report, ACT chunks vs `aloha_sim`.
+- [ ] *Done:* **Ex 2** command sheet & 20-trial eval protocol ready.
+
+> **Why it matters:** Mismatched camera names or low frame rates are the #1 reason trained policies work in simulation yet fumble on the real desk.
+
+**Try it:**
 
 - [ ] **Ex 2 (First Real Policy):** Record 50 demos picking up a cube, train **ACT** (Action Chunking with Transformers) on your LOQ/Colab, deploy, measure real success rate, and compare vs your Stage 4 `aloha_sim` results!
 

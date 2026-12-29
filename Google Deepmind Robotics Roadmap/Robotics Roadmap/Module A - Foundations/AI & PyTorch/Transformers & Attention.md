@@ -37,25 +37,7 @@ An action **Query** (what the robot asks for) matches a red-block **Key** (label
 
 > **Why it matters:** Attention lets a policy dynamically link a word like "red block" to the exact camera patch showing it.
 
-#### Day 2 (~60 min) — Tiny GPT
-
-- [ ] Watch the first hour of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY).
-- [ ] Focus on residual connections `x + block(ln(x))`, pre-LN (`LayerNorm` before each sub-layer), and positional embeddings (token order info).
-- [ ] Run **Ex 2** to train Tiny GPT on your RTX 4060.
-
-> **Why it matters:** The same 30-line decoder block powers LLMs and modern autoregressive robot action models.
-
-#### Day 3 (~35 min) — Tokenization & Systems
-
-- [ ] Watch the first 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU).
-- [ ] Compare binned action tokens (`RT-2`/`OpenVLA`, discrete buckets) vs continuous action tokens (`ACT`/`π0`, smooth floats).
-- [ ] Write a 2-sentence VLA tokenization summary.
-
-> **Why it matters:** How you turn continuous joint angles into tokens decides whether a robot moves crisply or jitterily.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Attention in 20 Lines):** Implement single-head **and** causal (no future peeking) self-attention in pure PyTorch without `nn.MultiheadAttention`. Print the attention weight matrix and verify rows sum to `1.0`.
 
@@ -83,6 +65,28 @@ An action **Query** (what the robot asks for) matches a red-block **Key** (label
 > assert torch.allclose(w.sum(dim=-1), torch.ones(1, 5))
 > ```
 > Upper triangle is `0.000` when `causal=True`; every row sums to `1.0`.
+
+- [ ] **Ex 3 (Why Scale by √dk?):** Multiply two random Gaussian vectors of dimension `d = 1, 64, 512, 4096`. Observe how variance grows as `d`, pushing `softmax` (score-to-probability function) into flat saturated regions unless divided by $\sqrt{d}$!
+
+> [!check]- Solution — Ex 3
+> ```python
+> import math, random, statistics
+> rng = random.Random(0)
+> for d in [1, 64, 512, 4096]:
+>     dots = [sum(rng.gauss(0, 1) * rng.gauss(0, 1) for _ in range(d)) for _ in range(200)]
+>     print(f"d={d:4d}  Var(q·k)={statistics.variance(dots):7.2f}  Var(q·k/√d)={statistics.variance([v / math.sqrt(d) for v in dots]):.2f}")
+> ```
+> Seed 0: `Var(q·k)` = `1.32, 76.56, 530.71, 3656.98` vs scaled `1.32, 1.20, 1.04, 0.89`. Without $1/\sqrt{d_k}$, `softmax` saturates one-hot with vanishing grads.
+
+#### Day 2 (~60 min) — Tiny GPT
+
+- [ ] Watch the first hour of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY).
+- [ ] Focus on residual connections `x + block(ln(x))`, pre-LN (`LayerNorm` before each sub-layer), and positional embeddings (token order info).
+- [ ] Run **Ex 2** to train Tiny GPT on your RTX 4060.
+
+> **Why it matters:** The same 30-line decoder block powers LLMs and modern autoregressive robot action models.
+
+**Try it:**
 
 - [ ] **Ex 2 (Build Tiny GPT):** Follow Karpathy's GPT walkthrough and train a character-level Transformer on a small text file on your RTX 4060.
 
@@ -122,17 +126,13 @@ An action **Query** (what the robot asks for) matches a red-block **Key** (label
 > ```
 > <15s on RTX 4060; loss drops `~4.2 → ~1.6–1.9`.
 
-- [ ] **Ex 3 (Why Scale by √dk?):** Multiply two random Gaussian vectors of dimension `d = 1, 64, 512, 4096`. Observe how variance grows as `d`, pushing `softmax` (score-to-probability function) into flat saturated regions unless divided by $\sqrt{d}$!
+#### Day 3 (~35 min) — Tokenization & Systems
 
-> [!check]- Solution — Ex 3
-> ```python
-> import math, random, statistics
-> rng = random.Random(0)
-> for d in [1, 64, 512, 4096]:
->     dots = [sum(rng.gauss(0, 1) * rng.gauss(0, 1) for _ in range(d)) for _ in range(200)]
->     print(f"d={d:4d}  Var(q·k)={statistics.variance(dots):7.2f}  Var(q·k/√d)={statistics.variance([v / math.sqrt(d) for v in dots]):.2f}")
-> ```
-> Seed 0: `Var(q·k)` = `1.32, 76.56, 530.71, 3656.98` vs scaled `1.32, 1.20, 1.04, 0.89`. Without $1/\sqrt{d_k}$, `softmax` saturates one-hot with vanishing grads.
+- [ ] Watch the first 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU).
+- [ ] Compare binned action tokens (`RT-2`/`OpenVLA`, discrete buckets) vs continuous action tokens (`ACT`/`π0`, smooth floats).
+- [ ] Write a 2-sentence VLA tokenization summary.
+
+> **Why it matters:** How you turn continuous joint angles into tokens decides whether a robot moves crisply or jitterily.
 
 ---
 

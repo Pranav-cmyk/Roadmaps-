@@ -54,21 +54,7 @@ Each task returns observation dicts (`joint_angles`, `joint_velocities`, `torso_
 
 > **Why it matters:** Inspecting `time_step.observation`, `[-1,1]` `action_spec()`, and `tolerance()` rewards—and beating random with a 3-line controller—proves your environment and signs are correct before spending time on RL.
 
-#### Day 2 (~45 min) — RL & Rollout Video
-
-- [ ] Watch [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw)
-
-- [ ] Watch [David Silver L7](https://www.youtube.com/watch?v=KHZVXao4qXs) (policy gradients)
-
-- [ ] Watch 1 episode from [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg)
-
-- [ ] Complete **Ex 3** (save `walker_walk.mp4`)
-
-> **Why it matters:** Writing a `gymnasium.Env` wrapper lets you plug any `dm_control` task into `SB3` `PPO`, and `MUJOCO_GL=egl` lets you render rollout videos even on headless servers and Colab.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Run Tutorial Notebook):** Run `tutorial.ipynb` locally on Linux (set `MUJOCO_GL=egl` for headless GPU or `glfw` for a window) or on Colab. Inspect `time_step.observation` and `action_spec()`.
 
@@ -119,6 +105,20 @@ Each task returns observation dicts (`joint_angles`, `joint_velocities`, `torso_
 > print(f"Random: {rand_score:6.1f}/1000 | PD heuristic: {eval_controller(heuristic_pd):6.1f}/1000")
 > ```
 > *Expected:* Random ~`100–250`; PD heuristic **`> 950 / 1000`**.
+
+#### Day 2 (~45 min) — RL & Rollout Video
+
+- [ ] Watch [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw)
+
+- [ ] Watch [David Silver L7](https://www.youtube.com/watch?v=KHZVXao4qXs) (policy gradients)
+
+- [ ] Watch 1 episode from [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg)
+
+- [ ] Complete **Ex 3** (save `walker_walk.mp4`)
+
+> **Why it matters:** Writing a `gymnasium.Env` wrapper lets you plug any `dm_control` task into `SB3` `PPO`, and `MUJOCO_GL=egl` lets you render rollout videos even on headless servers and Colab.
+
+**Try it:**
 
 - [ ] **Ex 3 (Train PPO on Walker):** Train a **PPO** agent on `walker.walk` (or `humanoid.stand` on GPU/Colab) and render an MP4 rollout!
 

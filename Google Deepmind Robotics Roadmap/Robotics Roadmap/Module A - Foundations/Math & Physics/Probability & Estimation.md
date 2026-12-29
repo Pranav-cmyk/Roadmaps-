@@ -49,17 +49,7 @@ $$x_{\text{new}} = \frac{\sigma_z^2 x + \sigma_x^2 z}{\sigma_x^2 + \sigma_z^2} =
 
 > **Why it matters:** Gives you the 2-step loop running inside nearly every robot localizer: Predict (`+Q` motion noise) → Update (`K = P/(P+R)` blending gain).
 
-#### Day 3 (~40 min) — 2-State Filter & Tuning
-
-- [ ] Read Book Ch. 4
-- [ ] Code **Ex 2–3** below
-- [ ] Verify the `KF` (Kalman filter) beats both raw measurement and odometry `RMSE` (error)
-
-> **Why it matters:** Teaches the `[pos, vel]` state, the `Q` vs `R` lag/jitter trade-off, and outlier gating when a camera spikes.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Noisy Tracker):** Complete Chapters 1–4 of *Kalman and Bayesian Filters in Python* (Discrete Bayes + 1D Kalman Filter notebooks).
 
@@ -73,6 +63,16 @@ $$x_{\text{new}} = \frac{\sigma_z^2 x + \sigma_x^2 z}{\sigma_x^2 + \sigma_z^2} =
 > print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
 > ```
 > Output: `K=0.80, x_new=1.24 m, std_new=0.089 m` (`P_new < min(P_pred, R_meas)` always).
+
+#### Day 3 (~40 min) — 2-State Filter & Tuning
+
+- [ ] Read Book Ch. 4
+- [ ] Code **Ex 2–3** below
+- [ ] Verify the `KF` (Kalman filter) beats both raw measurement and odometry `RMSE` (error)
+
+> **Why it matters:** Teaches the `[pos, vel]` state, the `Q` vs `R` lag/jitter trade-off, and outlier gating when a camera spikes.
+
+**Try it:**
 
 - [ ] **Ex 2 (Sensor Fusion Sim):** Generate a ground-truth sine-wave position. Add high-noise measurements + drifting velocity odometry (`odom`). Fuse them with a 2-state `[pos, vel]` Kalman filter and show `RMSE` (root mean square error) beats *both* individual sensors.
 

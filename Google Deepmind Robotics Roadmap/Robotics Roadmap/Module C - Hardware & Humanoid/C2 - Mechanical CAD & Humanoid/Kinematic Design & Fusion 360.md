@@ -56,15 +56,7 @@ This note teaches parametric CAD sketching, degrees of freedom, and how to desig
 
 > **Why it matters:** Getting tooth ratios and spacing math right up front guarantees your 3 planets actually mesh and fit without colliding.
 
-#### Day 3 (~35 min) — Verification & Backlash
-
-- [ ] Follow the motion-study/interference workflow in [Fusion 360 Playlist](https://youtube.com/playlist?list=PLrZ2zKOtC_-C4rWfapgngoe9o2-ng8ZBr&si=Hjc_5kvyJFZIzOJk).
-- [ ] *Focus:* contact ratio (`CR > 1.2` smooth handoff), undercut (`Z_min ≥ 18` at `20°`), dual-bearing span.
-- [ ] *Done:* **Ex 2** animates clash-free + `0.35 m` leg-tip play calculated.
-
-> **Why it matters:** Even `0.2°` of gearbox slop turns into millimeters of wobbly foot position at the end of a long humanoid leg.
-
-### Try it — Free Educational/Personal License
+**Try it:**
 
 - [ ] **Ex 1 (Design a 6:1 Planetary Stage):** Model a sun gear, 3 planets, and ring gear in Onshape or Fusion 360 with `0.2 mm` 3D-print tolerance clearances (gaps so printed teeth spin freely).
 
@@ -83,6 +75,16 @@ This note teaches parametric CAD sketching, degrees of freedom, and how to desig
 > | Clearance $Z_p+2 < (Z_s+Z_p)\sin 60^\circ$ | `38 < 46.77` | `38 < 46.77` | **PASS** (`8.77m` gap) |
 >
 > **2. `0.2 mm` FDM clearances:** Offset sun/planet flanks `-0.08` to `-0.10 mm`; add `+0.2 mm` ring root clearance; bearing pockets OD `+0.05 mm` (press-fit) or `+0.15 mm` (slip-fit) — test a coupon first. **Fusion 360:** `Scripts & Add-Ins → SpurGear` for Sun/Planets; subtract offset `90 T` external gear (`+0.2 mm`) for Ring.
+
+#### Day 3 (~35 min) — Verification & Backlash
+
+- [ ] Follow the motion-study/interference workflow in [Fusion 360 Playlist](https://youtube.com/playlist?list=PLrZ2zKOtC_-C4rWfapgngoe9o2-ng8ZBr&si=Hjc_5kvyJFZIzOJk).
+- [ ] *Focus:* contact ratio (`CR > 1.2` smooth handoff), undercut (`Z_min ≥ 18` at `20°`), dual-bearing span.
+- [ ] *Done:* **Ex 2** animates clash-free + `0.35 m` leg-tip play calculated.
+
+> **Why it matters:** Even `0.2°` of gearbox slop turns into millimeters of wobbly foot position at the end of a long humanoid leg.
+
+**Try it:**
 
 - [ ] **Ex 2 (Check Backlash):** Animate the gear mate and verify gear tooth contact ratios (`CR`, tooth-pair overlap) and shaft bearing spacing.
 

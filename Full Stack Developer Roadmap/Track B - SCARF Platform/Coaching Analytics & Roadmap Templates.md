@@ -41,17 +41,7 @@ Scale SCARF beyond 2 clients (Archana & Harshita) by pairing **reusable program 
 
 > **Why it matters:** If you forget to remap edge IDs when cloning, new arrows silently point back to the template's old workout cards.
 
-#### Day 2 (~45 min) — Analytics SQL
-
-- [ ] Watch [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (`GROUP BY`, `FILTER (WHERE ...)`, `LAG`, rolling averages).
-- [ ] Compute adherence %, Epley e1RM (estimated 1-rep max), and fatigue flags from `snapshot_json`.
-- [ ] Ship the progression endpoint (**Ex 2**) and privacy-safe public share toggle (**Ex 3**).
-
-> **Why it matters:** Returning a strict `PublicShareCard` allowlist guarantees private coaching notes or emails never leak even when new columns are added to `programs`.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Add a **Clone Program Template** endpoint (deep-copying nodes/edges with fresh UUIDs) so duplicating an entire 6-week block for a new client takes 1 click.
 
@@ -113,6 +103,16 @@ Scale SCARF beyond 2 clients (Archana & Harshita) by pairing **reusable program 
 >     db.refresh(cloned)
 >     return {"id": str(cloned.id), "title": cloned.title, "nodes_copied": len(new_nodes)}
 > ```
+
+#### Day 2 (~45 min) — Analytics SQL
+
+- [ ] Watch [PostgreSQL 5h One-Shot](https://www.youtube.com/watch?v=yP1VT0qDLmI) (`GROUP BY`, `FILTER (WHERE ...)`, `LAG`, rolling averages).
+- [ ] Compute adherence %, Epley e1RM (estimated 1-rep max), and fatigue flags from `snapshot_json`.
+- [ ] Ship the progression endpoint (**Ex 2**) and privacy-safe public share toggle (**Ex 3**).
+
+> **Why it matters:** Returning a strict `PublicShareCard` allowlist guarantees private coaching notes or emails never leak even when new columns are added to `programs`.
+
+**Try it:**
 
 - [ ] Plot adherence % and top-3 exercise progression curves (Epley e1RM) on `ProgramProgress.tsx` using real logged `snapshot_json` data.
 

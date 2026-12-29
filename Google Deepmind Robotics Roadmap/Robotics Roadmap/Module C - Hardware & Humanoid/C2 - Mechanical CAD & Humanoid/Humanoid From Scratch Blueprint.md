@@ -56,6 +56,24 @@ This note maps the staged path from free simulation studies to a real bipedal hu
 
 > **Why it matters:** Debugging a fall in simulation costs zero dollars; discovering a bad center of mass or weak knee after buying 22 motors is brutal.
 
+**Try it:**
+
+- [ ] **Ex 2 (Sim-First Design Rule):** Never order a single frame part until your *exact* CAD/URDF (3D blueprint / simulator) model walks stably across uneven ground inside **MuJoCo / Isaac Lab** with randomized mass & pushes!
+
+> [!check]- Solution — Ex 2
+> **Pre-purchase sim-to-real gate (Onshape → URDF/MJCF → MuJoCo / Isaac Lab):**
+>
+> | Parameter | Range | Failure Caught |
+> |---|---|---|
+> | Link mass / payload | `±20%` (`CoM ±3 cm`) | Battery weight / infill variance |
+> | Friction $\mu$ | `[0.4, 1.2]` | Tile/carpet/concrete slip |
+> | Kp/Kd & torque cap | `±15%` gains, `±10%` torque | Heating drift & voltage sag |
+> | Action/sensor latency | `5–25 ms` (1–5 ticks) | USB-CAN + Python jitter |
+> | Impulse pushes | `0.5–1.0 m/s` XY every `3–5 s` | Bumps & recovery |
+> | Terrain | `±3–5 cm` bumps, `±8°` ramps | Cracks, rugs, curbs |
+>
+> **Pass/fail (1,000 parallel or 100 sequential rollouts):** fall rate `< 2%` (`20 s`); `p99` knee/hip torque **`< 70%`** peak; peak joint velocity `< 80%` no-load at `22.2 V`; `0` self-collisions; mean mechanical + $I^2R$ power matches `~180–250 W` battery target. Fix any failure in **Onshape (₹0)** before ordering actuators.
+
 #### Day 2 (~45 min) — Actuator Electronics
 
 - [ ] Watch architecture/power sections of [FOC on STM32](https://www.youtube.com/watch?v=AmS22zwl2EA) + skim [Phil's Lab #65 STM32 PCB](https://www.youtube.com/watch?v=aVUqaB0IMh4).
@@ -64,16 +82,7 @@ This note maps the staged path from free simulation studies to a real bipedal hu
 
 > **Why it matters:** Clean 2-cable daisy-chaining keeps a 22-joint humanoid from turning into an unmaintainable rat's nest of wires.
 
-#### Day 3 (~45 min) — Dissect Humanoid
-
-- [ ] Clone [`berkeley-humanoid-lite`](https://github.com/hybridrobotics/berkeley-humanoid-lite) & [`Berkeley-Humanoid-Lite-Assets`](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets).
-- [ ] Compare hip/ankle mass vs Unitree G1 in [`mujoco_menagerie`](https://github.com/google-deepmind/mujoco_menagerie).
-- [ ] *Focus:* `16 kg`, `0.8 m`, 22 DoFs (`10× 6512` legs, `12× 5010` arms), cycloidal stiffness, 200 mm³ FDM (3D-printed) parts.
-- [ ] *Done:* **Ex 1** BOM table + bent-leg gravity torque check.
-
-> **Why it matters:** Studying a proven sub-$5k open-source design reveals where you can save money with 3D prints and where you must spend on real hardware.
-
-### Try it — Do Step 1 Right Now for ₹0
+**Try it:**
 
 - [ ] **Ex 1 (Dissect the BOM):** Clone `berkeley-humanoid-lite` and list its motor KV (RPM per volt speed constant), gearbox ratio, IMU (motion sensor), and onboard compute board — *why* did UC Berkeley pick each part?
 
@@ -95,21 +104,14 @@ This note maps the staged path from free simulation studies to a real bipedal hu
 >
 > **Torque check:** 1 bent leg at `0.15 m` arm → $\tau = 16 \times 9.81 \times 0.15 = \mathbf{23.5\text{ Nm}}$ (`11.8 Nm/leg` two-leg squat); `6512` walking stays **`~30%`** of peak. *(Verify latest gear ratio/STLs in cloned repo.)*
 
-- [ ] **Ex 2 (Sim-First Design Rule):** Never order a single frame part until your *exact* CAD/URDF (3D blueprint / simulator) model walks stably across uneven ground inside **MuJoCo / Isaac Lab** with randomized mass & pushes!
+#### Day 3 (~45 min) — Dissect Humanoid
 
-> [!check]- Solution — Ex 2
-> **Pre-purchase sim-to-real gate (Onshape → URDF/MJCF → MuJoCo / Isaac Lab):**
->
-> | Parameter | Range | Failure Caught |
-> |---|---|---|
-> | Link mass / payload | `±20%` (`CoM ±3 cm`) | Battery weight / infill variance |
-> | Friction $\mu$ | `[0.4, 1.2]` | Tile/carpet/concrete slip |
-> | Kp/Kd & torque cap | `±15%` gains, `±10%` torque | Heating drift & voltage sag |
-> | Action/sensor latency | `5–25 ms` (1–5 ticks) | USB-CAN + Python jitter |
-> | Impulse pushes | `0.5–1.0 m/s` XY every `3–5 s` | Bumps & recovery |
-> | Terrain | `±3–5 cm` bumps, `±8°` ramps | Cracks, rugs, curbs |
->
-> **Pass/fail (1,000 parallel or 100 sequential rollouts):** fall rate `< 2%` (`20 s`); `p99` knee/hip torque **`< 70%`** peak; peak joint velocity `< 80%` no-load at `22.2 V`; `0` self-collisions; mean mechanical + $I^2R$ power matches `~180–250 W` battery target. Fix any failure in **Onshape (₹0)** before ordering actuators.
+- [ ] Clone [`berkeley-humanoid-lite`](https://github.com/hybridrobotics/berkeley-humanoid-lite) & [`Berkeley-Humanoid-Lite-Assets`](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets).
+- [ ] Compare hip/ankle mass vs Unitree G1 in [`mujoco_menagerie`](https://github.com/google-deepmind/mujoco_menagerie).
+- [ ] *Focus:* `16 kg`, `0.8 m`, 22 DoFs (`10× 6512` legs, `12× 5010` arms), cycloidal stiffness, 200 mm³ FDM (3D-printed) parts.
+- [ ] *Done:* **Ex 1** BOM table + bent-leg gravity torque check.
+
+> **Why it matters:** Studying a proven sub-$5k open-source design reveals where you can save money with 3D prints and where you must spend on real hardware.
 
 ---
 

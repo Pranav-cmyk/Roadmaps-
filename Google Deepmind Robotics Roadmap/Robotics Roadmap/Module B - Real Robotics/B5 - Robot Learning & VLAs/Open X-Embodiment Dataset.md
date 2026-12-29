@@ -56,19 +56,7 @@ Pretraining across 22 embodiments (different robot bodies) learns shared visual-
 
 > **Why it matters:** Every dataset in `OXE` uses `RLDS` step fields (`observation`, `action`, `reward`, `is_first`, `is_last`)—knowing the schema plus action normalization lets you stream and inspect massive datasets with `< 50 MB` of disk.
 
-#### Day 2 (~40 min) — Visualization & Audit
-
-- [ ] Watch [Pi0 VLA (Ep. 2)](https://www.youtube.com/watch?v=ejk6-ffDXFw) (data mix)
-
-- [ ] Watch [Rerun Intro](https://www.youtube.com/watch?v=kzafl642qqs) (first ~15 min)
-
-- [ ] Complete **Ex 2** (action plot) and **Ex 3** (2-dataset audit table)
-
-> **Why it matters:** Different labs record with different cameras, `Hz`, coordinate frames, and gripper polarities—auditing them prevents feeding contradictory numbers into your model.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Stream in Colab — Don't Fill Your SSD!):** Open the official Colab notebook and stream a small subset of episodes (e.g. BridgeData V2 or Fractal) without downloading terabytes locally! *(Uses `TFDS` cloud streaming from `gs://`.)*
 
@@ -88,6 +76,18 @@ Pretraining across 22 embodiments (different robot bodies) learns shared visual-
 > episodes = stream_oxe_subset("fractal20220817_data", "0.1.0", n_episodes=2)
 > ```
 > *BridgeData V2:* swap `"bridge"`, `"0.1.0"` (verify tags in `Open_X_Embodiment_Datasets.ipynb`). Uses `< 50 MB` RAM/disk.
+
+#### Day 2 (~40 min) — Visualization & Audit
+
+- [ ] Watch [Pi0 VLA (Ep. 2)](https://www.youtube.com/watch?v=ejk6-ffDXFw) (data mix)
+
+- [ ] Watch [Rerun Intro](https://www.youtube.com/watch?v=kzafl642qqs) (first ~15 min)
+
+- [ ] Complete **Ex 2** (action plot) and **Ex 3** (2-dataset audit table)
+
+> **Why it matters:** Different labs record with different cameras, `Hz`, coordinate frames, and gripper polarities—auditing them prevents feeding contradictory numbers into your model.
+
+**Try it:**
 
 - [ ] **Ex 2 (Visualize Actions):** Plot an episode's RGB frames alongside its 7-D end-effector (gripper tip) action `(dx, dy, dz, droll, dpitch, dyaw, gripper)` and task string.
 

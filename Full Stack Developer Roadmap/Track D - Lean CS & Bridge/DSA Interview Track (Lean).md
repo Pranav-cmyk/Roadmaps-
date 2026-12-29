@@ -40,17 +40,7 @@ Skip grinding 500 random LeetCode problems — ship **2–3 targeted problems pe
 
 > **Why it matters:** Recognizing the pattern cue in a problem statement turns "blank screen panic" into a calm, repeatable recipe you also reuse in shift billing and robot path planning.
 
-#### Day 2 (~30 min) — Port 1 to Modern C++17
-
-- [ ] Port one Python solution using `std::vector`, `std::sort`, `std::priority_queue`, and `const&` — zero raw `new`/`delete`.
-- [ ] Map Python containers to C++ equivalents (`list` → `vector`, `heapq` → `priority_queue`, `dict` → `unordered_map`).
-- [ ] Compile cleanly with `-Wall -Wextra -std=c++17` and pass asserts (**Ex 2**).
-
-> **Why it matters:** Porting tiny algorithms straight into Modern C++17 builds the exact muscle memory ROS 2 robotics nodes expect without needing separate study hours.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Pick 1 pattern per week (e.g., **Intervals** for shift overlap/overtime detection in Gaurav's Startup, **Priority Queues / Graphs** for A\* (heuristic grid search) in Robotics!).
 
@@ -110,6 +100,16 @@ Skip grinding 500 random LeetCode problems — ship **2–3 targeted problems pe
 > assert path[0] == (0, 0) and path[-1] == (2, 0) and len(path) == 7
 > print("A* path:", path)
 > ```
+
+#### Day 2 (~30 min) — Port 1 to Modern C++17
+
+- [ ] Port one Python solution using `std::vector`, `std::sort`, `std::priority_queue`, and `const&` — zero raw `new`/`delete`.
+- [ ] Map Python containers to C++ equivalents (`list` → `vector`, `heapq` → `priority_queue`, `dict` → `unordered_map`).
+- [ ] Compile cleanly with `-Wall -Wextra -std=c++17` and pass asserts (**Ex 2**).
+
+> **Why it matters:** Porting tiny algorithms straight into Modern C++17 builds the exact muscle memory ROS 2 robotics nodes expect without needing separate study hours.
+
+**Try it:**
 
 - [ ] Solve 2 problems in Python **and** port 1 per fortnight into **Modern C++** (using `std::vector` and `const&` — directly feeds Robotics B1!).
 

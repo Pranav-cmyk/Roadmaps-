@@ -43,18 +43,7 @@ This note feeds your React and Tailwind skills straight into `scarf-platform/fro
 
 > **Why it matters:** Centralizing `fetch()` in one `api.ts` file prevents scattered auth bugs and ensures 5 parallel dashboard widgets trigger only one cookie refresh.
 
-#### Day 2 (~40 min) — Strict TS Contracts
-
-- [ ] Watch [Learn TypeScript — Full Course for Beginners (freeCodeCamp)](https://www.youtube.com/watch?v=SpwzRDUQ1GI) (unions/interfaces/narrowing, ~25 min; ref: [TypeScript All-in-One](https://www.youtube.com/watch?v=gieEQFIfgYc)).
-- [ ] Watch [Learn Tailwind CSS — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=ft30zcMlFao) ([freeCodeCamp News](https://www.freecodecamp.org/news/learn-tailwind-css/), ~15 min).
-- [ ] Practice exhaustive `Record<AttendanceStatus, ...>` maps (forces handling every status).
-- [ ] Build `<StatusPill />` + worker table (**Ex 2**) and pass a clean `npm run build` (**Ex 3**).
-
-> **Why it matters:** Using `Record<AttendanceStatus, ...>` guarantees adding a new status later triggers a compile error everywhere you forgot to style it.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Read `frontend/src/api.ts` and `frontend/src/types.ts` in `scarf-platform` to see how auth cookies (`credentials: "include"`) and typed API calls stay centralized.
 
@@ -96,6 +85,17 @@ This note feeds your React and Tailwind skills straight into `scarf-platform/fro
 > }
 > ```
 > `refreshPromise` dedupes concurrent `401` calls into one refresh request.
+
+#### Day 2 (~40 min) — Strict TS Contracts
+
+- [ ] Watch [Learn TypeScript — Full Course for Beginners (freeCodeCamp)](https://www.youtube.com/watch?v=SpwzRDUQ1GI) (unions/interfaces/narrowing, ~25 min; ref: [TypeScript All-in-One](https://www.youtube.com/watch?v=gieEQFIfgYc)).
+- [ ] Watch [Learn Tailwind CSS — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=ft30zcMlFao) ([freeCodeCamp News](https://www.freecodecamp.org/news/learn-tailwind-css/), ~15 min).
+- [ ] Practice exhaustive `Record<AttendanceStatus, ...>` maps (forces handling every status).
+- [ ] Build `<StatusPill />` + worker table (**Ex 2**) and pass a clean `npm run build` (**Ex 3**).
+
+> **Why it matters:** Using `Record<AttendanceStatus, ...>` guarantees adding a new status later triggers a compile error everywhere you forgot to style it.
+
+**Try it:**
 
 - [ ] Build a reusable `<StatusPill status="GREEN" | "RED" | "ABSENT" />` component in Tailwind with accessible contrast (`aria-label`) and use it in a mock worker table.
 

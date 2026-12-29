@@ -58,27 +58,7 @@
 
 ---
 
-#### Day 2 (~45 min) — Stepping & PD Control
-
-- [ ] Watch [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw) and [Sim-to-Real Deployment](https://www.youtube.com/watch?v=bPtiN8MS-LE) (`mj_step` + `ctrl`).
-- [ ] Focus on `qpos` (positions), `qvel` (velocities), `qfrc_bias` (gravity torque), gravity droop without feedforward, and timestep stability.
-- [ ] Done when **Ex 2** holds horizontal with `< 2°` error.
-
-> **Why it matters:** Nearly every real robot arm runs a `PD` loop plus gravity compensation under the hood. Seeing gravity droop disappear when you add `qfrc_bias` makes control theory click forever.
-
----
-
-#### Day 3 (~45 min) — Contacts & Sim-to-Real
-
-- [ ] Watch [Matching MuJoCo to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk), [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg) (ep. 1–2), skim [CoppeliaSim Playlist](https://www.youtube.com/playlist?list=PLc7bpbeTIk74RR8V1yCYnF5MT9KH2D98b), and bookmark [MuJoCo Docs](https://github.com/google-deepmind/mujoco).
-- [ ] Focus on `solref="timeconst dampratio"` (contact softness/bounciness) and `friction="slide torsion roll"`.
-- [ ] Done when **Ex 3** completes and you note the stiff `solref` vs timestep trade-off.
-
-> **Why it matters:** Bad contact parameters cause jitter, objects sinking into tables, or robots slipping on air — tuning `solref` and `friction` is what keeps sim-to-real honest.
-
----
-
-### Try it (Linux LOQ, Fast on CPU)
+**Try it:**
 
 - [ ] **Ex 1 (Build From Scratch):** Write a `double_pendulum.xml` (`MJCF` file) by hand and drop it into `python -m mujoco.viewer` — poke it with `Ctrl + Right-Click` drag!
 
@@ -111,6 +91,24 @@
 > python -m mujoco.viewer --mjcf=double_pendulum.xml
 > ```
 > *Expected:* Hanging capsules at `z = 1.5 m`; `Ctrl`+right-drag swings chaotically and decays.
+
+#### Day 2 (~45 min) — Stepping & PD Control
+
+- [ ] Watch [Warehouse Robot in MuJoCo](https://www.youtube.com/watch?v=KdyoJIRqdTw) and [Sim-to-Real Deployment](https://www.youtube.com/watch?v=bPtiN8MS-LE) (`mj_step` + `ctrl`).
+- [ ] Focus on `qpos` (positions), `qvel` (velocities), `qfrc_bias` (gravity torque), gravity droop without feedforward, and timestep stability.
+- [ ] Done when **Ex 2** holds horizontal with `< 2°` error.
+
+> **Why it matters:** Nearly every real robot arm runs a `PD` loop plus gravity compensation under the hood. Seeing gravity droop disappear when you add `qfrc_bias` makes control theory click forever.
+
+---
+
+#### Day 3 (~45 min) — Contacts & Sim-to-Real
+
+- [ ] Watch [Matching MuJoCo to Real Hardware](https://www.youtube.com/watch?v=gBeU6EHJLJk), [RL with MuJoCo Playlist](https://www.youtube.com/playlist?list=PLYExBrZNJeQg) (ep. 1–2), skim [CoppeliaSim Playlist](https://www.youtube.com/playlist?list=PLc7bpbeTIk74RR8V1yCYnF5MT9KH2D98b), and bookmark [MuJoCo Docs](https://github.com/google-deepmind/mujoco).
+- [ ] Focus on `solref="timeconst dampratio"` (contact softness/bounciness) and `friction="slide torsion roll"`.
+- [ ] Done when **Ex 3** completes and you note the stiff `solref` vs timestep trade-off.
+
+> **Why it matters:** Bad contact parameters cause jitter, objects sinking into tables, or robots slipping on air — tuning `solref` and `friction` is what keeps sim-to-real honest.
 
 ---
 

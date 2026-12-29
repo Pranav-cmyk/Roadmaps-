@@ -50,17 +50,7 @@
 
 > **Why it matters:** Once your controller only talks to generic interfaces, sim-to-real hardware swaps stop requiring controller rewrites.
 
-#### Day 2 (~50 min) — YAML & Live Switching
-
-- [ ] Watch [ros2_control Hands-On Setup](https://www.youtube.com/watch?v=4VVrTCnxvSw).
-- [ ] **Focus:** exclusive command-interface claiming & atomic `switch_controllers`.
-- [ ] **Done:** **Ex 2** (`position ↔ velocity` live swap) & **Ex 3** (`SystemInterface` skeleton).
-
-> **Why it matters:** Exclusive ownership guarantees two controllers never fight over the same motor torque at the same millisecond.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Run RRBot Demo):** Install `ros-jazzy-ros2-control` and `ros-jazzy-ros2-controllers`, run the 2-joint `RRBot` (Revolute-Revolute Robot) demo, and list active controllers with `ros2 control list_controllers`.
 
@@ -79,6 +69,16 @@
 >   std_msgs/msg/Float64MultiArray "{data: [0.5, -0.7]}"
 > ```
 > **Expected:** `joint_state_broadcaster` and `forward_position_controller` `active`; `joint1/2/position` claimed; RRBot moves to `[0.5, -0.7]` rad in RViz2.
+
+#### Day 2 (~50 min) — YAML & Live Switching
+
+- [ ] Watch [ros2_control Hands-On Setup](https://www.youtube.com/watch?v=4VVrTCnxvSw).
+- [ ] **Focus:** exclusive command-interface claiming & atomic `switch_controllers`.
+- [ ] **Done:** **Ex 2** (`position ↔ velocity` live swap) & **Ex 3** (`SystemInterface` skeleton).
+
+> **Why it matters:** Exclusive ownership guarantees two controllers never fight over the same motor torque at the same millisecond.
+
+**Try it:**
 
 - [ ] **Ex 2 (Controller Switching):** Switch dynamically between two controllers (e.g., `position` ↔ `velocity` controller) without restarting the robot node!
 

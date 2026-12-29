@@ -40,17 +40,7 @@
 
 > **Why it matters:** LLMs sometimes hallucinate extra fields or extreme loads — validating output with Pydantic and requiring trainer approval keeps clients safe.
 
-#### Day 2 (~35 min) — Proxy, Backups & Launch
-
-- [ ] Watch [NGINX Reverse Proxy via Docker Compose](https://www.youtube.com/watch?v=vwBiffaPl1E) (~20 min).
-- [ ] Read `scarf-platform/README.md` (~15 min).
-- [ ] Run the backup/restore drill (**Ex 2**) — only a tested `pg_restore` counts as a real backup — and pass the pre-beta audit (**Ex 3**).
-
-> **Why it matters:** Untested backup files fail silently the day you need them most; restoring to a scratch DB proves every row comes back intact.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Write a strict Pydantic schema + prompt that drafts a 1-week Deload (recovery) block from a client's last 3 weeks of fatigue/RPE (effort score) stats and renders it as a preview before saving.
 
@@ -94,6 +84,16 @@
 >     return DeloadDraft.model_validate_json(content)
 > ```
 > Return as preview JSON with **Accept Draft** / **Discard** buttons — never auto-save to `programs`.
+
+#### Day 2 (~35 min) — Proxy, Backups & Launch
+
+- [ ] Watch [NGINX Reverse Proxy via Docker Compose](https://www.youtube.com/watch?v=vwBiffaPl1E) (~20 min).
+- [ ] Read `scarf-platform/README.md` (~15 min).
+- [ ] Run the backup/restore drill (**Ex 2**) — only a tested `pg_restore` counts as a real backup — and pass the pre-beta audit (**Ex 3**).
+
+> **Why it matters:** Untested backup files fail silently the day you need them most; restoring to a scratch DB proves every row comes back intact.
+
+**Try it:**
 
 - [ ] Set up a local backup + restore drill script (`pg_dump` → drop scratch DB → `pg_restore` → verify row counts match).
 

@@ -45,17 +45,7 @@ Task description → agent drafts `MJCF` + controller → **runs physics asserti
 
 ---
 
-#### Day 2 (~40 min) — Verified Tabletop Scene
-
-- [ ] Read 1 simulation/manipulation guide on [Physical AI Hub](https://physicalaihub.in/learn.html) and inspect your `MJCF` line by line.
-- [ ] Focus on `assert`-based physics checks (lift height, goal xy error).
-- [ ] Done when **Ex 2** drops the cube `< 2 cm` from the goal and prints `PASS`.
-
-> **Why it matters:** A single `assert` turns "looks okay" into an automated pass/fail test — the exact foundation behind reliable agent-assisted robotics engineering.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] **Ex 1 (Read Plugin Structure):** Browse the repo README and plugin categories (MuJoCo sim-only vs Robotics Planning & Control for `SO-101` / `Franka`).
 
@@ -67,6 +57,14 @@ Task description → agent drafts `MJCF` + controller → **runs physics asserti
 > 1. **Sim-only MuJoCo:** MJCF generation, contact/inertia inspection, headless rollouts, zero-risk verification.
 > 2. **Planning & Control (SO-101 / Franka):** IK/trajectories, gripper sequencing, calibration, servo safety checks.
 > 3. **Pattern:** Generation paired with *executable physics checks* catches bad limits, gains, and collisions pre-hardware.
+
+#### Day 2 (~40 min) — Verified Tabletop Scene
+
+- [ ] Read 1 simulation/manipulation guide on [Physical AI Hub](https://physicalaihub.in/learn.html) and inspect your `MJCF` line by line.
+- [ ] Focus on `assert`-based physics checks (lift height, goal xy error).
+- [ ] Done when **Ex 2** drops the cube `< 2 cm` from the goal and prints `PASS`.
+
+> **Why it matters:** A single `assert` turns "looks okay" into an automated pass/fail test — the exact foundation behind reliable agent-assisted robotics engineering.
 
 ---
 

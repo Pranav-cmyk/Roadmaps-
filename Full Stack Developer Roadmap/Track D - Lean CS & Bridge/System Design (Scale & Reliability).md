@@ -47,18 +47,7 @@ Pair [Designed to Scale](https://designed-to-scale.vercel.app/) with real bottle
 
 > **Why it matters:** A 2-minute RPS and storage calculation stops you from wasting weeks setting up Kubernetes or Kafka when one indexed Postgres box has 10× headroom.
 
-#### Day 2 (~45 min) — Outbox & AI Pipelines
-
-- [ ] Watch [Design Software Systems Like a Senior Engineer](https://www.youtube.com/watch?v=soTfFFIQQ8U) (~20 min).
-- [ ] Watch [High-Level System Design by Coding YouTube](https://www.youtube.com/watch?v=FiXOaYnW64w) (uploads, ~15 min).
-- [ ] Watch [AI System Design — 5h Marathon](https://www.youtube.com/watch?v=80R4SksuKzg) (batching, ~10 min) and skim [Designed to Scale](https://designed-to-scale.vercel.app/).
-- [ ] Architect presigned URLs (direct S3/R2 uploads) + transactional outbox (**Ex 2**).
-
-> **Why it matters:** Direct presigned uploads keep gigabytes of violation JPEGs off FastAPI RAM, and the outbox guarantees an ERP outage never loses a payout event.
-
----
-
-### Try it
+**Try it:**
 
 - [ ] Sketch a 50-site, 50,000-worker load estimate for Gaurav's Startup: peak 8:30–9:30 AM check-in RPS (requests per second), snapshot JPEG storage per day, and DB rows/month.
 
@@ -76,6 +65,17 @@ Pair [Designed to Scale](https://designed-to-scale.vercel.app/) with real bottle
 > | **DB rows/month** | `(100k gate + 4k safety) × 26` | **~2.7M rows/month** | Single Postgres handles ~100M+ rows easily with `(site_id, event_time DESC)` index! |
 >
 > No K8s/Kafka needed at 50 sites — 1 indexed PG16 + 2–3 FastAPI replicas + object storage has >10× headroom.
+
+#### Day 2 (~45 min) — Outbox & AI Pipelines
+
+- [ ] Watch [Design Software Systems Like a Senior Engineer](https://www.youtube.com/watch?v=soTfFFIQQ8U) (~20 min).
+- [ ] Watch [High-Level System Design by Coding YouTube](https://www.youtube.com/watch?v=FiXOaYnW64w) (uploads, ~15 min).
+- [ ] Watch [AI System Design — 5h Marathon](https://www.youtube.com/watch?v=80R4SksuKzg) (batching, ~10 min) and skim [Designed to Scale](https://designed-to-scale.vercel.app/).
+- [ ] Architect presigned URLs (direct S3/R2 uploads) + transactional outbox (**Ex 2**).
+
+> **Why it matters:** Direct presigned uploads keep gigabytes of violation JPEGs off FastAPI RAM, and the outbox guarantees an ERP outage never loses a payout event.
+
+**Try it:**
 
 - [ ] Pick one bottleneck in that sketch (e.g., bursty 9 AM gate scans or video snapshot uploads) and design the simplest fix (batch ingestion, object storage presigned URLs (short-lived direct upload links), Redis/worker queue).
 
