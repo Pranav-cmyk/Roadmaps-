@@ -11,6 +11,13 @@
 
 - [ ] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
 	- [ ] Day 3/3 — MuJoCo & Git sync
+	- [ ] Finish **Ubuntu 26.04 LTS** install & config
+		- [ ] Re-run `~/Ubuntu-Hyprland` (`JaKooLit`) & keep GNOME fallback
+		- [ ] Style Hyprland (dark robotics-lab theme, fonts/icons, float rules for `rviz2`/`gazebo`/`cv2.imshow`/`matplotlib`)
+		- [ ] Verify ROS 2 Lyrical Luth (`source /opt/ros/lyrical/setup.bash`), `~/robotics-env`, Docker + NVIDIA Toolkit, `~/dev/Roadmaps-`
+	- [ ] **RPi 5** install & config
+		- [ ] Flash Ubuntu Server 26.04 LTS (`ARM64`) & set up passwordless `ssh rpi5`
+		- [ ] Install ROS 2 Lyrical Luth on RPi 5 & match `ROS_DOMAIN_ID` with LOQ
 - [ ] [[Linear Algebra & 3D Transforms]]
 	- [ ] Day 3/3 — Eigenvalues, frames & `spatialmath` (Ex 5)
 

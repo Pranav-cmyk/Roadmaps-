@@ -16,7 +16,7 @@
 	- [ ] [Probability](https://www.feynmanlectures.caltech.edu/flptapes.html)
 		- [ ] .
 - [ ] [[01. Hardware & Compute Setup (LOQ + RPi 5)]]
-	- [ ] Day 2/3 — RPi 5 & ROS 2 Jazzy
+	- [ ] Ubuntu 26.04 base + GRUB *(rest + RPi 5 → moved to Wednesday)*
 - [ ] [[Linear Algebra & 3D Transforms]]
 	- [ ] Day 2/3 — 3D, det & inverses
 
