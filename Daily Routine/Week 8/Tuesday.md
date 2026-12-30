@@ -4,7 +4,6 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] [Scrimba](https://scrimba.com/fullstack-path-c0fullstack) — Solo Project Setup
 - [ ] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]] — Day 2/3
 
 ### Google Deepmind Robotics Roadmap
