@@ -6,7 +6,7 @@
 [Upper Body]
 .
 	Pushups/ False Grip Weighted Rows
-	Partial Dips/ Banded Chinups
+	Partial Dips/ Mid Bar Chinups
 .
 [Lower Body]
 .

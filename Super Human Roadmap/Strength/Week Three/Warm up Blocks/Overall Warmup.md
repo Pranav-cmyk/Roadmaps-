@@ -14,8 +14,8 @@
 	.
 		Barbell Wrist Rollers
 		Finger Tip Raises
-		Finger Tip Pushups(25kgP, 4 Reps)
-		Wrist Pushups(25kgP, 2 Reps)
+		Finger Tip Pushups
+		Wrist Pushups
 	.
 	[Hip]
 	.        

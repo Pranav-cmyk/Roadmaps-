@@ -12,27 +12,27 @@
 	.
 	Weighted Dips / Weighted Chinups
 	45/50 // 25/30
-	3- 3/2/1 // 3(Pullups)/3/2
+	3- 3/2/1 // 3(Pullups)/3/2o
 .
 [Agility Training]
 .
 	Unilateral Forward Jumps/ Explosive Weighted Forwards Jumps
-	10kg
+	5kg
 	1-4//4
 	.
 	Unilateral Sideways Jumps/ Explosive Weighted Sideways Jumps
-	10kg
-	1-4//3
+	5kg
+	1-4//2
 .
 [Lower Body]
 .
-	Zercher's Squat/ Deficit RDLs (On a Plate)
-	20/30/37.5 //20/30/37.5
-	3-3/3/2 // 3/3/2
+	Olympic Bar Zercher's Squat/ Deficit RDLs (Regular For Now)
+	15/25 //15/30
+	3-4/3/2 // 4/3/2
 	.
 	Barbell Walking Lunges/ Assisted Nordic Curls
-	10/17.5 /22.5 //40* /50* 
-	3-3/2/1 // 3/3/2
+	BW/Bar //30*
+	3-3/3/3 // 3/2/1
 .
 ### Flexibility Block
 .

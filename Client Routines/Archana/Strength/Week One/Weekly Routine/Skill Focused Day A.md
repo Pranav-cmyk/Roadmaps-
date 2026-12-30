@@ -5,7 +5,7 @@
 
 [Static Holds ]
 .
-	Human Flag Progression
+	One Leg Back Lever
 .
 [Handstand]
 .

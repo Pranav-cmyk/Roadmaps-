@@ -76,7 +76,7 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 
 #### Day 3 (~40 min) — Eigenvectors & Chaining Frames
 
-- [ ] Watch 3B1B Ch. 14 (Eigenvectors)
+- [x] Watch 3B1B Ch. 14 (Eigenvectors)
 - [ ] Play with **Ex 2–4** below
 - [ ] Open [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] to put this on real robots with `RTB` (Robotics Toolbox for Python)!
 

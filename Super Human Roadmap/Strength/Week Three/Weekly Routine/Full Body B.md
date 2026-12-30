@@ -5,18 +5,20 @@
 ### Trunk
 . 
 	Hanging Barbell Raises/ Toes To Bar
-	2-4/4//4/4
+	Ankle Weights
+	2-4/4//2/2
 	.
 	Elevated Oblique Side Raises/ Around The World
-	5/BW
-	2-4/3 // 4(Total)/ 2(Unilateral,  Corner Taps)
+	10/BW
+	2-3/3 // 2(Unilateral Rotations)/2(Unilateral,  Corner Taps)
 	.
 	Adam Horschwig Rotations / Weighted Extended Bear Plank Holds
-	10//BW
-	2-2/2 // 5/5
+	10//5
+	2-2/3 // 8/6
 	.
 	Barbell Marching Soldier's Walks
-	15kg (5 Sec Hold Each Side)
+	15kg 
+	1-1, 2(1 Round, 2 Marches From White Wall to Ring's Rod)
 .
 ### Strength/Muscle Block
 

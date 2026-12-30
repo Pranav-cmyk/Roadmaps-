@@ -14,7 +14,7 @@
 .
 [Power / Explosive]
 .
-	Explosive Muscle Up
+	[Explosive Muscle Up](https://youtube.com/shorts/p0CfjgedQsE?si=Sw2XVnk2sl4kCpo3)
 	1-2
 .
 [Static Holds — Planche / Front Lever]
