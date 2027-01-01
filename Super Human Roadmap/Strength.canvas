@@ -1,0 +1,356 @@
+{
+	"nodes": [
+		{
+			"id": "hdr-strength",
+			"type": "text",
+			"x": 0,
+			"y": -276,
+			"width": 1680,
+			"height": 220,
+			"color": "1",
+			"text": "## Strength & Calisthenics Skill Phase\n*4-Week Peak Block · Full Body A–D + Skill Focused Days A & B + Roaming Hypertrophy*\n\n**Color Key:** Green = Done · Red = Active · Cyan = Reference · Gray = Queued"
+		},
+		{
+			"id": "cap-strength",
+			"type": "text",
+			"x": 1736,
+			"y": -276,
+			"width": 1060,
+			"height": 220,
+			"color": "6",
+			"text": "### Phase Capstone Benchmarks\n- **Strength:** PR weighted pull-up, dip, and squat/hinge working sets\n- **Skills:** Clean Handstand / Front Lever / Back Lever / Manna progressions\n- **Next Phase:** [[Deload.canvas|Deload]] → [[Endurance.canvas|Endurance]]"
+		},
+		{
+			"id": "grp-str-week-one",
+			"type": "group",
+			"x": 0,
+			"y": 0,
+			"width": 2808,
+			"height": 324,
+			"color": "1",
+			"label": "Week One"
+		},
+		{
+			"id": "e5a766180f7fd9f4",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week One/Weekly Routine/Full Body A.md",
+			"x": 36,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "04bc209bbba41ebd",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week One/Weekly Routine/Full Body B.md",
+			"x": 432,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "8759bd6b6e2fe0b2",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week One/Weekly Routine/Skill Focused Day A.md",
+			"x": 828,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "b72641f6bfd6c1f8",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week One/Weekly Routine/Full Body C.md",
+			"x": 1224,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "f863603a6f803a96",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week One/Weekly Routine/Full Body D.md",
+			"x": 1620,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "5994ce34600a8992",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week One/Weekly Routine/Skill Focused Day B.md",
+			"x": 2016,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "dbd2ecf4d4685c7a",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week One/Weekly Routine/Roaming Cardiovascular Day.md",
+			"x": 2412,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "5"
+		},
+		{
+			"id": "grp-str-week-two",
+			"type": "group",
+			"x": 0,
+			"y": 388,
+			"width": 2808,
+			"height": 324,
+			"color": "1",
+			"label": "Week Two"
+		},
+		{
+			"id": "9dbba9aeb7b97ab8",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Two/Weekly Routine/Skill Focused Day A.md",
+			"x": 36,
+			"y": 456,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "6761e8cc89b0e4e4",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Two/Weekly Routine/Full Body A.md",
+			"x": 432,
+			"y": 456,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "63bf5e3483500710",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Two/Weekly Routine/Full Body B.md",
+			"x": 828,
+			"y": 456,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "102fc5503f57f796",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Two/Weekly Routine/Skill Focused Day B.md",
+			"x": 1224,
+			"y": 456,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "838bf2499f411fc4",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Two/Weekly Routine/Full Body C.md",
+			"x": 1620,
+			"y": 456,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "e427e92f36d38929",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Two/Weekly Routine/Full Body D.md",
+			"x": 2016,
+			"y": 456,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "67cddec8faa5d45d",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Two/Weekly Routine/Roaming Hypertrophy Day.md",
+			"x": 2412,
+			"y": 456,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "grp-str-week-three",
+			"type": "group",
+			"x": 0,
+			"y": 776,
+			"width": 2808,
+			"height": 324,
+			"color": "1",
+			"label": "Week Three"
+		},
+		{
+			"id": "eba13448b6609c86",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Skill Focused Day A.md",
+			"x": 36,
+			"y": 844,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "d81a6aade41d7724",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body A.md",
+			"x": 432,
+			"y": 844,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "f350603c1def4489",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body B.md",
+			"x": 828,
+			"y": 844,
+			"width": 360,
+			"height": 220,
+			"color": "1"
+		},
+		{
+			"id": "f5c91c18a2f7e60a",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Skill Focused Day B.md",
+			"x": 1224,
+			"y": 844,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "5614da56f8ea4158",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body C.md",
+			"x": 1620,
+			"y": 844,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "06fa77fc70aab986",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Full Body D.md",
+			"x": 2016,
+			"y": 844,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "a419f09d331bb3f5",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Three/Weekly Routine/Roaming Hypertrophy Day.md",
+			"x": 2412,
+			"y": 844,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "grp-str-week-four",
+			"type": "group",
+			"x": 0,
+			"y": 1164,
+			"width": 2808,
+			"height": 324,
+			"color": "1",
+			"label": "Week Four"
+		},
+		{
+			"id": "5ae5adbc8ab41d81",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Four/Weekly Routine/Skill Focused Day A.md",
+			"x": 36,
+			"y": 1232,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "a8321beb0734f72b",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body A.md",
+			"x": 432,
+			"y": 1232,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "e7722a35c88c0af1",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body B.md",
+			"x": 828,
+			"y": 1232,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "39b9b6c5c9177c44",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Four/Weekly Routine/Skill Focused Day B.md",
+			"x": 1224,
+			"y": 1232,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "ba7f012f1485dbb5",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body C.md",
+			"x": 1620,
+			"y": 1232,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "2118d69303cdcd78",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Four/Weekly Routine/Full Body D.md",
+			"x": 2016,
+			"y": 1232,
+			"width": 360,
+			"height": 220
+		},
+		{
+			"id": "2ead5a692ffbe8fb",
+			"type": "file",
+			"file": "Super Human Roadmap/Strength/Week Four/Weekly Routine/Roaming Hypertrophy Day.md",
+			"x": 2412,
+			"y": 1232,
+			"width": 360,
+			"height": 220
+		}
+	],
+	"edges": [
+		{
+			"id": "345adf208c2d88ea",
+			"fromNode": "6761e8cc89b0e4e4",
+			"fromSide": "left",
+			"toNode": "9dbba9aeb7b97ab8",
+			"toSide": "top"
+		},
+		{
+			"id": "24326436640947a4",
+			"fromNode": "102fc5503f57f796",
+			"fromSide": "left",
+			"toNode": "63bf5e3483500710",
+			"toSide": "right"
+		},
+		{
+			"id": "216694ee15fbc5e3",
+			"fromNode": "838bf2499f411fc4",
+			"fromSide": "left",
+			"toNode": "102fc5503f57f796",
+			"toSide": "right"
+		}
+	]
+}

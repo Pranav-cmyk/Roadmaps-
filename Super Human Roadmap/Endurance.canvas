@@ -1,0 +1,120 @@
+{
+	"nodes": [
+		{
+			"id": "hdr-endurance",
+			"type": "text",
+			"x": 0,
+			"y": -276,
+			"width": 1680,
+			"height": 220,
+			"color": "5",
+			"text": "## Endurance & Work Capacity Phase\n*High-Output Conditioning Block · Sustains strength & power under fatigue + swim/MIIT capacity*\n\n**Color Key:** Green = Done · Red = Active · Cyan = Reference · Gray = Queued"
+		},
+		{
+			"id": "cap-endurance",
+			"type": "text",
+			"x": 1736,
+			"y": -276,
+			"width": 1060,
+			"height": 220,
+			"color": "6",
+			"text": "### Phase Capstone Benchmarks\n- **Power-Endurance:** Add Weighted Bulgarian Split Squat Jumps cleanly\n- **Aerobic Base:** Steady oxidative conditioning + swim recovery loops\n- **Cycle:** Reset or launch next macro-cycle from [[Superhuman.canvas|Hub]]"
+		},
+		{
+			"id": "grp-end-week-one",
+			"type": "group",
+			"x": 0,
+			"y": 0,
+			"width": 2808,
+			"height": 324,
+			"color": "5",
+			"label": "Week One"
+		},
+		{
+			"id": "b2a11c8c79c66849",
+			"type": "file",
+			"file": "Super Human Roadmap/Endurance/Week One/Weekly Routine/Upper Body Strength & Power.md",
+			"x": 36,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "886b3f623900337b",
+			"type": "file",
+			"file": "Super Human Roadmap/Endurance/Week One/Weekly Routine/Lower Body Strength & Power.md",
+			"x": 432,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "2348682ca5b295d5",
+			"type": "file",
+			"file": "Super Human Roadmap/Endurance/Week One/Weekly Routine/Active Recovery.md",
+			"x": 828,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "c1fd51e29b1131a0",
+			"type": "file",
+			"file": "Super Human Roadmap/Endurance/Week One/Weekly Routine/Upper Body Size & Power.md",
+			"x": 1224,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "57aa70b5e7857360",
+			"type": "file",
+			"file": "Super Human Roadmap/Endurance/Week One/Weekly Routine/Lower Body Size & Power.md",
+			"x": 1620,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "527cc6d25615979f",
+			"type": "file",
+			"file": "Super Human Roadmap/Endurance/Week One/Weekly Routine/Active Recovery.md",
+			"x": 2016,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		},
+		{
+			"id": "40fd6c1c7dce714f",
+			"type": "file",
+			"file": "Super Human Roadmap/Endurance/Week One/Weekly Routine/Roaming Hypertrophy Day.md",
+			"x": 2412,
+			"y": 68,
+			"width": 360,
+			"height": 220,
+			"color": "4"
+		}
+	],
+	"edges": [
+		{
+			"id": "9a1ac0d882e8ce2c",
+			"fromNode": "886b3f623900337b",
+			"fromSide": "left",
+			"toNode": "b2a11c8c79c66849",
+			"toSide": "right"
+		},
+		{
+			"id": "e84afc535e447560",
+			"fromNode": "2348682ca5b295d5",
+			"fromSide": "left",
+			"toNode": "886b3f623900337b",
+			"toSide": "right"
+		}
+	]
+}
