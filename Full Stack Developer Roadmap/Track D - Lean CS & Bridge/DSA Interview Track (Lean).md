@@ -9,7 +9,7 @@ Skip grinding 500 random LeetCode problems — ship **2–3 targeted problems pe
 
 Every problem here reinforces real engineering work: **Intervals** catch duplicate/overlapping worker shifts in Gaurav's Startup, while **Priority Queues / Graphs** power A\* pathfinding in your Robotics roadmap.
 
-**Read / clone:** [LeetCode Company-Wise Problems (from Routine.canvas)](https://github.com/liquidslr/leetcode-company-wise-problems)
+**Read / clone:** [LeetCode Company-Wise Problems (from Routine.canvas)](https://github.com/liquidslr/leetcode-company-wise-problems) · **Daily 30m loop:** [[DSA & Codeforces Track (~30m Daily)]]
 
 ---
 

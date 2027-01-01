@@ -404,6 +404,16 @@
 			"height": 260,
 			"color": "1",
 			"text": "### Con-Fin-Ops — MVP & Backlog\n- **MVP (Active):** Real-name check-in & man-day engine → Local PPE YOLO worker → Safety router + demo UI.\n- **Hardware & Enterprise:** Moved out of core study plan into `confinops-backlog.md`."
+		},
+		{
+			"id": "dsa-codeforces-daily",
+			"type": "file",
+			"file": "Full Stack Developer Roadmap/Track D - Lean CS & Bridge/DSA & Codeforces Track (~30m Daily).md",
+			"x": -420,
+			"y": 1962,
+			"width": 400,
+			"height": 400,
+			"color": "1"
 		}
 	],
 	"edges": [
@@ -479,6 +489,14 @@
 			"fromSide": "right",
 			"toNode": "a7494b0ef1cb805d",
 			"toSide": "left"
+		},
+		{
+			"id": "edge-dsa-cf",
+			"fromNode": "dsa-codeforces-daily",
+			"fromSide": "right",
+			"toNode": "1e6af25fadf863ce",
+			"toSide": "left",
+			"label": "daily 30m"
 		}
 	]
 }

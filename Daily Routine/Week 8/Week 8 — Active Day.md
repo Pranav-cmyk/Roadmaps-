@@ -10,6 +10,7 @@
 - [ ] Core Full Stack — [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]]
 - [ ] SCARF — [[SCARF Codebase Walkthrough & Polish]]
 - [ ] Con-Fin-Ops MVP — [[C1.1 Real-Name Check-In & Man-Day Engine]]
+- [ ] DSA & Codeforces (30m) — [[DSA & Codeforces Track (~30m Daily)]]
 
 ### [[Roboticist.canvas|Google Deepmind Robotics Roadmap]]
 
