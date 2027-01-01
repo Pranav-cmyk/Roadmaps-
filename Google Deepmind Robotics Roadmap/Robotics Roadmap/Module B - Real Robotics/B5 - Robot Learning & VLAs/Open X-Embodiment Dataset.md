@@ -40,7 +40,7 @@ print("Obs keys:", list(builder.info.features["steps"]["observation"].keys()))
 
 - [ ] **Ex 1 (Stream in Colab — Don't Fill Your SSD!):** Open the official Colab notebook and stream a small subset of episodes (e.g. BridgeData V2 or Fractal) without downloading terabytes locally! *(Uses `TFDS` cloud streaming from `gs://`.)*
 
-> **Solution (Solution — Ex 1):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -56,11 +56,11 @@ print("Obs keys:", list(builder.info.features["steps"]["observation"].keys()))
 
 - [ ] **Ex 2 (Visualize Actions):** Plot an episode's RGB frames alongside its 7-D end-effector (gripper tip) action `(dx, dy, dz, droll, dpitch, dyaw, gripper)` and task string.
 
-> **Solution (Solution — Ex 2):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Action Space Audit):** Compare 2 different datasets inside Open X — how do their camera angles, control frequencies (`Hz`), and gripper conventions differ? *(This exact mismatch is why standardization matters!)*
 
-> **Solution (Solution — Ex 3):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

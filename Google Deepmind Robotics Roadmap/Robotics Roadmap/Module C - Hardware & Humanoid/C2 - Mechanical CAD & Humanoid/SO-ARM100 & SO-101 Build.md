@@ -55,7 +55,7 @@ lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robo
 
 - [ ] **Ex 1 (Print/Order + Calibrate):** Assemble leader (hand controller) + follower (motorized) arms and calibrate zero positions/limits in LeRobot.
 
-> **Solution (Solution — Ex 1):** [[SO-ARM100 & SO-101 Build — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[SO-ARM100 & SO-101 Build — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~50 min) — Record → ACT → Deploy
 
@@ -69,7 +69,7 @@ lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robo
 
 - [ ] **Ex 2 (First Real Policy):** Record 50 demos picking up a cube, train **ACT** (Action Chunking with Transformers) on your LOQ/Colab, deploy, measure real success rate, and compare vs your Stage 4 `aloha_sim` results!
 
-> **Solution (Solution — Ex 2):** [[SO-ARM100 & SO-101 Build — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[SO-ARM100 & SO-101 Build — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

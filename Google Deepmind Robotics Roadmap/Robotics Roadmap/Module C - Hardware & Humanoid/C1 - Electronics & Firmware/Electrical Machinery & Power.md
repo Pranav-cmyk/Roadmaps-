@@ -45,7 +45,7 @@ print(f"Energy={E_wh:.1f} Wh | 6S pack={C_ah:.2f} Ah ({C_ah*1000:.0f} mAh) | I_a
 
 - [ ] **Ex 2 (Gear Ratio Math):** Given a BLDC motor with peak torque `2 Nm` and max speed `3000 RPM`, choose a reduction ratio ($N$) to hit `16 Nm` at the knee — what is the new max knee speed in rad/s (radians per second)?
 
-> **Solution (Solution — Ex 2):** [[Electrical Machinery & Power — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Electrical Machinery & Power — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Power Rails & Regen
 
@@ -59,7 +59,7 @@ print(f"Energy={E_wh:.1f} Wh | 6S pack={C_ah:.2f} Ah ({C_ah*1000:.0f} mAh) | I_a
 
 - [ ] **Ex 1 (Power Budget):** Estimate total battery Wh (watt-hours of energy) needed for a 15 kg humanoid averaging 200 W (walking) for 45 minutes, with a 25% safety margin.
 
-> **Solution (Solution — Ex 1):** [[Electrical Machinery & Power — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Electrical Machinery & Power — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

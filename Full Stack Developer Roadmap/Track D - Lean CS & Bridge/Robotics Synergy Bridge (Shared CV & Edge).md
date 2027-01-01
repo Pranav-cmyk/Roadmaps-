@@ -56,7 +56,7 @@ print(asdict(Detection("no_helmet", 0.91, (120, 48, 210, 165))))
 
 - [ ] Keep **one shared `vision-benchmarks.md`** recording every FPS / latency (`p50`, `p95`) run on your Lenovo LOQ RTX 4060 and Raspberry Pi 5 — reuse those numbers in *both* Gaurav's hardware spec AND your `robotics-portfolio` README!
 
-> **Solution (Solution — Ex 1 (`vision-benchmarks.md` + `bench_detector.py`)):** [[Robotics Synergy Bridge (Shared CV & Edge) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (`vision-benchmarks.md` + `bench_detector.py`)):** [[Robotics Synergy Bridge (Shared CV & Edge) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~40 min) — One Edge Box (RPi 5)
 
@@ -71,7 +71,7 @@ print(asdict(Detection("no_helmet", 0.91, (120, 48, 210, 165))))
 
 - [ ] When you wrap YOLO in a ROS 2 node for Robotics B3, reuse the exact detector class you wrote for Gaurav's `C1.2` PPE (Personal Protective Equipment) pipeline.
 
-> **Solution (Solution — Ex 2 (`shared_vision/detector.py` + ROS 2 Wrapper)):** [[Robotics Synergy Bridge (Shared CV & Edge) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (`shared_vision/detector.py` + ROS 2 Wrapper)):** [[Robotics Synergy Bridge (Shared CV & Edge) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

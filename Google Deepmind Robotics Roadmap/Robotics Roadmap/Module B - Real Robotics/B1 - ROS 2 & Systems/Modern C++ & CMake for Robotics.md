@@ -56,7 +56,7 @@ g++ -std=c++17 -O2 quick_tick.cpp -o quick_tick && ./quick_tick
 
 - [ ] **Ex 2 (Smart Pointers & Const Ref):** Write a C++ `PIDController` (Proportional-Integral-Derivative feedback loop) class accepting `const double&` references and storing a pre-allocated buffer (zero `new`/`malloc` inside `update()`!).
 
-> **Solution (Solution — Ex 2):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Smart Pointers & Project Setup
 
@@ -78,7 +78,7 @@ g++ -std=c++17 -O2 quick_tick.cpp -o quick_tick && ./quick_tick
 
 - [ ] **Ex 1 (Port Your ROS 2 Node):** Rewrite your Python joint-angle publisher/subscriber from [[ROS 2 Jazzy Core]] in **C++** using `rclcpp` (ROS 2's C++ library), `CMakeLists.txt`, and `colcon build`.
 
-> **Solution (Solution — Ex 1):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~45 min) — `rclcpp` & Jitter Bench
 
@@ -92,7 +92,7 @@ g++ -std=c++17 -O2 quick_tick.cpp -o quick_tick && ./quick_tick
 
 - [ ] **Ex 3 (Benchmark Loop Jitter):** Measure max/`p99` (worst 1%) loop latency of a 1 kHz control loop in Python vs C++ over 10,000 ticks and compare worst-case spikes.
 
-> **Solution (Solution — Ex 3):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~25 min) — Review & C++ ↔ Python Interop Check
 

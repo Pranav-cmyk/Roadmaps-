@@ -42,7 +42,7 @@ ros2 run demo_nodes_cpp listener  # terminal 2 (RPi 5 over SSH)
 
 - [ ] **Ex 1 (Install ROS 2 on RPi 5):** Run ROS 2 Jazzy natively (Ubuntu 24.04) or in a Docker container on your USB-booted RPi 5 over SSH.
 
-> **Solution (Solution — Ex 1):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~55 min) — ROS 2 Foundations (Part 1) & Multi-Machine Ping
 
@@ -56,7 +56,7 @@ ros2 run demo_nodes_cpp listener  # terminal 2 (RPi 5 over SSH)
 
 - [ ] **Ex 2 (Cross-Machine Ping):** Run `talker` on LOQ and `listener` on RPi 5 (and vice versa). If multicast (Wi-Fi auto-discovery) fails over Wi-Fi, configure `CYCLONEDDS_URI` or connect with an Ethernet cable!
 
-> **Solution (Solution — Ex 2):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~55 min) — ROS 2 Foundations (Part 2)
 
@@ -76,7 +76,7 @@ ros2 run demo_nodes_cpp listener  # terminal 2 (RPi 5 over SSH)
 
 - [ ] **Ex 3 (Resource Check):** Monitor CPU%, RAM, and CPU temp (`vcgencmd measure_temp`) on the Pi while running your ROS 2 node with `htop`.
 
-> **Solution (Solution — Ex 3):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~25 min) — Weekly Checkpoint & Hardening
 

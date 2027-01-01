@@ -40,7 +40,7 @@ Expected outcome: requesting another site's ID returns `404 Not Found` (doesn't 
 
 *Run this 5-point audit across SCARF's own auth files:*
 
-> **Solution (Solution — Ex 1 (Security Audit Checklist)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Security Audit Checklist)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — OWASP API Security Top 10 & BOLA Test
 
@@ -56,7 +56,7 @@ Expected outcome: requesting another site's ID returns `404 Not Found` (doesn't 
 
 *Prove cross-site isolation automatically with this fast Pytest guard:*
 
-> **Solution (Solution — Ex 2 (RBAC Guard + Pytest BOLA Test)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (RBAC Guard + Pytest BOLA Test)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — HMAC Gate Webhook Verification
 
@@ -71,7 +71,7 @@ Expected outcome: requesting another site's ID returns `404 Not Found` (doesn't 
 
 *Lock down `POST /api/gate/checkin` against spoofed payloads and replay attacks:*
 
-> **Solution (Solution — Ex 3 (HMAC-SHA256 Gate Webhook Verifier)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (HMAC-SHA256 Gate Webhook Verifier)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Postgres RLS Defense-in-Depth
 

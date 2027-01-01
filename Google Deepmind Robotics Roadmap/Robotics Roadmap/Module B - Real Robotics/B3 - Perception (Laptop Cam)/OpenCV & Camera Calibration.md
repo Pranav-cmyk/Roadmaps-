@@ -41,7 +41,7 @@ print(f"ok={ok} shape={frame.shape if ok else None} | est depth Z = {fx * W_m / 
 
 - [ ] **Ex 1 (Live Color Tracker):** Track a brightly colored object (bottle cap / sticky note) in `HSV` color space (separates color from brightness) via webcam and overlay its centroid `(u, v)` (center pixel) + velocity vector.
 
-> **Solution (Solution — Ex 1):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -57,7 +57,7 @@ print(f"ok={ok} shape={frame.shape if ok else None} | est depth Z = {fx * W_m / 
 
 - [ ] **Ex 2 (Calibrate Your LOQ Webcam):** Display a checkerboard on your phone, take 15–20 angled webcam photos, and run `cv2.calibrateCamera()` to print your camera matrix `K` (focal lengths & image center) and distortion coeffs `D` (lens-curve fix numbers)!
 
-> **Solution (Solution — Ex 2):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -73,7 +73,7 @@ print(f"ok={ok} shape={frame.shape if ok else None} | est depth Z = {fx * W_m / 
 
 - [ ] **Ex 3 (6DoF ArUco Pose):** Display an `ArUco` tag (square black-and-white fiducial marker) on your phone screen, detect it with `cv2.aruco`, estimate 3D pose (`solvePnP`), and draw RGB X/Y/Z coordinate axes locked onto the tag live!
 
-> **Solution (Solution — Ex 3):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

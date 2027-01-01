@@ -57,11 +57,11 @@ print(f"Hand at ({hand[0]:.2f}, {hand[1]:.2f})")
 
 - [x] **Mini 1 — Spin an Arrow Like a Robot Arm:** Take an arrow pointing right `[1, 0]`, rotate it `0°, 45°, 90°, 135°, 180°` using `A @ v` (`@` = matrix multiply, `v` = vector), and draw a pinwheel!
 
-> **Solution (Solution — Mini 1 (Pinwheel)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Mini 1 (Pinwheel)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [x] **Mini 2 — Plot a Spiral (Hello, Trajectories!):** Make `t = np.linspace(0, 4*np.pi, 300)` (`t` = angle steps in radians), let radius `r` grow with `t`, and plot a smooth galaxy spiral.
 
-> **Solution (Solution — Mini 2 (Spiral)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Mini 2 (Spiral)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -73,7 +73,7 @@ print(f"Hand at ({hand[0]:.2f}, {hand[1]:.2f})")
 
 - [ ] **Mini 3 — Draw a Tiny Stick Robot:** Use `plt.plot` for two links and `plt.scatter` for its shoulder, elbow, and hand. Change the two angles and watch it reach!
 
-> **Solution (Solution — Mini 3 (Stick Robot)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Mini 3 (Stick Robot)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

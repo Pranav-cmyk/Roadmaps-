@@ -45,7 +45,7 @@ python -m mujoco.viewer --mjcf=double_pendulum.xml
 
 - [ ] **Ex 1 (Build From Scratch):** Write a `double_pendulum.xml` (`MJCF` file) by hand and drop it into `python -m mujoco.viewer` — poke it with `Ctrl + Right-Click` drag!
 
-> **Solution (Solution — Ex 1):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -61,7 +61,7 @@ python -m mujoco.viewer --mjcf=double_pendulum.xml
 
 - [ ] **Ex 2 (Control Loop in Python):** Step MuJoCo in Python (`mujoco.mj_step`), read `data.qpos`/`data.qvel` (joint positions & velocities), and apply a `PD` torque controller `ctrl = kp*(target-q) - kd*dq` (spring pull minus damping) to hold a 2-link arm straight out horizontally against gravity!
 
-> **Solution (Solution — Ex 2):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -77,7 +77,7 @@ python -m mujoco.viewer --mjcf=double_pendulum.xml
 
 - [ ] **Ex 3 (Contact Physics):** Drop a bouncy ball onto a floor plane; tweak `solref` (contact softness/damping) / `friction` attributes and see how contact softness changes bounce height and sliding.
 
-> **Solution (Solution — Ex 3):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

@@ -40,11 +40,11 @@ uv pip install -e aloha_sim imageio imageio-ffmpeg
 
 - [ ] **Ex 1 (Run `aloha_sim`):** Install `aloha_sim` with `uv` (fast Python env manager), list all tabletop tasks, and step a scripted/keyboard demo while saving frames to video.
 
-> **Solution (Solution — Ex 1):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Inspect Observations):** Print camera keys, image resolution, and the **14-D joint action vector** (6 joints + 1 gripper × 2 arms!).
 
-> **Solution (Solution — Ex 2):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -60,7 +60,7 @@ uv pip install -e aloha_sim imageio imageio-ffmpeg
 
 - [ ] **Ex 3 (Benchmark Script):** Write a clean evaluation loop that runs 10 rollouts (full test episodes), logs per-step stats + success rate, and saves failed rollout MP4s for inspection.
 
-> **Solution (Solution — Ex 3):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

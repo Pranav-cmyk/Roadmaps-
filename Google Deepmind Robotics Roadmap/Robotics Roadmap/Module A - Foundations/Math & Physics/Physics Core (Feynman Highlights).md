@@ -62,7 +62,7 @@ for name, r in [("hip", 0.1), ("ankle", 0.6)]:
 
 - [ ] **Ex 1 (Swing Inertia Calc):** Calculate $I = mr^2$ (`I` = moment of inertia) for a 0.5 kg motor at 0.1 m vs 0.6 m from the hip joint. How much extra torque is needed for the same angular acceleration $\ddot{\theta} = 20\,\text{rad/s}^2$ (`θ̈` = angular acceleration)?
 
-> **Solution (Solution — Ex 1):** [[Physics Core (Feynman Highlights) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Physics Core (Feynman Highlights) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -78,7 +78,7 @@ for name, r in [("hip", 0.1), ("ankle", 0.6)]:
 
 - [ ] **Ex 2 (Center of Mass):** Compute the 2D Center of Mass (`CoM`) of a simplified 3-link stick-figure humanoid (torso + thigh + shin) in Python and draw the `support polygon` (foot footprint) beneath its feet. Watch when it tips over!
 
-> **Solution (Solution — Ex 2):** [[Physics Core (Feynman Highlights) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Physics Core (Feynman Highlights) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

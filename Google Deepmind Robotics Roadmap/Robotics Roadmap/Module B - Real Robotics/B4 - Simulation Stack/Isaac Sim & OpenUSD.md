@@ -41,7 +41,7 @@ ros2 topic hz /sim_camera/rgb
 
 - [ ] **Ex 1 (URDF → USD):** Import your custom arm `URDF` (XML robot description) from [[URDF, TF2 & RViz2]] into Isaac Sim (`USD` scene format) and apply joint position drives (`DriveAPI`).
 
-> **Solution (Solution — Ex 1):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -57,11 +57,11 @@ ros2 topic hz /sim_camera/rgb
 
 - [ ] **Ex 2 (ROS 2 Bridge):** Stream a virtual `RGB` camera topic from Isaac Sim straight into **ROS 2 / RViz2** (or Foxglove) and measure frame rate (`Hz`).
 
-> **Solution (Solution — Ex 2):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Domain Randomization):** Randomize table lighting, texture color, and object position across 50 rendered frames and save a mini **synthetic dataset** (simulated `RGB` + 2D bounding boxes)!
 
-> **Solution (Solution — Ex 3):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

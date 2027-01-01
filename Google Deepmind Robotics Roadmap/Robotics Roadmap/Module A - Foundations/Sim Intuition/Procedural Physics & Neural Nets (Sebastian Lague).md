@@ -41,7 +41,7 @@ print(f"y_hat={y_hat:.4f}  loss={0.5 * (y_hat - y) ** 2:.4f}")
 
 - [ ] **Ex 1 (Watch & Dissect):** Watch Sebastian's Neural Network video and trace **one forward pass + one gradient update** by hand for a 2→2→1 network (2 inputs, 2 hidden neurons, 1 output).
 
-> **Solution (Solution — Ex 1 (Exact Verified Numbers, Sigmoid + MSE)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Exact Verified Numbers, Sigmoid + MSE)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~40 min) — Swarms & Rigid-Body Contrast
 
@@ -55,11 +55,11 @@ print(f"y_hat={y_hat:.4f}  loss={0.5 * (y_hat - y) ** 2:.4f}")
 
 - [ ] **Ex 2 (Mini Swarm / Gravity):** Code a 2D 50-agent Boids simulation (or 3-body gravity simulation) in Unity or Python/Pygame. Add an obstacle circle and observe how local repulsion breaks deadlocks.
 
-> **Solution (Solution — Ex 2 (50-Agent 2D Boids + Obstacle Avoidance)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (50-Agent 2D Boids + Obstacle Avoidance)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Bridge to PyTorch):** Rebuild a tiny 2D spiral classifier first using raw NumPy gradients, then in 15 lines of PyTorch — feel how `loss.backward()` (automatic backpropagation) automates exactly what you derived.
 
-> **Solution (Solution — Ex 3 (Side-by-Side NumPy vs PyTorch Spiral Classifier)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Side-by-Side NumPy vs PyTorch Spiral Classifier)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 

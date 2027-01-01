@@ -46,7 +46,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 - [ ] **Ex 1 (Build a Map):** Launch a simulated differential-drive robot (Gazebo/TurtleBot3 or Isaac Sim) with `slam_toolbox`, teleop (keyboard-drive) it around a room with keyboard, and save the `.pgm`/`.yaml` map!
 
-> **Solution (Solution — Ex 1):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~50 min) — AMCL & Nav2 Autonomous Goal
 
@@ -60,7 +60,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 - [ ] **Ex 2 (Autonomous Nav2 Goal):** Load your saved map, launch **Nav2** (Navigation2), click **2D Goal Pose** in **RViz2** (ROS 2 3D viewer), and watch the robot plan and drive there.
 
-> **Solution (Solution — Ex 2):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~40 min) — Costmaps & Dynamic Obstacles
 
@@ -73,7 +73,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 - [ ] **Ex 3 (Dynamic Obstacle Test):** Drop a box right onto the robot's path mid-run — inspect the **local costmap** (live danger grid around the robot) and tune inflation radius (safety margin) so it replans cleanly instead of getting stuck.
 
-> **Solution (Solution — Ex 3):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~25 min) — GPU 3D Mapping Preview
 

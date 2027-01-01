@@ -55,7 +55,7 @@ for N in [20, 100]:
 
 - [ ] **Ex 1 (Eval Noise Simulator):** Simulate two policies with *identical* true success rate `p = 0.6` over `N = 10, 20, 100, 500` trials (`N` = rollouts per policy), repeated 1,000 times. How often does noise fool you into thinking one beats the other by ≥10%?
 
-> **Solution (Solution — Ex 1):** [[Statistics & ML Math (ISLP) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Statistics & ML Math (ISLP) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -71,7 +71,7 @@ for N in [20, 100]:
 
 - [ ] **Ex 2 (Bias-Variance Plot):** Fit polynomial degrees 1, 3, and 15 to noisy sine-wave points. Plot train vs validation `MSE` (mean squared error) to feel overfitting visually.
 
-> **Solution (Solution — Ex 2):** [[Statistics & ML Math (ISLP) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Statistics & ML Math (ISLP) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

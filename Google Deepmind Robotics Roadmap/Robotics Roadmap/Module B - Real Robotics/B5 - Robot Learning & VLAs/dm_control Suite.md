@@ -41,11 +41,11 @@ print("Action:", env.action_spec(), "| Reward:", round(float(ts.reward), 4))
 
 - [ ] **Ex 1 (Run Tutorial Notebook):** Run `tutorial.ipynb` locally on Linux (set `MUJOCO_GL=egl` for headless GPU or `glfw` for a window) or on Colab. Inspect `time_step.observation` and `action_spec()`.
 
-> **Solution (Solution — Ex 1):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Hand-Crafted Baseline):** Beat a random policy on `cartpole.balance` or `pendulum.swingup` using a 3-line heuristic (`PD`) controller before training RL.
 
-> **Solution (Solution — Ex 2):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -62,7 +62,7 @@ print("Action:", env.action_spec(), "| Reward:", round(float(ts.reward), 4))
 
 - [ ] **Ex 3 (Train PPO on Walker):** Train a **PPO** agent on `walker.walk` (or `humanoid.stand` on GPU/Colab) and render an MP4 rollout!
 
-> **Solution (Solution — Ex 3):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

@@ -43,11 +43,11 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 
 - [ ] **Ex 1 (Attention in 20 Lines):** Implement single-head **and** causal (no future peeking) self-attention in pure PyTorch without `nn.MultiheadAttention`. Print the attention weight matrix and verify rows sum to `1.0`.
 
-> **Solution (Solution — Ex 1):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Why Scale by √dk?):** Multiply two random Gaussian vectors of dimension `d = 1, 64, 512, 4096`. Observe how variance grows as `d`, pushing `softmax` (score-to-probability function) into flat saturated regions unless divided by $\sqrt{d}$!
 
-> **Solution (Solution — Ex 3):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~55 min) — Tiny GPT (Part 1)
 
@@ -69,7 +69,7 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 
 - [ ] **Ex 2 (Build Tiny GPT):** Follow Karpathy's GPT walkthrough and train a character-level Transformer on a small text file on your RTX 4060.
 
-> **Solution (Solution — Ex 2 (Compact Runnable Tiny GPT Starter)):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Compact Runnable Tiny GPT Starter)):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~35 min) — Tokenization & Systems
 

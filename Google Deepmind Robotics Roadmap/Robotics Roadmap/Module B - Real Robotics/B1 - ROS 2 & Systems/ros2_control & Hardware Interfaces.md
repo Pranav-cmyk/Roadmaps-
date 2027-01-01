@@ -42,7 +42,7 @@ ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64
 
 - [ ] **Ex 1 (Run RRBot Demo):** Install `ros-jazzy-ros2-control` and `ros-jazzy-ros2-controllers`, run the 2-joint `RRBot` (Revolute-Revolute Robot) demo, and list active controllers with `ros2 control list_controllers`.
 
-> **Solution (Solution — Ex 1):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — YAML Config & Live Switching
 
@@ -56,7 +56,7 @@ ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64
 
 - [ ] **Ex 2 (Controller Switching):** Switch dynamically between two controllers (e.g., `position` ↔ `velocity` controller) without restarting the robot node!
 
-> **Solution (Solution — Ex 2):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Hardware Interfaces (`SystemInterface`)
 
@@ -69,7 +69,7 @@ ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64
 
 - [ ] **Ex 3 (Mock vs Sim):** Map out how your future real humanoid's `SimpleFOC` (BLDC motor firmware) / **CAN** (Controller Area Network) motor bus would plug into `SystemInterface::read()` and `SystemInterface::write()`.
 
-> **Solution (Solution — Ex 3):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~25 min) — Safety Watchdogs & Plugin Swaps
 

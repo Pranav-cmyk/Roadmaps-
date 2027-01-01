@@ -46,7 +46,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 1 (Tune PID From Scratch):** Write a 1D drone-altitude **PID** (Proportional-Integral-Derivative) simulator (`m = 1 kg`, gravity `g = 9.81`). Step target `0 → 5 m`: observe pure P (oscillates forever), PD (steady-state droop under gravity!), and PID (zero steady-state error!).
 
-> **Solution (Solution — Ex 1):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~30 min) — Actuator Saturation & Anti-Windup
 
@@ -60,7 +60,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 2 (Anti-Windup Trap):** Clamp max thrust to `15 N` and watch the `I` (integral) term wind up and cause huge overshoot — then add integral clamping!
 
-> **Solution (Solution — Ex 2):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — State-Space & Observability
 
@@ -82,7 +82,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 3 (LQR Cart-Pole):** Linearize the cart-pole around $\theta = 0$ (straight upright), compute `K` (optimal gain matrix) with `scipy.linalg.solve_continuous_are`, and kick the pole with an impulse disturbance. How big a push can **LQR** survive?
 
-> **Solution (Solution — Ex 3):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — `Q`/`R` Tradeoff Experiment
 

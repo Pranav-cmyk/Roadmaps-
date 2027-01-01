@@ -48,7 +48,7 @@ print(f"3D target = ({(u - cx) * Z / fx:.2f}, {(v - cy) * Z / fy:.2f}, {Z:.2f}) 
 
 - [ ] **Ex 2 (Zero-Shot vs Fine-Tuned):** Compare what a general `VLM`/vision encoder (pretrained model used **zero-shot** with no extra training) understands out-of-the-box (*"point to the cup handle"*) vs what breaks (mirror reflections, clear glass, tiny depth errors).
 
-> **Solution (Solution — Ex 2):** [[Vision Foundation Models & Depth — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Vision Foundation Models & Depth — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -64,7 +64,7 @@ print(f"3D target = ({(u - cx) * Z / fx:.2f}, {(v - cy) * Z / fy:.2f}, {Z:.2f}) 
 
 - [ ] **Ex 1 (2D → 3D Deprojection):** Combine your calibrated camera matrix `K` (focal lengths & optical center) with a quick **monocular depth map** (distance estimated from one webcam snapshot of your desk) to plot a rough **3D point cloud** in Rerun/Open3D!
 
-> **Solution (Solution — Ex 1):** [[Vision Foundation Models & Depth — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Vision Foundation Models & Depth — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

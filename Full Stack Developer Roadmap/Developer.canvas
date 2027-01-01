@@ -7,7 +7,7 @@
 			"y": 0,
 			"width": 2028,
 			"height": 2158,
-			"label": "Track C · Con-Fin-Ops (Gaurav's Startup) — Capstone: Site Vision → Enterprise ERP"
+			"label": "Con-Fin-Ops (Gaurav's Startup) — MVP → Backlog"
 		},
 		{
 			"id": "efa1a568f172d181",
@@ -16,7 +16,7 @@
 			"y": -680,
 			"width": 1328,
 			"height": 520,
-			"label": "00 · Start Here · Parallel Launch Hub"
+			"label": "Start Here — Launch Hub"
 		},
 		{
 			"id": "8c3b7ef4bab4cbf9",
@@ -25,7 +25,7 @@
 			"y": 0,
 			"width": 904,
 			"height": 1368,
-			"label": "Track A · Core Full Stack — Capstone: Deployable API + Auth App"
+			"label": "Core Full Stack — Deployable API + Auth App"
 		},
 		{
 			"id": "5c3751e125a7dd35",
@@ -34,7 +34,7 @@
 			"y": 1458,
 			"width": 904,
 			"height": 944,
-			"label": "Track D · Lean CS & Robotics Bridge — Fast Web Control Dashboards"
+			"label": "CS & Robotics Bridge — Fast Web Telemetry UI"
 		},
 		{
 			"id": "32b8f2832d3e7cc2",
@@ -43,7 +43,7 @@
 			"y": 0,
 			"width": 904,
 			"height": 944,
-			"label": "Track B · SCARF Platform — Capstone: scarf-app.cloud.run (Live)"
+			"label": "SCARF — Live Coaching Platform (scarf-app.cloud.run)"
 		},
 		{
 			"id": "c82b8e6a960a3c3b",
@@ -52,7 +52,7 @@
 			"y": 110,
 			"width": 1328,
 			"height": 944,
-			"label": "Track C1 · MVP Pipeline (₹0 Hardware) — Check-In + PPE + Dashboard"
+			"label": "Con-Fin-Ops MVP — Check-In, PPE & Dashboard (₹0 Hardware)"
 		},
 		{
 			"id": "a7494b0ef1cb805d",
@@ -61,7 +61,7 @@
 			"y": 1144,
 			"width": 904,
 			"height": 944,
-			"label": "Track C2 · Hardware & Edge Design — Jetson / Camera Rig Selection"
+			"label": "Con-Fin-Ops Hardware — Backlog (confinops-backlog.md)"
 		},
 		{
 			"id": "4df87d562b8eaed2",
@@ -70,7 +70,7 @@
 			"y": 1144,
 			"width": 904,
 			"height": 944,
-			"label": "Track C3 · Enterprise Scale — Multi-Site Auth, Billing & Alerts"
+			"label": "Con-Fin-Ops Enterprise — Backlog (confinops-backlog.md)"
 		},
 		{
 			"id": "62ff31a1e9cbffff",
@@ -373,7 +373,7 @@
 			"width": 1600,
 			"height": 520,
 			"color": "6",
-			"text": "## Learning Tracks & Capstone Map — Developer\n\n| Track | Target Mini-Projects (per card) | Capstone Project |\n|---|---|---|\n| **Track A · Core Full Stack** | Static pages → React components → REST API → Postgres schema → Auth | Full-stack CRUD + Auth app |\n| **Track B · SCARF Platform** | Trainer dashboard → Template modal → Messages drawer → Client mobile view | Live `scarf-app.cloud.run` |\n| **Track C1 · Con-Fin-Ops MVP** | Real-name check-in (`C1.1`) → PPE YOLO vision (`C1.2`) → Man-day dashboard | 3-service local demo (`confinops-mvp`) |\n| **Track C2/C3 · Scale** | Camera placement & BOM → Multi-site RBAC → Alerting & ERP hooks | Production site-safety SaaS |\n| **Track D · CS & Bridge** | Data structures → Docker/CI → Live WebSocket telemetry UI | Browser dashboard for ROS 2 / RPi 5 |"
+			"text": "## Learning Tracks & Capstone Map — Developer\n\n| Track | Card Mini-Projects | Capstone Project |\n|---|---|---|\n| **Core Full Stack** | Static pages → React → REST API → Postgres → Auth | Full-stack CRUD + Auth app |\n| **SCARF** | Trainer dashboard → AI assistant (50+ evals) → Rep judge → Monitoring | Live `scarf-app.cloud.run` |\n| **Con-Fin-Ops MVP** | Check-in engine → PPE YOLO vision → Man-day dashboard | 3-service local demo (`confinops-mvp`) |\n| **Hardware / Enterprise** | *Moved to `confinops-backlog.md`* | Production site-safety SaaS |\n| **CS & Robotics Bridge** | DSA + C++ → Docker/CI → WebSocket telemetry UI | Browser dashboard for ROS 2 / RPi 5 |"
 		},
 		{
 			"id": "trk-dev-a-d",
@@ -383,7 +383,7 @@
 			"width": 904,
 			"height": 260,
 			"color": "5",
-			"text": "### Track A + D · Capstone Checklist\n- **A Capstone:** React frontend + FastAPI/Node backend + Postgres + JWT auth deployed.\n- **D Capstone:** Live WebSocket telemetry panel streaming RPi 5 / ROS 2 robot state to browser.\n- *Rule:* Every card builds 1 working slice directly into SCARF or Con-Fin-Ops."
+			"text": "### Core Full Stack + CS Bridge — Capstones\n- **Core Full Stack:** React frontend + FastAPI/Postgres + JWT auth deployed.\n- **CS & Robotics Bridge:** Live WebSocket telemetry panel streaming RPi 5 / ROS 2 state."
 		},
 		{
 			"id": "trk-dev-b",
@@ -393,7 +393,7 @@
 			"width": 904,
 			"height": 260,
 			"color": "4",
-			"text": "### Track B · SCARF Platform Capstone\n- **Project:** `Pranav-cmyk/scarf-platform` (live at `scarf-app.cloud.run`)\n- **Mini-Projects:** Auth flow → Trainer canvas → Program progress → Client mobile Today/Coach views.\n- **Next Polish:** Client walkthrough, error states, and real-data QA."
+			"text": "### SCARF — Flagship AI Capstone\n- **Repo:** `Pranav-cmyk/scarf-platform` (live at `scarf-app.cloud.run`)\n- **2027 Plan:** Core/CI (Jan–Mar) → AI assistant w/ 50+ evals (Apr–Jun) → Rep judge (Jul–Sep) → Monitoring (Oct–Dec)."
 		},
 		{
 			"id": "trk-dev-c",
@@ -403,7 +403,7 @@
 			"width": 2028,
 			"height": 260,
 			"color": "1",
-			"text": "### Track C · Con-Fin-Ops (Gaurav's Startup) Capstone\n- **C1 (Active MVP, ₹0 Hardware):** `C1.1` Real-name check-in & man-day engine → `C1.2` Local PPE YOLO worker (`cv_worker`) → Safety router + demo UI.\n- **C2 (Hardware):** Edge camera mount, compute sizing (LOQ → Jetson/RPi 5), and BOM.\n- **C3 (Enterprise):** Multi-site tenancy, automated alerts, ERP/payroll export & SLA monitoring."
+			"text": "### Con-Fin-Ops — MVP & Backlog\n- **MVP (Active):** Real-name check-in & man-day engine → Local PPE YOLO worker → Safety router + demo UI.\n- **Hardware & Enterprise:** Moved out of core study plan into `confinops-backlog.md`."
 		}
 	],
 	"edges": [

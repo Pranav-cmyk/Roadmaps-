@@ -56,15 +56,15 @@ cd gemini-robotics-sdk && find examples safari_sdk -maxdepth 3 -not -path '*/.*'
 
 - [ ] **Ex 1 (Explore `gemini-robotics-sdk`):** Read the repo's `examples/` and `safari_sdk/` layout to see how robot observations, task strings, and actions are wrapped and logged (e.g., `MCAP`, a timestamped replay log format!).
 
-> **Solution (Solution — Ex 1):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Paper Synthesis Table):** Compare **RT-2**, **OpenVLA**, **π0**, **SmolVLA**, and **GR00T N1** in a 5-row table: *Backbone*, *Action Head (discrete tokens vs diffusion/flow)*, *Data*, and *Control Hz*.
 
-> **Solution (Solution — Ex 2):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Try SmolVLA in Colab/Sim):** Fine-tune or run inference with **SmolVLA** (designed to fit normal GPUs!) on a LeRobot simulation task and compare latency vs ACT (fast non-VLM baseline).
 
-> **Solution (Solution — Ex 3):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -76,7 +76,7 @@ cd gemini-robotics-sdk && find examples safari_sdk -maxdepth 3 -not -path '*/.*'
 
 > **Why it matters:** Real robot deployments fail on latency and dropped frames just as often as model accuracy — benchmarking early keeps your control loop honest, and building a tiny VLA end-to-end demystifies every frontier model.
 
-> **Solution (Solution — Ex 4 (Mini-VLA from Scratch)):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 4 (Mini-VLA from Scratch)):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 

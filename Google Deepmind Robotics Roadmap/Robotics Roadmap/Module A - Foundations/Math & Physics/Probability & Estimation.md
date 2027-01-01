@@ -58,7 +58,7 @@ print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
 
 - [ ] **Ex 1 (Noisy Tracker):** Complete Chapters 1–4 of *Kalman and Bayesian Filters in Python* (Discrete Bayes + 1D Kalman Filter notebooks).
 
-> **Solution (Solution — Ex 1 (Core 1D Predict/Update Reference)):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Core 1D Predict/Update Reference)):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -74,11 +74,11 @@ print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
 
 - [ ] **Ex 2 (Sensor Fusion Sim):** Generate a ground-truth sine-wave position. Add high-noise measurements + drifting velocity odometry (`odom`). Fuse them with a 2-state `[pos, vel]` Kalman filter and show `RMSE` (root mean square error) beats *both* individual sensors.
 
-> **Solution (Solution — Ex 2):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Break It On Purpose):** Set measurement noise `R` to `0.0001` (over-trust camera) vs `100` (ignore camera). Plot how the filter reacts to a sudden outlier spike!
 
-> **Solution (Solution — Ex 3):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

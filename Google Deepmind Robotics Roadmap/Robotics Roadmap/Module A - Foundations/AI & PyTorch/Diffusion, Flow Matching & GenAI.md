@@ -36,7 +36,7 @@ print("t=0..1 xt:", xt.squeeze().round(decimals=2).tolist(), "| v*:", v_star.squ
 
 - [ ] **Ex 1 (Multimodal Failure Demo):** Create a 1D dataset where half the targets are `-1` and half are `+1` for input `x=0`. Train a tiny MSE MLP (Mean Squared Error multilayer perceptron) and watch it stubbornly output `0`.
 
-> **Solution (Solution — Ex 1):** [[Diffusion, Flow Matching & GenAI — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Diffusion, Flow Matching & GenAI — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — DDPM & Flow Matching
 
@@ -50,7 +50,7 @@ print("t=0..1 xt:", xt.squeeze().round(decimals=2).tolist(), "| v*:", v_star.squ
 
 - [ ] **Ex 2 (1D Toy DDPM / Flow Matching):** Train a tiny 3-layer network to reverse Gaussian noise (or learn a velocity field $v_\theta(x_t, t)$ from noise to data) on the exact same `{-1, +1}` dataset (or 2D spiral). Plot 500 generated samples — verify both modes survive!
 
-> **Solution (Solution — Ex 2 (Clean 1D Flow Matching in 25 Lines!)):** [[Diffusion, Flow Matching & GenAI — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Clean 1D Flow Matching in 25 Lines!)):** [[Diffusion, Flow Matching & GenAI — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~30 min) — Robot Action Policies & VLAs
 

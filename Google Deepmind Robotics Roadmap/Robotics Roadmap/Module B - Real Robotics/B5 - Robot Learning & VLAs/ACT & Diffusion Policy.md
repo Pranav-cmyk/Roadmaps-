@@ -40,11 +40,11 @@ lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act \
 
 - [ ] **Ex 1 (Read Both Papers):** Read key architecture figures in **ACT (arXiv:2304.13705)** and **Diffusion Policy (arXiv:2303.04137)** — draw both input→output block diagrams in your own words. *(Both are action-chunking imitation learning policies; contrast single-pass CVAE vs iterative denoising.)*
 
-> **Solution (Solution — Ex 1):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Compare Action Chunking):** On a toy 1-step vs `k=16` chunk prediction task, explain *why* predicting chunks handles brief hesitations/pauses in human demos much better than single-step prediction! *(`k=16` means predicting 16 future steps at once.)*
 
-> **Solution (Solution — Ex 2):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -61,7 +61,7 @@ lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act \
 
 - [ ] **Ex 3 (Train One Policy):** Train **ACT** on a public LeRobot sim dataset (e.g., `pusht` or `aloha_sim` via Colab/RTX 4060) and test chunk sizes `k=10` vs `k=50`. *(Compare smoothness, stalls, and success rate.)*
 
-> **Solution (Solution — Ex 3):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

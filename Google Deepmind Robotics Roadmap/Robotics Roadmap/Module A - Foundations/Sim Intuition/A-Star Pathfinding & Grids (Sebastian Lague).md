@@ -36,7 +36,7 @@ for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
 
 - [ ] **Ex 1 (Watch + Implement):** Follow Sebastian Lague's A* E01–E03 in Unity *or* implement A* on a 20×20 NumPy occupancy grid (0 = free, 1 = wall) in Python.
 
-> **Solution (Solution — Ex 1 (Complete 8-Connected A* in Python)):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Complete 8-Connected A* in Python)):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Heap Speedup
 
@@ -50,7 +50,7 @@ for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
 
 - [ ] **Ex 2 (Compare Heuristics):** Run your A* with (a) `h = 0` (Dijkstra, blind shortest-path search), (b) Manhattan/Euclidean `h` (straight-line/grid distance estimate), and (c) `h * 5` (weighted/greedy, trades optimality for speed). Log **nodes expanded** and **path length** for each!
 
-> **Solution (Solution — Ex 2):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — Nav2 Costmaps
 
@@ -64,7 +64,7 @@ for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
 
 - [ ] **Ex 3 (Inflation Radius):** Robots aren't 1-pixel dots! Inflate every obstacle cell by 1–2 cells (just like **Nav2 costmaps**, padded safety maps) and watch the planner safely hug corners with clearance.
 
-> **Solution (Solution — Ex 3):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 

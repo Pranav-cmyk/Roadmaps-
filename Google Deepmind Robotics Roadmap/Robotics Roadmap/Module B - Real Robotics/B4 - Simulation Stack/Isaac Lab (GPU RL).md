@@ -40,7 +40,7 @@ Before diving into workflows and random pushes, here is the 2-line end-of-week a
 
 - [ ] **Ex 1 (Cartpole / Ant RL):** Train a built-in starter `RL` environment in Isaac Lab with a small env count (e.g. `num_envs=256` or `512` to stay safely inside `VRAM`, GPU memory) and watch the reward curve climb.
 
-> **Solution (Solution — Ex 1):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -56,11 +56,11 @@ Before diving into workflows and random pushes, here is the 2-line end-of-week a
 
 - [ ] **Ex 2 (Play Back Policy):** Run the trained checkpoint (`.pt` saved model) in evaluation mode and perturb it with external forces.
 
-> **Solution (Solution — Ex 2):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Compare Workflow):** Write a 5-line note comparing **Isaac Lab** vs **MuJoCo Playground** for speed, `VRAM` use, and ease of debugging on your Lenovo LOQ.
 
-> **Solution (Solution — Ex 3):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

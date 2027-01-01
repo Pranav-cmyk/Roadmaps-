@@ -49,7 +49,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 
 - [ ] **Ex 1 (Build micrograd):** Implement a tiny `Value` class supporting `+`, `*`, `tanh`, and `.backward()` (reverse-mode gradient pass) in ~60 lines of Python.
 
-> **Solution (Solution — Ex 1):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~55 min) — MLP & Backprop Rules (micrograd Part 2)
 
@@ -64,7 +64,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 
 - [ ] **Ex 2 (Gradient Check):** Verify your `.backward()` against finite differences `(f(x+1e-5) - f(x-1e-5)) / 2e-5` (numerical slope check) on a 3-layer MLP (multilayer perceptron). Max difference should be `< 1e-6`!
 
-> **Solution (Solution — Ex 2):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Finish micrograd Training Loop (Part 3)
 
@@ -86,7 +86,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 
 - [ ] **Ex 3 (Break Vanishing Gradients):** Train a 10-layer MLP with `tanh` vs `ReLU` + `LayerNorm` on two-moons data and print gradient norms (`||grad||`, overall slope magnitude) of Layer 1 vs Layer 10.
 
-> **Solution (Solution — Ex 3):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 

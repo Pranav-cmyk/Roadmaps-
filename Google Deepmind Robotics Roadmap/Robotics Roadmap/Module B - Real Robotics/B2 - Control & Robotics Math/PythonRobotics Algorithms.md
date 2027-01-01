@@ -39,7 +39,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 1 (Localization):** Run `extended_kalman_filter.py` (**EKF**) and `particle_filter.py` (**PF**). Break the initial pose guess badly — which recovers better?
 
-> **Solution (Solution — Ex 1):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~35 min) — LiDAR Ray-Casting Occupancy Mapping
 
@@ -52,7 +52,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 2 (Mapping):** Run `ray_casting_grid_map.py` and visualize how **LiDAR** (laser scanner) hits mark *occupied* and beams mark *free* space.
 
-> **Solution (Solution — Ex 2):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~40 min) — Planning: `A*` vs `RRT*`
 
@@ -66,7 +66,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 3 (Planning):** Run `rrt_star.py` (**RRT*** sampling tree) vs `a_star.py` (**A*** grid search) on the same obstacle layout — compare speed vs smoothness vs optimality!
 
-> **Solution (Solution — Ex 3):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~35 min) — Path Tracking: Pure Pursuit vs MPC
 
@@ -80,7 +80,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 4 (Tracking):** Run `pure_pursuit.py` vs `model_predictive_speed_and_steer_control.py` (**MPC**, Model Predictive Control) on a curvy path and crank the speed up until pure pursuit cuts corners!
 
-> **Solution (Solution — Ex 4):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 4):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Algorithm Map Review
 

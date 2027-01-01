@@ -68,7 +68,7 @@ opt.zero_grad(); loss.backward(); opt.step()
 
 - [ ] **Ex 2 (REINFORCE From Scratch):** Code a 70-line PyTorch REINFORCE (vanilla policy gradient) agent on `CartPole-v1` — solve it without using Stable-Baselines3!
 
-> **Solution (Solution — Ex 2):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -84,7 +84,7 @@ opt.zero_grad(); loss.backward(); opt.step()
 
 - [ ] **Ex 1 (Core Lectures):** Watch Lectures on Imitation Learning (BC/DAgger — copying demos vs querying an expert on drift states), Policy Gradients, Actor-Critic, and PPO/SAC.
 
-> **Solution (Solution — Ex 1):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -99,7 +99,7 @@ opt.zero_grad(); loss.backward(); opt.step()
 
 - [ ] **Ex 3 (Break the Reward):** In any Gymnasium/MuJoCo env, flip or omit the action-smoothness penalty (`w_smooth`, penalizing abrupt torque jumps) and watch your policy vibrate wildly — then add it back and compare curves!
 
-> **Solution (Solution — Ex 3):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

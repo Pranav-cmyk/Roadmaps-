@@ -46,7 +46,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 1 (CLI Mastery):** Install ROS 2 Jazzy (Ubuntu 24.04 or Docker) and complete the official *Beginner: CLI tools* tutorials (`turtlesim`, `rqt`, `ros2 node/topic/service`).
 
-> **Solution (Solution — Ex 1):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~50 min) — Python Pub/Sub (`rclpy`)
 
@@ -60,7 +60,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 2 (First Pub/Sub):** Write a Python publisher sending simulated joint angles (`sin(t)`) at 50 Hz (updates/sec) and a subscriber computing angular velocity via finite differences (`(q - prev_q) / dt`).
 
-> **Solution (Solution — Ex 2):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~40 min) — QoS & Reliability Rules
 
@@ -73,7 +73,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 3 (Latency & QoS):** Experiment with `RELIABLE` vs `BEST_EFFORT` **QoS** (delivery reliability policy) on a high-rate topic and measure actual Hz with `ros2 topic hz`.
 
-> **Solution (Solution — Ex 3):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~50 min) — Services, Launch & Composition
 
@@ -95,7 +95,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 4 (ROS 2 Bag):** Record 10 seconds with `ros2 bag record -a`, kill the publisher, and replay it into your subscriber!
 
-> **Solution (Solution — Ex 4):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 4):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

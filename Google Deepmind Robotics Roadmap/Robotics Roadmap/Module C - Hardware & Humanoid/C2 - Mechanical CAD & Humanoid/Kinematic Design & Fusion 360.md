@@ -53,7 +53,7 @@ print(f"NoCollision={(Zp + 2) < (Zs + Zp)*math.sin(math.pi/P)} | CenterDist a={m
 
 - [ ] **Ex 1 (Design a 6:1 Planetary Stage):** Model a sun gear, 3 planets, and ring gear in Onshape or Fusion 360 with `0.2 mm` 3D-print tolerance clearances (gaps so printed teeth spin freely).
 
-> **Solution (Solution — Ex 1):** [[Kinematic Design & Fusion 360 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Kinematic Design & Fusion 360 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Verification & Backlash
 
@@ -67,7 +67,7 @@ print(f"NoCollision={(Zp + 2) < (Zs + Zp)*math.sin(math.pi/P)} | CenterDist a={m
 
 - [ ] **Ex 2 (Check Backlash):** Animate the gear mate and verify gear tooth contact ratios (`CR`, tooth-pair overlap) and shaft bearing spacing.
 
-> **Solution (Solution — Ex 2):** [[Kinematic Design & Fusion 360 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Kinematic Design & Fusion 360 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

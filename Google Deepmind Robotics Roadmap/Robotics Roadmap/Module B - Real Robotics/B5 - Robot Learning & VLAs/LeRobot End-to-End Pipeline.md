@@ -41,11 +41,11 @@ lerobot-eval --policy.path=outputs/act_baseline/checkpoints/last/pretrained_mode
 
 - [ ] **Ex 1 (Start HF Robotics Course):** Complete Unit 0–2 of Hugging Face's free Robotics Course.
 
-> **Solution (Solution — Ex 1):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Inspect a Dataset):** Load a small sim dataset (like `lerobot/pusht` or `aloha_sim`) with `LeRobotDataset` and log 1 episode of camera video + action plots in **Rerun** (visual timeline viewer)!
 
-> **Solution (Solution — Ex 2):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -61,7 +61,7 @@ lerobot-eval --policy.path=outputs/act_baseline/checkpoints/last/pretrained_mode
 
 - [ ] **Ex 3 (Train & Beat Baseline):** Train **ACT** (local RTX 4060 or Colab), evaluate 20 sim rollouts, record failure videos, and try ONE hypothesis to improve success rate (more demos, longer training, or image augmentation)!
 
-> **Solution (Solution — Ex 3):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

@@ -45,7 +45,7 @@ print(f"num={num_vel:.9f} | true={true_vel:.9f} | err={abs(num_vel - true_vel):.
 
 - [ ] **Ex 1 (Numerical Derivative):** In Python, approximate $d/dt\,\sin(2t)$ using finite differences `(f(t+h)-f(t-h))/(2*h)` (`h` = tiny step size) for `h = 1e-1, 1e-4, 1e-8` and plot the error vs `2*cos(2t)`.
 
-> **Solution (Solution — Ex 1):** [[Function, Limits & Derivatives — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Function, Limits & Derivatives — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -61,7 +61,7 @@ print(f"num={num_vel:.9f} | true={true_vel:.9f} | err={abs(num_vel - true_vel):.
 
 - [ ] **Ex 2 (Robot Stopping Distance):** Given max deceleration $a_{\max} = 3\,\text{m/s}^2$, write a function that predicts stopping time and distance from initial speed $v_0$.
 
-> **Solution (Solution — Ex 2):** [[Function, Limits & Derivatives — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Function, Limits & Derivatives — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

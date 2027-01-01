@@ -35,7 +35,7 @@ cd robotics-antigravity-plugin && find . -maxdepth 3 -not -path '*/.*' | sort
 
 - [ ] **Ex 1 (Read Plugin Structure):** Browse the repo README and plugin categories (MuJoCo sim-only vs Robotics Planning & Control for `SO-101` / `Franka`).
 
-> **Solution (Solution — Ex 1):** [[Robotics Antigravity Plugin — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Robotics Antigravity Plugin — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -51,7 +51,7 @@ cd robotics-antigravity-plugin && find . -maxdepth 3 -not -path '*/.*' | sort
 
 - [ ] **Ex 2 (Sim-Only Workflow):** Try a simulation-only task (e.g., build a pick-and-place tabletop MuJoCo scene and test a **waypoint controller**, moving through step-by-step target spots) and inspect the generated `MJCF` & controller code to understand *why* it works — never treat agent output as a black box!
 
-> **Solution (Solution — Ex 2):** [[Robotics Antigravity Plugin — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Robotics Antigravity Plugin — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

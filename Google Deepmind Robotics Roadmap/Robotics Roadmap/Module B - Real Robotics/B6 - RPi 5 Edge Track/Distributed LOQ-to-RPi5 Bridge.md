@@ -48,7 +48,7 @@ tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot  # send [tau, sent_t] back 
 
 - [ ] **Ex 1 (Wire the Loop):** Publish cart-pole or 2-link arm `qpos/qvel` (positions/velocities) from MuJoCo on LOQ, compute PID torques on RPi 5, and send `ctrl` (commands) back to MuJoCo!
 
-> **Solution (Solution — Ex 1):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Round-Trip Latency (Wi-Fi vs Ethernet)
 
@@ -61,7 +61,7 @@ tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot  # send [tau, sent_t] back 
 
 - [ ] **Ex 2 (Measure Round-Trip Delay):** Stamp messages with timestamps and plot round-trip latency (`RTT`) distribution (**Wi-Fi vs Ethernet**).
 
-> **Solution (Solution — Ex 2):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~30 min) — Watchdog Safe-Stop & Fault Injection
 
@@ -73,7 +73,7 @@ tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot  # send [tau, sent_t] back 
 
 - [ ] **Ex 3 (Fault Tolerance):** Unplug/throttle the Pi network for 300 ms — add a **watchdog timeout** (auto-stop safety timer) in MuJoCo so the robot safely zeroes torque (`safe-stop`) instead of holding a stale dangerous command!
 
-> **Solution (Solution — Ex 3):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~20 min) — Weekly Checkpoint
 

@@ -40,7 +40,7 @@ Expected output: `workers` is fully typed with autocomplete (`workers[0]?.trade`
 
 *Drop this single-flight refresh wrapper in and watch concurrent `401`s collapse into one request:*
 
-> **Solution (Solution — Ex 1 (`src/api.ts` Refresh-Aware Wrapper)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (`src/api.ts` Refresh-Aware Wrapper)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Strict TypeScript Contracts
 
@@ -62,7 +62,7 @@ Expected output: `workers` is fully typed with autocomplete (`workers[0]?.trade`
 
 *Plug in this crisp, accessible pill component and preview table:*
 
-> **Solution (Solution — Ex 2 (`StatusPill.tsx` + `WorkersPreview.tsx`)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (`StatusPill.tsx` + `WorkersPreview.tsx`)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Strict `tsc -b` Build Gate
 
@@ -76,7 +76,7 @@ Expected output: `workers` is fully typed with autocomplete (`workers[0]?.trade`
 
 *Flip on these five strict flags so TypeScript has your back on every build:*
 
-> **Solution (Solution — Ex 3 (Strict `tsconfig.json` & Build Gate)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Strict `tsconfig.json` & Build Gate)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Responsive Check
 

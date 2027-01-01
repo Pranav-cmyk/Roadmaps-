@@ -55,7 +55,7 @@ print(f"[{t_ms:>7d} ms] roll={roll:+6.2f}°  pitch={pitch:+6.2f}°  gz={gz:+6.2f
 
 - [ ] **Ex 1 (In Tinkercad Now):** Write a non-blocking `millis()` (clock-based, non-freezing) PWM + button debounce sketch (never use `delay()` in robot firmware!).
 
-> **Solution (Solution — Ex 1):** [[ESP32 & MicroPython — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[ESP32 & MicroPython — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — MicroPython & Telemetry
 
@@ -69,7 +69,7 @@ print(f"[{t_ms:>7d} ms] roll={roll:+6.2f}°  pitch={pitch:+6.2f}°  gz={gz:+6.2f
 
 - [ ] **Ex 2 (Once Bought):** Read an IMU (motion sensor) over I2C (2-wire bus) on ESP32 and stream orientation packets over Wi-Fi/UDP (fast fire-and-forget packets) to your LOQ!
 
-> **Solution (Solution — Ex 2):** [[ESP32 & MicroPython — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[ESP32 & MicroPython — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

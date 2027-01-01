@@ -40,7 +40,7 @@ git clone --depth 1 https://github.com/google-deepmind/mujoco_warp.git && uv pip
 
 - [ ] **Ex 1 (VRAM-Aware Benchmark):** Install `mujoco_warp` in a clean `uv` `venv` (isolated Python environment) and run a small batch benchmark (`nworld = 64, 256, 1024`). Monitor `VRAM` (GPU memory) with `nvidia-smi` to find your LOQ RTX 4060's sweet spot!
 
-> **Solution (Solution — Ex 1):** [[MuJoCo Warp (GPU Parallel Sim) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[MuJoCo Warp (GPU Parallel Sim) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -56,7 +56,7 @@ git clone --depth 1 https://github.com/google-deepmind/mujoco_warp.git && uv pip
 
 - [ ] **Ex 2 (CPU vs GPU Speedup):** Time 10,000 total physics steps of a cartpole/humanoid on `CPU` (`mujoco`) vs `GPU` (`mujoco_warp`). Record the speedup factor!
 
-> **Solution (Solution — Ex 2):** [[MuJoCo Warp (GPU Parallel Sim) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[MuJoCo Warp (GPU Parallel Sim) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

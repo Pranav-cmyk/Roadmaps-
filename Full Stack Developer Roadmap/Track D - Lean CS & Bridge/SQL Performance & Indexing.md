@@ -47,7 +47,7 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_gate_events_site_time_desc
 
 - [ ] Seed **50,000 synthetic `gate_events`** into PostgreSQL for Gaurav's Startup MVP.
 
-> **Solution (Solution — Ex 1 (50k-Row Seed SQL)):** [[SQL Performance & Indexing — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (50k-Row Seed SQL)):** [[SQL Performance & Indexing — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — `EXPLAIN ANALYZE` Plans (Part 1)
 
@@ -61,7 +61,7 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_gate_events_site_time_desc
 
 - [ ] Run `EXPLAIN ANALYZE` (real query timing + plan) on your daily headcount query *before* and *after* adding `(site_id, event_time DESC)` — record the millisecond drop!
 
-> **Solution (Solution — Ex 2 (Before / After `EXPLAIN ANALYZE`)):** [[SQL Performance & Indexing — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Before / After `EXPLAIN ANALYZE`)):** [[SQL Performance & Indexing — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

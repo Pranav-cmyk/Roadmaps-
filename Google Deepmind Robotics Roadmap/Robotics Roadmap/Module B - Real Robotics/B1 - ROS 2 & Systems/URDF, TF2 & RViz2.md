@@ -44,7 +44,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 1 (Build a 3-Link Arm URDF):** Create a `my_arm.urdf` with base + 2 revolute (hinge) joints + a camera link, and drag sliders in `joint_state_publisher_gui` inside **RViz2** (ROS 2 3D viewer).
 
-> **Solution (Solution — Ex 1):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — TF2 & `robot_state_publisher`
 
@@ -58,7 +58,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 2 (Inspect the TF Tree):** Generate a live **TF** (coordinate-frame) graph PDF (`ros2 run tf2_tools view_frames`) and verify there are no disconnected roots or cycles.
 
-> **Solution (Solution — Ex 2):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — Xacro Macros & Reusable Links
 
@@ -79,7 +79,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 3 (URDF → MJCF Awareness):** Compare a simple URDF side-by-side with a MuJoCo XML (`.xml` **MJCF**, MuJoCo's native format) file from `mujoco_menagerie` — list 3 differences (e.g., collision/inertial defaults, actuator definitions, closed kinematic loops).
 
-> **Solution (Solution — Ex 3):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Frame & Inertia Sanity Check
 

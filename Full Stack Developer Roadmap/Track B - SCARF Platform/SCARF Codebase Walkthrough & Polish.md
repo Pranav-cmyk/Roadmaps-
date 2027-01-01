@@ -44,7 +44,7 @@ Expected output: tapping the load box on your phone pops open the decimal keypad
 
 *Grab this realistic seed JSON, find your LAN IP, and test the numeric keypad input live:*
 
-> **Solution (Solution — Ex 1 (4-Week Seed + Phone Test + Numeric Input)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (4-Week Seed + Phone Test + Numeric Input)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~45 min) — Pytest Fixtures & Log 5 Phone UX Issues
 
@@ -59,7 +59,7 @@ Expected output: tapping the load box on your phone pops open the decimal keypad
 
 *Fire off all 5 gym UX issues in one terminal sweep:*
 
-> **Solution (Solution — Ex 2 (5 Gym UX Issues via `gh issue create`)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (5 Gym UX Issues via `gh issue create`)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~45 min) — Snapshot Immutability Smoke Test
 
@@ -74,7 +74,7 @@ Expected output: tapping the load box on your phone pops open the decimal keypad
 
 *Prove with one test that past PRs survive canvas edits untouched:*
 
-> **Solution (Solution — Ex 3 (Snapshot Immutability Pytest)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Snapshot Immutability Pytest)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~15 min) — Quick Wrap & 15s Phone Clip
 

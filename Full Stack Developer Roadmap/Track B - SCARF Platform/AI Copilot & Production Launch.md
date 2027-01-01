@@ -39,7 +39,7 @@ Expected output: prints all 3 required env var keys (never their secret values!)
 
 *Force Ollama to speak strict, bounded Pydantic JSON — never auto-save unreviewed AI drafts:*
 
-> **Solution (Solution — Ex 1 (Structured Ollama Deload Draft)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Structured Ollama Deload Draft)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~35 min) — Reverse Proxy & Backup/Restore Drill
 
@@ -54,7 +54,7 @@ Expected output: prints all 3 required env var keys (never their secret values!)
 
 *Run this drill once a month — only a tested restore counts as a real backup:*
 
-> **Solution (Solution — Ex 2 (`scripts/backup_restore_drill.sh`)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (`scripts/backup_restore_drill.sh`)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Pre-Beta Production Audit
 
@@ -68,7 +68,7 @@ Expected output: prints all 3 required env var keys (never their secret values!)
 
 *Run these 4 fast checks before sharing your live link:*
 
-> **Solution (Solution — Ex 3 (Pre-Beta Launch Audit)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Pre-Beta Launch Audit)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~15 min) — Celebrate & Pivot to Track C1
 

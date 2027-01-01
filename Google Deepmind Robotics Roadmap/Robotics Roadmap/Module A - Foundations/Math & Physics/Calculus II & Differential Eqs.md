@@ -48,7 +48,7 @@ print(f"E_explicit={0.5*m*v_e**2+0.5*k*x_e**2:.2f} J | E_semi={0.5*m*v_s**2+0.5*
 
 - [ ] **Ex 1 (30 lines of Python):** Simulate a mass-spring-damper ($m=1, k=10$) (`m` = mass, `k` = stiffness) with **Euler** vs **semi-implicit Euler** (`v` updated *before* `x`) for 10 seconds at `dt=0.05` (time step). Plot total energy $E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2$ — watch Euler explode while semi-implicit stays bounded!
 
-> **Solution (Solution — Ex 1):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -73,11 +73,11 @@ print(f"E_explicit={0.5*m*v_e**2+0.5*k*x_e**2:.2f} J | E_semi={0.5*m*v_s**2+0.5*
 
 - [ ] **Ex 2 (Damping Tuning):** Test $c = 0$ (undamped), $c = 2$ (underdamped), $c = 2\sqrt{km}$ (critically damped), and $c = 15$ (overdamped) (`c` = damping). Which one reaches the target fastest *without* overshoot?
 
-> **Solution (Solution — Ex 2):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Double Pendulum Chaos):** Write an `RK4` (4th-order Runge-Kutta) stepper for a simple pendulum $\ddot{\theta} = -(g/L)\sin(\theta)$ (`g` = gravity, `L` = rod length) and compare small angle ($5^\circ$) vs large angle ($150^\circ$).
 
-> **Solution (Solution — Ex 3):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

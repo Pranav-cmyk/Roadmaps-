@@ -39,7 +39,7 @@ Expected output: `epley_e1rm(60, 8)` returns `76.0` kg so you can compare progre
 
 *Duplicate any 6-week canvas cleanly with zero colliding IDs:*
 
-> **Solution (Solution — Ex 1 (Deep-Copy Template Cloner)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Deep-Copy Template Cloner)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Analytics SQL (`GROUP BY`, `FILTER`, `LAG`)
 
@@ -54,7 +54,7 @@ Expected output: `epley_e1rm(60, 8)` returns `76.0` kg so you can compare progre
 
 *Turn frozen workout logs into instant adherence %, strength trends, and deload alerts:*
 
-> **Solution (Solution — Ex 2 (Adherence %, Epley e1RM & Fatigue Flag)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Adherence %, Epley e1RM & Fatigue Flag)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~30 min) — Privacy-Safe Public Share Toggle
 
@@ -68,7 +68,7 @@ Expected output: `epley_e1rm(60, 8)` returns `76.0` kg so you can compare progre
 
 *Let clients brag about their milestones without ever leaking private coaching notes:*
 
-> **Solution (Solution — Ex 3 (Privacy-Safe Public Share Allowlist)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Privacy-Safe Public Share Allowlist)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~20 min) — Quick Wrap & Share-Link Test
 

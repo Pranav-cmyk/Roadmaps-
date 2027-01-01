@@ -38,7 +38,7 @@ python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
 
 - [ ] **Ex 1 (Load Unitree G1):** Clone `mujoco_menagerie` and open `unitree_g1/scene.xml` in MuJoCo viewer. Inspect every joint name, `DOF` count (degrees of freedom), mass, and actuator torque limit in Python!
 
-> **Solution (Solution — Ex 1):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -54,11 +54,11 @@ python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
 
 - [ ] **Ex 2 (Make It Squat):** Write a small script sending sinusoidal `PD` targets (spring-damper angle targets) to G1's hip pitch, knee, and ankle pitch joints simultaneously — watch its `CoM` (Center of Mass) move up/down and notice how quickly it tips when ankles aren't balanced!
 
-> **Solution (Solution — Ex 2):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Compare 3 Morphologies):** Open **Unitree G1** (humanoid), **Franka Panda** (7-`DOF` arm), and **SO-ARM100** (low-cost arm) — write down a 5-line comparison of actuators, joint ranges, and total mass.
 
-> **Solution (Solution — Ex 3):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

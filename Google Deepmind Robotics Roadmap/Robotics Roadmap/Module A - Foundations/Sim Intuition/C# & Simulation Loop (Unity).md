@@ -43,7 +43,7 @@ print(f"variable Update x={x_var:.3f}  |  fixed 50Hz FixedUpdate x={x_fix:.3f}")
 
 - [ ] **Ex 1 (Local vs World Vectors):** Spawn a parent cube (robot torso) and child cube (arm). Rotate the parent 45° and log both `child.position` (world frame) and `child.localPosition` (torso frame) — that's literally **TF2** (transform tracking) in ROS 2!
 
-> **Solution (Solution — Ex 1):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~50 min) — Unity Loop & Physics *(Part 1 slice)*
 
@@ -57,11 +57,11 @@ print(f"variable Update x={x_var:.3f}  |  fixed 50Hz FixedUpdate x={x_fix:.3f}")
 
 - [ ] **Ex 2 (Break Physics):** Apply a spring force inside `Update()` vs `FixedUpdate()` while varying `Application.targetFrameRate` between 15 and 120 FPS (frames per second). Observe the instability in `Update()`.
 
-> **Solution (Solution — Ex 2):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Transition Bridge):** Map 5 Unity concepts to their robotics equivalents: `Transform` → TF frame / `mjBody`, `Rigidbody` → link inertia, `ConfigurableJoint` → MJCF joint, `Raycast` → LiDAR beam, `FixedUpdate` → `mj_step` (one MuJoCo physics step).
 
-> **Solution (Solution — Ex 3 (Complete Robotics Translation Table)):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Complete Robotics Translation Table)):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 

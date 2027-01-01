@@ -47,7 +47,7 @@ for label, I, oz, dT in [("3.3V logic", 1.0, 1, 10), ("USB-C 5V", 3.0, 1, 10), (
 
 - [ ] **Ex 1 (Blink/Power Board):** Design a tiny 2-layer PCB (printed circuit board) schematic + layout: USB-C 5V → 3.3V buck regulator → LED + ESP32 header. Pass DRC (Design Rule Check) with **0 errors**!
 
-> **Solution (Solution — Ex 1):** [[KiCad PCB Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[KiCad PCB Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~55 min) — 2-Layer Layout & DRC
 
@@ -69,7 +69,7 @@ for label, I, oz, dT in [("3.3V logic", 1.0, 1, 10), ("USB-C 5V", 3.0, 1, 10), (
 
 - [ ] **Ex 2 (Reverse Polarity Protection):** Add a P-channel MOSFET (electronic transistor switch) or diode protection circuit in **Falstad** and verify plugging the battery backward doesn't fry the load!
 
-> **Solution (Solution — Ex 2):** [[KiCad PCB Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[KiCad PCB Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

@@ -42,7 +42,7 @@ print(f"Mean={sum(latencies_ms)/len(latencies_ms):.1f} ms | FPS={1000 / (sum(lat
 
 - [ ] **Ex 1 (Transfer & Run):** Copy a short webcam video from your LOQ to the RPi 5 via `scp` (SSH file copy). Run OpenCV optical flow or ArUco (square tracking marker) detection on the Pi and measure FPS.
 
-> **Solution (Solution — Ex 1):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — ONNX Profiling on ARM64 CPU
 
@@ -55,7 +55,7 @@ print(f"Mean={sum(latencies_ms)/len(latencies_ms):.1f} ms | FPS={1000 / (sum(lat
 
 - [ ] **Ex 2 (Model Benchmark Table):** Benchmark your ONNX nano YOLO model at `imgsz=640`, `imgsz=320`, and `INT8` (8-bit quantized, if supported) on the RPi 5 CPU. Record: *Model Size (MB)*, *Latency (ms)*, *FPS*, and *CPU Temp (°C)*.
 
-> **Solution (Solution — Ex 2):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Portfolio Write-Up
 
@@ -67,7 +67,7 @@ print(f"Mean={sum(latencies_ms)/len(latencies_ms):.1f} ms | FPS={1000 / (sum(lat
 
 - [ ] **Ex 3 (Write It Up):** Add that clean benchmark table to your `robotics-portfolio` GitHub README — hiring managers love real measured numbers!
 
-> **Solution (Solution — Ex 3):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

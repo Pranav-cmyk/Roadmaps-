@@ -55,7 +55,7 @@ for name, E, Do, Di in [("Hollow Al", 69e9, 0.025, 0.021), ("Solid PETG", 2.1e9,
 
 - [ ] **Ex 1 (Knee Bending Check):** Calculate bending stress ($\sigma$) on a 30 cm hollow aluminum tube vs solid PETG (tough 3D-printed plastic) rod supporting a 150 N impact load at the foot.
 
-> **Solution (Solution — Ex 1):** [[Strength & Materials for Robots — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Strength & Materials for Robots — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Combined Load & FDM
 
@@ -69,7 +69,7 @@ for name, E, Do, Di in [("Hollow Al", 69e9, 0.025, 0.021), ("Solid PETG", 2.1e9,
 
 - [ ] **Ex 2 (Print Direction Rule):** For a 3D-printed robot bracket, explain which axis must lie flat on the print bed so layer lines don't shear apart under tensile (pulling) load!
 
-> **Solution (Solution — Ex 2):** [[Strength & Materials for Robots — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Strength & Materials for Robots — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

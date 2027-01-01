@@ -47,7 +47,7 @@ for R_L in (100_000.0, 1_000.0, 100.0):
 
 - [ ] **Ex 1 (Voltage Divider & Pull-up):** Build a voltage divider (two resistors stepping voltage down) in Falstad stepping 5 V down to 3.3 V (safe for RPi 5 GPIO!). Test what happens when you attach a low-resistance load (`R_L`).
 
-> **Solution (Solution — Ex 1):** [[Circuits & Electronics Fundamentals — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Circuits & Electronics Fundamentals — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Filtering & H-Bridge
 
@@ -61,7 +61,7 @@ for R_L in (100_000.0, 1_000.0, 100.0):
 
 - [ ] **Ex 2 (H-Bridge Direction):** Build a 4-switch H-bridge (reversing switch matrix) in Falstad to spin a DC motor forward, reverse, and brake!
 
-> **Solution (Solution — Ex 2):** [[Circuits & Electronics Fundamentals — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Circuits & Electronics Fundamentals — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Hardware Prep
 

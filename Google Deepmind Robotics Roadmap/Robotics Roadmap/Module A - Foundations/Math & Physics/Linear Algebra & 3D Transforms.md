@@ -50,7 +50,7 @@ print("p_tip:", np.round(p_tip, 4))
 
 > **Why a robot cares:** Proves rotating around Z never stretches or mirrors your robot link.
 
-> **Solution (Solution — Ex 1):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -77,19 +77,19 @@ print("p_tip:", np.round(p_tip, 4))
 
 > **Why a robot cares:** Exact same math a mobile robot arm uses to turn a joint angle into a world `(x, y)` point.
 
-> **Solution (Solution — Ex 2):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Gimbal Lock Demo):** Rotate a vector `v` with `pitch = 90°` and watch changing `roll` and `yaw` do the **exact same thing**.
 
 > **Why a robot cares:** Proves why Euler angles trap robot wrists and drones — and why real stacks use rotation matrices or quaternions.
 
-> **Solution (Solution — Ex 3):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 4 (Eigenvalues Intuition):** Transform a circle by `[[2, 1], [1, 2]]` and plot the two arrows that **only stretch and never rotate**.
 
 > **Why a robot cares:** Those stretch directions are the exact same math as a robot link's principal spin axes (inertia) and `PCA` (principal component analysis) on sensor data.
 
-> **Solution (Solution — Ex 4):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 4):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

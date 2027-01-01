@@ -7,7 +7,7 @@
 			"y": 0,
 			"width": 2028,
 			"height": 2582,
-			"label": "Module A · Core Foundations + LLM/VLA Spine (Parallel With B)"
+			"label": "Foundations — Math, Sim & LLM/VLA Spine"
 		},
 		{
 			"id": "87ef6d02524e20ea",
@@ -16,7 +16,7 @@
 			"y": 0,
 			"width": 4284,
 			"height": 2158,
-			"label": "Module B · Real Robotics Stack — ₹0 Hardware (Sim → Humanoid)"
+			"label": "Real Robotics Stack — ₹0 Hardware (Sim → Humanoid)"
 		},
 		{
 			"id": "8f3bc15225eeb6ce",
@@ -25,7 +25,7 @@
 			"y": 0,
 			"width": 1044,
 			"height": 2582,
-			"label": "Module C · Hardware & Humanoid Build (When Funded)"
+			"label": "Hardware Build — Phases 6 & 7 (When Funded)"
 		},
 		{
 			"id": "efa1a568f172d181",
@@ -34,7 +34,7 @@
 			"y": -680,
 			"width": 1328,
 			"height": 520,
-			"label": "00 · Start Here & Compute Setup (LOQ + Webcam + RPi 5)"
+			"label": "Start Here — Compute Setup & Phase 0"
 		},
 		{
 			"id": "02fab832f4a7623e",
@@ -43,7 +43,7 @@
 			"y": 110,
 			"width": 904,
 			"height": 1792,
-			"label": "Track A1 · Math, Stats & Physics — Books: ISLP + 3B1B"
+			"label": "Math & Stats — 3B1B + ISLP"
 		},
 		{
 			"id": "a875de3e3242f80b",
@@ -52,7 +52,7 @@
 			"y": 110,
 			"width": 904,
 			"height": 944,
-			"label": "Track A2 · Sim Intuition — Unity + Onshape CAD"
+			"label": "Sim Intuition — Unity + Onshape CAD"
 		},
 		{
 			"id": "5d237b8086a2f074",
@@ -61,7 +61,7 @@
 			"y": 1144,
 			"width": 904,
 			"height": 1368,
-			"label": "Track A3 · Build Your Own LLM / VLA — Book: Illustrated Guide to AI (Ch. 1–9)"
+			"label": "AI & LLM/VLA — Illustrated Guide to AI (Ch. 1–9)"
 		},
 		{
 			"id": "38a9502799b23827",
@@ -70,7 +70,7 @@
 			"y": 110,
 			"width": 1328,
 			"height": 944,
-			"label": "Track B1 · ROS 2 & Systems — Stage 2 Bridge"
+			"label": "ROS 2 & Systems — Pinned Jazzy Docker"
 		},
 		{
 			"id": "c95492f989288834",
@@ -79,7 +79,7 @@
 			"y": 110,
 			"width": 1752,
 			"height": 944,
-			"label": "Track B2 · Control & Robotics Math — Modern Robotics + Brunton"
+			"label": "Control & Kinematics — Modern Robotics + Brunton"
 		},
 		{
 			"id": "aff713e8925012e3",
@@ -88,7 +88,7 @@
 			"y": 110,
 			"width": 904,
 			"height": 944,
-			"label": "Track B3 · Perception (Webcam) — Stage 1: opencv-aruco-tracker"
+			"label": "Perception — Webcam & Rep Judge (Phase 0)"
 		},
 		{
 			"id": "1dd69ba40a6efbf3",
@@ -97,7 +97,7 @@
 			"y": 1144,
 			"width": 1328,
 			"height": 944,
-			"label": "Track B4 · Simulation Stack — Stage 3: g1-locomotion-rl"
+			"label": "Simulation — MuJoCo (Isaac Deferred)"
 		},
 		{
 			"id": "87329a1357d2a46a",
@@ -106,7 +106,7 @@
 			"y": 1144,
 			"width": 1752,
 			"height": 944,
-			"label": "Track B5 · Robot Learning & VLAs — Stage 4: Mini-VLA + aloha-lerobot-eval"
+			"label": "Robot Learning & VLAs — Walking & Mini-VLA"
 		},
 		{
 			"id": "cae0642b7586ef0b",
@@ -115,7 +115,7 @@
 			"y": 1144,
 			"width": 904,
 			"height": 944,
-			"label": "Track B6 · RPi 5 Edge Track — Headless SSH & Live Camera"
+			"label": "Pi 5 Edge — Headless SSH & Camera"
 		},
 		{
 			"id": "85efc290d4fc844e",
@@ -124,7 +124,7 @@
 			"y": 110,
 			"width": 904,
 			"height": 1368,
-			"label": "Track C1 · Electronics, Firmware & SimpleFOC"
+			"label": "Electronics & Motors — Phase 6"
 		},
 		{
 			"id": "24a52a87db51ea7a",
@@ -133,7 +133,7 @@
 			"y": 1568,
 			"width": 904,
 			"height": 944,
-			"label": "Track C2 · CAD, Mechanisms & Humanoid Build"
+			"label": "CAD & Humanoid Build — Phases 5–7"
 		},
 		{
 			"id": "f94ab0510d5be89d",
@@ -756,7 +756,7 @@
 			"width": 2360,
 			"height": 520,
 			"color": "6",
-			"text": "## Learning Tracks, Books & Capstone Map — Robotics\n\n| Track | Card Projects → Book / Creator Spine | Capstone Project |\n|---|---|---|\n| **A1 · Math & Stats** | 3D frame chain → RK4 damper → Kalman filter → Eval noise (`3B1B`, `ISLP` Ch. 2–12) | Reliable math + stats toolkit |\n| **A2 · Sim Intuition** | A* grid → Unity sim loop → Onshape robot frame (`Sebastian Lague`) | First simulated arm/rover |\n| **A3 · AI & LLM→VLA** | GD loop → `micrograd` → Conv features → Tiny GPT → Flow head (`Illustrated Guide to AI` Ch. 1–9, `Karpathy`) | **Tiny GPT from scratch** |\n| **B1/B2 · ROS 2 & Control** | Pub/sub → `URDF`/TF2 → FK/IK → PID anti-windup → LQR (`Steve Brunton`) | **Stage 2:** `mujoco-ros2-bridge` |\n| **B3/B6 · Perception & Edge** | OpenCV ArUco 6DoF → PPE YOLO → RPi 5 camera stream | **Stage 1:** `opencv-aruco-tracker` |\n| **B4 · Sim Stack** | MuJoCo scenes → `dm_control` → PPO walking + DR | **Stage 3:** `g1-locomotion-rl` |\n| **B5 · VLAs** | LeRobot imitation → MCAP log → SmolVLA benchmark → **`MiniVLA` in PyTorch** | **Stage 4:** `aloha-lerobot-eval` |\n| **C1/C2 · Hardware** | ESP32/SimpleFOC bench → CAD actuator → Assembly *(when funded)* | Physical humanoid/arm build |"
+			"text": "## Learning Tracks, Books & Capstone Map — Robotics\n\n| Track | Card Projects → Books / Creators | Capstone / Phase Gate |\n|---|---|---|\n| **Math & Stats** | 3D frames → RK4 damper → Kalman filter → Eval noise (`3B1B`, `ISLP`) | Reliable math & stats toolkit |\n| **Sim Intuition** | A* grid → Unity loop → Onshape frame (`Sebastian Lague`) | First simulated arm / rover |\n| **AI & LLM/VLA** | GD → `micrograd` → CNNs → Tiny GPT → Flow head (`Illustrated Guide to AI` Ch. 1–9) | **Tiny GPT from scratch** |\n| **ROS 2 & Systems** | Jazzy Docker → `URDF`/TF2 → C++ *(Nav2/SLAM deferred)* | **Phase 1–2:** `mujoco-ros2-bridge` |\n| **Control & Kinematics** | FK/IK → PID anti-windup → LQR → MPC (`Steve Brunton`) | **Phase 2:** Balance Lab plot |\n| **Perception & Pi 5** | MediaPipe Rep Judge → OpenCV ArUco → PPE YOLO → RPi 5 cam | **Phase 0:** AI Rep Judge demo |\n| **Simulation** | MuJoCo scenes → `dm_control` → PPO walking *(Isaac deferred)* | **Phase 3:** `g1-locomotion-rl` |\n| **Robot Learning & VLAs** | LeRobot → MCAP log → SmolVLA → **`MiniVLA` in PyTorch** | **Phase 4:** Calisthenics on G1 |\n| **Hardware Build** | ESP32/SimpleFOC bench → CAD leg → Humanoid *(funded)* | **Phases 6–7:** Real leg → humanoid |"
 		},
 		{
 			"id": "trk-rob-a",
@@ -766,7 +766,7 @@
 			"width": 2028,
 			"height": 300,
 			"color": "5",
-			"text": "### Module A Tracks · Books & LLM/VLA-from-Scratch Arc\n- **A1 (Math & Stats):** `3B1B` Linear Algebra + DEs · **`ISLP`** Ch. 2 (Bias-Var), Ch. 4 (Bayes), Ch. 5 (CV), Ch. 6 (Ridge/`weight_decay`), Ch. 12 (PCA).\n- **A3 (*Illustrated Guide to AI* by Welch Labs):** Ch. 1–2 → `Perceptron & GD` · Ch. 3–4 → `micrograd` & Vanishing Grads · Ch. 5 → `CNNs` · Ch. 6–8 → `Transformers & Attention` · Ch. 9 → `Diffusion & Flow Matching`.\n- **Capstone output of A3:** Working **Tiny GPT** + flow-matching action head ready to plug into **B5 `MiniVLA`**!"
+			"text": "### Foundations · Books & LLM/VLA-from-Scratch Arc\n- **Math & Stats:** `3B1B` Linear Algebra + DEs · **`ISLP`** Ch. 2 (Bias-Var), Ch. 4 (Bayes), Ch. 5 (CV), Ch. 6 (Ridge/`weight_decay`), Ch. 12 (PCA).\n- **AI & LLM/VLA (*Illustrated Guide to AI* by Welch Labs):** Ch. 1–2 → `Perceptron & GD` · Ch. 3–4 → `micrograd` · Ch. 5 → `CNNs` · Ch. 6–8 → `Transformers` · Ch. 9 → `Diffusion & Flow Matching`.\n- **Phase 3 Addition:** **`JAX (jit, grad, vmap)`** — parallel pendulum batching."
 		},
 		{
 			"id": "trk-rob-b",
@@ -776,7 +776,7 @@
 			"width": 4284,
 			"height": 260,
 			"color": "4",
-			"text": "### Module B Tracks · 4-Stage Sim → Humanoid Portfolio Capstones (₹0 Hardware)\n- **Stage 1 (`B3 + B6`):** `opencv-aruco-tracker` — 6DoF webcam pose + Rerun + LOQ vs RPi 5 FPS benchmark *(plus your local PPE YOLO model!)*.\n- **Stage 2 (`B1 + B2`):** `mujoco-ros2-bridge` — MuJoCo (LOQ) ↔ ROS 2 PID/LQR/MPC loop on RPi 5 + latency plot.\n- **Stage 3 (`B4`):** `g1-locomotion-rl` — PPO humanoid walking + domain randomization + push-recovery video.\n- **Stage 4 (`B5`):** `aloha-lerobot-eval` + **`MiniVLA` from scratch** (`Ex 4` in Gemini Robotics SDK) — 20-rollout eval + latency table + post-mortem."
+			"text": "### Real Robotics Stack · Phased Capstones (₹0 Hardware, 2027)\n- **Phase 0 (Jan):** AI calisthenics rep judge (webcam + MediaPipe Pose).\n- **Phase 1 (Feb–Mar):** Digital twin (webcam drives simulated humanoid arms) + **Mar–May:** Pan-tilt head (CAD → Sim → Real).\n- **Phase 2 (Apr–May):** Balance lab (PID vs LQR vs MPC + Kalman filter).\n- **Phase 3 (Jun–Aug):** Unitree G1 walking (PPO + JAX + MuJoCo Playground 1.0 PyTorch/RSL-RL).\n- **Phase 4 (Sep–Oct):** Calisthenics on humanoid (GMR + mjlab + side-by-side report)."
 		},
 		{
 			"id": "trk-rob-c",
@@ -786,7 +786,7 @@
 			"width": 1044,
 			"height": 260,
 			"color": "2",
-			"text": "### Module C Tracks · Hardware Build Capstone *(When Funded)*\n- **C1:** Closed-loop BLDC actuator with `SimpleFOC` + `ESP32` telemetry.\n- **C2:** 3D-printed / CNC `SO-ARM100` → humanoid leg/arm integration."
+			"text": "### Hardware Build · Phases 5–7 *(Funded)*\n- **Phase 5:** Design 10-joint biped in Onshape → MJCF + priced BOM.\n- **Phase 6:** 1 actuator bench (SimpleFOC/CAN) → sys-ID → 3-joint leg on rail.\n- **Phase 7:** Full build (always tether first)."
 		}
 	],
 	"edges": [

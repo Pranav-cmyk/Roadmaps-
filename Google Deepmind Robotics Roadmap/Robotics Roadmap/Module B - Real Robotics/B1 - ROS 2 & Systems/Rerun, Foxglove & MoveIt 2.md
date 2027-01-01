@@ -43,7 +43,7 @@ for i in range(60):
 
 - [ ] **Ex 1 (First Rerun Log):** `pip install rerun-sdk` and log a 3D animated point cloud + your webcam image + a live sine-wave joint angle scalar curve in one Python viewer.
 
-> **Solution (Solution — Ex 1):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~30 min) — Foxglove & WebSocket Bridge
 
@@ -57,7 +57,7 @@ for i in range(60):
 
 - [ ] **Ex 2 (Foxglove ROS 2 Bridge):** Connect Foxglove to your running ROS 2 topics via `foxglove_bridge` (works over **LAN** [local network] to your **RPi 5** too!).
 
-> **Solution (Solution — Ex 2):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — MoveIt 2 Pipeline Architecture
 
@@ -78,7 +78,7 @@ for i in range(60):
 
 - [ ] **Ex 3 (MoveIt 2 Quickstart):** Run the MoveIt 2 Panda arm demo in **RViz2** (ROS 2's 3D viewer), drag the interactive 3D gripper marker around an obstacle, and watch **OMPL (RRT-Connect)** (sampling-based path planner) solve collision-free joint trajectories!
 
-> **Solution (Solution — Ex 3):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~25 min) — Jazzy Config & Pick-and-Place Preview
 

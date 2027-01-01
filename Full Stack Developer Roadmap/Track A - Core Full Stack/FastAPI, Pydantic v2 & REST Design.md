@@ -49,7 +49,7 @@ Expected output: passing `confidence=1.5` automatically triggers HTTP `422 Unpro
 
 *Copy this complete router and watch FastAPI auto-generate Swagger docs + strict validation:*
 
-> **Solution (Solution — Ex 2 (`POST/GET /api/events`)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (`POST/GET /api/events`)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~40 min) — Typed Dependencies (`deps.py`)
 
@@ -64,7 +64,7 @@ Expected output: passing `confidence=1.5` automatically triggers HTTP `422 Unpro
 
 *Peek at SCARF's own dependency-injection pattern — every endpoint stays crisp and readable:*
 
-> **Solution (Solution — Ex 1 (`deps.py` Injection Pattern)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (`deps.py` Injection Pattern)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~30 min) — Liveness vs Readiness Probes
 
@@ -78,7 +78,7 @@ Expected output: passing `confidence=1.5` automatically triggers HTTP `422 Unpro
 
 *Test stopping Postgres and watch `/api/health` stay `200` while `/api/ready` flips cleanly to `503`:*
 
-> **Solution (Solution — Ex 3 (Liveness vs Readiness Probe)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Liveness vs Readiness Probe)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & `/docs` Screenshot
 

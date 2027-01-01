@@ -52,7 +52,7 @@ print(f"i_d={i_d:.3f} A (heat=0) | i_q={i_q:.3f} A (pure torque)")
 
 - [ ] **Ex 1 (Theory Now):** Read SimpleFOC's *FOC Theory* intro (`Clarke/Park transforms`, magnetic encoder feedback, voltage vs current torque control — comparing open-loop voltage estimates against shunt-measured amps).
 
-> **Solution (Solution — Ex 1):** [[BLDC Motors & SimpleFOC — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[BLDC Motors & SimpleFOC — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — SimpleFOC Hardware
 
@@ -76,7 +76,7 @@ print(f"i_d={i_d:.3f} A (heat=0) | i_q={i_q:.3f} A (pure torque)")
 
 - [ ] **Ex 2 (First Funded Actuator):** Spin a single gimbal BLDC motor + magnetic encoder (`AS5600`) with SimpleFOC in **torque mode** — feel virtual springs & dampers with your bare hand!
 
-> **Solution (Solution — Ex 2):** [[BLDC Motors & SimpleFOC — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[BLDC Motors & SimpleFOC — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

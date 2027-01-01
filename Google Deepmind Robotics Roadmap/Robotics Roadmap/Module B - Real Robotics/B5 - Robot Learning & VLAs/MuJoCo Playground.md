@@ -46,7 +46,7 @@ uv run --extra rl python learning/train_rsl_rl.py --env=SO101PickCube --num_envs
 
 - [ ] **Ex 1 (Train `SO101PickCube`!):** Follow the repo README quickstart (`uvx ... playground[rl] train rsl_rl --env=SO101PickCube --overrides='{"nworld": 64}'`) right on your LOQ and view your policy! *(`nworld=64` runs 64 parallel simulation copies.)*
 
-> **Solution (Solution — Ex 1):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -62,11 +62,11 @@ uv run --extra rl python learning/train_rsl_rl.py --env=SO101PickCube --num_envs
 
 - [ ] **Ex 2 (Humanoid Milestone — Portfolio Stage 3!):** Load `G1JoystickFlatTerrain` (or train on **Colab T4/L4 GPU** if VRAM-limited locally), inspect the reward terms in the source code, and document *every single* domain randomization (`DR`) parameter used!
 
-> **Solution (Solution — Ex 2):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Push Test):** Modify evaluation to apply sudden sideways velocity pushes (`push_dv` in `m/s`) to G1 and record recovery success rate.
 
-> **Solution (Solution — Ex 3):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

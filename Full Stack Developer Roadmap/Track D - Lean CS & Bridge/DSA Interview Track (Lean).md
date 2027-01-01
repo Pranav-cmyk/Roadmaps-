@@ -45,7 +45,7 @@ print(f"Flagged overlap: {overlap} min")
 
 - [ ] Pick 1 pattern per week (e.g., **Intervals** for shift overlap/overtime detection in Gaurav's Startup, **Priority Queues / Graphs** for A\* (heuristic grid search) in Robotics!).
 
-> **Solution (Solution — Ex 1 (Python: Intervals Shift Overlap + A\* Grid)):** [[DSA Interview Track (Lean) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Python: Intervals Shift Overlap + A\* Grid)):** [[DSA Interview Track (Lean) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~30 min) — Port 1 to Modern C++17
 
@@ -59,7 +59,7 @@ print(f"Flagged overlap: {overlap} min")
 
 - [ ] Solve 2 problems in Python **and** port 1 per fortnight into **Modern C++** (using `std::vector` and `const&` — directly feeds Robotics B1!).
 
-> **Solution (Solution — Ex 2 (Modern C++17 `merge_shifts`)):** [[DSA Interview Track (Lean) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Modern C++17 `merge_shifts`)):** [[DSA Interview Track (Lean) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

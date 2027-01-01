@@ -51,7 +51,7 @@ print("Panda qr pos (m):", panda.fkine(panda.qr).t.round(4))
 
 - [ ] Run the 6-line hello-world below and verify both `SE3` (4×4 pose matrix) and `Panda` (7-joint arm model) load cleanly.
 
-> **Solution (Solution — Sanity Check):** [[Modern Robotics (Kinematics & Dynamics) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Sanity Check):** [[Modern Robotics (Kinematics & Dynamics) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~20 min) — Complete Ch. 2–13 Lecture Map
 

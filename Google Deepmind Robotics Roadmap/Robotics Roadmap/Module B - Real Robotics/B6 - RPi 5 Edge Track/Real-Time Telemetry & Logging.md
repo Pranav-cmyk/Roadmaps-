@@ -47,7 +47,7 @@ for k in range(200):
 
 - [ ] **Ex 1 (Live Remote Stream):** Run `foxglove_bridge` (or Rerun gRPC stream) on your headless **RPi 5** and connect your **LOQ** desktop viewer over LAN!
 
-> **Solution (Solution — Ex 1):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~30 min) — Live System Health Gauges
 
@@ -59,7 +59,7 @@ for k in range(200):
 
 - [ ] **Ex 2 (System Health Topic):** Publish RPi 5 CPU usage, RAM, temperature, and Wi-Fi latency every 1 second (`1 Hz`) and plot live dashboard gauges in Foxglove.
 
-> **Solution (Solution — Ex 2):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Rerun & MCAP Black-Box Replay
 
@@ -73,7 +73,7 @@ for k in range(200):
 
 - [ ] **Ex 3 (Record & Replay):** Record a 60-second session from your Stage 2 bridge (`LOQ ↔ RPi 5`) into an `MCAP`/bag file and inspect the exact frame where disturbance recovery peaked.
 
-> **Solution (Solution — Ex 3):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

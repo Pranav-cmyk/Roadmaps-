@@ -41,7 +41,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Guard every canvas save so stale tabs warn users instead of overwriting newer edits:*
 
-> **Solution (Solution — Ex 1 (Optimistic Concurrency Save Handler)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Optimistic Concurrency Save Handler)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Custom Nodes & Serialization
 
@@ -62,7 +62,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Drop in these 4 KPI cards and a crisp zero-dependency 30-day SVG trend chart:*
 
-> **Solution (Solution — Ex 2 (`CommandOverview.tsx`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (`CommandOverview.tsx`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~30 min) — URL-Synced Filter Bar
 
@@ -76,7 +76,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Store every filter right in the browser URL so any dashboard view is instantly shareable:*
 
-> **Solution (Solution — Ex 3 (`DashboardFilters` with `useSearchParams`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (`DashboardFilters` with `useSearchParams`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Visual Polish
 

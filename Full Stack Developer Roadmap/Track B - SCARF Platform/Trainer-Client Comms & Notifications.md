@@ -44,7 +44,7 @@ Expected outcome: polling `/api/notifications/unread-count` scans only unread ro
 
 *Copy these two lean SQLAlchemy 2.0 tables and migrate them cleanly:*
 
-> **Solution (Solution — Ex 1 (Schema + Alembic Migration)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Schema + Alembic Migration)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Readiness Card & Unread Badge
 
@@ -59,7 +59,7 @@ Expected outcome: polling `/api/notifications/unread-count` scans only unread ro
 
 *Wire both the FastAPI router and the phone-ready React readiness prompt:*
 
-> **Solution (Solution — Ex 2 (`routers/comms.py` + `ReadinessNoteCard`)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (`routers/comms.py` + `ReadinessNoteCard`)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Cross-Client Thread Isolation Test
 
@@ -73,7 +73,7 @@ Expected outcome: polling `/api/notifications/unread-count` scans only unread ro
 
 *Prove thread privacy automatically before shipping:*
 
-> **Solution (Solution — Ex 3 (Cross-Client Thread Isolation Pytest)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Cross-Client Thread Isolation Pytest)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~15 min) — Quick Wrap & Badge Demo
 

@@ -43,7 +43,7 @@ python3 -c "from ultralytics import YOLO; r=YOLO('yolo11n.pt').predict(source=0,
 
 - [ ] **Ex 1 (Live Webcam Inference):** Run a lightweight `YOLO` nano model (`det` + `pose` — boxes plus skeleton keypoints) on your LOQ RTX 4060 via webcam and log `FPS` (frames/sec) and inference `ms` (delay).
 
-> **Solution (Solution — Ex 1):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -59,7 +59,7 @@ python3 -c "from ultralytics import YOLO; r=YOLO('yolo11n.pt').predict(source=0,
 
 - [ ] **Ex 2 (Export to ONNX):** Export the model to `ONNX` (`format="onnx"`, portable format) and compare PyTorch vs `ONNX Runtime` speed on **CPU** (prepares directly for your **RPi 5 Edge Track**!).
 
-> **Solution (Solution — Ex 2):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -75,7 +75,7 @@ python3 -c "from ultralytics import YOLO; r=YOLO('yolo11n.pt').predict(source=0,
 
 - [ ] **Ex 3 (Publish to ROS 2):** Wrap detections inside a `ROS 2` node publishing bounding-box centers + class labels and view them in Rerun/Foxglove.
 
-> **Solution (Solution — Ex 3):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

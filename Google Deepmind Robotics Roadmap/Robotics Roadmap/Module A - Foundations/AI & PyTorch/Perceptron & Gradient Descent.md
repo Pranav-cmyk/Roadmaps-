@@ -43,7 +43,7 @@ print(f"x={x:.4f}  loss={(x - 3.0)**2 + 5.0:.4f}")
 
 - [ ] **Ex 1 (Pure Python GD):** Minimize $f(x) = (x - 3)^2 + 5$ with plain Python GD (gradient descent) using `lr = 0.01`, `0.5`, and `1.05`. Explain *visually* what happens at `lr = 1.05`!
 
-> **Solution (Solution — Ex 1):** [[Perceptron & Gradient Descent — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Perceptron & Gradient Descent — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Manual PyTorch Loop
 
@@ -57,7 +57,7 @@ print(f"x={x:.4f}  loss={(x - 3.0)**2 + 5.0:.4f}")
 
 - [ ] **Ex 2 (Noisy Linear Fit):** Fit $y = 2.5x - 1$ to noisy points using a manual PyTorch training loop (`forward → loss → zero_grad → backward → step`). Do **not** use `torch.nn.Linear` on your first try — use raw `w` and `b` tensors with `requires_grad=True`.
 
-> **Solution (Solution — Ex 2):** [[Perceptron & Gradient Descent — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Perceptron & Gradient Descent — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 

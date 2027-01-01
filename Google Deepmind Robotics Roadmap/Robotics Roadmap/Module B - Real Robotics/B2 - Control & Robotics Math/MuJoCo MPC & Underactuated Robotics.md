@@ -54,7 +54,7 @@ print(f"Final angle from upright: {np.rad2deg((th - np.pi + np.pi) % (2*np.pi) -
 
 - [ ] **Ex 3 (MIT Ch. 1–3):** Read MIT *Underactuated Robotics* Ch. 1–3 (Pendulum & **Acrobot**, 2-link underactuated arm) to understand why *swinging up* uses energy shaping instead of fighting gravity directly.
 
-> **Solution (Solution — Ex 3):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Trajectory Optimization (Part 1)
 
@@ -76,7 +76,7 @@ print(f"Final angle from upright: {np.rad2deg((th - np.pi + np.pi) % (2*np.pi) -
 
 - [ ] **Ex 1 (Build & Run MJPC):** Build `mujoco_mpc` on your dual-boot Linux LOQ (follow its **CMake/Ninja** build README) and launch the interactive GUI.
 
-> **Solution (Solution — Ex 1):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~35 min) — Live Cost Shaping & Planner Comparison
 
@@ -90,7 +90,7 @@ print(f"Final angle from upright: {np.rad2deg((th - np.pi + np.pi) % (2*np.pi) -
 
 - [ ] **Ex 2 (Play With Cost Weights):** Open the **Humanoid** or **Quadruped** task in **MJPC** — drag the goal target live and tweak cost weights (e.g., upright torso vs energy) to feel reward shaping *instantly* with zero **RL** (reinforcement learning) training time!
 
-> **Solution (Solution — Ex 2):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

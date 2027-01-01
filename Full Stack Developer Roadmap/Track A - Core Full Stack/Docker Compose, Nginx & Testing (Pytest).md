@@ -38,7 +38,7 @@ Expected output: `migrate` exits `0`, `postgres`/`backend`/`frontend` show healt
 
 *See how a 20-line fixture gives every single test a spotless, isolated database:*
 
-> **Solution (Solution — Ex 1 (Run Pytest & `conftest.py` Fixture)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Run Pytest & `conftest.py` Fixture)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~35 min) — Hardened Nginx Reverse Proxy
 
@@ -54,7 +54,7 @@ Expected output: `migrate` exits `0`, `postgres`/`backend`/`frontend` show healt
 
 *Drop in this hardened `default.conf` and verify it passes `nginx -t`:*
 
-> **Solution (Solution — Ex 2 (Hardened `frontend/nginx/default.conf`)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Hardened `frontend/nginx/default.conf`)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~45 min) — Pytest Business Invariants & Playwright
 
@@ -70,7 +70,7 @@ Expected output: `migrate` exits `0`, `postgres`/`backend`/`frontend` show healt
 
 *Run these 5 tests and watch your core Con-Fin-Ops rules turn green in milliseconds:*
 
-> **Solution (Solution — Ex 3 (`test_confinops_core.py`)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (`test_confinops_core.py`)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Track A Wrap & Merge Gate
 

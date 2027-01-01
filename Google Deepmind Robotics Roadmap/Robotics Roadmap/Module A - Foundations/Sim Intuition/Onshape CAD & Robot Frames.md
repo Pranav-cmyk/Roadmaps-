@@ -41,11 +41,11 @@ print(f"Pivot inertia Iz ≈ (1/3) * m * L^2 = {(1/3) * m * L**2:.4f} kg·m²")
 
 - [ ] **Ex 1 (Browser Mastery):** Complete Onshape's *CAD Basics* path (Sketches, Extrude, Constraints, Assemblies, Revolute Mates).
 
-> **Solution (Solution — Ex 1 (Verification Checklist)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (Verification Checklist)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Design a 2-DOF Arm):** Model a simple 2-link arm with two revolute (hinge) joints (`2-DOF` = 2 degrees of freedom), assign materials, and inspect the **Mass Properties** panel (CoM + moments of inertia).
 
-> **Solution (Solution — Ex 2 (Reference Dimensions & Inertia Sanity Check)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Reference Dimensions & Inertia Sanity Check)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — CAD → URDF/MJCF
 
@@ -59,7 +59,7 @@ print(f"Pivot inertia Iz ≈ (1/3) * m * L^2 = {(1/3) * m * L**2:.4f} kg·m²")
 
 - [ ] **Ex 3 (Study Real Humanoid CAD):** Inspect the repo structure of `Berkeley-Humanoid-Lite-Assets` to see how a real open-source humanoid converts Onshape assemblies into **URDF & MJCF** files for MuJoCo and Isaac Sim.
 
-> **Solution (Solution — Ex 3 (What to Look For in `Berkeley-Humanoid-Lite-Assets`)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (What to Look For in `Berkeley-Humanoid-Lite-Assets`)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 

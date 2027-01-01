@@ -44,7 +44,7 @@ for fs in (100, 200, 500):
 
 - [ ] **Ex 1 (Complementary Filter):** Fuse gyroscope (smooth short-term, drifts long-term) + accelerometer (noisy short-term, knows gravity long-term) on a real IMU (motion sensor): `angle = 0.98*(angle + gyro*dt) + 0.02*accel_angle`!
 
-> **Solution (Solution — Ex 1):** [[Sensor Fusion & Embedded Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Sensor Fusion & Embedded Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Filter Math & Bias
 
@@ -58,7 +58,7 @@ for fs in (100, 200, 500):
 
 - [ ] **Ex 2 (Upgrade to EKF):** Replace your complementary filter with the **EKF** (Extended Kalman Filter) you wrote in [[Probability & Estimation]] and compare tilt accuracy while shaking the sensor!
 
-> **Solution (Solution — Ex 2):** [[Sensor Fusion & Embedded Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Sensor Fusion & Embedded Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Closing the Loop
 

@@ -50,7 +50,7 @@ print(f"1-leg hold = {tau_1leg:.1f} Nm | 2-leg squat = {tau_1leg/2:.1f} Nm per l
 
 - [ ] **Ex 2 (Sim-First Design Rule):** Never order a single frame part until your *exact* CAD/URDF (3D blueprint / simulator) model walks stably across uneven ground inside **MuJoCo / Isaac Lab** with randomized mass & pushes!
 
-> **Solution (Solution — Ex 2):** [[Humanoid From Scratch Blueprint — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[Humanoid From Scratch Blueprint — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Actuator Electronics
 
@@ -64,7 +64,7 @@ print(f"1-leg hold = {tau_1leg:.1f} Nm | 2-leg squat = {tau_1leg/2:.1f} Nm per l
 
 - [ ] **Ex 1 (Dissect the BOM):** Clone `berkeley-humanoid-lite` and list its motor KV (RPM per volt speed constant), gearbox ratio, IMU (motion sensor), and onboard compute board — *why* did UC Berkeley pick each part?
 
-> **Solution (Solution — Ex 1):** [[Humanoid From Scratch Blueprint — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[Humanoid From Scratch Blueprint — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~45 min) — Dissect Humanoid
 

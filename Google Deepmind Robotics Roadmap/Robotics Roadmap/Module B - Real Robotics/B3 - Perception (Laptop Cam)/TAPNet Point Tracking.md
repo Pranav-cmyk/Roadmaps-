@@ -42,7 +42,7 @@ python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:
 
 - [ ] **Ex 1 (Record a Test Clip):** Use your laptop webcam to record a 5-second video waving your hand or moving a mug **briefly behind a book** (an **occlusion** test where the object gets blocked from view!).
 
-> **Solution (Solution — Ex 1):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -58,7 +58,7 @@ python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:
 
 - [ ] **Ex 2 (Run TAPNet / TAPIR Demo):** Run the official `tapnet` Colab notebook (or local RTX 4060 `GPU` if `VRAM`, i.e., graphics-card memory, fits) on your clip, tracking 10 query points (mug handle, rim, fingertips).
 
-> **Solution (Solution — Ex 2):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -74,7 +74,7 @@ python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:
 
 - [ ] **Ex 3 (Analyze Occlusion):** Check what happens during the frames the book hides the mug — did TAPNet predict `occluded=True` cleanly and re-lock (snap back onto the same spot) when the mug reappeared?
 
-> **Solution (Solution — Ex 3):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

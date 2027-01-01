@@ -40,7 +40,7 @@ Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single f
 
 *Check SCARF's very first migration to see how real production schemas protect history:*
 
-> **Solution (Solution — Ex 1 (`ON DELETE SET NULL` Check)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (`ON DELETE SET NULL` Check)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — SQLAlchemy 2.0 Models & Alembic Intro
 
@@ -62,7 +62,7 @@ Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single f
 
 *Drop these 4 typed SQLAlchemy 2.0 models in and apply your first clean Alembic migration:*
 
-> **Solution (Solution — Ex 2 (SQLAlchemy 2.0 Models + Alembic)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (SQLAlchemy 2.0 Models + Alembic)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~35 min) — Conditional Aggregation Query (Zero N+1)
 
@@ -76,7 +76,7 @@ Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single f
 
 *Compute headcount AND certified rupee payouts in a single clean SQL scan:*
 
-> **Solution (Solution — Ex 3 (Conditional Aggregation Query)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 3 (Conditional Aggregation Query)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Migration Check
 

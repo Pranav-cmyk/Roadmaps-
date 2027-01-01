@@ -49,7 +49,7 @@ print(f"avg={avg_rps:.1f} RPS | burst={avg_rps*burst_x:.0f} RPS | snapshots={375
 
 - [ ] Sketch a 50-site, 50,000-worker load estimate for Gaurav's Startup: peak 8:30–9:30 AM check-in RPS (requests per second), snapshot JPEG storage per day, and DB rows/month.
 
-> **Solution (Solution — Ex 1 (50-Site, 50k-Worker Estimate)):** [[System Design (Scale & Reliability) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 1 (50-Site, 50k-Worker Estimate)):** [[System Design (Scale & Reliability) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Outbox & AI Pipelines
 
@@ -64,7 +64,7 @@ print(f"avg={avg_rps:.1f} RPS | burst={avg_rps*burst_x:.0f} RPS | snapshots={375
 
 - [ ] Pick one bottleneck in that sketch (e.g., bursty 9 AM gate scans or video snapshot uploads) and design the simplest fix (batch ingestion, object storage presigned URLs (short-lived direct upload links), Redis/worker queue).
 
-> **Solution (Solution — Ex 2 (Presigned URLs + Transactional Outbox)):** [[System Design (Scale & Reliability) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
+> **Solution (Ex 2 (Presigned URLs + Transactional Outbox)):** [[System Design (Scale & Reliability) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
