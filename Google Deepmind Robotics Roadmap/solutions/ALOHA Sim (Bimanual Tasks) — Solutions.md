@@ -1,0 +1,95 @@
+# ALOHA Sim (Bimanual Tasks) — Solutions
+*Back to note: [[ALOHA Sim (Bimanual Tasks)]] · Rule: spend 30 min first, then close this file and rewrite from memory.*
+
+## Solution — Ex 1
+
+> [!check]- Solution — Ex 1
+> ```bash
+> export MUJOCO_GL=egl
+> uv venv .venv-aloha && source .venv-aloha/bin/activate
+> git clone --depth 1 https://github.com/google-deepmind/aloha_sim.git
+> uv pip install -e aloha_sim imageio imageio-ffmpeg
+> ```
+> ```python
+> import imageio, numpy as np
+> import aloha_sim
+> from aloha_sim import task_suite
+>
+> print("Tasks:", list(task_suite.TASKS.keys()) if hasattr(task_suite, "TASKS") else dir(task_suite))
+> env = task_suite.load_env("peg_insertion") if hasattr(task_suite, "load_env") else aloha_sim.load_env("peg_insertion")
+> ts = env.reset()
+> frames = []
+> for step in range(150):
+>     a = np.zeros(14, dtype=np.float32)
+>     a[0] = 0.25 * np.sin(0.05 * step)
+>     a[7] = -0.25 * np.sin(0.05 * step)
+>     ts = env.step(a)
+>     frames.append(next(v for _, v in ts.observation.items() if isinstance(v, np.ndarray) and v.ndim == 3))
+> imageio.mimsave("aloha_demo.mp4", frames, fps=25)
+> print(f"Saved aloha_demo.mp4 ({len(frames)} frames, shape={frames[0].shape})")
+> ```
+> *Expected:* Lists tasks and writes `aloha_demo.mp4` showing symmetric arm sweeps.
+
+
+## Solution — Ex 2
+
+> [!check]- Solution — Ex 2
+> ```python
+> import numpy as np
+>
+> ts = env.reset()
+> for k, v in ts.observation.items():
+>     if isinstance(v, dict):
+>         for sk, sv in v.items():
+>             print(f"  {k}/{sk:20s}: shape={np.shape(sv)} dtype={np.asarray(sv).dtype}")
+>     else:
+>         print(f"  {k:24s}: shape={np.shape(v)} dtype={np.asarray(v).dtype}")
+>
+> act_spec = env.action_spec()
+> print("Action:", act_spec.shape, act_spec.dtype, "min:", np.round(act_spec.minimum, 3), "max:", np.round(act_spec.maximum, 3))
+> labels = [
+>     "L_waist", "L_shoulder", "L_elbow", "L_forearm_roll", "L_wrist_angle", "L_wrist_rotate", "L_gripper",
+>     "R_waist", "R_shoulder", "R_elbow", "R_forearm_roll", "R_wrist_angle", "R_wrist_rotate", "R_gripper",
+> ]
+> for i, name in enumerate(labels):
+>     print(f"  [{i:2d}] {name:16s} [{act_spec.minimum[i]:6.2f}, {act_spec.maximum[i]:6.2f}]")
+> ```
+> *Expected:* Multi-view RGB (typically `480×640×3 uint8`) + 14-D action split `[0..6]` left / `[7..13]` right.
+
+
+## Solution — Ex 3
+
+> [!check]- Solution — Ex 3
+> ```python
+> import os, time
+> import imageio, numpy as np
+>
+> def benchmark_policy(env, policy_fn, n_episodes=10, max_steps=400, fail_dir="failed_rollouts"):
+>     os.makedirs(fail_dir, exist_ok=True)
+>     successes, total_rewards, step_ms_all = 0, [], []
+>     for ep in range(n_episodes):
+>         ts = env.reset()
+>         frames, ep_ret, ep_success = [], 0.0, False
+>         for step in range(max_steps):
+>             t0 = time.perf_counter()
+>             ts = env.step(policy_fn(ts.observation, step))
+>             step_ms_all.append((time.perf_counter() - t0) * 1000.0)
+>             ep_ret += float(ts.reward or 0.0)
+>             if ts.reward is not None and ts.reward >= 1.0:
+>                 ep_success = True
+>             frames.append(next(v for _, v in ts.observation.items() if isinstance(v, np.ndarray) and v.ndim == 3))
+>             if ts.last():
+>                 break
+>         successes += int(ep_success)
+>         total_rewards.append(ep_ret)
+>         print(f"ep={ep:2d} | {'PASS' if ep_success else 'FAIL'} | steps={len(frames):3d} | return={ep_ret:6.2f}")
+>         if not ep_success:
+>             out = os.path.join(fail_dir, f"fail_ep{ep:02d}.mp4")
+>             imageio.mimsave(out, frames, fps=25)
+>     mean_ms = np.mean(step_ms_all)
+>     print(f"Success: {successes}/{n_episodes} ({100.0 * successes / n_episodes:.1f}%) | Return: {np.mean(total_rewards):.2f} ± {np.std(total_rewards):.2f} | Step: {mean_ms:.2f} ms ({1000.0 / mean_ms:.1f} Hz)")
+>
+> benchmark_policy(env, lambda obs, s: np.zeros(14, dtype=np.float32))
+> ```
+> *Expected:* Logs 10 rollouts, summary stats, and writes `failed_rollouts/fail_epXX.mp4` for failures.
+

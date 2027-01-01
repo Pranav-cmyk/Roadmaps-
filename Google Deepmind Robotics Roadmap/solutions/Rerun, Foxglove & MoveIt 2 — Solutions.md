@@ -1,0 +1,70 @@
+# Rerun, Foxglove & MoveIt 2 — Solutions
+*Back to note: [[Rerun, Foxglove & MoveIt 2]] · Rule: spend 30 min first, then close this file and rewrite from memory.*
+
+## Solution — Ex 1
+
+> [!check]- Solution — Ex 1
+> ```bash
+> pip install rerun-sdk opencv-python numpy
+> ```
+> `rerun_demo.py` (synthetic fallback if headless):
+> ```python
+> import math
+> import time
+> import cv2
+> import numpy as np
+> import rerun as rr
+>
+> rr.init("robotics_quickstart", spawn=True)
+> rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
+> cap = cv2.VideoCapture(0)
+> base_pts = np.random.default_rng(0).uniform(-0.5, 0.5, size=(600, 3)).astype(np.float32)
+> try:
+>     for step in range(150):
+>         t = step * 0.05
+>         rr.set_time_seconds("sim_time", t)
+>         c, s = math.cos(t), math.sin(t)
+>         R = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]], dtype=np.float32)
+>         pts = base_pts @ R.T
+>         pts[:, 2] += 0.25 * math.sin(2.0 * t)
+>         colors = np.clip((base_pts + 0.5) * 255, 0, 255).astype(np.uint8)
+>         rr.log("world/point_cloud", rr.Points3D(pts, colors=colors, radii=0.015))
+>         ok, frame_bgr = cap.read() if cap.isOpened() else (False, None)
+>         if not ok:
+>             frame_rgb = np.zeros((240, 320, 3), dtype=np.uint8)
+>             frame_rgb[..., 0] = int(127 + 127 * math.sin(t))
+>             frame_rgb[..., 1] = np.linspace(0, 255, 320, dtype=np.uint8)[None, :]
+>         else:
+>             frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+>         rr.log("camera/rgb", rr.Image(frame_rgb))
+>         q = math.sin(t)
+>         rr.log("joints/shoulder_rad", rr.Scalars(q) if hasattr(rr, "Scalars") else rr.Scalar(q))
+>         time.sleep(0.03)
+> finally:
+>     cap.release()
+> ```
+> Run `python3 rerun_demo.py`. **Expected:** Viewer opens with 3 synced panels; scrub `sim_time`.
+
+
+## Solution — Ex 2
+
+> [!check]- Solution — Ex 2
+> ```bash
+> sudo apt update && sudo apt install -y ros-jazzy-foxglove-bridge
+> source ~/ros2_ws/install/setup.bash && ros2 run joint_sim joint_pub  # Terminal A
+> source /opt/ros/jazzy/setup.bash
+> ros2 launch foxglove_bridge foxglove_bridge_launch.xml port:=8765 address:=0.0.0.0  # Terminal B
+> ```
+> In Foxglove (`app.foxglove.dev` or desktop): **Open connection → Foxglove WebSocket** → `ws://localhost:8765` (or `ws://<RPI5_IP>:8765`). Add **Plot** (`/sim/joint_states.position[0]`) and **3D** panels. If blocked over LAN: `sudo ufw allow 8765/tcp`.
+
+
+## Solution — Ex 3
+
+> [!check]- Solution — Ex 3
+> ```bash
+> sudo apt update && sudo apt install -y ros-jazzy-moveit ros-jazzy-moveit-resources-panda-moveit-config
+> source /opt/ros/jazzy/setup.bash
+> ros2 launch moveit_resources_panda_moveit_config demo.launch.py
+> ```
+> In RViz2 **MotionPlanning**: add **Scene Objects → Box** (`0.2×0.2×0.5 m` at `x=0.45, y=0, z=0.45`) → **Context → Publish** → verify `OMPLPlanner` / `RRTConnect` → drag orange marker past box → **Plan & Execute**. **Expected:** `Solution found` (`<0.1 s`), collision-free trajectory.
+

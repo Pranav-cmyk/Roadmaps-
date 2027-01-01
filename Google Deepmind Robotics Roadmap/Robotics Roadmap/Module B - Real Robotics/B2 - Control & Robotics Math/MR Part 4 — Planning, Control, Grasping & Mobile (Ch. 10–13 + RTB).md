@@ -57,25 +57,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Draw a wall in `RTB`'s `BinaryOccupancyGrid` (2D free/blocked grid map) and let `PRMPlanner` (`PRM` = Probabilistic Roadmap) steer around it — then try `a_star.py` (`A*` grid search) / `rrt_star.py` (`RRT*` tree planner) in [[PythonRobotics Algorithms]] to watch the search tree grow live!
 
-> [!check]- Example + Solution — Ch. 10 (`PRMPlanner` Around a Wall)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
-> from roboticstoolbox.mobile import BinaryOccupancyGrid, PRMPlanner
->
-> grid = np.zeros((20, 20), dtype=int)
-> grid[4:16, 9:11] = 1                    # vertical wall in the middle
-> occ = BinaryOccupancyGrid(grid=grid)
->
-> prm = PRMPlanner(occ, seed=42)
-> prm.plan(npoints=120)                   # build roadmap of free points
-> path, _ = prm.query(start=(2, 2), goal=(17, 17))
->
-> occ.plot()
-> plt.plot(path[:, 0], path[:, 1], "r-o", ms=3, lw=2, label="PRM path")
-> plt.legend(); plt.title("MR Ch. 10 — PRM Planner"); plt.show()
-> ```
-> **What you see:** A clean path looping right around the wall without any hand-coded waypoints.
+> **Solution (Example + Solution — Ch. 10 (`PRMPlanner` Around a Wall)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~50 min) — Chapter 11 (Part 1): Error Dynamics & Velocity Control
 
@@ -106,26 +88,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Drive `Panda`'s hand to a goal pose (`Tep`) using `rtb.p_servo` (proportional velocity servo — pure first-order velocity error control, 11.3!; inside the loop, `pinv` = pseudoinverse of `jacobe(q)`, the body Jacobian), then jump to [[PID, LQR & State-Space Control]] for drone `PID` (Proportional-Integral-Derivative) & cart-pole `LQR` (Linear-Quadratic Regulator).
 
-> [!check]- Example + Solution — Ch. 11 (`p_servo` Velocity Control)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
-> from spatialmath import SE3
->
-> panda = rtb.models.Panda()
-> q = panda.qr.copy()
-> Tep = SE3.Trans(0.15, -0.1, 0.1) * panda.fkine(q)
->
-> for step in range(300):
->     v, arrived = rtb.p_servo(panda.fkine(q), Tep, gain=1.0, threshold=1e-3)
->     q += (np.linalg.pinv(panda.jacobe(q)) @ v) * 0.05
->     if arrived:
->         break
->
-> err_mm = np.linalg.norm(panda.fkine(q).t - Tep.t) * 1000
-> print(f"Arrived={arrived} in {step + 1} steps | error={err_mm:.3f} mm")
-> ```
-> **What you see:** Error decays smoothly to `< 1 mm` with zero overshoot — literal Ch. 11.2.2.1 + 11.3 first-order dynamics running on a 7-DOF arm.
+> **Solution (Example + Solution — Ch. 11 (`p_servo` Velocity Control)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~45 min) — Chapter 12 (Part 1): Contacts & Form Closure
 
@@ -156,20 +119,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Test if 4 frictionless finger pushes around a square lock it in **form closure** (geometric grip that blocks all motion without friction; change `0.5 → 0.0` to watch it unlock and spin!).
 
-> [!check]- Example + Solution — Ch. 12 (4-Finger Form Closure Check)
-> ```python
-> import numpy as np
-> from scipy.optimize import linprog
->
-> pts = np.array([[0.5, -1], [1, 0.5], [-0.5, 1], [-1, -0.5]], float)
-> normals = np.array([[0, 1], [-1, 0], [0, -1], [1, 0]], float)  # inward
->
-> tau = pts[:, 0] * normals[:, 1] - pts[:, 1] * normals[:, 0]
-> F = np.vstack([tau, normals[:, 0], normals[:, 1]])   # 3x4 wrench matrix
-> res = linprog(np.ones(4), A_eq=F, b_eq=np.zeros(3), bounds=(1.0, None))
-> print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", res.success)
-> ```
-> **What you see:** `Rank: 3 | Form closure: True` — the object can't slide or spin. Change `0.5 → 0.0` and `res.success` flips to `False`!
+> **Solution (Example + Solution — Ch. 12 (4-Finger Form Closure Check)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 7 (~55 min) — Chapter 13: Wheeled Mobile Robots
 
@@ -194,34 +144,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Drive a simulated `diff-drive` robot in a square with tiny wheel noise (`v` = forward speed, `w` = turn rate, `dt` = time step) to feel **odometry drift** — then jump straight to `extended_kalman_filter.py` (`EKF` = Extended Kalman Filter, fuses noisy sensors) & `pure_pursuit.py` in [[PythonRobotics Algorithms]]!
 
-> [!check]- Example + Solution — Ch. 13 (Diff-Drive Odometry Drift)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def step(s, v, w, dt=0.05):
->     x, y, th = s
->     return np.array([x + v * np.cos(th) * dt, y + v * np.sin(th) * dt, th + w * dt])
->
-> rng = np.random.default_rng(7)
-> s_true, s_odo, t_hist, o_hist = np.zeros(3), np.zeros(3), [], []
-> for _ in range(4):
->     for _ in range(40):
->         s_true = step(s_true, 1.0, 0.0)
->         s_odo = step(s_odo, 1.0 + rng.normal(0, 0.05), rng.normal(0, 0.04))
->         t_hist.append(s_true.copy()); o_hist.append(s_odo.copy())
->     for _ in range(31):
->         w = (np.pi / 2) / (31 * 0.05)
->         s_true = step(s_true, 0.0, w)
->         s_odo = step(s_odo, rng.normal(0, 0.02), w + rng.normal(0, 0.06))
->         t_hist.append(s_true.copy()); o_hist.append(s_odo.copy())
->
-> th, oh = np.array(t_hist), np.array(o_hist)
-> print("Drift (m):", round(float(np.linalg.norm(th[-1, :2] - oh[-1, :2])), 3))
-> plt.plot(th[:, 0], th[:, 1], label="true"); plt.plot(oh[:, 0], oh[:, 1], "--", label="noisy odo")
-> plt.axis("equal"); plt.grid(True); plt.legend(); plt.title("Why Odometry Needs EKF"); plt.show()
-> ```
-> **What you see:** Tiny wheel noise piles up into a big position error — the exact reason real robots fuse odometry with an **EKF** or **SLAM Toolbox**!
+> **Solution (Example + Solution — Ch. 13 (Diff-Drive Odometry Drift)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

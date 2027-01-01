@@ -51,16 +51,7 @@ print("Panda qr pos (m):", panda.fkine(panda.qr).t.round(4))
 
 - [ ] Run the 6-line hello-world below and verify both `SE3` (4×4 pose matrix) and `Panda` (7-joint arm model) load cleanly.
 
-> [!check]- Solution — Sanity Check
-> ```python
-> import roboticstoolbox as rtb
-> from spatialmath import SE3
-> panda = rtb.models.Panda()
-> T = panda.fkine(panda.qr)
-> print("Panda qr pose:\n", T)
-> print("Position (m):", T.t.round(4))
-> ```
-> **Expected:** prints a 4×4 `SE3` matrix with position `[0.484, 0.0, 0.4126]` m (roughly half a meter in front of the base).
+> **Solution (Solution — Sanity Check):** [[Modern Robotics (Kinematics & Dynamics) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~20 min) — Complete Ch. 2–13 Lecture Map
 

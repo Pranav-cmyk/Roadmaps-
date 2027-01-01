@@ -44,57 +44,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 1 (Build a 3-Link Arm URDF):** Create a `my_arm.urdf` with base + 2 revolute (hinge) joints + a camera link, and drag sliders in `joint_state_publisher_gui` inside **RViz2** (ROS 2 3D viewer).
 
-> [!check]- Solution — Ex 1
-> `~/ros2_ws/my_arm.urdf`:
-> ```xml
-> <?xml version="1.0"?>
-> <robot name="my_arm">
->   <material name="slate"><color rgba="0.25 0.30 0.38 1.0"/></material>
->   <material name="amber"><color rgba="0.92 0.58 0.15 1.0"/></material>
->   <material name="cyan"><color rgba="0.15 0.72 0.85 1.0"/></material>
->   <link name="base_link">
->     <visual><origin xyz="0 0 0.05" rpy="0 0 0"/><geometry><cylinder radius="0.10" length="0.10"/></geometry><material name="slate"/></visual>
->     <collision><origin xyz="0 0 0.05" rpy="0 0 0"/><geometry><cylinder radius="0.10" length="0.10"/></geometry></collision>
->     <inertial><origin xyz="0 0 0.05"/><mass value="2.0"/><inertia ixx="0.0067" ixy="0" ixz="0" iyy="0.0067" iyz="0" izz="0.0100"/></inertial>
->   </link>
->   <link name="link_1">
->     <visual><origin xyz="0 0 0.20" rpy="0 0 0"/><geometry><box size="0.05 0.05 0.40"/></geometry><material name="amber"/></visual>
->     <collision><origin xyz="0 0 0.20" rpy="0 0 0"/><geometry><box size="0.05 0.05 0.40"/></geometry></collision>
->     <inertial><origin xyz="0 0 0.20"/><mass value="1.0"/><inertia ixx="0.0135" ixy="0" ixz="0" iyy="0.0135" iyz="0" izz="0.0004"/></inertial>
->   </link>
->   <link name="link_2">
->     <visual><origin xyz="0 0 0.15" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.30"/></geometry><material name="amber"/></visual>
->     <collision><origin xyz="0 0 0.15" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.30"/></geometry></collision>
->     <inertial><origin xyz="0 0 0.15"/><mass value="0.6"/><inertia ixx="0.0046" ixy="0" ixz="0" iyy="0.0046" iyz="0" izz="0.0002"/></inertial>
->   </link>
->   <link name="camera_link">
->     <visual><geometry><box size="0.04 0.08 0.03"/></geometry><material name="cyan"/></visual>
->   </link>
->   <link name="camera_optical_frame"/>
->   <joint name="shoulder_pitch" type="revolute">
->     <parent link="base_link"/><child link="link_1"/><origin xyz="0 0 0.10" rpy="0 0 0"/>
->     <axis xyz="0 1 0"/><limit lower="-1.57" upper="1.57" effort="20.0" velocity="2.0"/>
->   </joint>
->   <joint name="elbow_pitch" type="revolute">
->     <parent link="link_1"/><child link="link_2"/><origin xyz="0 0 0.40" rpy="0 0 0"/>
->     <axis xyz="0 1 0"/><limit lower="-2.20" upper="2.20" effort="15.0" velocity="2.5"/>
->   </joint>
->   <joint name="camera_mount" type="fixed">
->     <parent link="link_2"/><child link="camera_link"/><origin xyz="0.03 0 0.30" rpy="0 0 0"/>
->   </joint>
->   <!-- REP-103 optical: Z fwd, X right, Y down -->
->   <joint name="camera_optical_joint" type="fixed">
->     <parent link="camera_link"/><child link="camera_optical_frame"/><origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963"/>
->   </joint>
-> </robot>
-> ```
-> ```bash
-> sudo apt install -y ros-jazzy-urdf-tutorial ros-jazzy-joint-state-publisher-gui \
->   ros-jazzy-robot-state-publisher liburdfdom-tools
-> check_urdf ~/ros2_ws/my_arm.urdf
-> ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
-> ```
-> **Expected:** `check_urdf` succeeds with `root Link: base_link`; add **TF** in RViz2 and drag sliders.
+> **Solution (Solution — Ex 1):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — TF2 & `robot_state_publisher`
 
@@ -108,15 +58,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 2 (Inspect the TF Tree):** Generate a live **TF** (coordinate-frame) graph PDF (`ros2 run tf2_tools view_frames`) and verify there are no disconnected roots or cycles.
 
-> [!check]- Solution — Ex 2
-> While **Ex 1** is running:
-> ```bash
-> cd /tmp
-> ros2 run tf2_tools view_frames
-> ros2 run tf2_ros tf2_echo base_link camera_optical_frame
-> ls -la frames_*.pdf && xdg-open frames_*.pdf
-> ```
-> **Expected:** Chain `base_link → link_1 → link_2 → camera_link → camera_optical_frame` (revolute on `/tf`, fixed on `/tf_static`). At zero angles, `tf2_echo` translation = `[0.030, 0.000, 0.800]`.
+> **Solution (Solution — Ex 2):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — Xacro Macros & Reusable Links
 
@@ -137,15 +79,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 3 (URDF → MJCF Awareness):** Compare a simple URDF side-by-side with a MuJoCo XML (`.xml` **MJCF**, MuJoCo's native format) file from `mujoco_menagerie` — list 3 differences (e.g., collision/inertial defaults, actuator definitions, closed kinematic loops).
 
-> [!check]- Solution — Ex 3
-> | Aspect | URDF (ROS 2) | MJCF (MuJoCo XML) |
-> |---|---|---|
-> | **Graph** | Strict tree only (no closed loops) | Closed loops via `<equality><connect/>`/`<weld>` |
-> | **Actuators/defaults** | None native (`ros2_control` YAML); repeat `<inertial>` | Built-in `<actuator>` + `<default>` inheritance |
-> | **Contacts/inertia** | Explicit `<inertia>`, contacts external | `inertiafromgeom="auto"`, solver params (`solref`, `solimp`, `condim`) on `<geom>` |
-> | **Angles** | Always radians | Defaults to **degrees** unless `<compiler angle="radian"/>` |
->
-> Convert via `mujoco.MjModel.from_xml_path("my_arm.urdf")` → `mujoco.mj_saveLastXML("my_arm_mjcf.xml", model)`.
+> **Solution (Solution — Ex 3):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Frame & Inertia Sanity Check
 

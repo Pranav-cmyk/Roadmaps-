@@ -46,38 +46,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 1 (Tune PID From Scratch):** Write a 1D drone-altitude **PID** (Proportional-Integral-Derivative) simulator (`m = 1 kg`, gravity `g = 9.81`). Step target `0 → 5 m`: observe pure P (oscillates forever), PD (steady-state droop under gravity!), and PID (zero steady-state error!).
 
-> [!check]- Solution — Ex 1
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def sim_drone(kp, ki, kd, target=5.0, T=15.0, dt=0.01):
->     m, g, n = 1.0, 9.81, int(T / dt)
->     t = np.arange(n) * dt
->     z = v = integ = 0.0
->     hist_z = np.zeros(n)
->     for i in range(n):
->         e = target - z
->         integ += e * dt
->         u = max(0.0, kp * e + ki * integ - kd * v)  # derivative-on-measurement
->         v += ((u - m * g) / m) * dt
->         z += v * dt
->         hist_z[i] = z
->     return t, hist_z
->
-> t, z_p = sim_drone(4.0, 0.0, 0.0)
-> _, z_pd = sim_drone(10.0, 0.0, 6.0)
-> _, z_pid = sim_drone(10.0, 4.0, 6.0)
-> print(f"P   final={z_p[-1]:.3f}  peak={z_p.max():.3f}")
-> print(f"PD  final={z_pd[-1]:.3f}  peak={z_pd.max():.3f}  (droop = mg/kp = 0.981 m)")
-> print(f"PID final={z_pid[-1]:.3f}  peak={z_pid.max():.3f}")
->
-> plt.plot(t, z_p, label="P"); plt.plot(t, z_pd, label="PD"); plt.plot(t, z_pid, label="PID")
-> plt.axhline(5.0, ls="--", color="k", alpha=0.5, label="target 5 m")
-> plt.xlabel("time (s)"); plt.ylabel("altitude (m)"); plt.grid(True); plt.legend()
-> plt.title("1D Drone Altitude: P vs PD vs PID"); plt.show()
-> ```
-> **Expected:** `P` oscillates (peak `5.097 m`), `PD` droops to `4.019 m`, `PID` hits `5.000 m` (peak `5.243 m`).
+> **Solution (Solution — Ex 1):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~30 min) — Actuator Saturation & Anti-Windup
 
@@ -91,41 +60,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 2 (Anti-Windup Trap):** Clamp max thrust to `15 N` and watch the `I` (integral) term wind up and cause huge overshoot — then add integral clamping!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def sim_clamped(kp=10.0, ki=6.0, kd=6.0, u_max=15.0, anti_windup=False):
->     m, g, target, dt, n = 1.0, 9.81, 5.0, 0.01, 1500
->     t = np.arange(n) * dt
->     z = v = integ = 0.0
->     hist_z, hist_i = np.zeros(n), np.zeros(n)
->     for i in range(n):
->         e = target - z
->         cand_i = integ + e * dt
->         u_raw = kp * e + ki * cand_i - kd * v
->         u = float(np.clip(u_raw, 0.0, u_max))
->         if (not anti_windup) or (u == u_raw) or (e * (u_raw - u) < 0.0):
->             integ = cand_i
->         v += ((u - m * g) / m) * dt
->         z += v * dt
->         hist_z[i], hist_i[i] = z, integ
->     return t, hist_z, hist_i
->
-> t, z_bad, i_bad = sim_clamped(anti_windup=False)
-> _, z_ok, i_ok = sim_clamped(anti_windup=True)
-> print(f"No AW | peak={z_bad.max():.3f} m  final={z_bad[-1]:.3f} m")
-> print(f"AW    | peak={z_ok.max():.3f} m  final={z_ok[-1]:.3f} m")
->
-> fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True)
-> ax1.plot(t, z_bad, label="no AW"); ax1.plot(t, z_ok, label="clamped")
-> ax1.axhline(5.0, ls="--", color="k", alpha=0.5); ax1.set_ylabel("z (m)"); ax1.legend(); ax1.grid(True)
-> ax2.plot(t, i_bad, label="I wound up"); ax2.plot(t, i_ok, label="I clamped")
-> ax2.set_ylabel("integral"); ax2.set_xlabel("time (s)"); ax2.legend(); ax2.grid(True)
-> plt.show()
-> ```
-> **Expected:** Peak drops from `6.484 m` → `5.202 m` (for `ki=4.0`: `5.800 m` → `5.000 m`).
+> **Solution (Solution — Ex 2):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — State-Space & Observability
 
@@ -147,59 +82,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 3 (LQR Cart-Pole):** Linearize the cart-pole around $\theta = 0$ (straight upright), compute `K` (optimal gain matrix) with `scipy.linalg.solve_continuous_are`, and kick the pole with an impulse disturbance. How big a push can **LQR** survive?
 
-> [!check]- Solution — Ex 3
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
-> from scipy.linalg import solve_continuous_are
->
-> M, m, l, g = 1.0, 0.2, 0.5, 9.81
-> A = np.array([
->     [0.0, 1.0, 0.0, 0.0],
->     [0.0, 0.0, -m * g / M, 0.0],
->     [0.0, 0.0, 0.0, 1.0],
->     [0.0, 0.0, (M + m) * g / (M * l), 0.0],
-> ])
-> B = np.array([[0.0], [1.0 / M], [0.0], [-1.0 / (M * l)]])
-> Q = np.diag([1.0, 0.5, 20.0, 2.0])
-> R = np.array([[0.1]])
-> K = np.linalg.inv(R) @ B.T @ solve_continuous_are(A, B, Q, R)
-> print("K:", np.round(K, 3), "| poles:", np.round(np.linalg.eigvals(A - B @ K), 3))
->
-> def sim_nonlinear(theta_dot_kick, u_limit=30.0, dt=0.005, T=5.0):
->     x = np.array([0.0, 0.0, 0.0, theta_dot_kick])
->     steps = int(T / dt)
->     hist = np.zeros((steps, 4))
->     for i in range(steps):
->         hist[i] = x
->         u = float(np.clip((-K @ x).item(), -u_limit, u_limit))
->         p, pd, th, thd = x
->         s, c = np.sin(th), np.cos(th)
->         thdd = ((M + m) * g * s - c * (u + m * l * thd**2 * s)) / (l * (M + m * s * s))
->         pdd = (u + m * l * (thd**2 * s - thdd * c)) / (M + m)
->         xm = x + 0.5 * dt * np.array([pd, pdd, thd, thdd])
->         sm, cm = np.sin(xm[2]), np.cos(xm[2])
->         thddm = ((M + m) * g * sm - cm * (u + m * l * xm[3]**2 * sm)) / (l * (M + m * sm * sm))
->         pddm = (u + m * l * (xm[3]**2 * sm - thddm * cm)) / (M + m)
->         x = x + dt * np.array([xm[1], pddm, xm[3], thddm])
->     ok = np.max(np.abs(hist[:, 2])) < np.deg2rad(60) and abs(hist[-1, 2]) < 0.05
->     return np.arange(steps) * dt, hist, ok
->
-> max_kick = 0.0
-> for kick in np.arange(0.5, 8.0, 0.25):
->     if sim_nonlinear(kick)[2]:
->         max_kick = kick
->     else:
->         print(f"Fails at {kick:.2f} rad/s"); break
-> print(f"Max surviving kick (±30 N): {max_kick:.2f} rad/s")
->
-> t, hist, _ = sim_nonlinear(max_kick)
-> plt.plot(t, np.rad2deg(hist[:, 2]), label="pole (deg)")
-> plt.plot(t, hist[:, 0], label="cart (m)")
-> plt.xlabel("time (s)"); plt.grid(True); plt.legend()
-> plt.title(f"Cart-Pole LQR Recovery (kick={max_kick:.2f} rad/s)"); plt.show()
-> ```
-> **Expected:** All 4 closed-loop poles have negative real parts; past ~60°, linearization fails (motivates swing-up/MPC).
+> **Solution (Solution — Ex 3):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — `Q`/`R` Tradeoff Experiment
 

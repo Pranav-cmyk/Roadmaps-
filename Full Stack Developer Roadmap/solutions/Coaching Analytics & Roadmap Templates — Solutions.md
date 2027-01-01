@@ -1,0 +1,149 @@
+# Coaching Analytics & Roadmap Templates — Solutions
+*Back to note: [[Coaching Analytics & Roadmap Templates]] · Rule: spend 30 min first, then close this file and rewrite from memory.*
+
+## Solution — Ex 1 (Deep-Copy Template Cloner)
+
+> [!check]- Solution — Ex 1 (Deep-Copy Template Cloner)
+> ```python
+> from copy import deepcopy
+> from uuid import UUID, uuid4
+> from fastapi import APIRouter, HTTPException, status
+> from pydantic import BaseModel
+> from app.deps import CurrentUser, DbDep
+> from app.models import Program
+>
+> router = APIRouter(prefix="/api/programs", tags=["templates"])
+>
+> class CloneRequest(BaseModel):
+>     target_client_id: UUID
+>     new_title: str
+>
+> def clone_canvas_graph(nodes: list[dict], edges: list[dict]) -> tuple[list[dict], list[dict]]:
+>     id_map: dict[str, str] = {}
+>     new_nodes: list[dict] = []
+>     for raw in nodes:
+>         node = deepcopy(raw)
+>         new_id = str(uuid4())
+>         id_map[str(node["id"])] = new_id
+>         node["id"] = new_id
+>         data = node.setdefault("data", {})
+>         data["completed"] = False
+>         data["completed_at"] = None
+>         new_nodes.append(node)
+>     new_edges: list[dict] = []
+>     for raw in edges:
+>         src, tgt = str(raw["source"]), str(raw["target"])
+>         if src not in id_map or tgt not in id_map:
+>             continue
+>         edge = deepcopy(raw)
+>         edge["id"] = str(uuid4())
+>         edge["source"] = id_map[src]
+>         edge["target"] = id_map[tgt]
+>         new_edges.append(edge)
+>     return new_nodes, new_edges
+>
+> @router.post("/{template_id}/clone", status_code=status.HTTP_201_CREATED)
+> def clone_template(template_id: UUID, payload: CloneRequest, db: DbDep, user: CurrentUser):
+>     src = db.get(Program, template_id)
+>     if not src or src.trainer_id != user.id:
+>         raise HTTPException(status.HTTP_404_NOT_FOUND, "Template not found")
+>     new_nodes, new_edges = clone_canvas_graph(src.canvas_nodes_json, src.canvas_edges_json)
+>     cloned = Program(
+>         trainer_id=user.id,
+>         client_id=payload.target_client_id,
+>         title=payload.new_title.strip(),
+>         canvas_nodes_json=new_nodes,
+>         canvas_edges_json=new_edges,
+>         version=1,
+>     )
+>     db.add(cloned)
+>     db.commit()
+>     db.refresh(cloned)
+>     return {"id": str(cloned.id), "title": cloned.title, "nodes_copied": len(new_nodes)}
+> ```
+
+
+## Solution — Ex 2 (Adherence %, Epley e1RM & Fatigue Flag)
+
+> [!check]- Solution — Ex 2 (Adherence %, Epley e1RM & Fatigue Flag)
+> ```python
+> from collections import defaultdict
+> from datetime import datetime, timedelta, timezone
+>
+> def epley_e1rm(load_kg: float, reps: int) -> float:
+>     return round(load_kg, 1) if reps <= 1 else round(load_kg * (1.0 + reps / 30.0), 1)
+>
+> def compute_coaching_metrics(sessions: list[dict], days: int = 30) -> dict:
+>     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+>     recent = [s for s in sessions if s["scheduled_at"] >= cutoff]
+>     scheduled = len(recent)
+>     completed = sum(1 for s in recent if s["completed_at"] is not None)
+>     adherence_pct = round((completed / scheduled) * 100.0, 1) if scheduled else 0.0
+>     series: dict[str, list[dict]] = defaultdict(list)
+>     for s in sorted(recent, key=lambda x: x["completed_at"] or x["scheduled_at"]):
+>         if not s.get("snapshot_json"):
+>             continue
+>         day_key = (s["completed_at"] or s["scheduled_at"]).date().isoformat()
+>         for ex in s["snapshot_json"].get("sets", []):
+>             e1rm = epley_e1rm(float(ex["load_kg"]), int(ex["reps"]))
+>             series[ex["exercise"]].append(
+>                 {"date": day_key, "e1rm": e1rm, "load_kg": float(ex["load_kg"]), "rpe": float(ex.get("rpe", 0))}
+>             )
+>     top3 = sorted(series.items(), key=lambda kv: len(kv[1]), reverse=True)[:3]
+>     progression = []
+>     for name, pts in top3:
+>         deload_flag = (
+>             len(pts) >= 2
+>             and pts[-1]["load_kg"] <= pts[-2]["load_kg"]
+>             and (pts[-1]["rpe"] - pts[-2]["rpe"]) >= 1.5
+>         )
+>         progression.append({"exercise": name, "points": pts, "deload_flag": deload_flag})
+>     return {"window_days": days, "adherence_pct": adherence_pct, "top_lifts": progression}
+> ```
+> Render `Adherence {metrics.adherence_pct}%` KPI + one `<svg>` sparkline per `top_lifts` item with amber badge when `deload_flag` is true.
+
+
+## Solution — Ex 3 (Privacy-Safe Public Share Allowlist)
+
+> [!check]- Solution — Ex 3 (Privacy-Safe Public Share Allowlist)
+> ```python
+> import secrets
+> from pydantic import BaseModel
+> from fastapi import APIRouter, HTTPException, status
+> from sqlalchemy import select
+> from app.deps import CurrentUser, DbDep
+> from app.models import Program
+>
+> router = APIRouter(prefix="/api", tags=["share"])
+>
+> class PublicShareCard(BaseModel):
+>     program_title: str
+>     adherence_pct: float
+>     milestones: list[str]
+>
+> @router.post("/programs/{program_id}/share-toggle")
+> def toggle_share(program_id: str, enabled: bool, db: DbDep, user: CurrentUser):
+>     prog = db.get(Program, program_id)
+>     if not prog or user.id not in (prog.client_id, prog.trainer_id):
+>         raise HTTPException(status.HTTP_404_NOT_FOUND, "Program not found")
+>     prog.share_enabled = enabled
+>     if enabled and not prog.share_token:
+>         prog.share_token = secrets.token_urlsafe(24)
+>     elif not enabled:
+>         prog.share_token = None
+>     db.commit()
+>     return {"share_enabled": prog.share_enabled, "share_token": prog.share_token}
+>
+> @router.get("/public/share/{token}", response_model=PublicShareCard)
+> def get_public_share(token: str, db: DbDep):
+>     prog = db.scalar(select(Program).where(Program.share_token == token, Program.share_enabled.is_(True)))
+>     if not prog:
+>         raise HTTPException(status.HTTP_404_NOT_FOUND, "Share link inactive")
+>     return PublicShareCard(
+>         program_title=prog.title,
+>         adherence_pct=prog.cached_adherence_pct or 0.0,
+>         milestones=list(prog.public_milestones_json or []),
+>     )
+> ```
+> `response_model=PublicShareCard` prevents private notes/emails/body metrics from leaking even as columns grow.
+

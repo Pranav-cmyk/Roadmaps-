@@ -50,22 +50,7 @@ print("p_tip:", np.round(p_tip, 4))
 
 > **Why a robot cares:** Proves rotating around Z never stretches or mirrors your robot link.
 
-> [!check]- Solution — Ex 1
-> ```python
-> import numpy as np
->
-> def Rz(theta: float) -> np.ndarray:
->     c, s = np.cos(theta), np.sin(theta)
->     return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
->
-> rng = np.random.default_rng(42)               # reproducible random numbers
-> for ang in rng.uniform(-np.pi, np.pi, 5):     # 5 random angles in radians
->     R = Rz(ang)
->     assert np.allclose(R.T @ R, np.eye(3))    # R.T undoes R!
->     assert np.isclose(np.linalg.det(R), 1.0)  # det=+1 means no stretch or mirror flip
->     print(f"theta={np.rad2deg(ang):6.1f}°  det={np.linalg.det(R):.6f}")
-> ```
-> **What you see:** `det=1.000000` for every angle (`np.allclose` ignores tiny `1e-16` rounding dust).
+> **Solution (Solution — Ex 1):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -92,79 +77,19 @@ print("p_tip:", np.round(p_tip, 4))
 
 > **Why a robot cares:** Exact same math a mobile robot arm uses to turn a joint angle into a world `(x, y)` point.
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def T2d(x: float, y: float, theta: float) -> np.ndarray:
->     c, s = np.cos(theta), np.sin(theta)
->     return np.array([[c, -s, x], [s, c, y], [0.0, 0.0, 1.0]])
->
-> T_wb = T2d(1.0, 0.5, np.deg2rad(30))                         # world -> base
-> T_bt = T2d(0.0, 0.0, np.deg2rad(45)) @ T2d(0.8, 0.0, 0.0)    # base -> tip
->
-> p_base = (T_wb @ np.array([0.0, 0.0, 1.0]))[:2]
-> p_tip = (T_wb @ T_bt @ np.array([0.0, 0.0, 1.0]))[:2]
-> print("p_base:", np.round(p_base, 4), "| p_tip:", np.round(p_tip, 4))
->
-> plt.plot([0, p_base[0], p_tip[0]], [0, p_base[1], p_tip[1]], "o-", lw=3)
-> plt.scatter([0], [0], s=80, label="world (0,0)")
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.title("2D Chain: world → base → arm_tip"); plt.show()
-> ```
-> **What you see:** `p_tip = [1.2071, 1.2727]` — arm points at `30° + 45° = 75°` automatically!
+> **Solution (Solution — Ex 2):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Gimbal Lock Demo):** Rotate a vector `v` with `pitch = 90°` and watch changing `roll` and `yaw` do the **exact same thing**.
 
 > **Why a robot cares:** Proves why Euler angles trap robot wrists and drones — and why real stacks use rotation matrices or quaternions.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import numpy as np
->
-> def Rx(a): c, s = np.cos(a), np.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]], float)
-> def Ry(a): c, s = np.cos(a), np.sin(a); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]], float)
-> def Rz(a): c, s = np.cos(a), np.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]], float)
-> def euler_zyx(roll, pitch, yaw): return Rz(yaw) @ Ry(pitch) @ Rx(roll)
->
-> v = np.array([1.0, 2.0, 3.0])
-> for deg in [15, 40, 75]:
->     t = np.deg2rad(deg)
->     via_yaw = euler_zyx(0.0, np.pi / 2, t) @ v     # move yaw by +t
->     via_roll = euler_zyx(-t, np.pi / 2, 0.0) @ v   # move roll by -t
->     print(f"θ={deg:2d}°  yaw={np.round(via_yaw, 3)}  roll={np.round(via_roll, 3)}")
->     assert np.allclose(via_yaw, via_roll)
-> ```
-> **What you see:** Both lines print identical vectors — at `pitch = 90°`, `yaw(+θ)` and `roll(-θ)` spin around the same axis (1 `DOF` = degree of freedom lost!).
+> **Solution (Solution — Ex 3):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 4 (Eigenvalues Intuition):** Transform a circle by `[[2, 1], [1, 2]]` and plot the two arrows that **only stretch and never rotate**.
 
 > **Why a robot cares:** Those stretch directions are the exact same math as a robot link's principal spin axes (inertia) and `PCA` (principal component analysis) on sensor data.
 
-> [!check]- Solution — Ex 4
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> A = np.array([[2.0, 1.0], [1.0, 2.0]])
-> vals, vecs = np.linalg.eig(A)                  # finds stretch amounts & directions
->
-> t = np.linspace(0, 2 * np.pi, 200)
-> circle = np.vstack([np.cos(t), np.sin(t)])     # 200 points on the unit circle
-> plt.plot(circle[0], circle[1], "--", label="unit circle")
-> plt.plot((A @ circle)[0], (A @ circle)[1], label="after A (ellipse)")
->
-> for lam, v in zip(vals, vecs.T):               # lam = eigenvalue (stretch), v = eigenvector
->     Av = A @ v
->     plt.quiver(0, 0, v[0], v[1], angles="xy", scale_units="xy", scale=1, color="black")
->     plt.quiver(0, 0, Av[0], Av[1], angles="xy", scale_units="xy", scale=1, color="red", alpha=0.6)
->     print(f"λ={lam:.1f}: v={np.round(v, 3)} → A@v={np.round(Av, 3)}")
->
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.title("Eigenvectors = Axes That Only Stretch"); plt.show()
-> ```
-> **What you see:** Black and red arrows line up perfectly — stretched `3×` along the diagonal and `1×` perpendicular, zero twisting!
+> **Solution (Solution — Ex 4):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 

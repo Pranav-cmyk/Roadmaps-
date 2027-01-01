@@ -1,0 +1,184 @@
+# ROS 2 Jazzy Core — Solutions
+*Back to note: [[ROS 2 Jazzy Core]] · Rule: spend 30 min first, then close this file and rewrite from memory.*
+
+## Solution — Ex 1
+
+> [!check]- Solution — Ex 1
+> ```bash
+> # Docker option (or native Ubuntu 24.04: ros-jazzy-desktop)
+> docker run -it --rm --net=host -e DISPLAY=$DISPLAY \
+>   -v /tmp/.X11-unix:/tmp/.X11-unix osrf/ros:jazzy-desktop bash
+> source /opt/ros/jazzy/setup.bash
+> # Terminal A:
+> ros2 run turtlesim turtlesim_node
+> # Terminal B:
+> source /opt/ros/jazzy/setup.bash
+> ros2 node list && ros2 topic list -t
+> ros2 topic echo /turtle1/pose --once
+> ros2 topic pub --rate 1 /turtle1/cmd_vel geometry_msgs/msg/Twist \
+>   "{linear: {x: 1.5, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.0}}"
+> # Terminal C:
+> ros2 service list -t
+> ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, theta: 0.5, name: 'bot2'}"
+> rqt_graph
+> ```
+> **Expected:** Turtle draws a circle, `bot2` spawns at `(2, 2)`, and `rqt_graph` links CLI publisher → `/turtlesim`.
+
+
+## Solution — Ex 2
+
+> [!check]- Solution — Ex 2
+> ```bash
+> mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
+> ros2 pkg create --build-type ament_python joint_sim --dependencies rclpy sensor_msgs
+> ```
+> `~/ros2_ws/src/joint_sim/joint_sim/joint_pub.py`:
+> ```python
+> import math
+> import rclpy
+> from rclpy.node import Node
+> from sensor_msgs.msg import JointState
+>
+> class JointPub(Node):
+>     def __init__(self):
+>         super().__init__("joint_pub")
+>         self.pub = self.create_publisher(JointState, "/sim/joint_states", 10)
+>         self.t0 = self.get_clock().now()
+>         self.timer = self.create_timer(1.0 / 50.0, self.tick)
+>     def tick(self):
+>         now = self.get_clock().now()
+>         t = (now - self.t0).nanoseconds * 1e-9
+>         msg = JointState()
+>         msg.header.stamp = now.to_msg()
+>         msg.name = ["shoulder_pitch"]
+>         msg.position = [math.sin(t)]
+>         self.pub.publish(msg)
+>
+> def main():
+>     rclpy.init()
+>     node = JointPub()
+>     try:
+>         rclpy.spin(node)
+>     except KeyboardInterrupt:
+>         pass
+>     finally:
+>         node.destroy_node()
+>         rclpy.shutdown()
+> ```
+> `~/ros2_ws/src/joint_sim/joint_sim/joint_vel_sub.py`:
+> ```python
+> import rclpy
+> from rclpy.node import Node
+> from sensor_msgs.msg import JointState
+>
+> class JointVelSub(Node):
+>     def __init__(self):
+>         super().__init__("joint_vel_sub")
+>         self.sub = self.create_subscription(JointState, "/sim/joint_states", self.cb, 10)
+>         self.prev_t = self.prev_q = None
+>         self.count = 0
+>     def cb(self, msg: JointState):
+>         t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+>         q = msg.position[0]
+>         if self.prev_t is not None and (t - self.prev_t) > 1e-6:
+>             dt = t - self.prev_t
+>             dq_dt = (q - self.prev_q) / dt
+>             self.count += 1
+>             if self.count % 25 == 0:
+>                 self.get_logger().info(f"q={q:+.3f} rad  dq/dt={dq_dt:+.3f} rad/s  dt={dt*1e3:.1f} ms")
+>         self.prev_t, self.prev_q = t, q
+>
+> def main():
+>     rclpy.init()
+>     node = JointVelSub()
+>     try:
+>         rclpy.spin(node)
+>     except KeyboardInterrupt:
+>         pass
+>     finally:
+>         node.destroy_node()
+>         rclpy.shutdown()
+> ```
+> `setup.py` `entry_points`:
+> ```python
+> "console_scripts": [
+>     "joint_pub = joint_sim.joint_pub:main",
+>     "joint_vel_sub = joint_sim.joint_vel_sub:main",
+> ],
+> ```
+> ```bash
+> cd ~/ros2_ws && colcon build --packages-select joint_sim --symlink-install
+> source install/setup.bash
+> ros2 run joint_sim joint_pub      # Terminal A
+> ros2 run joint_sim joint_vel_sub  # Terminal B (after sourcing install/setup.bash)
+> ```
+> **Expected:** `q` in `[-1, +1]`, `dq/dt ≈ cos(t)`, `dt ≈ 20.0 ms`, `ros2 topic hz /sim/joint_states` ≈ `50.0 Hz`.
+
+
+## Solution — Ex 3
+
+> [!check]- Solution — Ex 3
+> `~/ros2_ws/src/joint_sim/joint_sim/qos_pub.py`:
+> ```python
+> import rclpy
+> from rclpy.node import Node
+> from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+> from std_msgs.msg import Float64
+>
+> class QoSPub(Node):
+>     def __init__(self):
+>         super().__init__("qos_pub")
+>         self.declare_parameter("reliability", "reliable")
+>         mode = self.get_parameter("reliability").value
+>         qos = QoSProfile(
+>             history=HistoryPolicy.KEEP_LAST,
+>             depth=10,
+>             reliability=ReliabilityPolicy.BEST_EFFORT if mode == "best_effort" else ReliabilityPolicy.RELIABLE,
+>         )
+>         self.pub = self.create_publisher(Float64, "/imu/sim_rate", qos)
+>         self.seq = 0
+>         self.timer = self.create_timer(1.0 / 200.0, self.tick)
+>         self.get_logger().info(f"QoS={mode.upper()}")
+>     def tick(self):
+>         msg = Float64()
+>         msg.data = float(self.seq)
+>         self.seq += 1
+>         self.pub.publish(msg)
+>
+> def main():
+>     rclpy.init()
+>     node = QoSPub()
+>     try:
+>         rclpy.spin(node)
+>     except KeyboardInterrupt:
+>         pass
+>     finally:
+>         node.destroy_node()
+>         rclpy.shutdown()
+> ```
+> Add `"qos_pub = joint_sim.qos_pub:main"` to `setup.py`, rebuild (`colcon build --packages-select joint_sim --symlink-install`), then compare:
+> ```bash
+> ros2 run joint_sim qos_pub --ros-args -p reliability:=reliable
+> ros2 topic info -v /imu/sim_rate && ros2 topic hz /imu/sim_rate
+> ros2 run joint_sim qos_pub --ros-args -p reliability:=best_effort
+> ros2 topic hz /imu/sim_rate --qos-reliability best_effort  # ~200 Hz
+> ros2 topic hz /imu/sim_rate --qos-reliability reliable     # incompatible QoS -> 0 msgs
+> ```
+> **Expected:** Matching QoS hits ~200 Hz (`BEST_EFFORT` lowers Wi-Fi/Pi jitter); `BEST_EFFORT` pub + `RELIABLE` sub logs a warning and delivers 0 messages.
+
+
+## Solution — Ex 4
+
+> [!check]- Solution — Ex 4
+> ```bash
+> source ~/ros2_ws/install/setup.bash
+> ros2 run joint_sim joint_pub                                    # Terminal A
+> mkdir -p ~/ros2_bags && cd ~/ros2_bags
+> timeout 10s ros2 bag record -a -o joint_run && ros2 bag info joint_run  # Terminal B (MCAP, ~500 msgs)
+> # Ctrl+C Terminal A; verify Publisher count: 0
+> ros2 topic info /sim/joint_states
+> ros2 run joint_sim joint_vel_sub                                # Terminal C
+> ros2 bag play joint_run                                         # Terminal B (add --rate 0.5 for slow-mo)
+> ```
+> **Expected:** `Storage id: mcap`, ~10 s / ~500 msgs; `joint_vel_sub` prints identical `q`, `dq/dt`, `dt ≈ 20.0 ms` with no live publisher.
+

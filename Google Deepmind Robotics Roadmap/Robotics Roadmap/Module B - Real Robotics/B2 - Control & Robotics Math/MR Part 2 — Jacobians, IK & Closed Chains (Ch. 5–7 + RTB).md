@@ -55,22 +55,7 @@ print(f"IK ok={sol.success} | err={np.linalg.norm(panda.fkine(sol.q).t - goal.t)
 
 - [ ] **Run it:** Ask `Panda` how hard each motor must push (`τ` = torque in `Nm`) to press down with `10 N` (`F_down` via `J.T @ F_down`, where `J` = Jacobian, `.T` = transpose, `@` = matrix multiply), and compare `manipulability()` folded (`qr`) vs fully straight (`qz`).
 
-> [!check]- Example + Solution — Ch. 5 (`J`, `τ = JᵀF` & Singularities)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
->
-> panda = rtb.models.Panda()
-> J = panda.jacob0(panda.qr)                 # 6x7: rows are [vx, vy, vz, wx, wy, wz]
-> F_down = np.array([0, 0, -10.0, 0, 0, 0])  # push straight down with 10 N
-> tau = J.T @ F_down                         # motor torques required
-> print("Torques (Nm):", np.round(tau, 2))
->
-> # Higher manipulability = easier to move in every direction
-> print("Ready pose manip:   ", round(panda.manipulability(panda.qr), 4))
-> print("Straight pose manip:", round(panda.manipulability(panda.qz), 4))
-> ```
-> **What you see:** One line `J.T @ F_down` gives all 7 motor torques, and stretching the arm straight (`qz`) kills manipulability (near a singularity!).
+> **Solution (Example + Solution — Ch. 5 (`J`, `τ = JᵀF` & Singularities)):** [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Chapter 6: Inverse Kinematics
 
@@ -87,26 +72,7 @@ print(f"IK ok={sol.success} | err={np.linalg.norm(panda.fkine(sol.q).t - goal.t)
 
 - [ ] **Run it:** Pick a target pose pointing straight down, solve it numerically on `Panda` (`ik_LM` = iterative Levenberg-Marquardt solver), and solve it analytically (exact formula!) on `Puma560` (`ikine_a`).
 
-> [!check]- Example + Solution — Ch. 6 (Numerical vs Analytic IK)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
-> from spatialmath import SE3
->
-> # Numerical IK on 7-DOF Panda (Levenberg-Marquardt = damped Newton-Raphson)
-> panda = rtb.models.Panda()
-> goal = SE3.Trans(0.6, -0.3, 0.1) * SE3.OA([0, 1, 0], [0, 0, -1])
-> sol = panda.ik_LM(goal)
-> err_mm = np.linalg.norm(panda.fkine(sol.q).t - goal.t) * 1000
-> print(f"Panda IK success={sol.success} | error={err_mm:.3f} mm")
->
-> # Analytic (closed-form) IK on 6-DOF Puma560 — choose elbow/wrist branch "lun"
-> puma = rtb.models.DH.Puma560()
-> T = puma.fkine([0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
-> sol_a = puma.ikine_a(T, config="lun")
-> print(f"Puma analytic success={sol_a.success}")
-> ```
-> **What you see:** `ik_LM` converges on any arm in a few iterations; `ikine_a` computes an exact closed-form pose for arms with a spherical wrist.
+> **Solution (Example + Solution — Ch. 6 (Numerical vs Analytic IK)):** [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~30 min) — Chapter 7: Kinematics of Closed Chains
 
@@ -121,26 +87,7 @@ print(f"IK ok={sol.success} | err={np.linalg.norm(panda.fkine(sol.q).t - goal.t)
 
 - [ ] **Run it:** Solve a classic 4-bar linkage loop equation in 10 lines with `scipy.optimize.root`.
 
-> [!check]- Example + Solution — Ch. 7 (4-Bar Loop Closure)
-> ```python
-> import numpy as np
-> from scipy.optimize import root
->
-> d, a, b, c = 4.0, 2.0, 4.0, 3.0   # base, crank, coupler, rocker lengths
-> th1 = np.deg2rad(40.0)            # input motor angle
->
-> def gap(angles):
->     th2, th3 = angles
->     return np.array([
->         a * np.cos(th1) + b * np.cos(th2) - (d + c * np.cos(th3)),
->         a * np.sin(th1) + b * np.sin(th2) - c * np.sin(th3),
->     ])
->
-> res = root(gap, x0=np.deg2rad([30, 90]))
-> print("Closed! th2, th3 (deg):", np.round(np.rad2deg(res.x), 2))
-> print("Tip gap (m):", f"{np.linalg.norm(res.fun):.2e}")
-> ```
-> **What you see:** When the gap hits `~0`, the loop closes — the exact idea behind parallel humanoid ankles (and MuJoCo equality constraints later in B4!).
+> **Solution (Example + Solution — Ch. 7 (4-Bar Loop Closure)):** [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Week 2 Review
 

@@ -41,38 +41,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Guard every canvas save so stale tabs warn users instead of overwriting newer edits:*
 
-> [!check]- Solution — Ex 1 (Optimistic Concurrency Save Handler)
-> ```bash
-> rg -n -C 3 "expected_version|409|version|onNodesChange" frontend/src/pages/ProgramCanvas.tsx frontend/src/components/CanvasNodes.tsx
-> ```
-> ```ts
-> import { apiFetch, ApiError } from "../api";
-> import type { Node, Edge } from "@xyflow/react";
-> interface CanvasPayload { nodes: Node[]; edges: Edge[]; expected_version: number; }
-> interface SaveResult { version: number; }
-> export async function saveCanvasWithConflictHandling(
->   programId: string,
->   nodes: Node[],
->   edges: Edge[],
->   version: number,
->   onConflict: () => void,
-> ): Promise<number | null> {
->   try {
->     const res = await apiFetch<SaveResult>(`/api/programs/${programId}/canvas`, {
->       method: "PUT",
->       body: JSON.stringify({ nodes, edges, expected_version: version } satisfies CanvasPayload),
->     });
->     return res.version;
->   } catch (err) {
->     if (err instanceof ApiError && err.status === 409) {
->       onConflict();
->       return null;
->     }
->     throw err;
->   }
-> }
-> ```
-> On `409`, show a reload banner instead of overwriting another tab's edits.
+> **Solution (Solution — Ex 1 (Optimistic Concurrency Save Handler)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Custom Nodes & Serialization
 
@@ -93,65 +62,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Drop in these 4 KPI cards and a crisp zero-dependency 30-day SVG trend chart:*
 
-> [!check]- Solution — Ex 2 (`CommandOverview.tsx`)
-> ```tsx
-> export interface KpiItem { label: string; value: string; delta: string; tone?: "neutral" | "good" | "warn"; }
-> export interface DailyTrendPoint { day: string; headcount: number; }
-> const TONE_CLASS: Record<NonNullable<KpiItem["tone"]>, string> = {
->   neutral: "text-slate-600", good: "text-emerald-700", warn: "text-rose-700",
-> };
-> export function KpiStrip({ items }: { items: KpiItem[] }) {
->   return (
->     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
->       {items.map((k) => (
->         <div key={k.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
->           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{k.label}</p>
->           <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{k.value}</p>
->           <p className={`mt-1 text-xs font-medium ${TONE_CLASS[k.tone ?? "neutral"]}`}>{k.delta}</p>
->         </div>
->       ))}
->     </div>
->   );
-> }
-> export function AttendanceTrendChart({ data }: { data: DailyTrendPoint[] }) {
->   if (data.length < 2) return null;
->   const width = 640, height = 180, pad = 20;
->   const max = Math.max(...data.map((d) => d.headcount), 1);
->   const min = Math.min(...data.map((d) => d.headcount), 0);
->   const range = Math.max(max - min, 1);
->   const coords = data.map((d, i) => {
->     const x = pad + (i / (data.length - 1)) * (width - pad * 2);
->     const y = height - pad - ((d.headcount - min) / range) * (height - pad * 2);
->     return `${x.toFixed(1)},${y.toFixed(1)}`;
->   });
->   return (
->     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
->       <div className="mb-2 flex items-center justify-between">
->         <h2 className="text-sm font-semibold text-slate-900">30-Day Active Headcount Trend</h2>
->         <span className="text-xs text-slate-500">Peak: {max.toLocaleString("en-IN")}</span>
->       </div>
->       <svg viewBox={`0 0 ${width} ${height}`} className="h-44 w-full" role="img" aria-label="30-day attendance trend">
->         <line x1={pad} y1={height - pad} x2={width - pad} y2={height - pad} stroke="#cbd5e1" />
->         <polyline fill="none" stroke="#0f766e" strokeWidth="2.5" strokeLinejoin="round" points={coords.join(" ")} />
->       </svg>
->       <div className="mt-1 flex justify-between text-[11px] text-slate-500">
->         <span>{data[0]?.day}</span>
->         <span>{data[data.length - 1]?.day}</span>
->       </div>
->     </section>
->   );
-> }
-> export const MOCK_KPIS: KpiItem[] = [
->   { label: "Active On-Site", value: "1,284", delta: "+6.2% vs 7d avg", tone: "good" },
->   { label: "PPE Compliance", value: "96.4%", delta: "+1.8% this week", tone: "good" },
->   { label: "Open Critical Tickets", value: "3", delta: "2 assigned, 1 new", tone: "warn" },
->   { label: "₹ Leakage Blocked", value: "₹4.8L", delta: "Month-to-date verified", tone: "good" },
-> ];
-> export const MOCK_TREND: DailyTrendPoint[] = Array.from({ length: 30 }, (_, i) => ({
->   day: `D-${30 - i}`,
->   headcount: 1120 + Math.round(Math.sin(i / 4) * 90 + i * 5),
-> }));
-> ```
+> **Solution (Solution — Ex 2 (`CommandOverview.tsx`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~30 min) — URL-Synced Filter Bar
 
@@ -165,54 +76,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Store every filter right in the browser URL so any dashboard view is instantly shareable:*
 
-> [!check]- Solution — Ex 3 (`DashboardFilters` with `useSearchParams`)
-> ```tsx
-> import { useSearchParams } from "react-router-dom";
-> export type RangeOption = "today" | "7d" | "30d";
-> export function useDashboardFilters() {
->   const [params, setParams] = useSearchParams();
->   const site = params.get("site") ?? "all";
->   const range = (params.get("range") as RangeOption) || "today";
->   const trade = params.get("trade") ?? "all";
->   function update(key: "site" | "range" | "trade", value: string) {
->     const next = new URLSearchParams(params);
->     if (value === "all" && key !== "range") next.delete(key);
->     else next.set(key, value);
->     setParams(next, { replace: true });
->   }
->   return { site, range, trade, update };
-> }
-> export function FilterBar({ sites }: { sites: Array<{ id: string; name: string }> }) {
->   const { site, range, trade, update } = useDashboardFilters();
->   const selectCls = "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-800 focus:border-teal-600 focus:outline-none";
->   return (
->     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
->       <select aria-label="Site filter" className={selectCls} value={site} onChange={(e) => update("site", e.target.value)}>
->         <option value="all">All Sites</option>
->         {sites.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
->       </select>
->       <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
->         {(["today", "7d", "30d"] as const).map((r) => (
->           <button
->             key={r}
->             type="button"
->             onClick={() => update("range", r)}
->             className={`px-3 py-1.5 text-sm font-medium ${range === r ? "bg-teal-700 text-white" : "bg-white text-slate-700 hover:bg-slate-50"}`}
->           >
->             {r === "today" ? "Today" : r}
->           </button>
->         ))}
->       </div>
->       <select aria-label="Trade filter" className={selectCls} value={trade} onChange={(e) => update("trade", e.target.value)}>
->         <option value="all">All Trades</option>
->         <option value="mason">Mason</option>
->         <option value="carpenter">Carpenter</option>
->         <option value="mep">MEP</option>
->       </select>
->     </div>
->   );
-> }
-> ```
+> **Solution (Solution — Ex 3 (`DashboardFilters` with `useSearchParams`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Visual Polish
 
