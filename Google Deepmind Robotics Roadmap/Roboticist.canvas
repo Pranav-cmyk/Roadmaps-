@@ -1,104 +1,909 @@
 {
-	"nodes":[
-		{"id":"fabd82c897c4514e","type":"group","x":0,"y":0,"width":2028,"height":2582,"label":"Module A · Core Foundations (Run IN PARALLEL With Module B)"},
-		{"id":"87ef6d02524e20ea","type":"group","x":2288,"y":0,"width":4284,"height":2158,"label":"Module B · Real Robotics Stack — ₹0 Hardware (Start In Parallel Right Now!)"},
-		{"id":"8f3bc15225eeb6ce","type":"group","x":6832,"y":0,"width":1044,"height":2582,"label":"Module C · Hardware & Humanoid Build (When Funded)"},
-		{"id":"efa1a568f172d181","type":"group","x":0,"y":-680,"width":1328,"height":520,"label":"00 · Start Here & Setup (LOQ + Webcam + RPi 5)"},
-		{"id":"02fab832f4a7623e","type":"group","x":70,"y":110,"width":904,"height":1792,"label":"A1 · Math & Physics (Lean)"},
-		{"id":"a875de3e3242f80b","type":"group","x":1054,"y":110,"width":904,"height":944,"label":"A2 · Sim Intuition (Unity + CAD)"},
-		{"id":"5d237b8086a2f074","type":"group","x":1054,"y":1144,"width":904,"height":1368,"label":"A3 · AI & PyTorch Core"},
-		{"id":"38a9502799b23827","type":"group","x":2358,"y":110,"width":1328,"height":944,"label":"B1 · ROS 2 & Systems"},
-		{"id":"c95492f989288834","type":"group","x":3766,"y":110,"width":1752,"height":944,"label":"B2 · Control & Robotics Math (Modern Robotics + RTB)"},
-		{"id":"aff713e8925012e3","type":"group","x":5598,"y":110,"width":904,"height":944,"label":"B3 · Perception (Laptop Cam)"},
-		{"id":"1dd69ba40a6efbf3","type":"group","x":2358,"y":1144,"width":1328,"height":944,"label":"B4 · Simulation Stack (DeepMind + Isaac)"},
-		{"id":"87329a1357d2a46a","type":"group","x":3766,"y":1144,"width":1752,"height":944,"label":"B5 · Robot Learning & VLAs"},
-		{"id":"cae0642b7586ef0b","type":"group","x":5598,"y":1144,"width":904,"height":944,"label":"B6 · RPi 5 Edge Track (SSH)"},
-		{"id":"85efc290d4fc844e","type":"group","x":6902,"y":110,"width":904,"height":1368,"label":"C1 · Electronics, Firmware & SimpleFOC"},
-		{"id":"24a52a87db51ea7a","type":"group","x":6902,"y":1568,"width":904,"height":944,"label":"C2 · CAD, Mechanisms & Humanoid Build"},
-		{"id":"f94ab0510d5be89d","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/00. Roadmap Hub & Parallel Study Plan.md","x":40,"y":-600,"width":400,"height":400,"color":"1"},
-		{"id":"bfd6ff07c5ffc073","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/01. Hardware & Compute Setup (LOQ + RPi 5).md","x":464,"y":-600,"width":400,"height":400,"color":"1"},
-		{"id":"15dd0edaa945b5a9","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/02. Capstone Progression (Sim to Humanoid).md","x":888,"y":-600,"width":400,"height":400},
-		{"id":"85e8d0c20edcb066","type":"text","x":1408,"y":-680,"width":520,"height":520,"text":"### How to Use This Canvas\n\n- **Green:** Done (carried over from Week 7)\n- **Red:** Active right now\n- **Neutral:** Queued next\n\n### Parallel Daily Rule (~2 hrs/day)\n1. **Module A (30–40 min):** Lean math, Unity intuition, or PyTorch\n2. **Module B (60–80 min):** Hands-on robotics (MR + RTB / MuJoCo / ROS 2 / CV)\n3. **Don't wait to finish Feynman!** Come back only for the listed chapters.\n\n### Key Quick Links\n- [Modern Robotics Lectures (Ch. 2–13)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/)\n- [robotics-toolbox-python (RTB)](https://github.com/petercorke/robotics-toolbox-python)\n- [3B1B Calculus](https://www.youtube.com/watch?v=WUvTyaaNkzM&list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr)\n- [3B1B Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)\n- [3B1B Diff Eqs](https://www.youtube.com/watch?v=p_di4Zn4wz4&list=PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6)\n- [3B1B Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)\n- [Robotics Goldmine Index](https://robotics-goldmine.pages.dev/)"},
-		{"id":"4052d9494a372332","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Function, Limits & Derivatives.md","x":110,"y":190,"width":400,"height":400,"color":"4"},
-		{"id":"2f942d09687bf7d4","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Calculus II & Differential Eqs.md","x":534,"y":190,"width":400,"height":400,"color":"1"},
-		{"id":"69ed8b571f790a17","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Linear Algebra & 3D Transforms.md","x":110,"y":614,"width":400,"height":400},
-		{"id":"457211147a9a1244","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Probability & Estimation.md","x":534,"y":614,"width":400,"height":400},
-		{"id":"03852d4be9b916ad","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Physics Core (Feynman Highlights).md","x":110,"y":1038,"width":400,"height":400,"color":"4"},
-		{"id":"c556333f1d550dcf","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Statistics & ML Math (ISLP).md","x":534,"y":1038,"width":400,"height":400},
-		{"id":"a1b2c3d4e5f60201","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/NumPy & Matplotlib — Bare-Minimum Toolkit.md","x":110,"y":1462,"width":400,"height":400,"color":"1"},
-		{"id":"efca78f8ff45080d","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/C# & Simulation Loop (Unity).md","x":1094,"y":190,"width":400,"height":400},
-		{"id":"99dc3385af88900a","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/A-Star Pathfinding & Grids (Sebastian Lague).md","x":1518,"y":190,"width":400,"height":400},
-		{"id":"84176721a717e2ea","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Procedural Physics & Neural Nets (Sebastian Lague).md","x":1094,"y":614,"width":400,"height":400},
-		{"id":"7976bb54d233a590","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Onshape CAD & Robot Frames.md","x":1518,"y":614,"width":400,"height":400},
-		{"id":"eb3300563f6b4397","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Foundations/Module A/Foundations Of AI/PyTorch Roadmap.md","x":1094,"y":1224,"width":400,"height":400,"color":"1"},
-		{"id":"bdaa54de93aafcd4","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Perceptron & Gradient Descent.md","x":1518,"y":1224,"width":400,"height":400,"color":"4"},
-		{"id":"ac3a178dcc1fec32","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Backprop & Neural Nets (micrograd).md","x":1094,"y":1648,"width":400,"height":400},
-		{"id":"c96254f562795fec","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/CNNs & Visual Features.md","x":1518,"y":1648,"width":400,"height":400},
-		{"id":"654139c44de19212","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Transformers & Attention.md","x":1094,"y":2072,"width":400,"height":400},
-		{"id":"cb16df7e9e63aa0a","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Diffusion, Flow Matching & GenAI.md","x":1518,"y":2072,"width":400,"height":400},
-		{"id":"d5069100c92f93ce","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ROS 2 Jazzy Core.md","x":2398,"y":190,"width":400,"height":400},
-		{"id":"c4b99f032a651c50","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Modern C++ & CMake for Robotics.md","x":2822,"y":190,"width":400,"height":400},
-		{"id":"cc8f31bf5103c95c","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/URDF, TF2 & RViz2.md","x":3246,"y":190,"width":400,"height":400},
-		{"id":"477f0338ffb5315f","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ros2_control & Hardware Interfaces.md","x":2398,"y":614,"width":400,"height":400},
-		{"id":"38ff03354dd4e553","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/SLAM Toolbox & Nav2.md","x":2822,"y":614,"width":400,"height":400},
-		{"id":"4c4a908bb940ff3c","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Rerun, Foxglove & MoveIt 2.md","x":3246,"y":614,"width":400,"height":400},
-		{"id":"38a700fcb6a274b2","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/Modern Robotics (Kinematics & Dynamics).md","x":3806,"y":190,"width":400,"height":400,"color":"1"},
-		{"id":"a1b2c3d4e5f60101","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB).md","x":4230,"y":190,"width":400,"height":400,"color":"1"},
-		{"id":"a1b2c3d4e5f60102","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB).md","x":4654,"y":190,"width":400,"height":400},
-		{"id":"a1b2c3d4e5f60103","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB).md","x":5078,"y":190,"width":400,"height":400},
-		{"id":"a1b2c3d4e5f60104","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB).md","x":3806,"y":614,"width":400,"height":400},
-		{"id":"7f423eaa7d14da60","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PID, LQR & State-Space Control.md","x":4230,"y":614,"width":400,"height":400},
-		{"id":"c71ae75e9ed4a1a9","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PythonRobotics Algorithms.md","x":4654,"y":614,"width":400,"height":400},
-		{"id":"2862b178057ee3df","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MuJoCo MPC & Underactuated Robotics.md","x":5078,"y":614,"width":400,"height":400},
-		{"id":"78b4f3eb9b2b578f","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/OpenCV & Camera Calibration.md","x":5638,"y":190,"width":400,"height":400},
-		{"id":"ca5b32df1e655eea","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/YOLO Real-Time Detection.md","x":6062,"y":190,"width":400,"height":400},
-		{"id":"aface05f795585e2","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/TAPNet Point Tracking.md","x":5638,"y":614,"width":400,"height":400},
-		{"id":"c15e292f152deaee","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/Vision Foundation Models & Depth.md","x":6062,"y":614,"width":400,"height":400},
-		{"id":"f441a8777ecfc910","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Core & MJCF.md","x":2398,"y":1224,"width":400,"height":400},
-		{"id":"16e9c51ab83ddad0","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Menagerie (Unitree G1).md","x":2822,"y":1224,"width":400,"height":400},
-		{"id":"c1824e956bd46f45","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Warp (GPU Parallel Sim).md","x":3246,"y":1224,"width":400,"height":400},
-		{"id":"ad86e4012092ca8a","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Sim & OpenUSD.md","x":2398,"y":1648,"width":400,"height":400},
-		{"id":"c16d33c29ec06402","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Lab (GPU RL).md","x":2822,"y":1648,"width":400,"height":400},
-		{"id":"8e0a9ace9dfa5474","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Robotics Antigravity Plugin.md","x":3246,"y":1648,"width":400,"height":400},
-		{"id":"07aaf2a9681236f9","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Deep RL Foundations (CS 285).md","x":3806,"y":1224,"width":400,"height":400},
-		{"id":"e2fcb913e47f188f","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/dm_control Suite.md","x":4230,"y":1224,"width":400,"height":400},
-		{"id":"f1cc538742e05d7b","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/MuJoCo Playground.md","x":4654,"y":1224,"width":400,"height":400},
-		{"id":"5e05a92485412732","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ALOHA Sim (Bimanual Tasks).md","x":5078,"y":1224,"width":400,"height":400},
-		{"id":"a86c618cf66042dd","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ACT & Diffusion Policy.md","x":3806,"y":1648,"width":400,"height":400},
-		{"id":"70606f1621004ae7","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Open X-Embodiment Dataset.md","x":4230,"y":1648,"width":400,"height":400},
-		{"id":"b1bb45886560c61b","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/LeRobot End-to-End Pipeline.md","x":4654,"y":1648,"width":400,"height":400},
-		{"id":"7443e504c6f49061","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Gemini Robotics SDK & Frontier VLAs.md","x":5078,"y":1648,"width":400,"height":400},
-		{"id":"f3bf4e64489d1e80","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Headless RPi 5 ROS 2 Setup.md","x":5638,"y":1224,"width":400,"height":400},
-		{"id":"4c49f1cc5cab8a49","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Distributed LOQ-to-RPi5 Bridge.md","x":6062,"y":1224,"width":400,"height":400},
-		{"id":"e2da3789031613dc","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/ARM64 Edge Vision Benchmarking.md","x":5638,"y":1648,"width":400,"height":400},
-		{"id":"59f6301796ebb00d","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Real-Time Telemetry & Logging.md","x":6062,"y":1648,"width":400,"height":400},
-		{"id":"7420955a232047f9","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/KiCad PCB Design.md","x":6942,"y":190,"width":400,"height":400},
-		{"id":"7a14efca0508456d","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Circuits & Electronics Fundamentals.md","x":7366,"y":190,"width":400,"height":400},
-		{"id":"63f47dc71fe44168","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/ESP32 & MicroPython.md","x":6942,"y":614,"width":400,"height":400},
-		{"id":"83d5404d9ef4d831","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/BLDC Motors & SimpleFOC.md","x":7366,"y":614,"width":400,"height":400},
-		{"id":"4f65dc87dc219cf9","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Electrical Machinery & Power.md","x":6942,"y":1038,"width":400,"height":400},
-		{"id":"cc9f40aeae0888ed","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Sensor Fusion & Embedded Control.md","x":7366,"y":1038,"width":400,"height":400},
-		{"id":"9361dc9a09e85cfa","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Kinematic Design & Fusion 360.md","x":6942,"y":1648,"width":400,"height":400},
-		{"id":"6e9afb206b43f3b7","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Strength & Materials for Robots.md","x":7366,"y":1648,"width":400,"height":400},
-		{"id":"7acc4fa453c297e0","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/SO-ARM100 & SO-101 Build.md","x":6942,"y":2072,"width":400,"height":400},
-		{"id":"8b5e97a7935dec8c","type":"file","file":"Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Humanoid From Scratch Blueprint.md","x":7366,"y":2072,"width":400,"height":400}
+	"nodes": [
+		{
+			"id": "fabd82c897c4514e",
+			"type": "group",
+			"x": 0,
+			"y": 0,
+			"width": 2028,
+			"height": 2582,
+			"label": "Module A · Core Foundations + LLM/VLA Spine (Parallel With B)"
+		},
+		{
+			"id": "87ef6d02524e20ea",
+			"type": "group",
+			"x": 2288,
+			"y": 0,
+			"width": 4284,
+			"height": 2158,
+			"label": "Module B · Real Robotics Stack — ₹0 Hardware (Sim → Humanoid)"
+		},
+		{
+			"id": "8f3bc15225eeb6ce",
+			"type": "group",
+			"x": 6832,
+			"y": 0,
+			"width": 1044,
+			"height": 2582,
+			"label": "Module C · Hardware & Humanoid Build (When Funded)"
+		},
+		{
+			"id": "efa1a568f172d181",
+			"type": "group",
+			"x": 0,
+			"y": -680,
+			"width": 1328,
+			"height": 520,
+			"label": "00 · Start Here & Compute Setup (LOQ + Webcam + RPi 5)"
+		},
+		{
+			"id": "02fab832f4a7623e",
+			"type": "group",
+			"x": 70,
+			"y": 110,
+			"width": 904,
+			"height": 1792,
+			"label": "Track A1 · Math, Stats & Physics — Books: ISLP + 3B1B"
+		},
+		{
+			"id": "a875de3e3242f80b",
+			"type": "group",
+			"x": 1054,
+			"y": 110,
+			"width": 904,
+			"height": 944,
+			"label": "Track A2 · Sim Intuition — Unity + Onshape CAD"
+		},
+		{
+			"id": "5d237b8086a2f074",
+			"type": "group",
+			"x": 1054,
+			"y": 1144,
+			"width": 904,
+			"height": 1368,
+			"label": "Track A3 · Build Your Own LLM / VLA — Book: Illustrated Guide to AI (Ch. 1–9)"
+		},
+		{
+			"id": "38a9502799b23827",
+			"type": "group",
+			"x": 2358,
+			"y": 110,
+			"width": 1328,
+			"height": 944,
+			"label": "Track B1 · ROS 2 & Systems — Stage 2 Bridge"
+		},
+		{
+			"id": "c95492f989288834",
+			"type": "group",
+			"x": 3766,
+			"y": 110,
+			"width": 1752,
+			"height": 944,
+			"label": "Track B2 · Control & Robotics Math — Modern Robotics + Brunton"
+		},
+		{
+			"id": "aff713e8925012e3",
+			"type": "group",
+			"x": 5598,
+			"y": 110,
+			"width": 904,
+			"height": 944,
+			"label": "Track B3 · Perception (Webcam) — Stage 1: opencv-aruco-tracker"
+		},
+		{
+			"id": "1dd69ba40a6efbf3",
+			"type": "group",
+			"x": 2358,
+			"y": 1144,
+			"width": 1328,
+			"height": 944,
+			"label": "Track B4 · Simulation Stack — Stage 3: g1-locomotion-rl"
+		},
+		{
+			"id": "87329a1357d2a46a",
+			"type": "group",
+			"x": 3766,
+			"y": 1144,
+			"width": 1752,
+			"height": 944,
+			"label": "Track B5 · Robot Learning & VLAs — Stage 4: Mini-VLA + aloha-lerobot-eval"
+		},
+		{
+			"id": "cae0642b7586ef0b",
+			"type": "group",
+			"x": 5598,
+			"y": 1144,
+			"width": 904,
+			"height": 944,
+			"label": "Track B6 · RPi 5 Edge Track — Headless SSH & Live Camera"
+		},
+		{
+			"id": "85efc290d4fc844e",
+			"type": "group",
+			"x": 6902,
+			"y": 110,
+			"width": 904,
+			"height": 1368,
+			"label": "Track C1 · Electronics, Firmware & SimpleFOC"
+		},
+		{
+			"id": "24a52a87db51ea7a",
+			"type": "group",
+			"x": 6902,
+			"y": 1568,
+			"width": 904,
+			"height": 944,
+			"label": "Track C2 · CAD, Mechanisms & Humanoid Build"
+		},
+		{
+			"id": "f94ab0510d5be89d",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/00. Roadmap Hub & Parallel Study Plan.md",
+			"x": 40,
+			"y": -600,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "bfd6ff07c5ffc073",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/01. Hardware & Compute Setup (LOQ + RPi 5).md",
+			"x": 464,
+			"y": -600,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "15dd0edaa945b5a9",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/02. Capstone Progression (Sim to Humanoid).md",
+			"x": 888,
+			"y": -600,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "85e8d0c20edcb066",
+			"type": "text",
+			"x": 1408,
+			"y": -680,
+			"width": 520,
+			"height": 520,
+			"text": "### How to Use This Canvas\n\n- **Green:** Done (carried over from Week 7)\n- **Red:** Active right now\n- **Neutral:** Queued next\n\n### Parallel Daily Rule (~2 hrs/day)\n1. **Module A (30–40 min):** Lean math, Unity intuition, or PyTorch\n2. **Module B (60–80 min):** Hands-on robotics (MR + RTB / MuJoCo / ROS 2 / CV)\n3. **Don't wait to finish Feynman!** Come back only for the listed chapters.\n\n### Key Quick Links\n- [Modern Robotics Lectures (Ch. 2–13)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/)\n- [robotics-toolbox-python (RTB)](https://github.com/petercorke/robotics-toolbox-python)\n- [3B1B Calculus](https://www.youtube.com/watch?v=WUvTyaaNkzM&list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr)\n- [3B1B Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)\n- [3B1B Diff Eqs](https://www.youtube.com/watch?v=p_di4Zn4wz4&list=PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6)\n- [3B1B Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)\n- [Robotics Goldmine Index](https://robotics-goldmine.pages.dev/)"
+		},
+		{
+			"id": "4052d9494a372332",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Function, Limits & Derivatives.md",
+			"x": 110,
+			"y": 190,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "2f942d09687bf7d4",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Calculus II & Differential Eqs.md",
+			"x": 534,
+			"y": 190,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "69ed8b571f790a17",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Linear Algebra & 3D Transforms.md",
+			"x": 110,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "457211147a9a1244",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Probability & Estimation.md",
+			"x": 534,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "03852d4be9b916ad",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Physics Core (Feynman Highlights).md",
+			"x": 110,
+			"y": 1038,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "c556333f1d550dcf",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Statistics & ML Math (ISLP).md",
+			"x": 534,
+			"y": 1038,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "a1b2c3d4e5f60201",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/NumPy & Matplotlib — Bare-Minimum Toolkit.md",
+			"x": 110,
+			"y": 1462,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "efca78f8ff45080d",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/C# & Simulation Loop (Unity).md",
+			"x": 1094,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "99dc3385af88900a",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/A-Star Pathfinding & Grids (Sebastian Lague).md",
+			"x": 1518,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "84176721a717e2ea",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Procedural Physics & Neural Nets (Sebastian Lague).md",
+			"x": 1094,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "7976bb54d233a590",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Onshape CAD & Robot Frames.md",
+			"x": 1518,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "eb3300563f6b4397",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Foundations/Module A/Foundations Of AI/PyTorch Roadmap.md",
+			"x": 1094,
+			"y": 1224,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "bdaa54de93aafcd4",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Perceptron & Gradient Descent.md",
+			"x": 1518,
+			"y": 1224,
+			"width": 400,
+			"height": 400,
+			"color": "4"
+		},
+		{
+			"id": "ac3a178dcc1fec32",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Backprop & Neural Nets (micrograd).md",
+			"x": 1094,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "c96254f562795fec",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/CNNs & Visual Features.md",
+			"x": 1518,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "654139c44de19212",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Transformers & Attention.md",
+			"x": 1094,
+			"y": 2072,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "cb16df7e9e63aa0a",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Diffusion, Flow Matching & GenAI.md",
+			"x": 1518,
+			"y": 2072,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "d5069100c92f93ce",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ROS 2 Jazzy Core.md",
+			"x": 2398,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "c4b99f032a651c50",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Modern C++ & CMake for Robotics.md",
+			"x": 2822,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "cc8f31bf5103c95c",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/URDF, TF2 & RViz2.md",
+			"x": 3246,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "477f0338ffb5315f",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ros2_control & Hardware Interfaces.md",
+			"x": 2398,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "38ff03354dd4e553",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/SLAM Toolbox & Nav2.md",
+			"x": 2822,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "4c4a908bb940ff3c",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Rerun, Foxglove & MoveIt 2.md",
+			"x": 3246,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "38a700fcb6a274b2",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/Modern Robotics (Kinematics & Dynamics).md",
+			"x": 3806,
+			"y": 190,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "a1b2c3d4e5f60101",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB).md",
+			"x": 4230,
+			"y": 190,
+			"width": 400,
+			"height": 400,
+			"color": "1"
+		},
+		{
+			"id": "a1b2c3d4e5f60102",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB).md",
+			"x": 4654,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "a1b2c3d4e5f60103",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB).md",
+			"x": 5078,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "a1b2c3d4e5f60104",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB).md",
+			"x": 3806,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "7f423eaa7d14da60",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PID, LQR & State-Space Control.md",
+			"x": 4230,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "c71ae75e9ed4a1a9",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PythonRobotics Algorithms.md",
+			"x": 4654,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "2862b178057ee3df",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MuJoCo MPC & Underactuated Robotics.md",
+			"x": 5078,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "78b4f3eb9b2b578f",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/OpenCV & Camera Calibration.md",
+			"x": 5638,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "ca5b32df1e655eea",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/YOLO Real-Time Detection.md",
+			"x": 6062,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "aface05f795585e2",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/TAPNet Point Tracking.md",
+			"x": 5638,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "c15e292f152deaee",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/Vision Foundation Models & Depth.md",
+			"x": 6062,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "f441a8777ecfc910",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Core & MJCF.md",
+			"x": 2398,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "16e9c51ab83ddad0",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Menagerie (Unitree G1).md",
+			"x": 2822,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "c1824e956bd46f45",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Warp (GPU Parallel Sim).md",
+			"x": 3246,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "ad86e4012092ca8a",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Sim & OpenUSD.md",
+			"x": 2398,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "c16d33c29ec06402",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Lab (GPU RL).md",
+			"x": 2822,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "8e0a9ace9dfa5474",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Robotics Antigravity Plugin.md",
+			"x": 3246,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "07aaf2a9681236f9",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Deep RL Foundations (CS 285).md",
+			"x": 3806,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "e2fcb913e47f188f",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/dm_control Suite.md",
+			"x": 4230,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "f1cc538742e05d7b",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/MuJoCo Playground.md",
+			"x": 4654,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "5e05a92485412732",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ALOHA Sim (Bimanual Tasks).md",
+			"x": 5078,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "a86c618cf66042dd",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ACT & Diffusion Policy.md",
+			"x": 3806,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "70606f1621004ae7",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Open X-Embodiment Dataset.md",
+			"x": 4230,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "b1bb45886560c61b",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/LeRobot End-to-End Pipeline.md",
+			"x": 4654,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "7443e504c6f49061",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Gemini Robotics SDK & Frontier VLAs.md",
+			"x": 5078,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "f3bf4e64489d1e80",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Headless RPi 5 ROS 2 Setup.md",
+			"x": 5638,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "4c49f1cc5cab8a49",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Distributed LOQ-to-RPi5 Bridge.md",
+			"x": 6062,
+			"y": 1224,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "e2da3789031613dc",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/ARM64 Edge Vision Benchmarking.md",
+			"x": 5638,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "59f6301796ebb00d",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Real-Time Telemetry & Logging.md",
+			"x": 6062,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "7420955a232047f9",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/KiCad PCB Design.md",
+			"x": 6942,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "7a14efca0508456d",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Circuits & Electronics Fundamentals.md",
+			"x": 7366,
+			"y": 190,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "63f47dc71fe44168",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/ESP32 & MicroPython.md",
+			"x": 6942,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "83d5404d9ef4d831",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/BLDC Motors & SimpleFOC.md",
+			"x": 7366,
+			"y": 614,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "4f65dc87dc219cf9",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Electrical Machinery & Power.md",
+			"x": 6942,
+			"y": 1038,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "cc9f40aeae0888ed",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Sensor Fusion & Embedded Control.md",
+			"x": 7366,
+			"y": 1038,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "9361dc9a09e85cfa",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Kinematic Design & Fusion 360.md",
+			"x": 6942,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "6e9afb206b43f3b7",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Strength & Materials for Robots.md",
+			"x": 7366,
+			"y": 1648,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "7acc4fa453c297e0",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/SO-ARM100 & SO-101 Build.md",
+			"x": 6942,
+			"y": 2072,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "8b5e97a7935dec8c",
+			"type": "file",
+			"file": "Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Humanoid From Scratch Blueprint.md",
+			"x": 7366,
+			"y": 2072,
+			"width": 400,
+			"height": 400
+		},
+		{
+			"id": "trk-rob-overview",
+			"type": "text",
+			"x": 2008,
+			"y": -680,
+			"width": 2360,
+			"height": 520,
+			"color": "6",
+			"text": "## Learning Tracks, Books & Capstone Map — Robotics\n\n| Track | Card Projects → Book / Creator Spine | Capstone Project |\n|---|---|---|\n| **A1 · Math & Stats** | 3D frame chain → RK4 damper → Kalman filter → Eval noise (`3B1B`, `ISLP` Ch. 2–12) | Reliable math + stats toolkit |\n| **A2 · Sim Intuition** | A* grid → Unity sim loop → Onshape robot frame (`Sebastian Lague`) | First simulated arm/rover |\n| **A3 · AI & LLM→VLA** | GD loop → `micrograd` → Conv features → Tiny GPT → Flow head (`Illustrated Guide to AI` Ch. 1–9, `Karpathy`) | **Tiny GPT from scratch** |\n| **B1/B2 · ROS 2 & Control** | Pub/sub → `URDF`/TF2 → FK/IK → PID anti-windup → LQR (`Steve Brunton`) | **Stage 2:** `mujoco-ros2-bridge` |\n| **B3/B6 · Perception & Edge** | OpenCV ArUco 6DoF → PPE YOLO → RPi 5 camera stream | **Stage 1:** `opencv-aruco-tracker` |\n| **B4 · Sim Stack** | MuJoCo scenes → `dm_control` → PPO walking + DR | **Stage 3:** `g1-locomotion-rl` |\n| **B5 · VLAs** | LeRobot imitation → MCAP log → SmolVLA benchmark → **`MiniVLA` in PyTorch** | **Stage 4:** `aloha-lerobot-eval` |\n| **C1/C2 · Hardware** | ESP32/SimpleFOC bench → CAD actuator → Assembly *(when funded)* | Physical humanoid/arm build |"
+		},
+		{
+			"id": "trk-rob-a",
+			"type": "text",
+			"x": 0,
+			"y": 2660,
+			"width": 2028,
+			"height": 300,
+			"color": "5",
+			"text": "### Module A Tracks · Books & LLM/VLA-from-Scratch Arc\n- **A1 (Math & Stats):** `3B1B` Linear Algebra + DEs · **`ISLP`** Ch. 2 (Bias-Var), Ch. 4 (Bayes), Ch. 5 (CV), Ch. 6 (Ridge/`weight_decay`), Ch. 12 (PCA).\n- **A3 (*Illustrated Guide to AI* by Welch Labs):** Ch. 1–2 → `Perceptron & GD` · Ch. 3–4 → `micrograd` & Vanishing Grads · Ch. 5 → `CNNs` · Ch. 6–8 → `Transformers & Attention` · Ch. 9 → `Diffusion & Flow Matching`.\n- **Capstone output of A3:** Working **Tiny GPT** + flow-matching action head ready to plug into **B5 `MiniVLA`**!"
+		},
+		{
+			"id": "trk-rob-b",
+			"type": "text",
+			"x": 2288,
+			"y": 2240,
+			"width": 4284,
+			"height": 260,
+			"color": "4",
+			"text": "### Module B Tracks · 4-Stage Sim → Humanoid Portfolio Capstones (₹0 Hardware)\n- **Stage 1 (`B3 + B6`):** `opencv-aruco-tracker` — 6DoF webcam pose + Rerun + LOQ vs RPi 5 FPS benchmark *(plus your local PPE YOLO model!)*.\n- **Stage 2 (`B1 + B2`):** `mujoco-ros2-bridge` — MuJoCo (LOQ) ↔ ROS 2 PID/LQR/MPC loop on RPi 5 + latency plot.\n- **Stage 3 (`B4`):** `g1-locomotion-rl` — PPO humanoid walking + domain randomization + push-recovery video.\n- **Stage 4 (`B5`):** `aloha-lerobot-eval` + **`MiniVLA` from scratch** (`Ex 4` in Gemini Robotics SDK) — 20-rollout eval + latency table + post-mortem."
+		},
+		{
+			"id": "trk-rob-c",
+			"type": "text",
+			"x": 6832,
+			"y": 2660,
+			"width": 1044,
+			"height": 260,
+			"color": "2",
+			"text": "### Module C Tracks · Hardware Build Capstone *(When Funded)*\n- **C1:** Closed-loop BLDC actuator with `SimpleFOC` + `ESP32` telemetry.\n- **C2:** 3D-printed / CNC `SO-ARM100` → humanoid leg/arm integration."
+		}
 	],
-	"edges":[
-		{"id":"dba076b9c27f36ac","fromNode":"efa1a568f172d181","fromSide":"bottom","toNode":"fabd82c897c4514e","toSide":"top","color":"4"},
-		{"id":"9aae636fc03c5818","fromNode":"efa1a568f172d181","fromSide":"bottom","toNode":"87ef6d02524e20ea","toSide":"top","color":"1"},
-		{"id":"f94bde79b1058131","fromNode":"02fab832f4a7623e","fromSide":"right","toNode":"a875de3e3242f80b","toSide":"left"},
-		{"id":"a4ce88f9fa4a3464","fromNode":"02fab832f4a7623e","fromSide":"right","toNode":"5d237b8086a2f074","toSide":"left"},
-		{"id":"17610cbfe1623554","fromNode":"a875de3e3242f80b","fromSide":"bottom","toNode":"5d237b8086a2f074","toSide":"top"},
-		{"id":"97d47a750b5b267a","fromNode":"fabd82c897c4514e","fromSide":"right","toNode":"87ef6d02524e20ea","toSide":"left","color":"1"},
-		{"id":"2e2753ac82761d3f","fromNode":"38a9502799b23827","fromSide":"right","toNode":"c95492f989288834","toSide":"left"},
-		{"id":"03d6475dfeb3dc11","fromNode":"c95492f989288834","fromSide":"right","toNode":"aff713e8925012e3","toSide":"left"},
-		{"id":"06cad86d1205ee05","fromNode":"38a9502799b23827","fromSide":"bottom","toNode":"1dd69ba40a6efbf3","toSide":"top"},
-		{"id":"5468d091a565b9b9","fromNode":"c95492f989288834","fromSide":"bottom","toNode":"1dd69ba40a6efbf3","toSide":"top"},
-		{"id":"85dee6b792c9a0b7","fromNode":"1dd69ba40a6efbf3","fromSide":"right","toNode":"87329a1357d2a46a","toSide":"left"},
-		{"id":"67d4911a5e0bc631","fromNode":"aff713e8925012e3","fromSide":"bottom","toNode":"87329a1357d2a46a","toSide":"top"},
-		{"id":"4c591a5cea284433","fromNode":"87329a1357d2a46a","fromSide":"right","toNode":"cae0642b7586ef0b","toSide":"left"},
-		{"id":"c2460711066e1949","fromNode":"38a9502799b23827","fromSide":"bottom","toNode":"cae0642b7586ef0b","toSide":"top"},
-		{"id":"6799ca8614783300","fromNode":"87ef6d02524e20ea","fromSide":"right","toNode":"8f3bc15225eeb6ce","toSide":"left"},
-		{"id":"6bd648ddc28d24d5","fromNode":"85efc290d4fc844e","fromSide":"bottom","toNode":"24a52a87db51ea7a","toSide":"top"}
+	"edges": [
+		{
+			"id": "dba076b9c27f36ac",
+			"fromNode": "efa1a568f172d181",
+			"fromSide": "bottom",
+			"toNode": "fabd82c897c4514e",
+			"toSide": "top",
+			"color": "4"
+		},
+		{
+			"id": "9aae636fc03c5818",
+			"fromNode": "efa1a568f172d181",
+			"fromSide": "bottom",
+			"toNode": "87ef6d02524e20ea",
+			"toSide": "top",
+			"color": "1"
+		},
+		{
+			"id": "f94bde79b1058131",
+			"fromNode": "02fab832f4a7623e",
+			"fromSide": "right",
+			"toNode": "a875de3e3242f80b",
+			"toSide": "left"
+		},
+		{
+			"id": "a4ce88f9fa4a3464",
+			"fromNode": "02fab832f4a7623e",
+			"fromSide": "right",
+			"toNode": "5d237b8086a2f074",
+			"toSide": "left"
+		},
+		{
+			"id": "17610cbfe1623554",
+			"fromNode": "a875de3e3242f80b",
+			"fromSide": "bottom",
+			"toNode": "5d237b8086a2f074",
+			"toSide": "top"
+		},
+		{
+			"id": "97d47a750b5b267a",
+			"fromNode": "fabd82c897c4514e",
+			"fromSide": "right",
+			"toNode": "87ef6d02524e20ea",
+			"toSide": "left",
+			"color": "1"
+		},
+		{
+			"id": "2e2753ac82761d3f",
+			"fromNode": "38a9502799b23827",
+			"fromSide": "right",
+			"toNode": "c95492f989288834",
+			"toSide": "left"
+		},
+		{
+			"id": "03d6475dfeb3dc11",
+			"fromNode": "c95492f989288834",
+			"fromSide": "right",
+			"toNode": "aff713e8925012e3",
+			"toSide": "left"
+		},
+		{
+			"id": "06cad86d1205ee05",
+			"fromNode": "38a9502799b23827",
+			"fromSide": "bottom",
+			"toNode": "1dd69ba40a6efbf3",
+			"toSide": "top"
+		},
+		{
+			"id": "5468d091a565b9b9",
+			"fromNode": "c95492f989288834",
+			"fromSide": "bottom",
+			"toNode": "1dd69ba40a6efbf3",
+			"toSide": "top"
+		},
+		{
+			"id": "85dee6b792c9a0b7",
+			"fromNode": "1dd69ba40a6efbf3",
+			"fromSide": "right",
+			"toNode": "87329a1357d2a46a",
+			"toSide": "left"
+		},
+		{
+			"id": "67d4911a5e0bc631",
+			"fromNode": "aff713e8925012e3",
+			"fromSide": "bottom",
+			"toNode": "87329a1357d2a46a",
+			"toSide": "top"
+		},
+		{
+			"id": "4c591a5cea284433",
+			"fromNode": "87329a1357d2a46a",
+			"fromSide": "right",
+			"toNode": "cae0642b7586ef0b",
+			"toSide": "left"
+		},
+		{
+			"id": "c2460711066e1949",
+			"fromNode": "38a9502799b23827",
+			"fromSide": "bottom",
+			"toNode": "cae0642b7586ef0b",
+			"toSide": "top"
+		},
+		{
+			"id": "6799ca8614783300",
+			"fromNode": "87ef6d02524e20ea",
+			"fromSide": "right",
+			"toNode": "8f3bc15225eeb6ce",
+			"toSide": "left"
+		},
+		{
+			"id": "6bd648ddc28d24d5",
+			"fromNode": "85efc290d4fc844e",
+			"fromSide": "bottom",
+			"toNode": "24a52a87db51ea7a",
+			"toSide": "top"
+		}
 	]
 }

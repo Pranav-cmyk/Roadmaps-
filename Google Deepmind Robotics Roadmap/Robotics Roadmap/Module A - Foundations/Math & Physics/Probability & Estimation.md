@@ -39,7 +39,7 @@ print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
 ### Day 1 (~35 min) — Bayes & Gaussians
 
 - [ ] Watch Bayes & Normal videos via [StatQuest Playlists](https://www.youtube.com/@statquest/playlists) ([Index](https://statquest.org/video-index/)) *(<= 35 min total)*
-- [ ] Skim [Feynman Probability](https://www.feynmanlectures.caltech.edu/)
+- [ ] Skim [Feynman Probability](https://www.feynmanlectures.caltech.edu/) · *ISLP link:* Ch. 4 (Bayes classifier & Gaussian LDA) in [[Statistics & ML Math (ISLP)]]
 - [ ] Re-derive `1.24 m` on paper
 
 > **Why it matters:** Builds the core rule `prior × likelihood = posterior` and shows why multiplying two Gaussians always shrinks uncertainty (`variance`).

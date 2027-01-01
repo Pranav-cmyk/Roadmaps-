@@ -8,9 +8,18 @@ Training robot policies is applied statistics: spotting overfitting, measuring s
 
 **How this builds toward Sim → Humanoid:** When comparing two sim-to-real checkpoints, is **65% better than 55%**? At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \approx 11\%$ (`SE` = standard error). Always report confidence intervals (`CI`) across multiple seeds & larger `N` before promoting a policy to real hardware.
 
-**Lean Chapters:**
+**Lean Chapters & Cross-Roadmap Bridge:**
 
-- **Ch. 2:** Bias-Variance & train/test error · **Ch. 3–4:** Linear/Logistic regression · **Ch. 5:** `CV` (cross-validation) & bootstrap · **Ch. 6:** Ridge/Lasso (`weight_decay`) · **Ch. 12:** `PCA` & K-means *(skip Ch. 11 & 13 for now)*.
+| ISLP Chapter | Core Idea | Pairs With Card |
+|---|---|---|
+| **Ch. 2** | Bias-variance & train/test error | [[Perceptron & Gradient Descent]] |
+| **Ch. 3–4** | Linear/Logistic regression & Bayes classifier | [[Probability & Estimation]] |
+| **Ch. 5** | Cross-validation (`CV`) & bootstrap | Eval noise checks (Stage 4 VLAs) |
+| **Ch. 6** | Ridge/Lasso (`weight_decay`) | [[Perceptron & Gradient Descent]] & [[Transformers & Attention]] |
+| **Ch. 10** | Deep learning overview | [[Backprop & Neural Nets (micrograd)]] & [[CNNs & Visual Features]] |
+| **Ch. 12** | `PCA` & K-means | [[Linear Algebra & 3D Transforms]] *(eigenvectors!)* |
+
+*(Skip Ch. 11 & 13 for now. Companion book: Welch Labs **Illustrated Guide to AI** Ch. 6 — Neural Scaling Laws, p. 217.)*
 
 **Read / clone:** [An Introduction to Statistical Learning with Python (ISLP — Free PDF/Labs)](https://www.statlearning.com/)
 

@@ -4,12 +4,13 @@
 
 ### Full Stack Developer Roadmap
 
-- [ ] [[C1.1 Real-Name Check-In & Man-Day Engine]] — Day 3/3
+- [ ] [[C1.1 Real-Name Check-In & Man-Day Engine]] — Day 3 *(capstone demo ready)*
 
 ### Google Deepmind Robotics Roadmap
 
-- [ ] [[ROS 2 Jazzy Core]] — Day 3/3
+- [ ] [[ROS 2 Jazzy Core]] — Day 3
 - [ ] [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] — Ch. 3 (`3.3.2 → 3.4`)
+- [ ] [[Perceptron & Gradient Descent]] — Day 2 *(manual PyTorch loop — feeds Stage 2 `micrograd`)*
 
 ### Superhuman Roadmap
 

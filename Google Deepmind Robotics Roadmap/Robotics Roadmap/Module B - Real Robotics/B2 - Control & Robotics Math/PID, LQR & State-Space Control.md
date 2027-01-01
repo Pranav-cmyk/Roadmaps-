@@ -129,7 +129,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 ### Day 3 (~45 min) — State-Space & Observability
 
-- [ ] Watch Brunton [Laplace & Transfer Functions](https://www.youtube.com/watch?v=0mnTByVKqLM) + [Observability](https://www.youtube.com/watch?v=iRZmJBcg1ZA).
+- [ ] Watch Brunton [Laplace & Transfer Functions](https://www.youtube.com/watch?v=0mnTByVKqLM) + [Observability](https://www.youtube.com/watch?v=iRZmJBcg1ZA) + [LQR for the Inverted Pendulum](https://www.youtube.com/watch?v=1_UobILf3cc).
 - [ ] **Focus:** `ẋ = Ax + Bu`, **LHP** (left-half-plane) poles, and linearizing `sin(θ) ≈ θ, cos(θ) ≈ 1` near upright.
 - [ ] **Done:** derive cart-pole `(A, B)` & confirm `Re(eig(A-BK)) < 0`.
 
@@ -204,6 +204,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 ### Day 5 (~20 min) — `Q`/`R` Tradeoff Experiment
 
 - [ ] Re-run **Ex 3** once with `R = [[5.0]]` (lazy, cheap control) and once with `Q = diag([1, 0.5, 100, 2])` (stiff pole tracking).
+- [ ] Optional bridge to MPC: watch [Steve Brunton — Model Predictive Control](https://www.youtube.com/watch?v=YwodGM2eoy4).
 - [ ] **Focus:** noting how pole locations and max surviving kick shift.
 - [ ] **Done:** Ready to animate planning, localization, and MPC in PythonRobotics!
 

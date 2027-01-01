@@ -26,6 +26,7 @@ print("t=0..1 xt:", xt.squeeze().round(decimals=2).tolist(), "| v*:", v_star.squ
 ### Day 1 (~35 min) — Score Fields & Denoising
 
 - [ ] Watch [Physics Behind Diffusion](https://www.youtube.com/watch?v=R0uMcXsfo2o) + [DDPM Animated](https://www.youtube.com/watch?v=EhndHhIvWWw).
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 9 — Video and Image Generation** (*"AI videos are brownian motion backwards"*, p. 295; Code p. 334, Ex p. 345).
 - [ ] Compare MSE mean-collapse (averaging conflicting choices) against denoising vector fields (arrows steering noise back to real actions).
 - [ ] Run **Ex 1** and confirm MSE outputs `~0.0`.
 

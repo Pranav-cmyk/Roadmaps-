@@ -39,7 +39,7 @@ print("p_tip:", np.round(p_tip, 4))
 
 ### Day 1 (~35 min, <= 55 min video) — Vectors, Matrices & Rotations
 
-- [x] Watch [3B1B — Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) Ch. 1–4
+- [x] Watch [3B1B — Ch. 1: Vectors](https://www.youtube.com/watch?v=fNk_zzaMoSs) · [Ch. 3: Linear Transformations](https://www.youtube.com/watch?v=kYB8IZa5AuE) · [Ch. 4: Matrix Multiplication as Composition](https://www.youtube.com/watch?v=XkY2DOUCWMU)
 - [x] Run **Ex 1** below (`R.T @ R = I`, `det = +1`)
 
 > **Why it matters:** Every rotation is a matrix `R`; if it isn't orthogonal (`R.T` = transpose that undoes `R`, `@` = matrix multiply, `I` = identity matrix, `det` = determinant check), rotating an arm accidentally stretches or mirrors it.
@@ -71,7 +71,7 @@ print("p_tip:", np.round(p_tip, 4))
 
 ### Day 2 (~40 min, <= 55 min video) — 3D, Determinants & Inverses
 
-- [x] Watch 3B1B Ch. 5–7 *(optional deeper dive: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80))*
+- [x] Watch 3B1B Ch. 5–7 + [Ch. 9: Dot Products and Duality](https://www.youtube.com/watch?v=LyGKycYT2v0) *(dot products power `Q·K` attention scores in Transformers later; optional deeper dive: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80))*
 - [x] Write $T^{-1} = \begin{bmatrix} R^\top & -R^\top p \\ 0 & 1 \end{bmatrix}$ (`T⁻¹` = matrix inverse, `p` = position vector) on paper once and verify `T @ T⁻¹ == I`
 
 > **Why it matters:** Flipping a transform (`T⁻¹`) reverses the question — from "where is the camera from the base?" to "where is the base from the camera?"
@@ -80,7 +80,7 @@ print("p_tip:", np.round(p_tip, 4))
 
 ### Day 3 (~40 min) — Eigenvectors & Chaining Frames
 
-- [x] Watch 3B1B Ch. 14 (Eigenvectors; ~17 min)
+- [x] Watch [3B1B — Ch. 14: Eigenvectors and Eigenvalues (~17 min)](https://www.youtube.com/watch?v=PFDu9oVAE-g)
 - [ ] Play with **Ex 2–4** below
 - [ ] Open [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] to put this on real robots with `RTB` (Robotics Toolbox for Python)!
 

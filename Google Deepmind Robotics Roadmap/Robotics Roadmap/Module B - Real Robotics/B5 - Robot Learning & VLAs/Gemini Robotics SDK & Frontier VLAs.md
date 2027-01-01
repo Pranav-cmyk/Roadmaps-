@@ -131,12 +131,48 @@ cd gemini-robotics-sdk && find examples safari_sdk -maxdepth 3 -not -path '*/.*'
 
 ---
 
-### Day 3–7 (~15–25 min/day, Optional Stretch) — Replay & Latency Check
+### Day 3–7 (~15–25 min/day, Optional Stretch) — Replay, Latency & Mini-VLA from Scratch
 
 - [ ] **Day 3–5:** Log a real or simulated episode into `vla_episode.mcap` and confirm exact `obs + task + action` timestamping.
 - [ ] **Day 6–7:** Measure `ACT` vs `SmolVLA` ms/call on your RTX 4060 or Colab T4 and record both numbers next to your **Ex 2** table.
+- [ ] **Ex 4 (Mini-VLA from Scratch Capstone):** Combine Stage 3 (`[[Transformers & Attention]]`) with a vision patch encoder and a 7-joint × 256-bin discrete action head (RT-2 / OpenVLA style) in pure PyTorch!
 
-> **Why it matters:** Real robot deployments fail on latency and dropped frames just as often as model accuracy — benchmarking early keeps your control loop honest.
+> **Why it matters:** Real robot deployments fail on latency and dropped frames just as often as model accuracy — benchmarking early keeps your control loop honest, and building a tiny VLA end-to-end demystifies every frontier model.
+
+> [!check]- Solution — Ex 4 (Mini-VLA from Scratch)
+> ```python
+> import torch, torch.nn as nn
+>
+> class MiniVLA(nn.Module):
+>     def __init__(self, vocab_size=64, d_model=128, n_heads=4, n_joints=7, n_bins=256):
+>         super().__init__()
+>         # 1. Vision patchifier: (B, 3, 64, 64) -> (B, 16, d_model)
+>         self.patch = nn.Conv2d(3, d_model, kernel_size=16, stride=16)
+>         # 2. Text token embeddings: (B, L) -> (B, L, d_model)
+>         self.tok = nn.Embedding(vocab_size, d_model)
+>         self.pos = nn.Embedding(32, d_model)
+>         # 3. Transformer backbone (same attention idea as Tiny GPT)
+>         layer = nn.TransformerEncoderLayer(d_model, n_heads, dim_feedforward=4*d_model, batch_first=True)
+>         self.backbone = nn.TransformerEncoder(layer, num_layers=2)
+>         # 4. Discretized action head: 7 joints x 256 bins (RT-2 / OpenVLA style)
+>         self.n_joints, self.n_bins = n_joints, n_bins
+>         self.act_head = nn.Linear(d_model, n_joints * n_bins)
+>
+>     def forward(self, img, text_ids):
+>         vis = self.patch(img).flatten(2).transpose(1, 2)     # (B, 16, D)
+>         txt = self.tok(text_ids)                             # (B, L, D)
+>         x = torch.cat([vis, txt], dim=1)                     # (B, 16+L, D)
+>         x = x + self.pos(torch.arange(x.size(1), device=x.device))
+>         h = self.backbone(x)[:, -1, :]                       # summary token (B, D)
+>         return self.act_head(h).view(-1, self.n_joints, self.n_bins)
+>
+> model = MiniVLA()
+> img = torch.randn(2, 3, 64, 64)
+> cmd = torch.randint(0, 64, (2, 6))
+> logits = model(img, cmd)
+> print("action logits shape:", tuple(logits.shape), "| pred bins[0]:", logits[0].argmax(-1).tolist())
+> ```
+> **Expected output:** `action logits shape: (2, 7, 256) | pred bins[0]: [...]` — runs in `< 1s` on CPU or RTX 4060! Swap the discrete `act_head` for a flow-matching head when you advance to `π0` / `SmolVLA`.
 
 ## 4. Key Terms Used
 

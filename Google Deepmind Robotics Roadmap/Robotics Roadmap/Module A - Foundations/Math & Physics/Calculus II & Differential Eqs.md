@@ -89,7 +89,7 @@ print(f"E_explicit={0.5*m*v_e**2+0.5*k*x_e**2:.2f} J | E_semi={0.5*m*v_s**2+0.5*
 
 ### Day 3 (~45 min) — Phase Portraits & Damping
 
-- [ ] Watch Part 1 (0:00–0:35, <= 55 min) of [MIT 6.832 — Lec 2 (Simple Pendulum)](https://www.youtube.com/watch?v=-RRYZ-b9NpI)
+- [ ] Watch Part 1 (0:00–0:35, <= 55 min) of [MIT 6.832 — Lec 2 (Simple Pendulum)](https://www.youtube.com/watch?v=-RRYZ-b9NpI) *(optional intuition primer for oscillatory complex poles: [Welch Labs — Imaginary Numbers Are Real, Part 1](https://www.youtube.com/watch?v=T647CGsuOVU))*
 - [ ] Run **Ex 2–3** and verify critical damping $c = 2\sqrt{km}$
 
 > **Why it matters:** Connects underdamped, critically damped, and overdamped `PD` (spring-damper) response to real robot motion and nonlinear pendulum period shifts.

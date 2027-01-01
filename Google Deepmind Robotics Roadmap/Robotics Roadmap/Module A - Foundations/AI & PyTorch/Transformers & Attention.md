@@ -10,6 +10,8 @@ $$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\rig
 
 An action **Query** (what the robot asks for) matches a red-block **Key** (labels describing each token) and reads its 3D location **Value** (the payload carried forward). Building this block from scratch prepares you directly for Stage 4 of the **Sim → Humanoid** progression (`ACT` / `SmolVLA` manipulation policies).
 
+> **Build Your Own LLM / VLA (Stage 3 of 6):** Here you build your own decoder-only **Tiny GPT**. Later in `[[Gemini Robotics SDK & Frontier VLAs]]` you bolt vision patches + a 256-bin action head onto this exact Transformer block to make a **Mini-VLA from scratch**.
+
 **Read / clone:** [Hugging Face NLP / LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1) · [LLMs From Scratch](../../Foundations/Module%20B/LLMs/LLMS%20from%20scratch.md)
 
 ## 2. Quickstart — Jump Straight to What We're Building
@@ -30,7 +32,8 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 
 ### Day 1 (~35 min) — Attention Intuition
 
-- [ ] Watch [3B1B — Transformers Ch. 5 (27m)](https://www.youtube.com/watch?v=wjZofJX0v4M) + Ch. 1 of [HF LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1).
+- [ ] Watch [3B1B — DL Ch. 5: Transformers (27m)](https://www.youtube.com/watch?v=wjZofJX0v4M) + [DL Ch. 6: Attention Step-by-Step](https://www.youtube.com/watch?v=eMlx5fFNoYc) *(short primer: [3B1B — LLMs Explained Briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs))* + Ch. 1 of [HF LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1).
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 8 — Attention** (*"How DeepSeek rewrote the transformer"*, p. 269; Code p. 288, Ex p. 290).
 - [ ] Focus on `Q/K/V`, the `-inf` causal mask (no peeking ahead), and $1/\sqrt{d_k}$ scaling.
 - [ ] Complete **Ex 1 & Ex 3** and confirm every attention row sums to `1.0`.
 
@@ -80,6 +83,8 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 ### Day 2 (~55 min) — Tiny GPT (Part 1)
 
 - [ ] Watch **Part 1 (0:00–0:55)** of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) *(bigram baseline + self-attention trick)*.
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 7 — Mechanistic Interpretability** (*"The dark matter of AI"*, p. 245; Ex p. 265).
+- [ ] Optional deeper intuition: [3B1B — DL Ch. 7: How Might LLMs Store Facts](https://www.youtube.com/watch?v=9-Jl0dxWQs8) · [Welch Labs — The Most Complex Model We Actually Understand](https://www.youtube.com/watch?v=D8GOeCFFby4).
 - [ ] Focus on residual connections `x + block(ln(x))`, pre-LN (`LayerNorm` before each sub-layer), and positional embeddings (token order info).
 
 > **Why it matters:** The same 30-line decoder block powers LLMs and modern autoregressive robot action models.
@@ -133,9 +138,10 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 
 ### Day 4 (~35 min) — Tokenization & Systems
 
-- [ ] Watch the first 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU) *(split into `<= 55m` parts if watched later)*.
+- [ ] Watch the first 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Intro to LLMs (`<= 55m` slice)](https://www.youtube.com/watch?v=zjkBMFhNj_g), [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI), & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU) *(split into `<= 55m` parts if watched later)*.
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 6 — Neural Scaling Laws** (*"AI can't cross this line and we don't know why"*, p. 217; Ex p. 239).
 - [ ] Compare binned action tokens (`RT-2`/`OpenVLA`, discrete buckets) vs continuous action tokens (`ACT`/`π0`, smooth floats).
-- [ ] Write a 2-sentence VLA tokenization summary.
+- [ ] Write a 2-sentence VLA tokenization summary *(you'll plug this directly into the **Mini-VLA from Scratch** capstone in [[Gemini Robotics SDK & Frontier VLAs]])*.
 
 > **Why it matters:** How you turn continuous joint angles into tokens decides whether a robot moves crisply or jitterily.
 

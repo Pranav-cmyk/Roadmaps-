@@ -6,6 +6,8 @@
 
 Understanding **autograd** (automatic gradient calculation) turns sudden `NaN` (not-a-number) RL torques and vanishing gradients into a 2-minute diagnosis instead of blind guessing. In this module you will build a working `Value` autograd engine in pure Python, verify it with finite differences, and catch vanishing gradients inside a 10-layer PyTorch MLP — giving you the debugging intuition behind every **Sim → Humanoid** RL and VLA policy you train.
 
+> **Build Your Own LLM / VLA (Stage 2 of 6):** Reverse-mode autograd is the exact engine that computes every weight update inside your Tiny GPT (`[[Transformers & Attention]]`) and Mini-VLA (`[[Gemini Robotics SDK & Frontier VLAs]]`).
+
 ### Chain Rule as Local Blame
 
 For $L = (a \cdot b + c)^2$, each math node only knows its own local slope:
@@ -15,7 +17,7 @@ For $L = (a \cdot b + c)^2$, each math node only knows its own local slope:
 
 Multiply those local slopes backward from the loss to the weights.
 
-**Read / clone:** [Learn PyTorch — Module 02: Neural Network Classification](https://www.learnpytorch.io/02_pytorch_classification/) *(or [index](https://www.learnpytorch.io/))* · Karpathy's *"Building micrograd"* & *"makemore Part 3/4"* ([[PyTorch Roadmap]])
+**Read / clone:** [Learn PyTorch — Module 02: Neural Network Classification](https://www.learnpytorch.io/02_pytorch_classification/) *(or [index](https://www.learnpytorch.io/))* · Karpathy's *"Building micrograd"* & *"makemore Part 3/4"* ([[PyTorch Roadmap]]) · [Welch Labs — The F=ma of AI](https://www.youtube.com/watch?v=VkHfRKewkWw)
 
 ## 2. Quickstart — Jump Straight to What We're Building
 
@@ -36,6 +38,8 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 ### Day 1 (~55 min) — Scalar Autograd (micrograd Part 1)
 
 - [ ] Watch **Part 1 (0:00–0:55)** of [Karpathy — Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) (`Value`, `+`, `*`, `tanh`, topo sort, `.backward()`).
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 3 — Backpropagation** (*"The F=ma of artificial intelligence"*, p. 107; Code p. 131, Ex p. 137).
+- [ ] Optional intuition warm-up: [Welch Labs — The F=ma of AI (Backprop)](https://www.youtube.com/watch?v=VkHfRKewkWw) or [Part 4: Backpropagation](https://www.youtube.com/watch?v=GlcnxUlrtek).
 - [ ] Notice why `+=` is required for branching graphs and why backward runs in reverse topological order.
 - [ ] Run **Ex 1** in pure Python.
 
@@ -99,6 +103,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 ### Day 2 (~55 min) — MLP & Backprop Rules (micrograd Part 2)
 
 - [ ] Watch **Part 2 (0:55–1:50)** of [Karpathy — Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) (`backward` automation, `Neuron`, `Layer`, `MLP`).
+- [ ] Optional math & training visuals: [3B1B — DL Ch. 4: Backpropagation Calculus](https://www.youtube.com/watch?v=tIeHLnjs5U8) + [Welch Labs — Part 6: Training](https://www.youtube.com/watch?v=9KM9Td6RVgQ).
 - [ ] Practice finite-difference checks (numerical slope test) to catch sign errors or missing `+=` bugs.
 - [ ] Complete **Ex 2** with max error `< 1e-6`.
 
@@ -143,6 +148,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 ### Day 4 (~45 min) — PyTorch & Vanishing Gradients
 
 - [ ] Watch the `nn.Module` & training loop sections (`<= 45m` slice) of [Learn PyTorch in a Day](https://www.youtube.com/watch?v=Z_ikDlimN6A) + skim [Module 02](https://www.learnpytorch.io/02_pytorch_classification/) ([index](https://www.learnpytorch.io/)).
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 4 — Deep Learning** (*"The geometry of depth"*, p. 147; Code p. 172, Ex p. 177).
 - [ ] Compare `tanh` saturation (`1 - tanh²(z) → 0`, where slopes die) against `ReLU` + `LayerNorm`.
 - [ ] Run **Ex 3** and print Layer 1 vs Layer 10 gradient norms.
 

@@ -6,9 +6,11 @@
 
 Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action model) trains the same core loop: **compute loss → step down $-\nabla L$** (the downhill slope). Learning rate `lr` too tiny → crawls · `lr` too huge → overshoots & diverges · **Momentum / Adam** smooths noisy mini-batches. Mastering this loop directly powers every trained policy in the **Sim → Humanoid** progression.
 
+> **Build Your Own LLM / VLA (Stage 1 of 6):** This exact optimization loop trains every weight in your Tiny GPT (`[[Transformers & Attention]]`) and Mini-VLA (`[[Gemini Robotics SDK & Frontier VLAs]]`).
+>
 > Preserves completed `Perceptron.md` (green) and active `Gradient Descent.md` (red).
 
-**Read / clone:** [3Blue1Brown — Essence of Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) · [Learn PyTorch — Module 01: Workflow Fundamentals](https://www.learnpytorch.io/01_pytorch_workflow/)
+**Read / clone:** [3Blue1Brown — Essence of Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) · [Welch Labs — Neural Networks Demystified](https://www.youtube.com/watch?v=bxe2T-V8XRs) · [Learn PyTorch — Module 01: Workflow Fundamentals](https://www.learnpytorch.io/01_pytorch_workflow/)
 
 ## 2. Quickstart — Jump Straight to What We're Building
 
@@ -27,7 +29,9 @@ print(f"x={x:.4f}  loss={(x - 3.0)**2 + 5.0:.4f}")
 
 ### Day 1 (~35 min) — NN & GD Visuals
 
-- [ ] Watch [3B1B — Neural Networks (19m)](https://www.youtube.com/watch?v=aircAruvnKk) + the GD episode in the [3B1B Playlist](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) (skim [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c)).
+- [ ] Watch [3B1B — DL Ch. 1: Neural Networks (19m)](https://www.youtube.com/watch?v=aircAruvnKk) + [3B1B — DL Ch. 2: Gradient Descent (21m)](https://www.youtube.com/watch?v=IHZwWFHWa-w).
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 1 — The Perceptron** *(p. 13; Build Your Own p. 40, Code p. 42, Ex p. 52)* and **Ch. 2 — Gradient Descent** *(p. 67; Code p. 84, Ex p. 99)* · *ISLP link:* Ch. 2 (bias-variance) & Ch. 6 (Ridge = `weight_decay`) in [[Statistics & ML Math (ISLP)]].
+- [ ] Optional visual duo: [Welch Labs — Part 1: Data & Architecture](https://www.youtube.com/watch?v=bxe2T-V8XRs) & [Part 3: Gradient Descent](https://www.youtube.com/watch?v=5u0jaA3qAGk) (skim [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c)).
 - [ ] Focus on linear decision boundaries, `-∇L` (downhill slope), and `lr` (learning rate) stability.
 - [ ] Run **Ex 1** and explain why `lr = 1.05` bounces out of control.
 

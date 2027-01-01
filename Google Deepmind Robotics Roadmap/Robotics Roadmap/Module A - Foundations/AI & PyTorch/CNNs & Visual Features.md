@@ -30,6 +30,7 @@ print("output shape:", tuple(out.shape))
 ### Day 1 (~30 min) — Convolutions & Pooling
 
 - [ ] Watch [StatQuest — CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) + [Computerphile — CNNs](https://www.youtube.com/watch?v=py5byOOHZM8).
+- [ ] **Book (*Illustrated Guide to AI*):** Read **Ch. 5 — AlexNet** (*"The moment we stopped understanding AI"*, p. 182; Code p. 208, Ex p. 213).
 - [ ] Focus on 3×3 kernels, weight sharing (reusing the same filter across the whole image), and how stride (step size), padding (border), and pooling shrink `H×W` while channels grow.
 - [ ] Run **Ex 1** to plot Sobel-X, Sobel-Y, and Gaussian blur on a webcam frame.
 
