@@ -1,6 +1,185 @@
-# Combined Roadmaps (Full Stack Developer + Google Deepmind Robotics)
+# Combined Roadmaps — Updated 2027–2028 Snapshot
 
-*Auto-compiled unmodified raw content: **31** Full Stack Developer cards + **66** Robotics cards = **97** total cards.*
+*Compiled unmodified raw content: **2** planning/routine docs + **32** Developer cards + **68** Robotics cards = **102** total notes.*
+
+
+---
+
+# 2027–2028 Master Plan & Active Week
+
+
+---
+
+<!-- [1/2] 2027-2028 Master Plan.md -->
+
+# Roadmap Master Plan — January 2027 to June 2028
+
+**Aim:** Become someone who can take a robot from CAD → simulation → real hardware, build your own LLMs and VLAs, and work professionally as a Full Stack AI Developer. *No artificial deadline — gates matter more than dates.*
+
+**Hardware:** Lenovo LOQ (RTX 4060), webcam, Raspberry Pi 5 (8 GB). Pi camera optional.
+
+---
+
+## 1. Weekly Rhythm (6 h/day · 6 days study, 1 day rest)
+
+| Block | Daily | Weekly | Focus |
+|---|---|---|---|
+| **Robotics build** | 2.5 h | 15 h | Current phase project & hardware |
+| **LLM/VLA & theory** | 1.25 h | 7.5 h | Section 3B + pen-and-paper derivations |
+| **Full Stack AI** | 1.5 h | 9 h | Section 3C (`SCARF` flagship + `Con-Fin-Ops` MVP) |
+| **DSA & C++** | 0.5 h | 3 h | 3 problems/week, 1 also in C++ |
+| **Lab notebook** | 0.25 h | 1.5 h | See [[TEMPLATE\|Lab Notebook Template]] |
+| **Total** | **6 h** | **36 h** | |
+
+- **Split the day:** e.g. 3 h before coaching (theory → build) + 3 h after (other projects, DSA, log).
+- **Bad day rule:** 2 h robotics build + log. Skip the rest — no guilt, no "catching up".
+- **Every 8th week:** Zero new material. Fix, document, and rest.
+- **Startup work:** One active feature at a time across both startups. Move robotics dates before sacrificing sleep.
+
+---
+
+## 2. The 8 Rules for Intuition & Rigour
+
+1. **Predict first.** Write what you expect and why before running.
+2. **Derive small.** Solve the 1-joint / 2-link case by hand before trusting a library.
+3. **Build, then import.** Write PID, Kalman filter, IK, and PPO once yourself.
+4. **Change one thing.** Keep everything else fixed.
+5. **3+ random seeds** for learning results, showing the spread.
+6. **Break it on purpose.** Inject latency, noise, wrong mass, or low friction.
+7. **Try 30 min before opening a solution** (`solutions/` folder), then close it and rewrite from memory.
+8. **Teach it on Sunday.** Record a 5-min explanation without notes.
+
+*(Copy [[TEMPLATE|lab-notebook/TEMPLATE.md]] for every experiment.)*
+
+---
+
+## 3. Structural Decisions Applied
+
+| Area | New Standard |
+|---|---|
+| **Structure** | Phases with **pass/fail gates** (dates are targets) |
+| **Focus** | **One active robotics phase** at a time |
+| **ROS 2** | **Jazzy in Docker** (supported to May 2029) as the pinned container; move to Lyrical when packages support it |
+| **MuJoCo Playground** | **Playground 1.0** uses **PyTorch + RSL-RL** (0.2 used JAX) — follow current quickstart |
+| **JAX** | Added in **Phase 3** (`[[JAX (jit, grad, vmap)]]`) |
+| **Isaac Sim / Lab** | **Deferred** — MuJoCo covers Phases 0–5 |
+| **TAPNet / Depth / Open X** | **Optional side quests** |
+| **Nav2 & SLAM** | **Deferred** — mobile robots; balance & walking come first |
+| **ESP32 / KiCad / Motors** | Grouped into **Phase 6** |
+| **Con-Fin-Ops extras** | Hardware, WhatsApp voice, DPDP, BIM moved to [[confinops-backlog]] |
+| **Exercise solutions** | Separated into `Google Deepmind Robotics Roadmap/solutions/` & `Full Stack Developer Roadmap/solutions/` |
+
+---
+
+## 3A. First CAD → Sim → Real Loop (Mar–May 2027)
+
+**Project:** A **pan-tilt head** that follows your body during a set (alongside Phases 1–2).
+
+1. **CAD:** Brackets in [Onshape](https://www.onshape.com/) for two hobby servos.
+2. **Sim:** MJCF model in MuJoCo; tune control.
+3. **Build:** 3D print at college lab / makerspace / print service.
+4. **Electronics:** Pi 5 + PCA9685 servo driver + **separate 5 V supply with shared ground** *(never power servos from the Pi)*.
+5. **Software:** Camera + pose detection + ROS 2 Jazzy nodes + controller.
+6. **Compare:** Send the same step command to sim & real, plot both, inject measured delay & speed limit into sim.
+
+**Gate:** Smooth tracking + plot comparing sim vs real before and after tuning.
+
+---
+
+## 3B. Your Own LLM → Your Own VLA
+
+| When | Build | Gate |
+|---|---|---|
+| **Feb–Mar 2027** | `micrograd` + small MLP | Gradients match numerical check |
+| **Apr–May** | Tokenizer, attention & tiny GPT | Trains cleanly; explain every tensor shape |
+| **Jun–Aug** | Small GPT + KV cache + evals + LoRA fine-tune | Before/after results on fixed test set |
+| **Sep–Dec** | Mini-VLA (image + text → actions in sim) | Beats random & scripted baselines |
+| **2028** | Fine-tune SmolVLA with LeRobot (+ real arm if funded) | Success rate over 20+ trials w/ failure types |
+
+**Resources:** [Karpathy Zero to Hero](https://karpathy.ai/zero-to-hero.html) · [LLMs from Scratch (Raschka)](https://github.com/rasbt/LLMs-from-scratch) · [Stanford CS336](https://cs336.stanford.edu/) · [nanochat](https://github.com/karpathy/nanochat) · [SmolVLA paper](https://arxiv.org/pdf/2506.01844) · [LeRobot](https://github.com/huggingface/lerobot)
+
+---
+
+## 3C. Full Stack AI Developer Track (`SCARF` Flagship)
+
+| When | Ship | Proof |
+|---|---|---|
+| **Jan–Mar 2027** | Solid core: auth, tests, CI, deploy | Live demo + passing tests |
+| **Apr–Jun** | AI coaching assistant (consent + strict access control) | 50+ eval questions + cost & latency |
+| **Jul–Sep** | Phase 0 AI Rep Judge as a product feature | Accuracy report + user feedback |
+| **Oct–Dec** | Monitoring, fallbacks, rate limits, backups | Short architecture write-up |
+
+*(Have a coach review anything the assistant tells clients about training or injuries.)*
+
+**Positioning:** *"Full Stack AI Developer who also builds robots."* Two CVs built from the same real repos; 1 write-up/month.
+
+---
+
+## 4. Robotics Phases & Pass/Fail Gates
+
+| Phase | Dates (Target) | Fun Project | Gate |
+|---|---|---|---|
+| **Phase 0: Reset** | 4–31 Jan 2027 | **AI calisthenics rep judge** (MediaPipe Pose + webcam) | Demo video + human vs program precision/recall table on unseen clips |
+| **Phase 1: Frames & Kinematics** | Feb–Mar 2027 | **Digital twin** (webcam drives simulated humanoid arms) | 3-link Jacobian by hand matches numerically; no joint-limit blow-ups |
+| **Phase 2: Dynamics & Control** | Apr–May 2027 | **Balance lab** (PID vs LQR vs MPC + Kalman filter) | Single plot: recovery from same push across all 3 controllers + max surviving push |
+| **Phase 3: RL + JAX** | Jun–Aug 2027 | **Stand then walk** (PPO, [[JAX (jit, grad, vmap)]], G1 in MuJoCo Playground) | Walking on 3 seeds, DR vs no-DR under identical pushes & friction changes |
+| **Phase 4: Signature Project** | Sep–Oct 2027 | **Calisthenics on a humanoid** (retarget squat, lunge, push-up, stretch: handstand via [GMR](https://github.com/YanjieZe/GMR) + [mjlab](https://github.com/mujocolab/mjlab)) | Side-by-side video + per-joint tracking error + short paper-format report |
+| **Phase 5: Humanoid Sim Design** | Nov 2027–Jan 2028 | Design biped leg (10 leg joints) in Onshape → MJCF ([Berkeley Humanoid Lite](https://github.com/hybridrobotics/berkeley-humanoid-lite) ref) | Stable walk in randomized sim within motor limits + priced BOM |
+| **Phase 6: 1 Joint → 1 Leg** | Feb–Jun 2028 *(funded)* | Electronics safety → 1 actuator bench (CAN / [SimpleFOC](https://github.com/simplefoc/Arduino-FOC)) → sys-ID → 3-joint leg on rail | Sim vs real command tracking plot + tested emergency stop |
+| **Phase 7: Full Build** | After Phase 6 *(funded)* | 2nd leg → torso/IMU → tether stand → weight shift → step → walk → arms | Never skip the tether |
+
+---
+
+## 5. Money Snapshot
+
+| Stage | Est. Cost | When |
+|---|---|---|
+| Phases 0–5 | ₹0 (+ a few thousand ₹ for pan-tilt head) | 2027 |
+| Optional [SO-101 arm](https://github.com/TheRobotStudio/SO-ARM100) | ~$120 *(verify local price + duty)* | After Phase 3 |
+| Actuator bench & 1 leg | ~$300–$500 *(low estimate)* | Phase 6 |
+| Full Humanoid Lite | ~$4,312 *(US parts ref)* | Phase 7 |
+
+---
+
+## 6. Monthly Review
+
+- Did I pass the gate, or only watch videos?
+- Can I explain the main idea without notes?
+- What was my most wrong prediction?
+- Did I sleep enough and keep my rest day?
+- Was it fun? If not, what smaller project makes it fun again?
+
+
+---
+
+<!-- [2/2] Daily Routine/Week 8/Week 8 — Active Day.md -->
+
+*Rolling daily card — do what fits today, leave the rest unchecked, continue here tomorrow.*
+*Busy or tired? Just do **Robotics build + Lab log** and stop.*
+
+### Morning Routine
+
+- [ ] Tom Morrison 5 Min Morning Mobility
+
+### [[Developer.canvas|Full Stack Developer Roadmap]]
+
+- [ ] Core Full Stack — [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]]
+- [ ] SCARF — [[SCARF Codebase Walkthrough & Polish]]
+- [ ] Con-Fin-Ops MVP — [[C1.1 Real-Name Check-In & Man-Day Engine]]
+
+### [[Roboticist.canvas|Google Deepmind Robotics Roadmap]]
+
+- [ ] Start Here — [[01. Hardware & Compute Setup (LOQ + RPi 5)]] *(Jazzy Docker + `robotics-portfolio`)*
+- [ ] Math & Stats — [[Linear Algebra & 3D Transforms]]
+- [ ] AI & LLM/VLA — [[Perceptron & Gradient Descent]] *(Illustrated Guide Ch. 1–2)*
+- [ ] ROS 2 & Systems — [[ROS 2 Jazzy Core]]
+- [ ] Lab Log — [[TEMPLATE|Lab Notebook]] *(15m: predict → run → what broke)*
+
+### Superhuman Roadmap
+
+- [ ] [[Superhuman.canvas]]
+	- [ ] Morning Session
+	- [ ] Evening Session
 
 
 ---
@@ -10,9 +189,13 @@
 
 ---
 
-<!-- [1/31] Full Stack Developer Roadmap/00 - Start Here/00. Parallel Execution Hub (SCARF + Gaurav + Robotics).md -->
+<!-- [1/32] Full Stack Developer Roadmap/00 - Start Here/00. Parallel Execution Hub (SCARF + Gaurav + Robotics).md -->
 
 # Parallel Execution Hub (SCARF + Gaurav + Robotics)
+
+> [!important] 2027 Focus Rule ([[2027-2028 Master Plan]])
+> **SCARF is your flagship Full Stack AI product** (Jan–Mar core → Apr–Jun AI assistant w/ 50+ eval Qs → Jul–Sep Rep Judge feature → Oct–Dec monitoring). **Con-Fin-Ops** hardware, WhatsApp voice, DPDP & BIM live in [[confinops-backlog]]. Keep **one active feature at a time**.
+
 
 *1-Week Module · 00 - Start Here · Goal: Set up one shared workspace, Git hygiene, and weekly shipping rhythm across SCARF, Con-Fin-Ops, and Robotics.*
 
@@ -52,19 +235,7 @@ Expected output: three clean repo directories under `~/dev/` with zero untracked
 
 *Grab this copy-paste template to turn vague weekly goals into three verifiable artifacts:*
 
-> [!check]- Solution — Ex 1 (Weekly Deliverables Template)
-> ```markdown
-> ## Week Deliverables (Ship 3 Tiny Verifiable Artifacts)
-> - [ ] **SCARF (Track B):** 1 end-to-end tweak (e.g., `/api/ready` DB ping or `ClientToday` input fix) — *Proof:* passing `pytest` + 15s phone video.
-> - [ ] **Gaurav's Startup / Con-Fin-Ops (Track C1):** 1 MVP slice (e.g., `POST /api/events` schema + Alembic table or 20s YOLO PPE clip) — *Proof:* `/docs` screenshot + JSON in `artifacts/`.
-> - [ ] **Robotics (Roboticist.canvas B3/B6):** Double-count CV/edge work (e.g., RTX 4060 vs RPi 5 FPS in `vision-benchmarks.md` or 1 MuJoCo rollout) — *Proof:* benchmark table + 20s MP4.
-> ### Daily Split (4 + 2 + 1)
-> - **Mon–Tue:** Backend & Security (FastAPI + Postgres + Alembic + RBAC)
-> - **Wed–Thu:** Frontend & Dashboards (React 18 + TS + Tailwind + Charts)
-> - **Fri–Sat:** CV, Edge & Sim (OpenCV + YOLO + ONNX + RPi 5 / MuJoCo)
-> - **Sun:** 2–3 DSA problems (`leetcode-company-wise-problems`), 30s demo clip, checklists
-> ```
-> Every line must end with a file, test, screenshot, or 20–30s clip.
+> **Solution (Ex 1 (Weekly Deliverables Template)):** [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~25 min) — Workspace Setup Script & Aliases
 
@@ -78,37 +249,7 @@ Expected output: three clean repo directories under `~/dev/` with zero untracked
 
 *Run this once to bootstrap your whole dev layout and block heavy AI files from Git forever:*
 
-> [!check]- Solution — Ex 2 (Lenovo LOQ Workspace Setup Script)
-> ```bash
-> #!/usr/bin/env bash
-> set -euo pipefail
-> mkdir -p "$HOME/dev"/{scarf-platform,confinops-mvp,robotics-portfolio,shared-benchmarks}
-> if [ ! -d "$HOME/dev/scarf-platform/.git" ]; then
->   git clone https://github.com/Pranav-cmyk/scarf-platform.git "$HOME/dev/scarf-platform"
-> fi
-> cat <<'EOF' > "$HOME/dev/confinops-mvp/.gitignore"
-> .env
-> .env.*
-> !.env.example
-> __pycache__/
-> *.py[cod]
-> .venv/
-> node_modules/
-> dist/
-> *.pt
-> *.onnx
-> *.mp4
-> artifacts/
-> .DS_Store
-> EOF
-> cat <<'EOF' >> "$HOME/.bashrc"
-> alias cdscarf='cd "$HOME/dev/scarf-platform" && git status -sb'
-> alias cdconf='cd "$HOME/dev/confinops-mvp" && git status -sb'
-> alias cdrobo='cd "$HOME/dev/robotics-portfolio" && git status -sb'
-> EOF
-> source "$HOME/.bashrc"
-> ls -la "$HOME/dev"
-> ```
+> **Solution (Ex 2 (Lenovo LOQ Workspace Setup Script)):** [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~45 min) — Full-Stack Spine Orientation
 
@@ -138,15 +279,7 @@ Expected output: three clean repo directories under `~/dev/` with zero untracked
 
 *Use this table as your Monday-morning GPS — one Red node per track, nothing else:*
 
-> [!check]- Solution — Ex 3 (Single-Active-Node Rule)
-> Set **1** Red (`"color": "1"`) node per track; finished = Green (`"4"`), queued = default.
->
-> | Track | First Red Node | Next Action |
-> |---|---|---|
-> | **Track A (Core Stack)** | `FastAPI, Pydantic v2 & REST Design` | Build `POST /api/events` + `GET /api/ready` |
-> | **Track B (SCARF)** | `SCARF Codebase Walkthrough & Polish` | Seed 1 client block & log 5 phone UX issues |
-> | **Track C1 (Gaurav MVP)** | `C1.1 Real-Name Check-In & Man-Day Engine` | Mirror `backend/ + frontend/ + compose.yaml` |
-> | **Robotics (`Roboticist.canvas`)** | `B3 · Perception` | Log baseline FPS in `shared-benchmarks/vision-benchmarks.md` |
+> **Solution (Ex 3 (Single-Active-Node Rule)):** [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -192,7 +325,7 @@ Expected output: three clean repo directories under `~/dev/` with zero untracked
 
 ---
 
-<!-- [2/31] Full Stack Developer Roadmap/00 - Start Here/01. Shared Tech Stack & Repo Architecture.md -->
+<!-- [2/32] Full Stack Developer Roadmap/00 - Start Here/01. Shared Tech Stack & Repo Architecture.md -->
 
 # Shared Tech Stack & Repo Architecture
 
@@ -255,15 +388,7 @@ Expected output: `["/api/auth/login", "/api/auth/logout", "/api/auth/me", ...]` 
 
 *Follow a live request across all 5 hops from browser click to database and back:*
 
-> [!check]- Solution — Ex 1 (End-to-End Request Trace)
-> ```bash
-> docker compose up --build -d
-> docker compose ps
-> docker compose logs -f frontend backend postgres
-> curl -i http://localhost/api/health
-> curl -s http://localhost/api/openapi.json | jq '.paths | keys[:10]'
-> ```
-> **5-hop path:** React (`fetch("/api/...", { credentials: "include" })`) → Nginx (`proxy_pass http://backend:8000;`) → FastAPI router (`Depends(...)` auth + DB session) → PostgreSQL (`postgres:5432`, internal only) → typed JSON back to React.
+> **Solution (Ex 1 (End-to-End Request Trace)):** [[01. Shared Tech Stack & Repo Architecture — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Typed Frontend Contract
 
@@ -285,58 +410,7 @@ Expected output: `["/api/auth/login", "/api/auth/logout", "/api/auth/me", ...]` 
 
 *Generate the complete 4-service repo layout in one copy-paste:*
 
-> [!check]- Solution — Ex 2 (Mirrored `confinops-mvp` Skeleton)
-> ```bash
-> mkdir -p backend/app/{routers,services} backend/alembic/versions backend/tests
-> mkdir -p frontend/src/{components,pages} frontend/nginx cv_pipeline
-> touch compose.yaml .env.example README.md
-> touch backend/{Dockerfile,pyproject.toml,alembic.ini}
-> touch backend/app/{__init__.py,main.py,config.py,db.py,models.py,schemas.py,security.py,deps.py}
-> touch frontend/{Dockerfile,package.json,tsconfig.json,vite.config.ts,nginx/default.conf}
-> touch frontend/src/{main.tsx,App.tsx,api.ts,types.ts,index.css}
-> touch cv_pipeline/{README.md,detector.py,requirements.txt}
-> ```
-> ```yaml
-> services:
->   postgres:
->     image: postgres:16-alpine
->     environment:
->       POSTGRES_DB: ${POSTGRES_DB:-confinops}
->       POSTGRES_USER: ${POSTGRES_USER:-confinops}
->       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
->     volumes:
->       - pgdata:/var/lib/postgresql/data
->     healthcheck:
->       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-confinops} -d ${POSTGRES_DB:-confinops}"]
->       interval: 5s
->       timeout: 3s
->       retries: 10
->   migrate:
->     build: ./backend
->     env_file: .env
->     command: ["alembic", "upgrade", "head"]
->     depends_on:
->       postgres:
->         condition: service_healthy
->     restart: "no"
->   backend:
->     build: ./backend
->     env_file: .env
->     depends_on:
->       migrate:
->         condition: service_completed_successfully
->     expose:
->       - "8000"
->   frontend:
->     build: ./frontend
->     ports:
->       - "80:80"
->     depends_on:
->       - backend
-> volumes:
->   pgdata:
-> ```
-> `postgres` has no host `ports:` mapping — internal Compose network only.
+> **Solution (Ex 2 (Mirrored `confinops-mvp` Skeleton)):** [[01. Shared Tech Stack & Repo Architecture — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~30 min) — Lock Shared Engineering Rules
 
@@ -351,16 +425,7 @@ Expected output: `["/api/auth/login", "/api/auth/logout", "/api/auth/me", ...]` 
 
 *Pin these 6 rules right in your repo root so every PR follows the same playbook:*
 
-> [!check]- Solution — Ex 3 (`ENGINEERING_RULES.md`)
-> ```markdown
-> ## Non-Negotiable Repo Rules (Shared: SCARF & Con-Fin-Ops)
-> 1. **Schema:** Every DB change uses Alembic (`alembic revision --autogenerate -m "..."`); never `Base.metadata.create_all()` in startup/prod.
-> 2. **Secrets:** Env vars validated by Pydantic `BaseSettings`; `.env.example` committed, `.env` gitignored.
-> 3. **Contracts:** Explicit `response_model`, HTTP status codes (`201/403/404/409/422`), mirrored in `frontend/src/types.ts`.
-> 4. **Money & time:** Integer paise (`BIGINT`) or `NUMERIC(14, 2)` — never `float`. All timestamps UTC (`TIMESTAMPTZ`).
-> 5. **AuthZ:** Filter every query by `owner_id` / `site_id IN allowed_sites` in SQLAlchemy.
-> 6. **Merge gate:** `pytest` + `npm run build` (`tsc -b && vite build`) pass before pushing `main`.
-> ```
+> **Solution (Ex 3 (`ENGINEERING_RULES.md`)):** [[01. Shared Tech Stack & Repo Architecture — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Architecture Check
 
@@ -408,7 +473,7 @@ Expected output: `["/api/auth/login", "/api/auth/logout", "/api/auth/me", ...]` 
 
 ---
 
-<!-- [3/31] Full Stack Developer Roadmap/00 - Start Here/02. Glodon Benchmark & Con-Fin-Ops Spec.md -->
+<!-- [3/32] Full Stack Developer Roadmap/00 - Start Here/02. Glodon Benchmark & Con-Fin-Ops Spec.md -->
 
 # Glodon Benchmark & Con-Fin-Ops Spec
 
@@ -461,15 +526,7 @@ Expected outcome: one immutable `event_id` turns a real-world worker shift into 
 
 *Freeze your MVP boundary here so shiny hardware ideas never hijack week 1:*
 
-> [!check]- Solution — Ex 1 (`MVP_SCOPE.md`)
-> **STRICT MVP (Software First):**
-> 1. **Real-Name Check-In API:** `POST /api/gate/checkin` validates KYC + unexpired induction, deduplicates (`idempotency_key`), appends `attendance_logs` (`GREEN` / `RED`).
-> 2. **PPE / Zone CV Worker:** OpenCV + YOLO reads webcam/MP4/RTSP, flags `no_helmet` / `no_vest` / polygon intrusion, uploads snapshot, posts `POST /api/events` (**~300 ms** target).
-> 3. **Closed-Loop Safety Ticket:** Critical violation opens `safety_tickets` (`OPEN → ASSIGNED → RESOLVED` w/ `resolved_by`, timestamp, proof).
-> 4. **Man-Day & RA Billing Webhook:** Rolls up `GREEN` hours by `(site_id, subcontractor_id, trade)` in **integer paise**; sends HMAC-signed webhook via transactional outbox.
-> 5. **Command Center Dashboard:** 4 KPI cards (*Active On-Site*, *PPE Compliance %*, *Open Critical Tickets*, *₹ Leakage Blocked*), entry/exit curve, live ticket queue.
->
-> **PARKED IN C2 / C3:** Matrix/eSSL/ZKTeco drivers, turnstiles, LED walls, IP loudspeaker TTS, weighbridge LPR, crane black-box, dust/noise IoT, WhatsApp voice bot, BIM viewer, SAM 2, live SAP/Oracle, Acko OPD, real NBFC escrow (`1%` fee).
+> **Solution (Ex 1 (`MVP_SCOPE.md`)):** [[02. Glodon Benchmark & Con-Fin-Ops Spec — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~35 min) — Multi-Tenant Site Isolation
 
@@ -484,15 +541,7 @@ Expected outcome: one immutable `event_id` turns a real-world worker shift into 
 
 *Trace one worker shift from gate scan to certified payout in five crystal-clear lines:*
 
-> [!check]- Solution — Ex 2 (5-Line Worker Event → Certified RA Billing Flow)
-> ```text
-> 1. GATE/CHECK-IN: Worker W-1042 scans at Site-A Gate-2 (X-Signature-256 + idempotency_key) -> FastAPI verifies HMAC, KYC, induction -> appends attendance_logs (GREEN, 08:42 UTC).
-> 2. VISION/CV:     Tower-cam-03 frame -> Edge YOLO (ONNX) flags W-1042 missing hard hat (conf=0.91, ~280 ms) -> uploads JPEG -> posts SafetyEventIn to POST /api/events.
-> 3. TICKET LOOP:   FastAPI inserts safety_events + opens safety_tickets (OPEN, assigned=SafetyOfficer-A) -> Officer resolves w/ proof photo -> RESOLVED, closed_at set.
-> 4. LEDGER ROLLUP: End-of-shift SQLAlchemy aggregates verified GREEN shifts (excluding unverified/ghost/expired scans & penalizing unresolved critical tickets) by (site_id, subcontractor_id, trade) -> writes ra_bill_lines in integer paise.
-> 5. OUTBOX PAYOUT: Same DB transaction writes billing.certified to outbox_events -> worker POSTs HMAC-signed payload (exponential backoff) to ERP & NBFC webhook for same-day liquidity.
-> ```
-> **Invariant:** Lines 4 & 5 share **one DB transaction**; immutable `event_id` idempotency prevents double payouts.
+> **Solution (Ex 2 (5-Line Worker Event → Certified RA Billing Flow)):** [[02. Glodon Benchmark & Con-Fin-Ops Spec — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Review & Handoff to Track A
 
@@ -554,7 +603,7 @@ Expected outcome: one immutable `event_id` turns a real-world worker shift into 
 
 ---
 
-<!-- [4/31] Full Stack Developer Roadmap/Track A - Core Full Stack/FastAPI, Pydantic v2 & REST Design.md -->
+<!-- [4/32] Full Stack Developer Roadmap/Track A - Core Full Stack/FastAPI, Pydantic v2 & REST Design.md -->
 
 # FastAPI, Pydantic v2 & REST Design
 
@@ -607,68 +656,7 @@ Expected output: passing `confidence=1.5` automatically triggers HTTP `422 Unpro
 
 *Copy this complete router and watch FastAPI auto-generate Swagger docs + strict validation:*
 
-> [!check]- Solution — Ex 2 (`POST/GET /api/events`)
-> ```python
-> from datetime import datetime, timezone
-> from typing import Annotated, Literal
-> from uuid import UUID, uuid4
-> from fastapi import APIRouter, FastAPI, Query, status
-> from pydantic import BaseModel, ConfigDict, Field, HttpUrl
->
-> ViolationType = Literal["no_helmet", "no_vest", "zone_intrusion"]
->
-> class SafetyEventIn(BaseModel):
->     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
->     site_id: str = Field(min_length=1, max_length=64)
->     camera_id: str = Field(min_length=1, max_length=64)
->     violation_type: ViolationType
->     confidence: float = Field(ge=0.0, le=1.0)
->     snapshot_url: HttpUrl
->
-> class SafetyEventOut(BaseModel):
->     model_config = ConfigDict(from_attributes=True)
->     id: UUID
->     site_id: str
->     camera_id: str
->     violation_type: ViolationType
->     confidence: float
->     snapshot_url: str
->     created_at: datetime
->
-> router = APIRouter(prefix="/api/events", tags=["events"])
-> _STORE: list[SafetyEventOut] = []
->
-> @router.post("", response_model=SafetyEventOut, status_code=status.HTTP_201_CREATED)
-> def create_event(payload: SafetyEventIn) -> SafetyEventOut:
->     event = SafetyEventOut(
->         id=uuid4(),
->         site_id=payload.site_id,
->         camera_id=payload.camera_id,
->         violation_type=payload.violation_type,
->         confidence=payload.confidence,
->         snapshot_url=str(payload.snapshot_url),
->         created_at=datetime.now(timezone.utc),
->     )
->     _STORE.append(event)
->     return event
->
-> @router.get("", response_model=list[SafetyEventOut])
-> def list_events(
->     site_id: str | None = None,
->     limit: Annotated[int, Query(ge=1, le=200)] = 50,
-> ) -> list[SafetyEventOut]:
->     items = [e for e in _STORE if site_id is None or e.site_id == site_id]
->     return list(reversed(items))[:limit]
->
-> app = FastAPI(title="Con-Fin-Ops API")
-> app.include_router(router)
-> ```
-> ```bash
-> curl -i -X POST http://localhost:8000/api/events -H "Content-Type: application/json" \
->   -d '{"site_id":"site-a","camera_id":"cam-01","violation_type":"no_helmet","confidence":1.5,"snapshot_url":"https://cdn.example.invalid/snap1.jpg"}' # 422
-> curl -i -X POST http://localhost:8000/api/events -H "Content-Type: application/json" \
->   -d '{"site_id":"site-a","camera_id":"cam-01","violation_type":"no_helmet","confidence":0.92,"snapshot_url":"https://cdn.example.invalid/snap1.jpg"}' # 201
-> ```
+> **Solution (Ex 2 (`POST/GET /api/events`)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~40 min) — Typed Dependencies (`deps.py`)
 
@@ -683,35 +671,7 @@ Expected output: passing `confidence=1.5` automatically triggers HTTP `422 Unpro
 
 *Peek at SCARF's own dependency-injection pattern — every endpoint stays crisp and readable:*
 
-> [!check]- Solution — Ex 1 (`deps.py` Injection Pattern)
-> ```bash
-> rg -n "def |Depends\(|409|expected_version" backend/app/deps.py backend/app/routers/programs.py backend/app/routers/coaching.py
-> ```
-> ```python
-> from collections.abc import Generator
-> from typing import Annotated
-> from fastapi import Depends, HTTPException, Request, status
-> from sqlalchemy.orm import Session
-> from app.db import SessionLocal
->
-> def get_db() -> Generator[Session, None, None]:
->     db = SessionLocal()
->     try:
->         yield db
->     finally:
->         db.close()
->
-> DbDep = Annotated[Session, Depends(get_db)]
->
-> def get_current_user(request: Request, db: DbDep):
->     token = request.cookies.get("access_token")
->     if not token:
->         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
->     return _load_user_from_token(token, db)
->
-> CurrentUser = Annotated[object, Depends(get_current_user)]
-> ```
-> **Check:** `db: DbDep` + `user: CurrentUser` (no raw `SessionLocal()`), ownership in `WHERE`, `expected_version` raises `409`, logic in services.
+> **Solution (Ex 1 (`deps.py` Injection Pattern)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~30 min) — Liveness vs Readiness Probes
 
@@ -725,42 +685,7 @@ Expected output: passing `confidence=1.5` automatically triggers HTTP `422 Unpro
 
 *Test stopping Postgres and watch `/api/health` stay `200` while `/api/ready` flips cleanly to `503`:*
 
-> [!check]- Solution — Ex 3 (Liveness vs Readiness Probe)
-> ```python
-> import logging
-> from typing import Annotated
-> from fastapi import APIRouter, Depends, HTTPException, status
-> from sqlalchemy import text
-> from sqlalchemy.exc import SQLAlchemyError
-> from sqlalchemy.orm import Session
-> from app.deps import get_db
->
-> logger = logging.getLogger(__name__)
-> router = APIRouter(prefix="/api", tags=["health"])
->
-> @router.get("/health")
-> def health() -> dict[str, str]:
->     return {"status": "ok"}
->
-> @router.get("/ready")
-> def ready(db: Annotated[Session, Depends(get_db)]) -> dict[str, str]:
->     try:
->         db.execute(text("SELECT 1"))
->     except SQLAlchemyError as exc:
->         logger.warning("Readiness DB check failed: %s", exc)
->         raise HTTPException(
->             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
->             detail="database_unavailable",
->         ) from exc
->     return {"status": "ready", "database": "ok"}
-> ```
-> ```bash
-> docker compose stop postgres
-> curl -i http://localhost/api/health  # 200 {"status":"ok"}
-> curl -i http://localhost/api/ready   # 503 {"detail":"database_unavailable"}
-> docker compose start postgres
-> curl -i http://localhost/api/ready   # 200 {"status":"ready","database":"ok"}
-> ```
+> **Solution (Ex 3 (Liveness vs Readiness Probe)):** [[FastAPI, Pydantic v2 & REST Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & `/docs` Screenshot
 
@@ -802,7 +727,7 @@ Expected output: passing `confidence=1.5` automatically triggers HTTP `422 Unpro
 
 ---
 
-<!-- [5/31] Full Stack Developer Roadmap/Track A - Core Full Stack/PostgreSQL, SQLAlchemy 2.0 & Alembic.md -->
+<!-- [5/32] Full Stack Developer Roadmap/Track A - Core Full Stack/PostgreSQL, SQLAlchemy 2.0 & Alembic.md -->
 
 # PostgreSQL, SQLAlchemy 2.0 & Alembic
 
@@ -846,13 +771,7 @@ Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single f
 
 *Check SCARF's very first migration to see how real production schemas protect history:*
 
-> [!check]- Solution — Ex 1 (`ON DELETE SET NULL` Check)
-> ```bash
-> rg -n -C 2 "ondelete|ForeignKey|snapshot" backend/alembic/versions/0001_initial.py backend/app/models.py
-> ```
-> - `ondelete="CASCADE"` wipes historical logs when a parent card/worker is deleted.
-> - `ondelete="SET NULL"` + `snapshot_json` keeps completed sessions intact with `node_id = NULL`.
-> - **Con-Fin-Ops:** use `RESTRICT` or `SET NULL` on `attendance_logs` / `safety_tickets` so archiving a worker never alters RA billing.
+> **Solution (Ex 1 (`ON DELETE SET NULL` Check)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — SQLAlchemy 2.0 Models & Alembic Intro
 
@@ -874,80 +793,7 @@ Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single f
 
 *Drop these 4 typed SQLAlchemy 2.0 models in and apply your first clean Alembic migration:*
 
-> [!check]- Solution — Ex 2 (SQLAlchemy 2.0 Models + Alembic)
-> ```python
-> from datetime import date, datetime
-> from uuid import UUID, uuid4
-> from sqlalchemy import (
->     BigInteger, CheckConstraint, Date, DateTime, ForeignKey,
->     Index, String, UniqueConstraint, func, text,
-> )
-> from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
->
-> class Base(DeclarativeBase):
->     pass
->
-> class Site(Base):
->     __tablename__ = "sites"
->     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
->     code: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
->     name: Mapped[str] = mapped_column(String(120), nullable=False)
->     city: Mapped[str] = mapped_column(String(64), nullable=False)
->     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
->
-> class Worker(Base):
->     __tablename__ = "workers"
->     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
->     site_id: Mapped[UUID] = mapped_column(ForeignKey("sites.id", ondelete="RESTRICT"), nullable=False)
->     employee_code: Mapped[str] = mapped_column(String(40), nullable=False)
->     full_name: Mapped[str] = mapped_column(String(120), nullable=False)
->     subcontractor: Mapped[str] = mapped_column(String(120), nullable=False)
->     trade: Mapped[str] = mapped_column(String(48), nullable=False)
->     daily_rate_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
->     induction_valid_until: Mapped[date] = mapped_column(Date, nullable=False)
->     is_active: Mapped[bool] = mapped_column(default=True, server_default=text("true"), nullable=False)
->     __table_args__ = (
->         UniqueConstraint("site_id", "employee_code", name="uq_worker_site_code"),
->         CheckConstraint("daily_rate_paise > 0", name="ck_worker_rate_positive"),
->     )
->
-> class AttendanceLog(Base):
->     __tablename__ = "attendance_logs"
->     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
->     site_id: Mapped[UUID] = mapped_column(ForeignKey("sites.id", ondelete="RESTRICT"), nullable=False)
->     worker_id: Mapped[UUID] = mapped_column(ForeignKey("workers.id", ondelete="RESTRICT"), nullable=False)
->     work_date: Mapped[date] = mapped_column(Date, nullable=False)
->     status: Mapped[str] = mapped_column(String(12), nullable=False)
->     idempotency_key: Mapped[str] = mapped_column(String(128), unique=True, nullable=False)
->     checked_in_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
->     reason: Mapped[str | None] = mapped_column(String(120))
->     worker: Mapped[Worker] = relationship()
->     __table_args__ = (
->         CheckConstraint("status IN ('GREEN', 'RED', 'ABSENT')", name="ck_attendance_status"),
->         Index("ix_attendance_site_date", "site_id", "work_date"),
->     )
->
-> class SafetyTicket(Base):
->     __tablename__ = "safety_tickets"
->     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
->     site_id: Mapped[UUID] = mapped_column(ForeignKey("sites.id", ondelete="RESTRICT"), nullable=False)
->     worker_id: Mapped[UUID | None] = mapped_column(ForeignKey("workers.id", ondelete="SET NULL"))
->     camera_id: Mapped[str] = mapped_column(String(64), nullable=False)
->     violation_type: Mapped[str] = mapped_column(String(32), nullable=False)
->     status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="OPEN")
->     snapshot_url: Mapped[str] = mapped_column(String(512), nullable=False)
->     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
->     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
->     __table_args__ = (
->         CheckConstraint("status IN ('OPEN', 'ASSIGNED', 'RESOLVED')", name="ck_ticket_status"),
->         Index("ix_tickets_site_status_created", "site_id", "status", "created_at"),
->     )
-> ```
-> ```bash
-> alembic revision --autogenerate -m "create core confinops tables"
-> alembic upgrade head
-> alembic current
-> ```
+> **Solution (Ex 2 (SQLAlchemy 2.0 Models + Alembic)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~35 min) — Conditional Aggregation Query (Zero N+1)
 
@@ -961,38 +807,7 @@ Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single f
 
 *Compute headcount AND certified rupee payouts in a single clean SQL scan:*
 
-> [!check]- Solution — Ex 3 (Conditional Aggregation Query)
-> ```python
-> from datetime import date
-> from uuid import UUID
-> from sqlalchemy import case, func, select
-> from sqlalchemy.orm import Session
-> from app.models import AttendanceLog, Worker
->
-> def daily_headcount_by_subcontractor_trade(
->     db: Session,
->     site_id: UUID,
->     work_date: date,
-> ) -> list[dict]:
->     stmt = (
->         select(
->             Worker.subcontractor,
->             Worker.trade,
->             func.count(case((AttendanceLog.status == "GREEN", 1))).label("green"),
->             func.count(case((AttendanceLog.status == "RED", 1))).label("red"),
->             func.count(case((AttendanceLog.status == "ABSENT", 1))).label("absent"),
->             func.sum(
->                 case((AttendanceLog.status == "GREEN", Worker.daily_rate_paise), else_=0)
->             ).label("certified_paise"),
->         )
->         .join(Worker, Worker.id == AttendanceLog.worker_id)
->         .where(AttendanceLog.site_id == site_id, AttendanceLog.work_date == work_date)
->         .group_by(Worker.subcontractor, Worker.trade)
->         .order_by(Worker.subcontractor, Worker.trade)
->     )
->     return [dict(row._mapping) for row in db.execute(stmt).all()]
-> ```
-> Single SQL round-trip (`COUNT(CASE WHEN ... END)`), zero N+1 queries, exact integer paise.
+> **Solution (Ex 3 (Conditional Aggregation Query)):** [[PostgreSQL, SQLAlchemy 2.0 & Alembic — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Migration Check
 
@@ -1035,7 +850,7 @@ Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single f
 
 ---
 
-<!-- [6/31] Full Stack Developer Roadmap/Track B - SCARF Platform/SCARF Codebase Walkthrough & Polish.md -->
+<!-- [6/32] Full Stack Developer Roadmap/Track B - SCARF Platform/SCARF Codebase Walkthrough & Polish.md -->
 
 # SCARF Codebase Walkthrough & Polish
 
@@ -1083,48 +898,7 @@ Expected output: tapping the load box on your phone pops open the decimal keypad
 
 *Grab this realistic seed JSON, find your LAN IP, and test the numeric keypad input live:*
 
-> [!check]- Solution — Ex 1 (4-Week Seed + Phone Test + Numeric Input)
-> ```json
-> {
->   "title": "Block 1 — Strength Base (4 Weeks)",
->   "weeks": 4,
->   "sessions": [
->     {
->       "day_index": 1,
->       "label": "Lower A",
->       "exercises": [
->         { "name": "Back Squat", "sets": 4, "reps": "6-8", "target_rpe": 7.5, "client_cue": "Brace 360°, control 2s descent" },
->         { "name": "Romanian Deadlift", "sets": 3, "reps": "8-10", "target_rpe": 7.5, "client_cue": "Hips back, soft knees" }
->       ]
->     },
->     {
->       "day_index": 2,
->       "label": "Upper A",
->       "exercises": [
->         { "name": "Incline DB Press", "sets": 3, "reps": "8-10", "target_rpe": 8.0, "client_cue": "Pause 1s at chest" },
->         { "name": "Chest-Supported Row", "sets": 4, "reps": "10-12", "target_rpe": 8.0, "client_cue": "Pull elbows to hips" }
->       ]
->     }
->   ]
-> }
-> ```
-> ```bash
-> ip -4 addr show | grep -oP '(?<=inet\s)192\.168\.\d+\.\d+' | head -n1
-> docker compose ps
-> # Open http://<LAN_IP>/ on phone and log Lower A
-> ```
-> ```tsx
-> <input
->   type="text"
->   inputMode="decimal"
->   pattern="[0-9]*[.]?[0-9]*"
->   enterKeyHint="next"
->   className="min-h-11 w-20 rounded-lg border px-3 text-center text-base tabular-nums"
->   value={load}
->   onChange={(e) => setLoad(e.target.value)}
-> />
-> ```
-> `text-base` (16px) prevents iOS auto-zoom; `inputMode="decimal"` opens the numeric keypad.
+> **Solution (Ex 1 (4-Week Seed + Phone Test + Numeric Input)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~45 min) — Pytest Fixtures & Log 5 Phone UX Issues
 
@@ -1139,29 +913,7 @@ Expected output: tapping the load box on your phone pops open the decimal keypad
 
 *Fire off all 5 gym UX issues in one terminal sweep:*
 
-> [!check]- Solution — Ex 2 (5 Gym UX Issues via `gh issue create`)
-> ```bash
-> gh issue create --repo Pranav-cmyk/scarf-platform \
->   --title "UX: Use inputMode='decimal' and >=16px font on set/load inputs" \
->   --label "enhancement" \
->   --body "One-handed phone logging triggers full QWERTY keyboard and Safari auto-zoom. Add inputMode='decimal', min-h-11 (44px tap target), and text-base."
-> gh issue create --repo Pranav-cmyk/scarf-platform \
->   --title "UX: Pre-fill previous session's load/reps as inline placeholder" \
->   --label "enhancement" \
->   --body "Clients shouldn't have to scroll back to recall last week's working weight while resting."
-> gh issue create --repo Pranav-cmyk/scarf-platform \
->   --title "UX: Add visual badge separating trainer-private notes vs client cues" \
->   --label "enhancement" \
->   --body "Prevent accidental sharing of coaching notes by labeling private vs client-visible fields distinctly."
-> gh issue create --repo Pranav-cmyk/scarf-platform \
->   --title "UX: Add optimistic offline retry banner when gym Wi-Fi drops" \
->   --label "bug" \
->   --body "Queue failed set saves in memory/sessionStorage and show a Retry button instead of silently dropping the tap."
-> gh issue create --repo Pranav-cmyk/scarf-platform \
->   --title "UX: One-tap 'Copy Previous Set' button for straight sets" \
->   --label "enhancement" \
->   --body "Logging 4x8 at the same weight should take 1 tap per set, not re-typing load/reps four times."
-> ```
+> **Solution (Ex 2 (5 Gym UX Issues via `gh issue create`)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~45 min) — Snapshot Immutability Smoke Test
 
@@ -1176,30 +928,7 @@ Expected output: tapping the load box on your phone pops open the decimal keypad
 
 *Prove with one test that past PRs survive canvas edits untouched:*
 
-> [!check]- Solution — Ex 3 (Snapshot Immutability Pytest)
-> ```python
-> def test_editing_or_deleting_canvas_card_preserves_completed_snapshot(
->     client, trainer_headers, client_headers, seeded_program
-> ):
->     node_id = seeded_program["first_node_id"]
->     program_id = seeded_program["id"]
->     complete = client.post(
->         f"/api/client/sessions/{node_id}/complete",
->         headers=client_headers,
->         json={"sets": [{"exercise": "Back Squat", "reps": 8, "load_kg": 60, "rpe": 7.5}]},
->     )
->     assert complete.status_code in (200, 201)
->     delete = client.delete(f"/api/programs/{program_id}/nodes/{node_id}", headers=trainer_headers)
->     assert delete.status_code in (200, 204)
->     progress = client.get(f"/api/programs/{program_id}/progress", headers=trainer_headers)
->     assert progress.status_code == 200
->     assert any(
->         s["exercise"] == "Back Squat" and s["load_kg"] == 60
->         for entry in progress.json()
->         for s in entry["snapshot_json"]["sets"]
->     )
-> ```
-> Manual check: refresh `ProgramProgress.tsx` after deleting the card — `"Back Squat — 60 kg × 8 @ RPE 7.5"` must persist.
+> **Solution (Ex 3 (Snapshot Immutability Pytest)):** [[SCARF Codebase Walkthrough & Polish — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~15 min) — Quick Wrap & 15s Phone Clip
 
@@ -1234,7 +963,7 @@ Expected output: tapping the load box on your phone pops open the decimal keypad
 
 ---
 
-<!-- [7/31] Full Stack Developer Roadmap/Track B - SCARF Platform/Trainer-Client Comms & Notifications.md -->
+<!-- [7/32] Full Stack Developer Roadmap/Track B - SCARF Platform/Trainer-Client Comms & Notifications.md -->
 
 # Trainer-Client Comms & Notifications
 
@@ -1282,45 +1011,7 @@ Expected outcome: polling `/api/notifications/unread-count` scans only unread ro
 
 *Copy these two lean SQLAlchemy 2.0 tables and migrate them cleanly:*
 
-> [!check]- Solution — Ex 1 (Schema + Alembic Migration)
-> ```python
-> from datetime import datetime
-> from uuid import UUID, uuid4
-> from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, Text, func
-> from sqlalchemy.orm import Mapped, mapped_column
->
-> class SessionComment(Base):
->     __tablename__ = "session_comments"
->     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
->     session_id: Mapped[UUID] = mapped_column(ForeignKey("workout_sessions.id", ondelete="CASCADE"), nullable=False)
->     author_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
->     body: Mapped[str] = mapped_column(Text, nullable=False)
->     readiness_score: Mapped[int | None] = mapped_column()
->     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
->     __table_args__ = (
->         CheckConstraint("length(trim(body)) > 0", name="ck_comment_body_nonempty"),
->         CheckConstraint("readiness_score IS NULL OR readiness_score BETWEEN 1 AND 5", name="ck_readiness_range"),
->         Index("ix_session_comments_session_created", "session_id", "created_at"),
->     )
->
-> class Notification(Base):
->     __tablename__ = "notifications"
->     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
->     recipient_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
->     comment_id: Mapped[UUID | None] = mapped_column(ForeignKey("session_comments.id", ondelete="SET NULL"))
->     kind: Mapped[str] = mapped_column(String(32), nullable=False)
->     message: Mapped[str] = mapped_column(String(240), nullable=False)
->     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
->     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
->     __table_args__ = (
->         Index("ix_notifications_recipient_unread", "recipient_id", "created_at", postgresql_where=(read_at.is_(None))),
->     )
-> ```
-> ```bash
-> cd backend
-> alembic revision --autogenerate -m "add session comments and notifications"
-> alembic upgrade head
-> ```
+> **Solution (Ex 1 (Schema + Alembic Migration)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Readiness Card & Unread Badge
 
@@ -1335,103 +1026,7 @@ Expected outcome: polling `/api/notifications/unread-count` scans only unread ro
 
 *Wire both the FastAPI router and the phone-ready React readiness prompt:*
 
-> [!check]- Solution — Ex 2 (`routers/comms.py` + `ReadinessNoteCard`)
-> ```python
-> from datetime import datetime, timezone
-> from uuid import UUID
-> from fastapi import APIRouter, HTTPException, status
-> from pydantic import BaseModel, Field
-> from sqlalchemy import func, select
-> from app.deps import CurrentUser, DbDep
-> from app.models import Notification, SessionComment, WorkoutSession
->
-> router = APIRouter(prefix="/api", tags=["comms"])
->
-> class CommentIn(BaseModel):
->     body: str = Field(min_length=1, max_length=1000)
->     readiness_score: int | None = Field(default=None, ge=1, le=5)
->
-> def _assert_session_participant(session: WorkoutSession | None, user) -> WorkoutSession:
->     if session is None or user.id not in (session.client_id, session.trainer_id):
->         raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
->     return session
->
-> @router.post("/sessions/{session_id}/comments", status_code=status.HTTP_201_CREATED)
-> def post_comment(session_id: UUID, payload: CommentIn, db: DbDep, user: CurrentUser):
->     session = _assert_session_participant(db.get(WorkoutSession, session_id), user)
->     comment = SessionComment(
->         session_id=session.id, author_id=user.id,
->         body=payload.body.strip(), readiness_score=payload.readiness_score,
->     )
->     db.add(comment)
->     db.flush()
->     recipient_id = session.trainer_id if user.id == session.client_id else session.client_id
->     db.add(Notification(
->         recipient_id=recipient_id, comment_id=comment.id,
->         kind="readiness_alert" if (payload.readiness_score or 5) <= 2 else "session_note",
->         message=payload.body.strip()[:140],
->     ))
->     db.commit()
->     return {"id": str(comment.id), "created_at": comment.created_at}
->
-> @router.get("/notifications/unread-count")
-> def unread_count(db: DbDep, user: CurrentUser) -> dict[str, int]:
->     cnt = db.scalar(select(func.count(Notification.id)).where(
->         Notification.recipient_id == user.id, Notification.read_at.is_(None),
->     ))
->     return {"unread": cnt or 0}
->
-> @router.post("/notifications/{notif_id}/read")
-> def mark_read(notif_id: UUID, db: DbDep, user: CurrentUser):
->     notif = db.get(Notification, notif_id)
->     if not notif or notif.recipient_id != user.id:
->         raise HTTPException(status.HTTP_404_NOT_FOUND, "Notification not found")
->     notif.read_at = datetime.now(timezone.utc)
->     db.commit()
->     return {"ok": True}
-> ```
-> ```tsx
-> import { useState } from "react";
-> import { apiFetch } from "../api";
-> export function ReadinessNoteCard({ sessionId }: { sessionId: string }) {
->   const [readiness, setReadiness] = useState(4);
->   const [note, setNote] = useState("");
->   const [saved, setSaved] = useState(false);
->   async function submit(e: React.FormEvent) {
->     e.preventDefault();
->     if (!note.trim()) return;
->     await apiFetch(`/api/sessions/${sessionId}/comments`, {
->       method: "POST",
->       body: JSON.stringify({ body: note.trim(), readiness_score: readiness }),
->     });
->     setNote("");
->     setSaved(true);
->   }
->   return (
->     <form onSubmit={submit} className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
->       <p className="text-sm font-semibold text-slate-900">Readiness & Quick Note for Coach</p>
->       <div className="flex gap-2">
->         {[1, 2, 3, 4, 5].map((n) => (
->           <button
->             key={n} type="button" onClick={() => setReadiness(n)}
->             className={`h-10 w-10 rounded-lg border text-sm font-semibold ${readiness === n ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 text-slate-700"}`}
->           >{n}</button>
->         ))}
->       </div>
->       <textarea
->         rows={2} value={note} onChange={(e) => setNote(e.target.value)}
->         placeholder="Soreness, sleep, or exercise swap request..."
->         className="w-full rounded-lg border border-slate-300 p-2 text-base"
->       />
->       <div className="flex items-center justify-between">
->         <button type="submit" className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white">Send note</button>
->         {saved && <span className="text-xs font-medium text-emerald-700">Sent to trainer</span>}
->       </div>
->     </form>
->   );
-> }
-> ```
-> Poll `/api/notifications/unread-count` every 30s (or SSE) and render `{unread > 0 && <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">{unread}</span>}`.
+> **Solution (Ex 2 (`routers/comms.py` + `ReadinessNoteCard`)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Cross-Client Thread Isolation Test
 
@@ -1445,25 +1040,7 @@ Expected outcome: polling `/api/notifications/unread-count` scans only unread ro
 
 *Prove thread privacy automatically before shipping:*
 
-> [!check]- Solution — Ex 3 (Cross-Client Thread Isolation Pytest)
-> ```python
-> def test_unrelated_client_cannot_read_or_post_on_other_session(
->     client, client_a_headers, client_b_headers, session_for_client_a
-> ):
->     sid = session_for_client_a["id"]
->     ok = client.post(
->         f"/api/sessions/{sid}/comments",
->         headers=client_a_headers,
->         json={"body": "Left knee felt tight on set 3", "readiness_score": 3},
->     )
->     assert ok.status_code == 201
->     assert client.get(f"/api/sessions/{sid}/comments", headers=client_b_headers).status_code in (403, 404)
->     assert client.post(
->         f"/api/sessions/{sid}/comments",
->         headers=client_b_headers,
->         json={"body": "Spoofed message", "readiness_score": 1},
->     ).status_code in (403, 404)
-> ```
+> **Solution (Ex 3 (Cross-Client Thread Isolation Pytest)):** [[Trainer-Client Comms & Notifications — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~15 min) — Quick Wrap & Badge Demo
 
@@ -1498,7 +1075,7 @@ Expected outcome: polling `/api/notifications/unread-count` scans only unread ro
 
 ---
 
-<!-- [8/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.1 Real-Name Check-In & Man-Day Engine.md -->
+<!-- [8/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.1 Real-Name Check-In & Man-Day Engine.md -->
 
 # C1.1 Real-Name Check-In & Man-Day Engine
 
@@ -1553,93 +1130,7 @@ curl -X POST http://localhost:8000/api/v1/gate/events \
 
 - [ ] Create SQLAlchemy models + Alembic migration (versioned DB schema script) for `workers`, `subcontractors`, `gate_events`, and `daily_man_days`.
 
-> [!check]- Solution — Ex 1 (SQLAlchemy 2.0 Models, RLS & Alembic Migration)
-> **`app/models.py`**
-> ```python
-> from datetime import date, datetime
-> from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, Numeric, String, UniqueConstraint
-> from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
->
-> class Base(DeclarativeBase):
->     pass
->
-> class Subcontractor(Base):
->     __tablename__ = "subcontractors"
->     id: Mapped[str] = mapped_column(String(64), primary_key=True)
->     tenant_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
->     site_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
->     name: Mapped[str] = mapped_column(String(160), nullable=False)
->     trade_scope: Mapped[str] = mapped_column(String(64), nullable=False)
->
-> class Worker(Base):
->     __tablename__ = "workers"
->     worker_id: Mapped[str] = mapped_column(String(64), primary_key=True)
->     tenant_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
->     site_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
->     subcontractor_id: Mapped[str] = mapped_column(ForeignKey("subcontractors.id"), nullable=False)
->     full_name: Mapped[str] = mapped_column(String(160), nullable=False)
->     trade: Mapped[str] = mapped_column(String(40), nullable=False)  # MASON, CARPENTER, MEP
->     kyc_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
->     induction_expires_at: Mapped[date] = mapped_column(Date, nullable=False)
->     qr_tag_id: Mapped[str | None] = mapped_column(String(80), unique=True)
->     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
->
-> class GateEvent(Base):
->     __tablename__ = "gate_events"
->     __table_args__ = (
->         UniqueConstraint("event_id", name="uq_gate_events_event_id"),
->         CheckConstraint("direction IN ('IN', 'OUT')", name="ck_gate_direction"),
->         Index("ix_gate_events_site_ts", "site_id", "event_ts"),
->     )
->     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
->     event_id: Mapped[str] = mapped_column(String(80), nullable=False)
->     tenant_id: Mapped[str] = mapped_column(String(64), nullable=False)
->     site_id: Mapped[str] = mapped_column(String(64), nullable=False)
->     worker_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
->     direction: Mapped[str] = mapped_column(String(3), nullable=False)
->     method: Mapped[str] = mapped_column(String(32), nullable=False)  # FACE_TERM, QR_PDA, RFID
->     spoof_score: Mapped[float] = mapped_column(Numeric(4, 3), default=0.0, nullable=False)
->     event_ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
->     status: Mapped[str] = mapped_column(String(32), nullable=False)  # ACCEPTED, BLOCKED_EXPIRED, UNKNOWN_WORKER, FLAGGED_SPOOF
->     anomaly_reason: Mapped[str | None] = mapped_column(String(160))
->
-> class DailyManDay(Base):
->     __tablename__ = "daily_man_days"
->     __table_args__ = (UniqueConstraint("site_id", "worker_id", "work_date", name="uq_man_day_site_worker_date"),)
->     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
->     tenant_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
->     site_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
->     worker_id: Mapped[str] = mapped_column(ForeignKey("workers.worker_id"), nullable=False)
->     subcontractor_id: Mapped[str] = mapped_column(ForeignKey("subcontractors.id"), nullable=False)
->     work_date: Mapped[date] = mapped_column(Date, index=True, nullable=False)
->     first_in_ts: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
->     last_out_ts: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
->     hours_worked: Mapped[float] = mapped_column(Numeric(5, 2), default=0.0, nullable=False)
->     attendance_flag: Mapped[str] = mapped_column(String(24), nullable=False)  # GREEN, RED, ABSENT
->     anomaly_code: Mapped[str | None] = mapped_column(String(48))  # OVER_14H_SHIFT, EXPIRED_INDUCTION, MISSING_OUT
-> ```
-> **`alembic/versions/0001_real_name_schema.py` (RLS)**
-> ```python
-> from alembic import op
->
-> revision, down_revision = "0001_real_name_schema", None
->
-> def upgrade() -> None:
->     for tbl in ("subcontractors", "workers", "gate_events", "daily_man_days"):
->         op.execute(f"ALTER TABLE {tbl} ENABLE ROW LEVEL SECURITY;")
->         op.execute(f"ALTER TABLE {tbl} FORCE ROW LEVEL SECURITY;")
->         op.execute(
->             f"CREATE POLICY {tbl}_tenant_isolation ON {tbl} "
->             "USING (tenant_id = current_setting('app.tenant_id', true)) "
->             "WITH CHECK (tenant_id = current_setting('app.tenant_id', true));"
->         )
->
-> def downgrade() -> None:
->     for tbl in ("daily_man_days", "gate_events", "workers", "subcontractors"):
->         op.execute(f"DROP POLICY IF EXISTS {tbl}_tenant_isolation ON {tbl};")
->         op.execute(f"ALTER TABLE {tbl} DISABLE ROW LEVEL SECURITY;")
-> ```
-> **Run:** `alembic revision --autogenerate -m "real name schema" && alembic upgrade head`
+> **Solution (Ex 1 (SQLAlchemy 2.0 Models, RLS & Alembic Migration)):** [[C1.1 Real-Name Check-In & Man-Day Engine — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — FastAPI + SQLAlchemy 2 + Alembic
 
@@ -1661,155 +1152,11 @@ curl -X POST http://localhost:8000/api/v1/gate/events \
 
 - [ ] Write a Python **gate simulator script** firing 100 realistic check-ins across trades (masons, carpenters, MEP — Mechanical, Electrical & Plumbing) — intentionally inject **3 expired safety inductions**, **2 unknown IDs**, **2 duplicate `event_id`s**, and **1 impossible 19-hour shift**!
 
-> [!check]- Solution — Ex 2 (Gate Simulator Script — 100 Events + Injected Anomalies)
-> **`scripts/simulate_gate.py`**
-> ```python
-> import random
-> from datetime import datetime, timedelta, timezone
-> import httpx
->
-> API_URL = "http://localhost:8000/api/v1/gate/events"
-> SITE_ID = "site_mumbai_01"
-> IST = timezone(timedelta(hours=5, minutes=30))
-> BASE_DAY = datetime(2026, 12, 23, 8, 0, 0, tzinfo=IST)
->
-> def build_events() -> list[dict]:
->     rng = random.Random(42)
->     events: list[dict] = []
->     valid_workers = [f"wrk_{i}" for i in range(1001, 1093)]  # 92 valid
->     expired_workers = ["wrk_1093", "wrk_1094", "wrk_1095"]
->     unknown_workers = ["wrk_9991", "wrk_9992"]
->     seq = 1
->
->     def make_evt(wid: str, direction: str, ts: datetime, eid: str | None = None) -> dict:
->         nonlocal seq
->         event_id = eid or f"evt_{seq:05d}"
->         if eid is None:
->             seq += 1
->         return {
->             "event_id": event_id, "site_id": SITE_ID, "worker_id": wid, "direction": direction,
->             "method": rng.choice(["FACE_TERM", "QR_PDA", "RFID"]),
->             "spoof_score": round(rng.uniform(0.01, 0.08), 3), "timestamp": ts.isoformat(),
->         }
->
->     for wid in valid_workers:
->         events.append(make_evt(wid, "IN", BASE_DAY + timedelta(minutes=rng.randint(0, 45))))
->     t_in_1001 = datetime.fromisoformat(events[0]["timestamp"])
->     events.append(make_evt("wrk_1096", "IN", BASE_DAY + timedelta(minutes=12)))  # 93rd valid IN
->     for wid in expired_workers + unknown_workers:
->         events.append(make_evt(wid, "IN", BASE_DAY + timedelta(minutes=rng.randint(5, 40))))
->     events.extend([dict(events[1]), dict(events[2])])  # 2 duplicate event_ids
->     assert len(events) == 100, f"Expected 100 check-in events, got {len(events)}"
->
->     events.append(make_evt("wrk_1001", "OUT", t_in_1001 + timedelta(hours=19)))
->     for wid in valid_workers[1:] + ["wrk_1096"]:
->         events.append(make_evt(wid, "OUT", BASE_DAY + timedelta(hours=9, minutes=rng.randint(0, 30))))
->     return events
->
-> def main() -> None:
->     counts: dict[str, int] = {}
->     with httpx.Client(timeout=10.0) as client:
->         for evt in build_events():
->             r = client.post(API_URL, json=evt, headers={"X-Tenant-ID": "builder_apex"})
->             key = r.json().get("status", f"HTTP_{r.status_code}")
->             counts[key] = counts.get(key, 0) + 1
->     print("Simulation summary:", counts)
->
-> if __name__ == "__main__":
->     main()
-> ```
-> **Seed:** `wrk_1001..1096` (93 valid across `MASON`/`CARPENTER`/`MEP` + 3 with `induction_expires_at < 2026-12-23`) + `wrk_1097..1100` absent = roster `100`.
+> **Solution (Ex 2 (Gate Simulator Script — 100 Events + Injected Anomalies)):** [[C1.1 Real-Name Check-In & Man-Day Engine — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] Verify your API blocks/flags every single anomaly automatically and produces an accurate `GREEN / RED / ABSENT` headcount summary (verified / flagged / missing workers).
 
-> [!check]- Solution — Ex 3 (Idempotent FastAPI Endpoint + Headcount Rollup)
-> **`app/routers/gate.py`**
-> ```python
-> from datetime import date, datetime
-> from fastapi import APIRouter, Depends, Header
-> from pydantic import BaseModel, Field
-> from sqlalchemy import select, text
-> from sqlalchemy.dialects.postgresql import insert as pg_insert
-> from sqlalchemy.orm import Session
-> from app.db import get_db
-> from app.models import DailyManDay, GateEvent, Worker
->
-> router = APIRouter(prefix="/api/v1", tags=["gate"])
-> MAX_SHIFT_HOURS, SPOOF_THRESHOLD = 14.0, 0.25
->
-> class GateEventIn(BaseModel):
->     event_id: str = Field(..., min_length=3, max_length=80)
->     site_id: str
->     worker_id: str
->     direction: str = Field(..., pattern="^(IN|OUT)$")
->     method: str
->     spoof_score: float = Field(0.0, ge=0.0, le=1.0)
->     timestamp: datetime
->
-> @router.post("/gate/events")
-> def ingest_gate_event(payload: GateEventIn, x_tenant_id: str = Header(...), db: Session = Depends(get_db)):
->     db.execute(text("SELECT set_config('app.tenant_id', :tid, true)"), {"tid": x_tenant_id})
->     worker = db.get(Worker, payload.worker_id)
->     event_day = payload.timestamp.date()
->     if worker is None or worker.site_id != payload.site_id:
->         status, reason = "UNKNOWN_WORKER", "Worker ID not registered on this site"
->     elif payload.spoof_score >= SPOOF_THRESHOLD:
->         status, reason = "FLAGGED_SPOOF", f"spoof_score={payload.spoof_score}"
->     elif worker.induction_expires_at < event_day:
->         status, reason = "BLOCKED_EXPIRED", f"Safety induction expired {worker.induction_expires_at}"
->     else:
->         status, reason = "ACCEPTED", None
->
->     stmt = (
->         pg_insert(GateEvent)
->         .values(
->             event_id=payload.event_id, tenant_id=x_tenant_id, site_id=payload.site_id,
->             worker_id=payload.worker_id, direction=payload.direction, method=payload.method,
->             spoof_score=payload.spoof_score, event_ts=payload.timestamp, status=status, anomaly_reason=reason,
->         )
->         .on_conflict_do_nothing(index_elements=["event_id"])
->         .returning(GateEvent.id)
->     )
->     if db.execute(stmt).scalar_one_or_none() is None:
->         db.commit()
->         return {"status": "DUPLICATE_IGNORED", "event_id": payload.event_id}
->
->     if worker is not None:
->         md = db.execute(
->             select(DailyManDay).where(
->                 DailyManDay.site_id == payload.site_id,
->                 DailyManDay.worker_id == payload.worker_id,
->                 DailyManDay.work_date == event_day,
->             )
->         ).scalar_one_or_none()
->         if md is None:
->             db.add(DailyManDay(
->                 tenant_id=x_tenant_id, site_id=payload.site_id, worker_id=worker.worker_id,
->                 subcontractor_id=worker.subcontractor_id, work_date=event_day,
->                 first_in_ts=payload.timestamp if payload.direction == "IN" else None,
->                 last_out_ts=payload.timestamp if payload.direction == "OUT" else None,
->                 hours_worked=0.0,
->                 attendance_flag="GREEN" if status == "ACCEPTED" else "RED",
->                 anomaly_code=None if status == "ACCEPTED" else status,
->             ))
->         elif payload.direction == "OUT" and md.first_in_ts is not None:
->             hours = (payload.timestamp - md.first_in_ts).total_seconds() / 3600.0
->             md.last_out_ts, md.hours_worked = payload.timestamp, round(hours, 2)
->             if hours > MAX_SHIFT_HOURS:
->                 md.attendance_flag, md.anomaly_code = "RED", "OVER_14H_SHIFT"
->     db.commit()
->     return {"status": status, "event_id": payload.event_id, "reason": reason}
->
-> @router.get("/sites/{site_id}/headcount")
-> def headcount_summary(site_id: str, work_date: date, x_tenant_id: str = Header(...), db: Session = Depends(get_db)):
->     db.execute(text("SELECT set_config('app.tenant_id', :tid, true)"), {"tid": x_tenant_id})
->     rostered = db.execute(select(Worker.worker_id).where(Worker.site_id == site_id, Worker.is_active.is_(True))).scalars().all()
->     rows = db.execute(select(DailyManDay).where(DailyManDay.site_id == site_id, DailyManDay.work_date == work_date)).scalars().all()
->     green = sum(1 for r in rows if r.attendance_flag == "GREEN")
->     red = sum(1 for r in rows if r.attendance_flag == "RED")
->     return {"site_id": site_id, "date": str(work_date), "rostered": len(rostered), "GREEN": green, "RED": red, "ABSENT": max(0, len(rostered) - len(rows))}
-> ```
-> **Expected (100 roster, 100 IN + 93 OUT):** `DUPLICATE_IGNORED: 2`, `UNKNOWN_WORKER: 2`, `BLOCKED_EXPIRED: 3` (`RED`), `OVER_14H_SHIFT: 1` (`wrk_1001`, 19.00 hrs → `RED`) → `{"rostered": 100, "GREEN": 92, "RED": 4, "ABSENT": 4}` (2 unknown IDs quarantined in `gate_events`). For overnight `OUT` scans, query the latest open `DailyManDay` (`last_out_ts IS NULL`) before falling back to `event_day`.
+> **Solution (Ex 3 (Idempotent FastAPI Endpoint + Headcount Rollup)):** [[C1.1 Real-Name Check-In & Man-Day Engine — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~20 min) — Light Review & Ship Check
 
@@ -1856,7 +1203,7 @@ curl -X POST http://localhost:8000/api/v1/gate/events \
 
 ---
 
-<!-- [9/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.2 PPE & Zone Intrusion Vision Pipeline.md -->
+<!-- [9/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.2 PPE & Zone Intrusion Vision Pipeline.md -->
 
 # C1.2 PPE & Zone Intrusion Vision Pipeline
 
@@ -1925,55 +1272,7 @@ python -c "import csv,statistics; t=sorted(float(r['total_ms']) for r in csv.Dic
 
 - [ ] Run **YOLO** (object detector) + `sv.ByteTrack` (ID tracker) on a 60-second construction clip (or webcam with/without a cap & bright vest) and render bounding boxes + a red restricted-zone polygon.
 
-> [!check]- Solution — Ex 1 (YOLO + ByteTrack + Red Restricted Polygon)
-> **`vision/ppe_zone_pipeline.py`**
-> ```python
-> import os
-> import cv2
-> import numpy as np
-> from ultralytics import YOLO
-> import supervision as sv
->
-> VIDEO_SOURCE = os.getenv("VIDEO_SOURCE", "0")
-> MODEL_PATH = os.getenv("PPE_MODEL_PATH", "weights/ppe_best.pt")
-> SOURCE = int(VIDEO_SOURCE) if VIDEO_SOURCE.isdigit() else VIDEO_SOURCE
-> ZONE_PCT = np.array([[0.55, 0.45], [0.95, 0.45], [0.98, 0.96], [0.50, 0.96]], dtype=np.float32)
->
-> def main() -> None:
->     model = YOLO(MODEL_PATH)
->     cap = cv2.VideoCapture(SOURCE)
->     if not cap.isOpened():
->         raise RuntimeError(f"Cannot open VIDEO_SOURCE={VIDEO_SOURCE!r}")
->     w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 1280
->     h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 720
->     zone = sv.PolygonZone(polygon=(ZONE_PCT * np.array([w, h])).astype(np.int32), triggering_anchors=[sv.Position.BOTTOM_CENTER])
->     tracker = sv.ByteTrack(track_activation_threshold=0.25, lost_track_buffer=30, frame_rate=30)
->     box_ann = sv.BoxAnnotator(thickness=2)
->     label_ann = sv.LabelAnnotator(text_scale=0.5, text_thickness=1)
->     zone_ann = sv.PolygonZoneAnnotator(zone=zone, color=sv.Color.RED, thickness=3, text_scale=0.7)
->
->     try:
->         while True:
->             ok, frame = cap.read()
->             if not ok:
->                 break
->             detections = tracker.update_with_detections(sv.Detections.from_ultralytics(model.predict(frame, imgsz=640, conf=0.35, verbose=False)[0]))
->             in_zone_mask = zone.trigger(detections=detections)
->             tids = detections.tracker_id if detections.tracker_id is not None else [-1] * len(detections)
->             labels = [f"#{tid} {model.names[int(cid)]} {conf:.2f}" for tid, cid, conf in zip(tids, detections.class_id, detections.confidence)]
->             annotated = label_ann.annotate(scene=box_ann.annotate(scene=zone_ann.annotate(scene=frame.copy()), detections=detections), detections=detections, labels=labels)
->             cv2.putText(annotated, f"In restricted zone: {int(in_zone_mask.sum())}", (16, 36), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 255), 2)
->             cv2.imshow("PPE & Zone Pipeline", annotated)
->             if cv2.waitKey(1) & 0xFF == ord("q"):
->                 break
->     finally:
->         cap.release()
->         cv2.destroyAllWindows()
->
-> if __name__ == "__main__":
->     main()
-> ```
-> Press `q` to quit; `ZONE_PCT` scales across `640×480` webcams and `1920×1080` PoE cameras.
+> **Solution (Ex 1 (YOLO + ByteTrack + Red Restricted Polygon)):** [[C1.2 PPE & Zone Intrusion Vision Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~35 min) — Dedup, Snapshots & Latency
 
@@ -1987,118 +1286,11 @@ python -c "import csv,statistics; t=sorted(float(r['total_ms']) for r in csv.Dic
 
 - [ ] Add **cooldown deduplication** (emit at most 1 violation event per `(track_id, violation_type)` every 30 seconds) and save the annotated **JPEG** snapshot.
 
-> [!check]- Solution — Ex 2 (Cooldown Deduplicator + Snapshot Saver)
-> **`vision/dedup.py`**
-> ```python
-> import time
-> from datetime import datetime, timezone
-> from pathlib import Path
-> import cv2
-> import numpy as np
->
-> SNAPSHOT_DIR = Path("snapshots")
-> SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
->
-> class CooldownDeduplicator:
->     def __init__(self, cooldown_seconds: float = 30.0) -> None:
->         self.cooldown_seconds = cooldown_seconds
->         self._last_emitted: dict[tuple[int, str], float] = {}
->
->     def should_emit(self, track_id: int, violation_type: str, now: float | None = None) -> bool:
->         ts = time.monotonic() if now is None else now
->         key = (int(track_id), violation_type)
->         last = self._last_emitted.get(key)
->         if last is not None and (ts - last) < self.cooldown_seconds:
->             return False
->         self._last_emitted[key] = ts
->         if len(self._last_emitted) > 5000:
->             cutoff = ts - (self.cooldown_seconds * 2)
->             self._last_emitted = {k: v for k, v in self._last_emitted.items() if v >= cutoff}
->         return True
->
-> def save_violation_snapshot(frame: np.ndarray, site_id: str, track_id: int, violation_type: str) -> Path:
->     stamped = frame.copy()
->     iso = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
->     cv2.rectangle(stamped, (0, 0), (stamped.shape[1], 42), (0, 0, 180), -1)
->     cv2.putText(stamped, f"{site_id} | track #{track_id} | {violation_type} | {iso}", (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
->     out_path = SNAPSHOT_DIR / f"{site_id}_{violation_type}_t{track_id}_{iso}.jpg"
->     cv2.imwrite(str(out_path), stamped, [int(cv2.IMWRITE_JPEG_QUALITY), 85])
->     return out_path
-> ```
-> **Wire inside the Ex 1 loop:**
-> ```python
-> dedup = CooldownDeduplicator(cooldown_seconds=30.0)
-> VIOLATION_CLASSES = {"NO-Hardhat": "NO_HELMET", "NO-Safety Vest": "NO_VEST"}
-> for i in range(len(detections)):
->     tid = int(detections.tracker_id[i]) if detections.tracker_id is not None else -1
->     if tid < 0:
->         continue
->     cname = model.names[int(detections.class_id[i])]
->     vtypes = [VIOLATION_CLASSES[cname]] if cname in VIOLATION_CLASSES else []
->     if cname == "Person" and bool(in_zone_mask[i]):
->         vtypes.append("ZONE_INTRUSION")
->     for vtype in vtypes:
->         if dedup.should_emit(tid, vtype):
->             print(f"EMIT {vtype} track=#{tid} snapshot={save_violation_snapshot(annotated, 'site_mumbai_01', tid, vtype)}")
-> ```
-> **Expected:** 10 s (300 frames @ 30 FPS) emits **1** `NO_HELMET` + **1** `ZONE_INTRUSION` snapshot, not 600 duplicates.
+> **Solution (Ex 2 (Cooldown Deduplicator + Snapshot Saver)):** [[C1.2 PPE & Zone Intrusion Vision Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] Wire the script to `POST` violations into your FastAPI `/api/v1/safety/events` endpoint and record actual end-to-end latency in `ms` (save this exact benchmark for your Robotics B6 & C2.1 hardware notes!).
 
-> [!check]- Solution — Ex 3 (Non-Blocking FastAPI Dispatcher + Latency Benchmark)
-> **`vision/dispatcher.py`**
-> ```python
-> import csv, queue, threading, time
-> from datetime import datetime, timezone
-> from pathlib import Path
-> import httpx
->
-> API_URL = "http://localhost:8000/api/v1/safety/events"
-> API_KEY = "dev-edge-key-change-me"
-> BENCH_CSV = Path("benchmarks/c1_2_latency.csv")
-> BENCH_CSV.parent.mkdir(parents=True, exist_ok=True)
->
-> class SafetyEventDispatcher:
->     def __init__(self, endpoint: str = API_URL, api_key: str = API_KEY) -> None:
->         self.endpoint, self.api_key = endpoint, api_key
->         self.q: queue.Queue[dict | None] = queue.Queue(maxsize=256)
->         self._thread = threading.Thread(target=self._worker, daemon=True)
->         self._thread.start()
->         if not BENCH_CSV.exists():
->             with BENCH_CSV.open("w", newline="") as fh:
->                 csv.writer(fh).writerow(["utc_ts", "violation_type", "cv_ms", "post_ms", "total_ms", "http_status"])
->
->     def enqueue(self, payload: dict, cv_ms: float) -> None:
->         try:
->             self.q.put_nowait({"payload": payload, "cv_ms": cv_ms, "enqueued_at": time.perf_counter()})
->         except queue.Full:
->             print("WARN: event queue full, dropping event")
->
->     def _worker(self) -> None:
->         with httpx.Client(timeout=5.0) as client:
->             while (item := self.q.get()) is not None:
->                 t0, status = time.perf_counter(), 0
->                 try:
->                     status = client.post(self.endpoint, json=item["payload"], headers={"X-API-Key": self.api_key}).status_code
->                 except httpx.HTTPError as exc:
->                     print(f"POST failed (buffer to disk in C2.1): {exc}")
->                 post_ms = (time.perf_counter() - t0) * 1000.0
->                 total_ms = item["cv_ms"] + (time.perf_counter() - item["enqueued_at"]) * 1000.0
->                 with BENCH_CSV.open("a", newline="") as fh:
->                     csv.writer(fh).writerow([datetime.now(timezone.utc).isoformat(), item["payload"]["violation_type"], round(item["cv_ms"], 2), round(post_ms, 2), round(total_ms, 2), status])
->
->     def close(self) -> None:
->         self.q.put(None)
->         self._thread.join(timeout=3.0)
-> ```
-> **Summarize for C2.1:**
-> ```python
-> import csv, statistics
-> totals = sorted(float(r["total_ms"]) for r in csv.DictReader(open("benchmarks/c1_2_latency.csv")))
-> p50, p95 = statistics.median(totals), totals[min(len(totals) - 1, int(0.95 * len(totals)))]
-> print(f"n={len(totals)}  p50={p50:.1f} ms  p95={p95:.1f} ms  max={max(totals):.1f} ms  target<=300ms: {'PASS' if p95 <= 300 else 'FAIL'}")
-> ```
-> **Payload:** `{"event_id": "saf_...", "site_id": "site_mumbai_01", "zone_id": "crane_drop_01", "track_id": 7, "violation_type": "NO_HELMET", "confidence": 0.87, "snapshot_path": "snapshots/...", "inference_ms": 28.4, "timestamp": "..."}`
+> **Solution (Ex 3 (Non-Blocking FastAPI Dispatcher + Latency Benchmark)):** [[C1.2 PPE & Zone Intrusion Vision Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Light Review & Ship Check
 
@@ -2142,7 +1334,7 @@ python -c "import csv,statistics; t=sorted(float(r['total_ms']) for r in csv.Dic
 
 ---
 
-<!-- [10/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.3 Closed-Loop Safety Tickets.md -->
+<!-- [10/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.3 Closed-Loop Safety Tickets.md -->
 
 # C1.3 Closed-Loop Safety Tickets
 
@@ -2205,119 +1397,11 @@ curl -X POST http://localhost:8000/api/v1/safety/events \
 
 - [ ] Implement `POST /api/v1/safety/events` so receiving a **PPE**/zone violation creates both the event row and an `OPEN → ASSIGNED` ticket in a single **atomic DB transaction** (all-or-nothing save).
 
-> [!check]- Solution — Ex 1 (Atomic Safety Event + Ticket Creation)
-> **`app/routers/safety.py`**
-> ```python
-> from datetime import datetime, timezone
-> from fastapi import APIRouter, Depends, HTTPException
-> from pydantic import BaseModel, Field
-> from sqlalchemy import select
-> from sqlalchemy.orm import Session
-> from app.db import get_db
-> from app.models import SafetyEvent, SafetyTicket, TicketEvent, ZoneOfficer
->
-> router = APIRouter(prefix="/api/v1", tags=["safety"])
->
-> class SafetyEventIn(BaseModel):
->     event_id: str = Field(..., min_length=3, max_length=80)
->     site_id: str
->     zone_id: str
->     subcontractor_id: str | None = None
->     track_id: int
->     violation_type: str  # NO_HELMET, NO_VEST, ZONE_INTRUSION
->     confidence: float = Field(..., ge=0.0, le=1.0)
->     snapshot_path: str
->     inference_ms: float = Field(..., ge=0.0)
->     timestamp: datetime
->
-> @router.post("/safety/events", status_code=201)
-> def create_safety_event(payload: SafetyEventIn, db: Session = Depends(get_db)):
->     if db.execute(select(SafetyEvent).where(SafetyEvent.event_id == payload.event_id)).scalar_one_or_none():
->         return {"status": "DUPLICATE_IGNORED", "event_id": payload.event_id}
->     zone_cfg = db.execute(select(ZoneOfficer).where(ZoneOfficer.site_id == payload.site_id, ZoneOfficer.zone_id == payload.zone_id)).scalar_one_or_none()
->     if zone_cfg is None:
->         raise HTTPException(status_code=404, detail=f"No safety officer mapped for zone {payload.zone_id}")
->
->     now = datetime.now(timezone.utc)
->     evt = SafetyEvent(
->         event_id=payload.event_id, site_id=payload.site_id, zone_id=payload.zone_id,
->         subcontractor_id=payload.subcontractor_id, track_id=payload.track_id,
->         violation_type=payload.violation_type, confidence=payload.confidence,
->         snapshot_path=payload.snapshot_path, inference_ms=payload.inference_ms, event_ts=payload.timestamp,
->     )
->     db.add(evt)
->     db.flush()
->     ticket = SafetyTicket(
->         site_id=payload.site_id, zone_id=payload.zone_id, subcontractor_id=payload.subcontractor_id,
->         safety_event_id=evt.id, assigned_to=zone_cfg.officer_id, status="ASSIGNED", opened_at=now,
->     )
->     db.add(ticket)
->     db.flush()
->     db.add_all([
->         TicketEvent(ticket_id=ticket.id, actor_id="system_cv", from_state="NEW", to_state="OPEN", note=payload.violation_type, created_at=now),
->         TicketEvent(ticket_id=ticket.id, actor_id="system_router", from_state="OPEN", to_state="ASSIGNED", note=f"Auto-assigned to {zone_cfg.officer_id}", created_at=now),
->     ])
->     db.commit()
->     db.refresh(ticket)
->     return {"event_id": evt.event_id, "ticket_id": ticket.id, "status": ticket.status, "assigned_to": ticket.assigned_to}
-> ```
-> `db.flush()` retrieves generated IDs before `db.commit()`, keeping all 4 inserts atomic.
+> **Solution (Ex 1 (Atomic Safety Event + Ticket Creation)):** [[C1.3 Closed-Loop Safety Tickets — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] Add `POST /api/v1/tickets/{id}/resolve` validating legal state transitions (reject jumping straight from `RESOLVED` back to `OPEN` with `409 Conflict`!).
 
-> [!check]- Solution — Ex 2 (Strict State Machine + `409 Conflict` Guard)
-> **`app/routers/tickets.py`**
-> ```python
-> from datetime import datetime, timezone
-> from fastapi import APIRouter, Depends, HTTPException, status
-> from pydantic import BaseModel, Field
-> from sqlalchemy import select
-> from sqlalchemy.orm import Session
-> from app.auth import CurrentUser, require_roles
-> from app.db import get_db
-> from app.models import SafetyTicket, TicketEvent
->
-> router = APIRouter(prefix="/api/v1/tickets", tags=["tickets"])
-> ALLOWED_TRANSITIONS: dict[str, set[str]] = {
->     "OPEN": {"ASSIGNED"}, "ASSIGNED": {"RESOLVED", "ESCALATED"}, "ESCALATED": {"RESOLVED"}, "RESOLVED": set(),
-> }
->
-> class ResolveIn(BaseModel):
->     note: str = Field(..., min_length=5, max_length=400)
->     proof_image_url: str = Field(..., min_length=5)
->
-> class TransitionIn(BaseModel):
->     to_state: str
->     note: str = ""
->
-> def _apply_transition(db: Session, ticket_id: int, actor: CurrentUser, to_state: str, note: str, proof_url: str | None = None) -> SafetyTicket:
->     ticket = db.execute(select(SafetyTicket).where(SafetyTicket.id == ticket_id).with_for_update()).scalar_one_or_none()
->     if ticket is None:
->         raise HTTPException(status_code=404, detail="Ticket not found")
->     if actor.role == "safety_officer" and ticket.site_id != actor.site_id:
->         raise HTTPException(status_code=403, detail="Cross-site ticket access denied")
->     if to_state not in ALLOWED_TRANSITIONS.get(ticket.status, set()):
->         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=f"Illegal transition {ticket.status} -> {to_state}")
->     now, prev = datetime.now(timezone.utc), ticket.status
->     ticket.status = to_state
->     if to_state == "RESOLVED":
->         ticket.resolved_at = now
->     db.add(TicketEvent(ticket_id=ticket.id, actor_id=actor.user_id, from_state=prev, to_state=to_state, note=note, proof_image_url=proof_url, created_at=now))
->     db.commit()
->     db.refresh(ticket)
->     return ticket
->
-> @router.post("/{ticket_id}/resolve")
-> def resolve_ticket(ticket_id: int, body: ResolveIn, actor: CurrentUser = Depends(require_roles("safety_officer", "builder_admin")), db: Session = Depends(get_db)):
->     t = _apply_transition(db, ticket_id, actor, "RESOLVED", body.note, body.proof_image_url)
->     return {"ticket_id": t.id, "status": t.status, "resolved_at": t.resolved_at.isoformat()}
->
-> @router.post("/{ticket_id}/transition")
-> def transition_ticket(ticket_id: int, body: TransitionIn, actor: CurrentUser = Depends(require_roles("safety_officer", "builder_admin")), db: Session = Depends(get_db)):
->     t = _apply_transition(db, ticket_id, actor, body.to_state, body.note)
->     return {"ticket_id": t.id, "status": t.status}
-> ```
-> Posting `{"to_state": "OPEN"}` after resolving returns **`409 Conflict`**; `.with_for_update()` blocks concurrent double-closes.
+> **Solution (Ex 2 (Strict State Machine + `409 Conflict` Guard)):** [[C1.3 Closed-Loop Safety Tickets — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — MTTR & SLA Escalation
 
@@ -2331,37 +1415,7 @@ curl -X POST http://localhost:8000/api/v1/safety/events \
 
 - [ ] Compute **Mean Time To Resolve (MTTR)** per site and per subcontractor so safety scores come straight from real numbers (pair with `p95_min` so outliers can't hide).
 
-> [!check]- Solution — Ex 3 (MTTR SQL Query & FastAPI Endpoint)
-> ```sql
-> SELECT
->   site_id, COALESCE(subcontractor_id, 'UNASSIGNED') AS subcontractor_id,
->   COUNT(*) AS total_tickets, COUNT(resolved_at) AS resolved_tickets,
->   ROUND(AVG(EXTRACT(EPOCH FROM (resolved_at - opened_at)) / 60.0)::numeric, 2) AS mttr_min,
->   ROUND((PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM (resolved_at - opened_at)) / 60.0))::numeric, 2) AS p95_min,
->   SUM(CASE WHEN (status = 'ESCALATED') OR (EXTRACT(EPOCH FROM (COALESCE(resolved_at, NOW()) - opened_at)) > 900) THEN 1 ELSE 0 END) AS sla_breaches
-> FROM safety_tickets
-> GROUP BY site_id, COALESCE(subcontractor_id, 'UNASSIGNED')
-> ORDER BY site_id, mttr_min ASC NULLS LAST;
-> ```
-> **FastAPI endpoint:**
-> ```python
-> from sqlalchemy import text
->
-> @router.get("/metrics/mttr")
-> def get_mttr(site_id: str | None = None, db: Session = Depends(get_db)):
->     where = "WHERE site_id = :site_id" if site_id else ""
->     sql = text(f"""
->         SELECT site_id, COALESCE(subcontractor_id, 'UNASSIGNED') AS subcontractor_id,
->           COUNT(*) AS total_tickets, COUNT(resolved_at) AS resolved_tickets,
->           ROUND(AVG(EXTRACT(EPOCH FROM (resolved_at - opened_at)) / 60.0)::numeric, 2) AS mttr_min,
->           ROUND((PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM (resolved_at - opened_at)) / 60.0))::numeric, 2) AS p95_min
->         FROM safety_tickets {where}
->         GROUP BY site_id, COALESCE(subcontractor_id, 'UNASSIGNED')
->         ORDER BY site_id, mttr_min ASC NULLS LAST
->     """)
->     return {"rows": [dict(r) for r in db.execute(sql, {"site_id": site_id} if site_id else {}).mappings().all()]}
-> ```
-> Pair `mttr_min` with `p95_min` so one forgotten 6-hour ticket cannot mask SLA tail latency.
+> **Solution (Ex 3 (MTTR SQL Query & FastAPI Endpoint)):** [[C1.3 Closed-Loop Safety Tickets — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~15 min) — Light Review & Ship Check
 
@@ -2402,7 +1456,7 @@ curl -X POST http://localhost:8000/api/v1/safety/events \
 
 ---
 
-<!-- [11/31] Full Stack Developer Roadmap/Track A - Core Full Stack/Auth, RBAC, Security & Firewalls.md -->
+<!-- [11/32] Full Stack Developer Roadmap/Track A - Core Full Stack/Auth, RBAC, Security & Firewalls.md -->
 
 # Auth, RBAC, Security & Firewalls
 
@@ -2446,15 +1500,7 @@ Expected outcome: requesting another site's ID returns `404 Not Found` (doesn't 
 
 *Run this 5-point audit across SCARF's own auth files:*
 
-> [!check]- Solution — Ex 1 (Security Audit Checklist)
-> ```bash
-> rg -n "argon2|JWT_SECRET|httponly|samesite|secure|refresh" backend/app/security.py backend/app/config.py backend/app/routers/auth.py
-> ```
-> 1. `JWT_SECRET` from env, ≥ 32 random bytes (`openssl rand -hex 32`).
-> 2. **Argon2id** (`ph.hash` / `ph.verify` + `check_needs_rehash`).
-> 3. Cookies: `httponly=True`, `samesite="lax"`, `secure=settings.cookie_secure`.
-> 4. Hashed refresh token in DB; `/refresh` revokes old + issues new atomically; `/logout` revokes.
-> 5. `jwt.decode(token, secret, algorithms=["HS256"])` pinned explicitly.
+> **Solution (Ex 1 (Security Audit Checklist)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — OWASP API Security Top 10 & BOLA Test
 
@@ -2470,29 +1516,7 @@ Expected outcome: requesting another site's ID returns `404 Not Found` (doesn't 
 
 *Prove cross-site isolation automatically with this fast Pytest guard:*
 
-> [!check]- Solution — Ex 2 (RBAC Guard + Pytest BOLA Test)
-> ```python
-> from uuid import UUID
-> from fastapi import HTTPException, status
->
-> def assert_site_access(user, site_id: UUID) -> None:
->     if user.role == "SUPER_ADMIN":
->         return
->     if site_id not in user.allowed_site_ids:
->         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Resource not found")
-> ```
-> ```python
-> def test_site_a_officer_cannot_read_site_b_snapshots_or_billing(
->     client, site_a, site_b, officer_a_headers, ticket_on_site_b, billing_on_site_b
-> ):
->     r_ticket = client.get(f"/api/sites/{site_b.id}/tickets/{ticket_on_site_b.id}", headers=officer_a_headers)
->     assert r_ticket.status_code in (403, 404)
->     r_billing = client.get(f"/api/sites/{site_b.id}/billing", headers=officer_a_headers)
->     assert r_billing.status_code in (403, 404)
->     r_ok = client.get(f"/api/sites/{site_a.id}/tickets", headers=officer_a_headers)
->     assert r_ok.status_code == 200
-> ```
-> Run: `pytest backend/tests/test_rbac_isolation.py -v`
+> **Solution (Ex 2 (RBAC Guard + Pytest BOLA Test)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — HMAC Gate Webhook Verification
 
@@ -2507,52 +1531,7 @@ Expected outcome: requesting another site's ID returns `404 Not Found` (doesn't 
 
 *Lock down `POST /api/gate/checkin` against spoofed payloads and replay attacks:*
 
-> [!check]- Solution — Ex 3 (HMAC-SHA256 Gate Webhook Verifier)
-> ```python
-> import hashlib, hmac, os, time
-> from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
->
-> router = APIRouter(prefix="/api/gate", tags=["gate"])
-> MAX_SKEW_SECONDS = 300
->
-> async def verify_gate_signature(
->     request: Request,
->     x_signature_256: str | None = Header(default=None),
->     x_timestamp: str | None = Header(default=None),
-> ) -> bytes:
->     secret = os.environ["GATE_WEBHOOK_SECRET"].encode("utf-8")
->     if not x_signature_256 or not x_timestamp:
->         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing signature headers")
->     try:
->         ts = int(x_timestamp)
->     except ValueError as exc:
->         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid timestamp") from exc
->     if abs(time.time() - ts) > MAX_SKEW_SECONDS:
->         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Stale webhook timestamp")
->     raw_body = await request.body()
->     signed_payload = x_timestamp.encode("utf-8") + b"." + raw_body
->     expected = "sha256=" + hmac.new(secret, signed_payload, hashlib.sha256).hexdigest()
->     if not hmac.compare_digest(expected, x_signature_256):
->         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid HMAC signature")
->     return raw_body
->
-> @router.post("/checkin", status_code=status.HTTP_201_CREATED)
-> async def gate_checkin(raw_body: bytes = Depends(verify_gate_signature)):
->     return {"accepted": True, "bytes_verified": len(raw_body)}
-> ```
-> ```python
-> import hashlib, hmac, time, httpx
-> body = b'{"worker_code":"W-1042","idempotency_key":"evt-001"}'
-> ts = str(int(time.time()))
-> sig = "sha256=" + hmac.new(b"dev-secret", ts.encode() + b"." + body, hashlib.sha256).hexdigest()
-> r = httpx.post(
->     "http://localhost:8000/api/gate/checkin",
->     content=body,
->     headers={"Content-Type": "application/json", "X-Timestamp": ts, "X-Signature-256": sig},
-> )
-> assert r.status_code == 201
-> ```
-> `hmac.compare_digest` blocks timing attacks; signing `timestamp + "." + raw_body` blocks replays.
+> **Solution (Ex 3 (HMAC-SHA256 Gate Webhook Verifier)):** [[Auth, RBAC, Security & Firewalls — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Postgres RLS Defense-in-Depth
 
@@ -2606,7 +1585,7 @@ Expected outcome: requesting another site's ID returns `404 Not Found` (doesn't 
 
 ---
 
-<!-- [12/31] Full Stack Developer Roadmap/Track A - Core Full Stack/React 18, TypeScript & Tailwind CSS.md -->
+<!-- [12/32] Full Stack Developer Roadmap/Track A - Core Full Stack/React 18, TypeScript & Tailwind CSS.md -->
 
 # React 18, TypeScript & Tailwind CSS
 
@@ -2650,44 +1629,7 @@ Expected output: `workers` is fully typed with autocomplete (`workers[0]?.trade`
 
 *Drop this single-flight refresh wrapper in and watch concurrent `401`s collapse into one request:*
 
-> [!check]- Solution — Ex 1 (`src/api.ts` Refresh-Aware Wrapper)
-> ```bash
-> rg -n "credentials|401|refresh|export async function|export interface" frontend/src/api.ts frontend/src/types.ts
-> ```
-> ```ts
-> export class ApiError extends Error {
->   constructor(public status: number, message: string) {
->     super(message);
->   }
-> }
-> let refreshPromise: Promise<boolean> | null = null;
-> async function tryRefresh(): Promise<boolean> {
->   if (!refreshPromise) {
->     refreshPromise = fetch("/api/auth/refresh", { method: "POST", credentials: "include" })
->       .then((r) => r.ok)
->       .finally(() => { refreshPromise = null; });
->   }
->   return refreshPromise;
-> }
-> export async function apiFetch<T>(
->   path: string,
->   init: RequestInit = {},
->   retryOn401 = true,
-> ): Promise<T> {
->   const res = await fetch(path, {
->     ...init,
->     credentials: "include",
->     headers: { "Content-Type": "application/json", ...(init.headers ?? {}) },
->   });
->   if (res.status === 401 && retryOn401 && !path.startsWith("/api/auth/")) {
->     if (await tryRefresh()) return apiFetch<T>(path, init, false);
->   }
->   if (!res.ok) throw new ApiError(res.status, (await res.text()) || res.statusText);
->   if (res.status === 204) return undefined as T;
->   return (await res.json()) as T;
-> }
-> ```
-> `refreshPromise` dedupes concurrent `401` calls into one refresh request.
+> **Solution (Ex 1 (`src/api.ts` Refresh-Aware Wrapper)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Strict TypeScript Contracts
 
@@ -2709,70 +1651,7 @@ Expected output: `workers` is fully typed with autocomplete (`workers[0]?.trade`
 
 *Plug in this crisp, accessible pill component and preview table:*
 
-> [!check]- Solution — Ex 2 (`StatusPill.tsx` + `WorkersPreview.tsx`)
-> ```tsx
-> export type AttendanceStatus = "GREEN" | "RED" | "ABSENT";
-> const STATUS_META: Record<AttendanceStatus, { label: string; badge: string; dot: string }> = {
->   GREEN: { label: "Verified", badge: "bg-emerald-100 text-emerald-900 ring-1 ring-emerald-300", dot: "bg-emerald-600" },
->   RED: { label: "Blocked", badge: "bg-rose-100 text-rose-900 ring-1 ring-rose-300", dot: "bg-rose-600" },
->   ABSENT: { label: "Absent", badge: "bg-slate-100 text-slate-800 ring-1 ring-slate-300", dot: "bg-slate-500" },
-> };
-> export function StatusPill({ status }: { status: AttendanceStatus }) {
->   const meta = STATUS_META[status];
->   return (
->     <span
->       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${meta.badge}`}
->       aria-label={`Attendance status: ${status} (${meta.label})`}
->     >
->       <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} aria-hidden="true" />
->       {status}
->     </span>
->   );
-> }
-> ```
-> ```tsx
-> import { StatusPill, type AttendanceStatus } from "../components/StatusPill";
-> interface WorkerRow {
->   id: string;
->   name: string;
->   subcontractor: string;
->   trade: "Mason" | "Carpenter" | "MEP";
->   status: AttendanceStatus;
-> }
-> const MOCK_WORKERS: WorkerRow[] = [
->   { id: "W-1042", name: "Ramesh Kumar", subcontractor: "Apex Civil", trade: "Mason", status: "GREEN" },
->   { id: "W-1088", name: "Suresh Verma", subcontractor: "Metro MEP", trade: "MEP", status: "RED" },
->   { id: "W-1103", name: "Imran Shaikh", subcontractor: "Apex Civil", trade: "Carpenter", status: "ABSENT" },
-> ];
-> export function WorkersPreview() {
->   return (
->     <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
->       <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
->         <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
->           <tr>
->             <th className="px-4 py-3">ID</th>
->             <th className="px-4 py-3">Worker</th>
->             <th className="px-4 py-3">Subcontractor</th>
->             <th className="px-4 py-3">Trade</th>
->             <th className="px-4 py-3">Status</th>
->           </tr>
->         </thead>
->         <tbody className="divide-y divide-slate-100">
->           {MOCK_WORKERS.map((w) => (
->             <tr key={w.id} className="hover:bg-slate-50">
->               <td className="px-4 py-3 font-mono text-xs text-slate-700">{w.id}</td>
->               <td className="px-4 py-3 font-medium text-slate-900">{w.name}</td>
->               <td className="px-4 py-3 text-slate-700">{w.subcontractor}</td>
->               <td className="px-4 py-3 text-slate-700">{w.trade}</td>
->               <td className="px-4 py-3"><StatusPill status={w.status} /></td>
->             </tr>
->           ))}
->         </tbody>
->       </table>
->     </div>
->   );
-> }
-> ```
+> **Solution (Ex 2 (`StatusPill.tsx` + `WorkersPreview.tsx`)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Strict `tsc -b` Build Gate
 
@@ -2786,22 +1665,7 @@ Expected output: `workers` is fully typed with autocomplete (`workers[0]?.trade`
 
 *Flip on these five strict flags so TypeScript has your back on every build:*
 
-> [!check]- Solution — Ex 3 (Strict `tsconfig.json` & Build Gate)
-> ```json
-> {
->   "compilerOptions": {
->     "strict": true,
->     "noUnusedLocals": true,
->     "noUnusedParameters": true,
->     "noFallthroughCasesInSwitch": true,
->     "noUncheckedIndexedAccess": true
->   }
-> }
-> ```
-> ```bash
-> npm run build
-> ```
-> Fixes: `TS2532` → guard `rows[0]`; `TS7006` → type event (`React.ChangeEvent<HTMLInputElement>`); `TS2322` → update `src/types.ts`.
+> **Solution (Ex 3 (Strict `tsconfig.json` & Build Gate)):** [[React 18, TypeScript & Tailwind CSS — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Responsive Check
 
@@ -2838,7 +1702,7 @@ Expected output: `workers` is fully typed with autocomplete (`workers[0]?.trade`
 
 ---
 
-<!-- [13/31] Full Stack Developer Roadmap/Track B - SCARF Platform/Coaching Analytics & Roadmap Templates.md -->
+<!-- [13/32] Full Stack Developer Roadmap/Track B - SCARF Platform/Coaching Analytics & Roadmap Templates.md -->
 
 # Coaching Analytics & Roadmap Templates
 
@@ -2881,64 +1745,7 @@ Expected output: `epley_e1rm(60, 8)` returns `76.0` kg so you can compare progre
 
 *Duplicate any 6-week canvas cleanly with zero colliding IDs:*
 
-> [!check]- Solution — Ex 1 (Deep-Copy Template Cloner)
-> ```python
-> from copy import deepcopy
-> from uuid import UUID, uuid4
-> from fastapi import APIRouter, HTTPException, status
-> from pydantic import BaseModel
-> from app.deps import CurrentUser, DbDep
-> from app.models import Program
->
-> router = APIRouter(prefix="/api/programs", tags=["templates"])
->
-> class CloneRequest(BaseModel):
->     target_client_id: UUID
->     new_title: str
->
-> def clone_canvas_graph(nodes: list[dict], edges: list[dict]) -> tuple[list[dict], list[dict]]:
->     id_map: dict[str, str] = {}
->     new_nodes: list[dict] = []
->     for raw in nodes:
->         node = deepcopy(raw)
->         new_id = str(uuid4())
->         id_map[str(node["id"])] = new_id
->         node["id"] = new_id
->         data = node.setdefault("data", {})
->         data["completed"] = False
->         data["completed_at"] = None
->         new_nodes.append(node)
->     new_edges: list[dict] = []
->     for raw in edges:
->         src, tgt = str(raw["source"]), str(raw["target"])
->         if src not in id_map or tgt not in id_map:
->             continue
->         edge = deepcopy(raw)
->         edge["id"] = str(uuid4())
->         edge["source"] = id_map[src]
->         edge["target"] = id_map[tgt]
->         new_edges.append(edge)
->     return new_nodes, new_edges
->
-> @router.post("/{template_id}/clone", status_code=status.HTTP_201_CREATED)
-> def clone_template(template_id: UUID, payload: CloneRequest, db: DbDep, user: CurrentUser):
->     src = db.get(Program, template_id)
->     if not src or src.trainer_id != user.id:
->         raise HTTPException(status.HTTP_404_NOT_FOUND, "Template not found")
->     new_nodes, new_edges = clone_canvas_graph(src.canvas_nodes_json, src.canvas_edges_json)
->     cloned = Program(
->         trainer_id=user.id,
->         client_id=payload.target_client_id,
->         title=payload.new_title.strip(),
->         canvas_nodes_json=new_nodes,
->         canvas_edges_json=new_edges,
->         version=1,
->     )
->     db.add(cloned)
->     db.commit()
->     db.refresh(cloned)
->     return {"id": str(cloned.id), "title": cloned.title, "nodes_copied": len(new_nodes)}
-> ```
+> **Solution (Ex 1 (Deep-Copy Template Cloner)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Analytics SQL (`GROUP BY`, `FILTER`, `LAG`)
 
@@ -2953,42 +1760,7 @@ Expected output: `epley_e1rm(60, 8)` returns `76.0` kg so you can compare progre
 
 *Turn frozen workout logs into instant adherence %, strength trends, and deload alerts:*
 
-> [!check]- Solution — Ex 2 (Adherence %, Epley e1RM & Fatigue Flag)
-> ```python
-> from collections import defaultdict
-> from datetime import datetime, timedelta, timezone
->
-> def epley_e1rm(load_kg: float, reps: int) -> float:
->     return round(load_kg, 1) if reps <= 1 else round(load_kg * (1.0 + reps / 30.0), 1)
->
-> def compute_coaching_metrics(sessions: list[dict], days: int = 30) -> dict:
->     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
->     recent = [s for s in sessions if s["scheduled_at"] >= cutoff]
->     scheduled = len(recent)
->     completed = sum(1 for s in recent if s["completed_at"] is not None)
->     adherence_pct = round((completed / scheduled) * 100.0, 1) if scheduled else 0.0
->     series: dict[str, list[dict]] = defaultdict(list)
->     for s in sorted(recent, key=lambda x: x["completed_at"] or x["scheduled_at"]):
->         if not s.get("snapshot_json"):
->             continue
->         day_key = (s["completed_at"] or s["scheduled_at"]).date().isoformat()
->         for ex in s["snapshot_json"].get("sets", []):
->             e1rm = epley_e1rm(float(ex["load_kg"]), int(ex["reps"]))
->             series[ex["exercise"]].append(
->                 {"date": day_key, "e1rm": e1rm, "load_kg": float(ex["load_kg"]), "rpe": float(ex.get("rpe", 0))}
->             )
->     top3 = sorted(series.items(), key=lambda kv: len(kv[1]), reverse=True)[:3]
->     progression = []
->     for name, pts in top3:
->         deload_flag = (
->             len(pts) >= 2
->             and pts[-1]["load_kg"] <= pts[-2]["load_kg"]
->             and (pts[-1]["rpe"] - pts[-2]["rpe"]) >= 1.5
->         )
->         progression.append({"exercise": name, "points": pts, "deload_flag": deload_flag})
->     return {"window_days": days, "adherence_pct": adherence_pct, "top_lifts": progression}
-> ```
-> Render `Adherence {metrics.adherence_pct}%` KPI + one `<svg>` sparkline per `top_lifts` item with amber badge when `deload_flag` is true.
+> **Solution (Ex 2 (Adherence %, Epley e1RM & Fatigue Flag)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~30 min) — Privacy-Safe Public Share Toggle
 
@@ -3002,47 +1774,7 @@ Expected output: `epley_e1rm(60, 8)` returns `76.0` kg so you can compare progre
 
 *Let clients brag about their milestones without ever leaking private coaching notes:*
 
-> [!check]- Solution — Ex 3 (Privacy-Safe Public Share Allowlist)
-> ```python
-> import secrets
-> from pydantic import BaseModel
-> from fastapi import APIRouter, HTTPException, status
-> from sqlalchemy import select
-> from app.deps import CurrentUser, DbDep
-> from app.models import Program
->
-> router = APIRouter(prefix="/api", tags=["share"])
->
-> class PublicShareCard(BaseModel):
->     program_title: str
->     adherence_pct: float
->     milestones: list[str]
->
-> @router.post("/programs/{program_id}/share-toggle")
-> def toggle_share(program_id: str, enabled: bool, db: DbDep, user: CurrentUser):
->     prog = db.get(Program, program_id)
->     if not prog or user.id not in (prog.client_id, prog.trainer_id):
->         raise HTTPException(status.HTTP_404_NOT_FOUND, "Program not found")
->     prog.share_enabled = enabled
->     if enabled and not prog.share_token:
->         prog.share_token = secrets.token_urlsafe(24)
->     elif not enabled:
->         prog.share_token = None
->     db.commit()
->     return {"share_enabled": prog.share_enabled, "share_token": prog.share_token}
->
-> @router.get("/public/share/{token}", response_model=PublicShareCard)
-> def get_public_share(token: str, db: DbDep):
->     prog = db.scalar(select(Program).where(Program.share_token == token, Program.share_enabled.is_(True)))
->     if not prog:
->         raise HTTPException(status.HTTP_404_NOT_FOUND, "Share link inactive")
->     return PublicShareCard(
->         program_title=prog.title,
->         adherence_pct=prog.cached_adherence_pct or 0.0,
->         milestones=list(prog.public_milestones_json or []),
->     )
-> ```
-> `response_model=PublicShareCard` prevents private notes/emails/body metrics from leaking even as columns grow.
+> **Solution (Ex 3 (Privacy-Safe Public Share Allowlist)):** [[Coaching Analytics & Roadmap Templates — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~20 min) — Quick Wrap & Share-Link Test
 
@@ -3078,7 +1810,7 @@ Expected output: `epley_e1rm(60, 8)` returns `76.0` kg so you can compare progre
 
 ---
 
-<!-- [14/31] Full Stack Developer Roadmap/Track B - SCARF Platform/AI Copilot & Production Launch.md -->
+<!-- [14/32] Full Stack Developer Roadmap/Track B - SCARF Platform/AI Copilot & Production Launch.md -->
 
 # AI Copilot & Production Launch
 
@@ -3121,46 +1853,7 @@ Expected output: prints all 3 required env var keys (never their secret values!)
 
 *Force Ollama to speak strict, bounded Pydantic JSON — never auto-save unreviewed AI drafts:*
 
-> [!check]- Solution — Ex 1 (Structured Ollama Deload Draft)
-> ```python
-> import os, httpx
-> from pydantic import BaseModel, Field
->
-> class DeloadExercise(BaseModel):
->     name: str
->     sets: int = Field(ge=1, le=4)
->     reps: str
->     load_pct_of_prev: int = Field(ge=40, le=80)
->     target_rpe: float = Field(ge=5.0, le=7.0)
->
-> class DeloadDay(BaseModel):
->     day_label: str
->     exercises: list[DeloadExercise] = Field(min_length=1, max_length=6)
->
-> class DeloadDraft(BaseModel):
->     rationale: str = Field(max_length=300)
->     days: list[DeloadDay] = Field(min_length=2, max_length=5)
->
-> async def draft_deload_block(fatigue_summary: dict) -> DeloadDraft:
->     ollama_url = os.getenv("LLM_BASE_URL", "http://ollama:11434/v1/chat/completions")
->     model = os.getenv("LLM_MODEL", "gemma4:latest")
->     prompt = (
->         "You are a strength coaching copilot. Draft a conservative 1-week deload block "
->         "using 55-70% of prior load and RPE 5.5-6.5. Respond ONLY with valid JSON matching "
->         f"this schema:\n{DeloadDraft.model_json_schema()}\n\nClient 3-week fatigue stats:\n{fatigue_summary}"
->     )
->     async with httpx.AsyncClient(timeout=45.0) as client:
->         resp = await client.post(ollama_url, json={
->             "model": model,
->             "messages": [{"role": "user", "content": prompt}],
->             "response_format": {"type": "json_object"},
->             "temperature": 0.2,
->         })
->         resp.raise_for_status()
->         content = resp.json()["choices"][0]["message"]["content"]
->     return DeloadDraft.model_validate_json(content)
-> ```
-> Return as preview JSON with **Accept Draft** / **Discard** buttons — never auto-save to `programs`.
+> **Solution (Ex 1 (Structured Ollama Deload Draft)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~35 min) — Reverse Proxy & Backup/Restore Drill
 
@@ -3175,25 +1868,7 @@ Expected output: prints all 3 required env var keys (never their secret values!)
 
 *Run this drill once a month — only a tested restore counts as a real backup:*
 
-> [!check]- Solution — Ex 2 (`scripts/backup_restore_drill.sh`)
-> ```bash
-> #!/usr/bin/env bash
-> set -euo pipefail
-> BACKUP_FILE="/tmp/scarf_drill_$(date +%Y%m%d_%H%M%S).dump"
-> SCRATCH_DB="scarf_restore_drill"
-> DB_USER="${POSTGRES_USER:-postgres}"
-> SRC_DB="${POSTGRES_DB:-scarf}"
-> docker compose exec -T postgres pg_dump -U "$DB_USER" -d "$SRC_DB" -Fc > "$BACKUP_FILE"
-> docker compose exec -T postgres psql -U "$DB_USER" -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH_DB;"
-> docker compose exec -T postgres psql -U "$DB_USER" -d postgres -c "CREATE DATABASE $SCRATCH_DB;"
-> docker compose exec -T postgres pg_restore -U "$DB_USER" -d "$SCRATCH_DB" --no-owner --exit-on-error < "$BACKUP_FILE"
-> QUERY="SELECT table_name, (xpath('/row/cnt/text()', query_to_xml(format('SELECT count(*) AS cnt FROM %I.%I', table_schema, table_name), false, true, '')))[1]::text::int AS row_count FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;"
-> diff -u \
->   <(docker compose exec -T postgres psql -U "$DB_USER" -d "$SRC_DB" -tA -c "$QUERY") \
->   <(docker compose exec -T postgres psql -U "$DB_USER" -d "$SCRATCH_DB" -tA -c "$QUERY")
-> docker compose exec -T postgres psql -U "$DB_USER" -d postgres -c "DROP DATABASE $SCRATCH_DB;"
-> echo "PASS: Backup restored cleanly with 100% matching row counts!"
-> ```
+> **Solution (Ex 2 (`scripts/backup_restore_drill.sh`)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Pre-Beta Production Audit
 
@@ -3207,14 +1882,7 @@ Expected output: prints all 3 required env var keys (never their secret values!)
 
 *Run these 4 fast checks before sharing your live link:*
 
-> [!check]- Solution — Ex 3 (Pre-Beta Launch Audit)
-> ```bash
-> openssl rand -hex 32
-> grep -E "^(ENVIRONMENT=production|COOKIE_SECURE=true|JWT_SECRET=.{32,})" .env | cut -d= -f1
-> docker compose port postgres 5432 || echo "OK: postgres not exposed on host"
-> curl -sSf http://localhost/api/ready | grep -q "ready" && echo "OK: /api/ready green"
-> ```
-> Gate: 4 checks green + `pytest` + `npm run build` + `backup_restore_drill.sh` + PWA offline banner tested.
+> **Solution (Ex 3 (Pre-Beta Launch Audit)):** [[AI Copilot & Production Launch — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~15 min) — Celebrate & Pivot to Track C1
 
@@ -3248,7 +1916,7 @@ Expected output: prints all 3 required env var keys (never their secret values!)
 
 ---
 
-<!-- [15/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.4 Certified Daily RA Billing & Leakage Shield.md -->
+<!-- [15/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.4 Certified Daily RA Billing & Leakage Shield.md -->
 
 # C1.4 Certified Daily RA Billing & Leakage Shield
 
@@ -3309,132 +1977,11 @@ curl -X POST "http://localhost:8000/api/v1/billing/reconcile?site_id=site_mumbai
 
 - [ ] Build `POST /api/v1/billing/reconcile?site_id=...&date=...` comparing a seeded contractor **JMS** (paper claim) against your real `gate_events` table, storing all money in **integer paise** (`100 paise = ₹1`)!
 
-> [!check]- Solution — Ex 1 (PostgreSQL Paise Ledger + Reconcile Endpoint)
-> ```sql
-> CREATE TABLE jms_claims (
->   id BIGSERIAL PRIMARY KEY, site_id TEXT NOT NULL, subcontractor_id TEXT NOT NULL,
->   bill_date DATE NOT NULL, trade TEXT NOT NULL,
->   claimed_man_days INTEGER NOT NULL CHECK (claimed_man_days >= 0),
->   daily_rate_paise BIGINT NOT NULL CHECK (daily_rate_paise > 0),
->   UNIQUE (site_id, subcontractor_id, bill_date, trade)
-> );
-> CREATE TABLE ra_bill_lines (
->   id BIGSERIAL PRIMARY KEY, site_id TEXT NOT NULL, subcontractor_id TEXT NOT NULL,
->   bill_date DATE NOT NULL, trade TEXT NOT NULL,
->   claimed_man_days INTEGER NOT NULL CHECK (claimed_man_days >= 0),
->   verified_man_days INTEGER NOT NULL CHECK (verified_man_days >= 0),
->   daily_rate_paise NUMERIC(14, 0) NOT NULL CHECK (daily_rate_paise > 0),
->   claimed_amount_paise NUMERIC(16, 0) NOT NULL,
->   certified_amount_paise NUMERIC(16, 0) NOT NULL,
->   leakage_blocked_paise NUMERIC(16, 0) NOT NULL,
->   UNIQUE (site_id, subcontractor_id, bill_date, trade)
-> );
-> CREATE TABLE outbox_webhooks (
->   id BIGSERIAL PRIMARY KEY, event_type TEXT NOT NULL, aggregate_id TEXT NOT NULL,
->   payload JSONB NOT NULL, signature_hmac TEXT NOT NULL,
->   delivered_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-> );
-> ```
-> **`app/routers/billing.py`**
-> ```python
-> import hashlib, hmac, json, os
-> from datetime import date
-> from fastapi import APIRouter, Depends, Query
-> from sqlalchemy import text
-> from sqlalchemy.orm import Session
-> from app.db import get_db
->
-> router = APIRouter(prefix="/api/v1", tags=["billing"])
-> WEBHOOK_SECRET = os.getenv("OUTBOX_HMAC_SECRET", "dev-outbox-secret")
->
-> def sign_payload(payload: dict) -> tuple[str, str]:
->     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
->     return hashlib.sha256(canonical).hexdigest(), hmac.new(WEBHOOK_SECRET.encode("utf-8"), canonical, hashlib.sha256).hexdigest()
->
-> @router.post("/billing/reconcile")
-> def reconcile_ra_bill(site_id: str = Query(...), bill_date: date = Query(..., alias="date"), db: Session = Depends(get_db)):
->     claims = db.execute(
->         text("SELECT subcontractor_id, trade, claimed_man_days, daily_rate_paise FROM jms_claims WHERE site_id = :site_id AND bill_date = :bill_date ORDER BY subcontractor_id, trade"),
->         {"site_id": site_id, "bill_date": bill_date},
->     ).mappings().all()
->     verified_rows = db.execute(
->         text("""
->             SELECT w.subcontractor_id, w.trade, COUNT(DISTINCT d.worker_id) AS verified_days
->             FROM daily_man_days d JOIN workers w ON w.worker_id = d.worker_id
->             WHERE d.site_id = :site_id AND d.work_date = :bill_date AND d.attendance_flag = 'GREEN'
->               AND w.kyc_verified = TRUE AND w.induction_expires_at >= :bill_date
->             GROUP BY w.subcontractor_id, w.trade
->         """),
->         {"site_id": site_id, "bill_date": bill_date},
->     ).mappings().all()
->     vmap = {(r["subcontractor_id"], r["trade"]): int(r["verified_days"]) for r in verified_rows}
->
->     total_claimed = total_certified = total_leakage = 0
->     lines = []
->     for c in claims:
->         claimed_days = int(c["claimed_man_days"])
->         verified_days = min(claimed_days, vmap.get((c["subcontractor_id"], c["trade"]), 0))
->         rate = int(c["daily_rate_paise"])
->         claimed_amt, certified_amt = claimed_days * rate, verified_days * rate
->         leakage_amt = claimed_amt - certified_amt
->         db.execute(
->             text("""
->                 INSERT INTO ra_bill_lines (site_id, subcontractor_id, bill_date, trade, claimed_man_days, verified_man_days, daily_rate_paise, claimed_amount_paise, certified_amount_paise, leakage_blocked_paise)
->                 VALUES (:site_id, :sub, :bill_date, :trade, :cd, :vd, :rate, :ca, :cert, :leak)
->                 ON CONFLICT (site_id, subcontractor_id, bill_date, trade) DO UPDATE SET
->                   verified_man_days = EXCLUDED.verified_man_days, claimed_amount_paise = EXCLUDED.claimed_amount_paise,
->                   certified_amount_paise = EXCLUDED.certified_amount_paise, leakage_blocked_paise = EXCLUDED.leakage_blocked_paise
->             """),
->             {"site_id": site_id, "sub": c["subcontractor_id"], "bill_date": bill_date, "trade": c["trade"], "cd": claimed_days, "vd": verified_days, "rate": rate, "ca": claimed_amt, "cert": certified_amt, "leak": leakage_amt},
->         )
->         total_claimed += claimed_amt
->         total_certified += certified_amt
->         total_leakage += leakage_amt
->         lines.append({"subcontractor_id": c["subcontractor_id"], "trade": c["trade"], "claimed_days": claimed_days, "verified_days": verified_days, "certified_paise": certified_amt, "leakage_paise": leakage_amt})
->
->     outbox_payload = {
->         "event_type": "RA_BILL_CERTIFIED", "site_id": site_id, "bill_date": str(bill_date),
->         "claimed_ra_amount_paise": total_claimed, "certified_ra_amount_paise": total_certified,
->         "flagged_leakage_paise": total_leakage,
->         "nbfc_eligible": total_certified > 0 and (total_leakage * 100 <= total_claimed * 20),
->         "lines": lines,
->     }
->     audit_hash, sig = sign_payload(outbox_payload)
->     outbox_payload["audit_hash"] = audit_hash
->     db.execute(
->         text("INSERT INTO outbox_webhooks (event_type, aggregate_id, payload, signature_hmac) VALUES ('RA_BILL_CERTIFIED', :agg, CAST(:payload AS jsonb), :sig)"),
->         {"agg": f"{site_id}:{bill_date}", "payload": json.dumps(outbox_payload), "sig": sig},
->     )
->     db.commit()
->     return {"payload": outbox_payload, "signature_hmac": sig}
-> ```
-> **Sample (`MASON` 40/37 @ ₹850, `CARPENTER` 25/24 @ ₹800, `MEP` 15/14 @ ₹950):** Claimed `6,825,000` p (`₹68,250.00`) · Certified `6,395,000` p (`₹63,950.00`) · **Leakage Shield `430,000` p (`₹4,300.00`)**.
+> **Solution (Ex 1 (PostgreSQL Paise Ledger + Reconcile Endpoint)):** [[C1.4 Certified Daily RA Billing & Leakage Shield — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] Generate a signed mock **ERP/NBFC Webhook JSON payload** (`certified_ra_amount_paise`, `flagged_leakage_paise`, `nbfc_eligible: true/false`, `audit_hash`) and expose it on a live `/api/v1/outbox` viewer endpoint.
 
-> [!check]- Solution — Ex 2 (Outbox Viewer Endpoint + Sample Signed Payload)
-> ```python
-> @router.get("/outbox")
-> def list_outbox_events(limit: int = Query(20, ge=1, le=100), db: Session = Depends(get_db)):
->     rows = db.execute(
->         text("SELECT id, event_type, aggregate_id, payload, signature_hmac, delivered_at, created_at FROM outbox_webhooks ORDER BY id DESC LIMIT :limit"),
->         {"limit": limit},
->     ).mappings().all()
->     return {"events": [dict(r) for r in rows]}
-> ```
-> ```json
-> {
->   "event_type": "RA_BILL_CERTIFIED",
->   "site_id": "site_mumbai_01",
->   "bill_date": "2026-12-23",
->   "claimed_ra_amount_paise": 6825000,
->   "certified_ra_amount_paise": 6395000,
->   "flagged_leakage_paise": 430000,
->   "nbfc_eligible": true,
->   "audit_hash": "9f3c...sha256_of_canonical_json..."
-> }
-> ```
-> `nbfc_eligible` flips `false` if leakage exceeds 20% of the claimed RA bill.
+> **Solution (Ex 2 (Outbox Viewer Endpoint + Sample Signed Payload)):** [[C1.4 Certified Daily RA Billing & Leakage Shield — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Pytest Billing Edge Cases
 
@@ -3448,39 +1995,7 @@ curl -X POST "http://localhost:8000/api/v1/billing/reconcile?site_id=site_mumbai
 
 - [ ] Verify that changing **one** worker's safety induction to expired dynamically lowers certified payout and boosts the **Leakage Shield `₹`** figure in real time.
 
-> [!check]- Solution — Ex 3 (`pytest` Edge-Case Verification Suite)
-> **`tests/test_ra_billing.py`**
-> ```python
-> from datetime import date
-> from sqlalchemy import text
->
-> def test_expired_induction_reduces_payout_and_boosts_leakage(client, db_session):
->     r1 = client.post("/api/v1/billing/reconcile", params={"site_id": "site_mumbai_01", "date": "2026-12-23"})
->     assert r1.status_code == 200
->     p1 = r1.json()["payload"]
->     assert p1["claimed_ra_amount_paise"] == 6825000
->     assert p1["certified_ra_amount_paise"] == 6395000
->     assert p1["flagged_leakage_paise"] == 430000
->     assert p1["nbfc_eligible"] is True
->
->     db_session.execute(text("UPDATE workers SET induction_expires_at = :d WHERE worker_id = 'wrk_1002'"), {"d": date(2026, 12, 22)})
->     db_session.commit()
->
->     r2 = client.post("/api/v1/billing/reconcile", params={"site_id": "site_mumbai_01", "date": "2026-12-23"})
->     assert r2.status_code == 200
->     p2 = r2.json()["payload"]
->     assert p2["certified_ra_amount_paise"] == 6310000  # -85,000p (INR 850.00)
->     assert p2["flagged_leakage_paise"] == 515000       # +85,000p (INR 5,150.00)
->     assert p2["claimed_ra_amount_paise"] == p2["certified_ra_amount_paise"] + p2["flagged_leakage_paise"]
->     assert p2["audit_hash"] != p1["audit_hash"]
->
-> def test_outbox_contains_signed_payload(client):
->     res = client.get("/api/v1/outbox")
->     assert res.status_code == 200
->     evts = res.json()["events"]
->     assert len(evts) >= 1 and len(evts[0]["signature_hmac"]) == 64
-> ```
-> **Run:** `pytest tests/test_ra_billing.py -v`
+> **Solution (Ex 3 (`pytest` Edge-Case Verification Suite)):** [[C1.4 Certified Daily RA Billing & Leakage Shield — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~15 min) — Light Review & Ship Check
 
@@ -3522,7 +2037,7 @@ curl -X POST "http://localhost:8000/api/v1/billing/reconcile?site_id=site_mumbai
 
 ---
 
-<!-- [16/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.5 Command Center Dashboard (React + TS).md -->
+<!-- [16/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.5 Command Center Dashboard (React + TS).md -->
 
 # C1.5 Command Center Dashboard (React + TS)
 
@@ -3574,66 +2089,7 @@ Mount the three components you'll build this week inside your Vite app to previe
 
 - [ ] Build the dark-mode, LED-wall-friendly Command Center shell reusing your Tailwind tokens and `<StatusPill />` component from Track A.
 
-> [!check]- Solution — Ex 1 (Dark-Mode Command Center Shell + `<StatusPill />`)
-> **`src/components/CommandCenterShell.tsx`**
-> ```tsx
-> import React from "react";
->
-> type StatusVariant = "GREEN" | "RED" | "ABSENT" | "OPEN" | "ASSIGNED" | "RESOLVED" | "ESCALATED";
-> const PILL_STYLES: Record<StatusVariant, string> = {
->   GREEN: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
->   RESOLVED: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
->   RED: "bg-rose-500/15 text-rose-300 border-rose-500/40",
->   ESCALATED: "bg-rose-500/15 text-rose-300 border-rose-500/40",
->   OPEN: "bg-amber-500/15 text-amber-300 border-amber-500/40",
->   ASSIGNED: "bg-sky-500/15 text-sky-300 border-sky-500/40",
->   ABSENT: "bg-slate-500/20 text-slate-300 border-slate-500/40",
-> };
->
-> export const StatusPill: React.FC<{ status: StatusVariant; label?: string }> = ({ status, label }) => (
->   <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide ${PILL_STYLES[status]}`}>
->     {label ?? status}
->   </span>
-> );
->
-> export const formatINR = (paise: number) =>
->   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(paise / 100);
->
-> export interface KpiSnapshot {
->   sites: number; green: number; red: number; absent: number; safetyScore: number; leakageBlockedPaise: number;
-> }
->
-> export const CommandCenterShell: React.FC<{ kpi: KpiSnapshot; children: React.ReactNode }> = ({ kpi, children }) => (
->   <div className="min-h-screen bg-slate-950 text-slate-100 p-6 space-y-6">
->     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
->       <div>
->         <h1 className="text-2xl font-bold tracking-tight">Site Command Center · DACS</h1>
->         <p className="text-sm text-slate-400">{kpi.sites} Active Sites · Live Telemetry &amp; Certified RA Billing</p>
->       </div>
->       <div className="flex items-center gap-2">
->         <StatusPill status="GREEN" label={`${kpi.green} GREEN`} />
->         <StatusPill status="RED" label={`${kpi.red} RED`} />
->         <StatusPill status="ABSENT" label={`${kpi.absent} ABSENT`} />
->       </div>
->     </header>
->     <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
->       <KpiCard title="Active Workforce" value={`${kpi.green + kpi.red}`} sub={`${kpi.absent} absent`} />
->       <KpiCard title="Safety Score" value={`${kpi.safetyScore}%`} sub="PPE + MTTR SLA" />
->       <KpiCard title="Leakage Blocked" value={formatINR(kpi.leakageBlockedPaise)} sub="vs Contractor JMS" accent="text-emerald-400" />
->       <KpiCard title="Gate Exceptions" value={`${kpi.red}`} sub="Expired / Over-14h" accent="text-rose-400" />
->     </section>
->     <main className="space-y-6">{children}</main>
->   </div>
-> );
->
-> const KpiCard: React.FC<{ title: string; value: string; sub: string; accent?: string }> = ({ title, value, sub, accent }) => (
->   <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
->     <p className="text-xs uppercase tracking-wider text-slate-400">{title}</p>
->     <p className={`mt-1 text-3xl font-bold tabular-nums ${accent ?? "text-white"}`}>{value}</p>
->     <p className="mt-1 text-xs text-slate-500">{sub}</p>
->   </div>
-> );
-> ```
+> **Solution (Ex 1 (Dark-Mode Command Center Shell + `<StatusPill />`)):** [[C1.5 Command Center Dashboard (React + TS) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Typed Fetching & Live Feed
 
@@ -3648,77 +2104,7 @@ Mount the three components you'll build this week inside your Vite app to previe
 
 - [ ] Connect live polling (every 2–3 s or **SSE** — Server-Sent Events) to `/api/v1/safety/events` so triggering a violation in front of your webcam pops the snapshot card straight onto the screen!
 
-> [!check]- Solution — Ex 2 (Live 2.5s Polling Safety Feed + Resolve Action)
-> **`src/components/SafetyFeed.tsx`**
-> ```tsx
-> import React, { useEffect, useState } from "react";
-> import { StatusPill } from "./CommandCenterShell";
->
-> export interface SafetyEventItem {
->   event_id: string; ticket_id: number; zone_id: string; violation_type: string;
->   snapshot_url: string; status: "OPEN" | "ASSIGNED" | "RESOLVED" | "ESCALATED";
->   inference_ms: number; timestamp: string;
-> }
->
-> export const SafetyFeed: React.FC<{ apiBase: string }> = ({ apiBase }) => {
->   const [events, setEvents] = useState<SafetyEventItem[]>([]);
->   const [error, setError] = useState<string | null>(null);
->
->   useEffect(() => {
->     let active = true;
->     const controller = new AbortController();
->     const fetchFeed = async () => {
->       try {
->         const res = await fetch(`${apiBase}/api/v1/safety/events?limit=12`, { signal: controller.signal });
->         if (!res.ok) throw new Error(`HTTP ${res.status}`);
->         const data = await res.json();
->         if (active) { setEvents(data.events ?? data); setError(null); }
->       } catch (err) {
->         if (active && (err as Error).name !== "AbortError") setError((err as Error).message);
->       }
->     };
->     fetchFeed();
->     const timer = window.setInterval(fetchFeed, 2500);
->     return () => { active = false; controller.abort(); window.clearInterval(timer); };
->   }, [apiBase]);
->
->   const handleResolve = async (ticketId: number) => {
->     await fetch(`${apiBase}/api/v1/tickets/${ticketId}/resolve`, {
->       method: "POST", headers: { "Content-Type": "application/json" },
->       body: JSON.stringify({ note: "Worker issued PPE and briefed", proof_image_url: "/proof/resolved.jpg" }),
->     });
->     setEvents((prev) => prev.map((e) => (e.ticket_id === ticketId ? { ...e, status: "RESOLVED" } : e)));
->   };
->
->   return (
->     <section className="space-y-3">
->       <div className="flex items-center justify-between">
->         <h2 className="text-lg font-semibold">Live AI Safety Feed</h2>
->         {error && <span className="text-xs text-rose-400">Feed error: {error}</span>}
->       </div>
->       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
->         {events.map((ev) => (
->           <article key={ev.event_id} className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
->             <img src={ev.snapshot_url} alt={ev.violation_type} className="h-40 w-full object-cover bg-slate-800" />
->             <div className="p-3 space-y-2">
->               <div className="flex items-center justify-between gap-2">
->                 <span className="font-medium text-sm">{ev.violation_type}</span>
->                 <StatusPill status={ev.status} />
->               </div>
->               <p className="text-xs text-slate-400">Zone: {ev.zone_id} · {ev.inference_ms.toFixed(1)} ms</p>
->               {ev.status !== "RESOLVED" && (
->                 <button onClick={() => handleResolve(ev.ticket_id)} className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-semibold">
->                   Mark Resolved
->                 </button>
->               )}
->             </div>
->           </article>
->         ))}
->       </div>
->     </section>
->   );
-> };
-> ```
+> **Solution (Ex 2 (Live 2.5s Polling Safety Feed + Resolve Action)):** [[C1.5 Command Center Dashboard (React + TS) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Outbox Inspector Drawer
 
@@ -3732,77 +2118,7 @@ Mount the three components you'll build this week inside your Vite app to previe
 
 - [ ] Add a clean **Outbox Webhook Inspector** drawer so during the demo you can click *Certify Day* and show the exact signed JSON payload ready for **SAP/Oracle/NBFC** (builder ERP / lender).
 
-> [!check]- Solution — Ex 3 (Certify Day + Outbox Webhook Inspector Drawer)
-> **`src/components/OutboxInspectorDrawer.tsx`**
-> ```tsx
-> import React, { useState } from "react";
-> import { formatINR, StatusPill } from "./CommandCenterShell";
->
-> interface OutboxResult {
->   payload: {
->     site_id: string; bill_date: string; claimed_ra_amount_paise: number;
->     certified_ra_amount_paise: number; flagged_leakage_paise: number;
->     nbfc_eligible: boolean; audit_hash: string;
->   };
->   signature_hmac: string;
-> }
->
-> export const OutboxInspectorDrawer: React.FC<{ apiBase: string; siteId: string; billDate: string }> = ({ apiBase, siteId, billDate }) => {
->   const [open, setOpen] = useState(false);
->   const [busy, setBusy] = useState(false);
->   const [result, setResult] = useState<OutboxResult | null>(null);
->
->   const certifyDay = async () => {
->     setBusy(true);
->     try {
->       const res = await fetch(`${apiBase}/api/v1/billing/reconcile?site_id=${siteId}&date=${billDate}`, { method: "POST" });
->       if (!res.ok) throw new Error(`HTTP ${res.status}`);
->       setResult(await res.json());
->       setOpen(true);
->     } finally { setBusy(false); }
->   };
->
->   return (
->     <>
->       <button onClick={certifyDay} disabled={busy} className="rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-2 text-sm font-semibold">
->         {busy ? "Certifying..." : "Certify Day & Inspect Webhook"}
->       </button>
->       {open && result && (
->         <div className="fixed inset-0 z-50 flex justify-end bg-black/60" onClick={() => setOpen(false)}>
->           <aside className="w-full max-w-xl bg-slate-950 border-l border-slate-800 p-6 overflow-y-auto space-y-4" onClick={(e) => e.stopPropagation()}>
->             <div className="flex items-center justify-between">
->               <h3 className="text-lg font-bold">ERP / NBFC Outbox Payload</h3>
->               <button onClick={() => setOpen(false)} className="text-slate-400 hover:text-white text-sm">Close</button>
->             </div>
->             <div className="grid grid-cols-2 gap-3 text-sm">
->               <div className="rounded-lg bg-slate-900 p-3">
->                 <p className="text-xs text-slate-400">Certified RA</p>
->                 <p className="text-xl font-bold text-emerald-400">{formatINR(result.payload.certified_ra_amount_paise)}</p>
->               </div>
->               <div className="rounded-lg bg-slate-900 p-3">
->                 <p className="text-xs text-slate-400">Leakage Shield</p>
->                 <p className="text-xl font-bold text-amber-400">{formatINR(result.payload.flagged_leakage_paise)}</p>
->               </div>
->             </div>
->             <div className="flex items-center gap-2 text-xs">
->               <span>NBFC Payout Ready:</span>
->               <StatusPill status={result.payload.nbfc_eligible ? "GREEN" : "RED"} label={result.payload.nbfc_eligible ? "ELIGIBLE" : "HOLD"} />
->             </div>
->             <div>
->               <p className="text-xs text-slate-400 mb-1">HMAC-SHA256 Signature</p>
->               <code className="block break-all rounded bg-slate-900 p-2 text-xs text-sky-300">{result.signature_hmac}</code>
->             </div>
->             <div>
->               <p className="text-xs text-slate-400 mb-1">Signed JSON Body</p>
->               <pre className="rounded-lg bg-slate-900 p-3 text-xs text-emerald-200 overflow-x-auto">{JSON.stringify(result.payload, null, 2)}</pre>
->             </div>
->           </aside>
->         </div>
->       )}
->     </>
->   );
-> };
-> ```
+> **Solution (Ex 3 (Certify Day + Outbox Webhook Inspector Drawer)):** [[C1.5 Command Center Dashboard (React + TS) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~15 min) — Light Review & Ship Check
 
@@ -3846,7 +2162,7 @@ Mount the three components you'll build this week inside your Vite app to previe
 
 ---
 
-<!-- [17/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.6 Security, Firewall & Demo Playbook.md -->
+<!-- [17/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C1 - MVP Pipeline (Build First)/C1.6 Security, Firewall & Demo Playbook.md -->
 
 # C1.6 Security, Firewall & Demo Playbook
 
@@ -3907,81 +2223,7 @@ docker compose up -d && nmap -p 80,443,5432,8000 127.0.0.1
 
 - [ ] Add a simple **append-only `audit_logs`** table (insert-only, tamper-evident hash chain) and display the latest 10 verified actions inside the dashboard footer/tab.
 
-> [!check]- Solution — Ex 1 (Hash-Chained `audit_logs` + Nginx/Compose Hardening)
-> ```sql
-> CREATE TABLE audit_logs (
->   id BIGSERIAL PRIMARY KEY, actor_id TEXT NOT NULL, actor_role TEXT NOT NULL,
->   action TEXT NOT NULL, entity_id TEXT NOT NULL, details JSONB NOT NULL DEFAULT '{}'::jsonb,
->   prev_hash CHAR(64) NOT NULL, entry_hash CHAR(64) NOT NULL UNIQUE,
->   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-> );
-> REVOKE UPDATE, DELETE, TRUNCATE ON audit_logs FROM app_user;
-> ```
-> **`app/audit.py`**
-> ```python
-> import hashlib, json
-> from sqlalchemy import text
-> from sqlalchemy.orm import Session
->
-> GENESIS_HASH = "0" * 64
->
-> def append_audit(db: Session, actor_id: str, actor_role: str, action: str, entity_id: str, details: dict) -> str:
->     prev = db.execute(text("SELECT entry_hash FROM audit_logs ORDER BY id DESC LIMIT 1")).scalar_one_or_none() or GENESIS_HASH
->     material = json.dumps(
->         {"prev_hash": prev, "actor_id": actor_id, "action": action, "entity_id": entity_id, "details": details},
->         sort_keys=True, separators=(",", ":"),
->     ).encode("utf-8")
->     entry_hash = hashlib.sha256(material).hexdigest()
->     db.execute(
->         text("INSERT INTO audit_logs (actor_id, actor_role, action, entity_id, details, prev_hash, entry_hash) VALUES (:a, :r, :act, :eid, CAST(:d AS jsonb), :ph, :eh)"),
->         {"a": actor_id, "r": actor_role, "act": action, "eid": entity_id, "d": json.dumps(details), "ph": prev, "eh": entry_hash},
->     )
->     return entry_hash
->
-> def get_latest_audit(db: Session, limit: int = 10) -> list[dict]:
->     rows = db.execute(text("SELECT id, actor_id, actor_role, action, entity_id, prev_hash, entry_hash, created_at FROM audit_logs ORDER BY id DESC LIMIT :n"), {"n": limit}).mappings().all()
->     return [dict(r) for r in rows]
-> ```
-> **`docker-compose.yml` + `nginx/default.conf` (zero exposed DB):**
-> ```yaml
-> services:
->   nginx:
->     image: nginx:1.27-alpine
->     ports: ["80:80", "443:443"]
->     volumes: ["./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro"]
->     networks: [edge, internal]
->   api:
->     build: ./backend
->     env_file: .env
->     expose: ["8000"]
->     networks: [internal]
->   db:
->     image: postgres:16-alpine
->     env_file: .env.db
->     volumes: ["pgdata:/var/lib/postgresql/data"]
->     networks: [internal]
-> networks:
->   edge: {}
->   internal: { internal: true }
-> volumes:
->   pgdata: {}
-> ```
-> ```nginx
-> limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
-> server {
->   listen 80;
->   server_tokens off;
->   add_header X-Frame-Options DENY always;
->   add_header X-Content-Type-Options nosniff always;
->   add_header Referrer-Policy strict-origin-when-cross-origin always;
->   location /api/ {
->     limit_req zone=api_limit burst=20 nodelay;
->     proxy_pass http://api:8000;
->     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
->   }
-> }
-> ```
-> **Dashboard (`AuditFooter.tsx`):** Fetch `GET /api/v1/audit?limit=10`; render `action`, `actor_id`, `entity_id`, `entry_hash.slice(0, 12)` + `"Chain Verified"` badge.
+> **Solution (Ex 1 (Hash-Chained `audit_logs` + Nginx/Compose Hardening)):** [[C1.6 Security, Firewall & Demo Playbook — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Demo Rehearsal & Backup
 
@@ -4001,13 +2243,7 @@ docker compose up -d && nmap -p 80,443,5432,8000 127.0.0.1
 
 - [ ] Rehearse the full 3-minute script *with a recorded backup video* so flaky conference Wi-Fi can never ruin an investor pitch!
 
-> [!check]- Solution — Ex 2 (Rehearsal Checklist & Offline Backup Runbook)
-> 1. **Seed DB:** Reset `site_mumbai_01` → 100 workers, 0 open violations, JMS claim = `₹68,250.00`.
-> 2. **Verify roles:** Tab 1 `builder_admin` (full DACS); Tab 2 `safety_officer` (*Certify Day* → `403`).
-> 3. **Warm YOLO:** Run 1 frame on RTX 4060 (`<40 ms`, avoid cold start).
-> 4. **Timed flow:** `0:00–0:45` `python scripts/simulate_gate.py` (`DUPLICATE_IGNORED: 2`, `UNKNOWN_WORKER: 2`, `BLOCKED_EXPIRED: 3`, `OVER_14H_SHIFT: 1`) → `0:45–1:45` PPE clip + *Mark Resolved* → `1:45–3:00` `₹4,300.00` Leakage Shield + *Certify Day & Inspect Webhook* + newest `audit_logs` hash.
-> 5. **Backup MP4:** Save `demo_backup_3min.mp4` on Desktop; confirm offline VLC playback.
-> 6. **Firewall check:** `nmap -p 5432,8000 <server-ip>` externally → both `filtered/closed`, only `80/443` open.
+> **Solution (Ex 2 (Rehearsal Checklist & Offline Backup Runbook)):** [[C1.6 Security, Firewall & Demo Playbook — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~15 min) — Light Review & Ship Check
 
@@ -4048,7 +2284,7 @@ docker compose up -d && nmap -p 80,443,5432,8000 127.0.0.1
 
 ---
 
-<!-- [18/31] Full Stack Developer Roadmap/Track A - Core Full Stack/Data Viz, Forms & React Flow Canvas.md -->
+<!-- [18/32] Full Stack Developer Roadmap/Track A - Core Full Stack/Data Viz, Forms & React Flow Canvas.md -->
 
 # Data Viz, Forms & React Flow Canvas
 
@@ -4093,38 +2329,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Guard every canvas save so stale tabs warn users instead of overwriting newer edits:*
 
-> [!check]- Solution — Ex 1 (Optimistic Concurrency Save Handler)
-> ```bash
-> rg -n -C 3 "expected_version|409|version|onNodesChange" frontend/src/pages/ProgramCanvas.tsx frontend/src/components/CanvasNodes.tsx
-> ```
-> ```ts
-> import { apiFetch, ApiError } from "../api";
-> import type { Node, Edge } from "@xyflow/react";
-> interface CanvasPayload { nodes: Node[]; edges: Edge[]; expected_version: number; }
-> interface SaveResult { version: number; }
-> export async function saveCanvasWithConflictHandling(
->   programId: string,
->   nodes: Node[],
->   edges: Edge[],
->   version: number,
->   onConflict: () => void,
-> ): Promise<number | null> {
->   try {
->     const res = await apiFetch<SaveResult>(`/api/programs/${programId}/canvas`, {
->       method: "PUT",
->       body: JSON.stringify({ nodes, edges, expected_version: version } satisfies CanvasPayload),
->     });
->     return res.version;
->   } catch (err) {
->     if (err instanceof ApiError && err.status === 409) {
->       onConflict();
->       return null;
->     }
->     throw err;
->   }
-> }
-> ```
-> On `409`, show a reload banner instead of overwriting another tab's edits.
+> **Solution (Ex 1 (Optimistic Concurrency Save Handler)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Custom Nodes & Serialization
 
@@ -4145,65 +2350,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Drop in these 4 KPI cards and a crisp zero-dependency 30-day SVG trend chart:*
 
-> [!check]- Solution — Ex 2 (`CommandOverview.tsx`)
-> ```tsx
-> export interface KpiItem { label: string; value: string; delta: string; tone?: "neutral" | "good" | "warn"; }
-> export interface DailyTrendPoint { day: string; headcount: number; }
-> const TONE_CLASS: Record<NonNullable<KpiItem["tone"]>, string> = {
->   neutral: "text-slate-600", good: "text-emerald-700", warn: "text-rose-700",
-> };
-> export function KpiStrip({ items }: { items: KpiItem[] }) {
->   return (
->     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
->       {items.map((k) => (
->         <div key={k.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
->           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{k.label}</p>
->           <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{k.value}</p>
->           <p className={`mt-1 text-xs font-medium ${TONE_CLASS[k.tone ?? "neutral"]}`}>{k.delta}</p>
->         </div>
->       ))}
->     </div>
->   );
-> }
-> export function AttendanceTrendChart({ data }: { data: DailyTrendPoint[] }) {
->   if (data.length < 2) return null;
->   const width = 640, height = 180, pad = 20;
->   const max = Math.max(...data.map((d) => d.headcount), 1);
->   const min = Math.min(...data.map((d) => d.headcount), 0);
->   const range = Math.max(max - min, 1);
->   const coords = data.map((d, i) => {
->     const x = pad + (i / (data.length - 1)) * (width - pad * 2);
->     const y = height - pad - ((d.headcount - min) / range) * (height - pad * 2);
->     return `${x.toFixed(1)},${y.toFixed(1)}`;
->   });
->   return (
->     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
->       <div className="mb-2 flex items-center justify-between">
->         <h2 className="text-sm font-semibold text-slate-900">30-Day Active Headcount Trend</h2>
->         <span className="text-xs text-slate-500">Peak: {max.toLocaleString("en-IN")}</span>
->       </div>
->       <svg viewBox={`0 0 ${width} ${height}`} className="h-44 w-full" role="img" aria-label="30-day attendance trend">
->         <line x1={pad} y1={height - pad} x2={width - pad} y2={height - pad} stroke="#cbd5e1" />
->         <polyline fill="none" stroke="#0f766e" strokeWidth="2.5" strokeLinejoin="round" points={coords.join(" ")} />
->       </svg>
->       <div className="mt-1 flex justify-between text-[11px] text-slate-500">
->         <span>{data[0]?.day}</span>
->         <span>{data[data.length - 1]?.day}</span>
->       </div>
->     </section>
->   );
-> }
-> export const MOCK_KPIS: KpiItem[] = [
->   { label: "Active On-Site", value: "1,284", delta: "+6.2% vs 7d avg", tone: "good" },
->   { label: "PPE Compliance", value: "96.4%", delta: "+1.8% this week", tone: "good" },
->   { label: "Open Critical Tickets", value: "3", delta: "2 assigned, 1 new", tone: "warn" },
->   { label: "₹ Leakage Blocked", value: "₹4.8L", delta: "Month-to-date verified", tone: "good" },
-> ];
-> export const MOCK_TREND: DailyTrendPoint[] = Array.from({ length: 30 }, (_, i) => ({
->   day: `D-${30 - i}`,
->   headcount: 1120 + Math.round(Math.sin(i / 4) * 90 + i * 5),
-> }));
-> ```
+> **Solution (Ex 2 (`CommandOverview.tsx`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~30 min) — URL-Synced Filter Bar
 
@@ -4217,54 +2364,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 *Store every filter right in the browser URL so any dashboard view is instantly shareable:*
 
-> [!check]- Solution — Ex 3 (`DashboardFilters` with `useSearchParams`)
-> ```tsx
-> import { useSearchParams } from "react-router-dom";
-> export type RangeOption = "today" | "7d" | "30d";
-> export function useDashboardFilters() {
->   const [params, setParams] = useSearchParams();
->   const site = params.get("site") ?? "all";
->   const range = (params.get("range") as RangeOption) || "today";
->   const trade = params.get("trade") ?? "all";
->   function update(key: "site" | "range" | "trade", value: string) {
->     const next = new URLSearchParams(params);
->     if (value === "all" && key !== "range") next.delete(key);
->     else next.set(key, value);
->     setParams(next, { replace: true });
->   }
->   return { site, range, trade, update };
-> }
-> export function FilterBar({ sites }: { sites: Array<{ id: string; name: string }> }) {
->   const { site, range, trade, update } = useDashboardFilters();
->   const selectCls = "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-800 focus:border-teal-600 focus:outline-none";
->   return (
->     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
->       <select aria-label="Site filter" className={selectCls} value={site} onChange={(e) => update("site", e.target.value)}>
->         <option value="all">All Sites</option>
->         {sites.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
->       </select>
->       <div className="inline-flex overflow-hidden rounded-lg border border-slate-300">
->         {(["today", "7d", "30d"] as const).map((r) => (
->           <button
->             key={r}
->             type="button"
->             onClick={() => update("range", r)}
->             className={`px-3 py-1.5 text-sm font-medium ${range === r ? "bg-teal-700 text-white" : "bg-white text-slate-700 hover:bg-slate-50"}`}
->           >
->             {r === "today" ? "Today" : r}
->           </button>
->         ))}
->       </div>
->       <select aria-label="Trade filter" className={selectCls} value={trade} onChange={(e) => update("trade", e.target.value)}>
->         <option value="all">All Trades</option>
->         <option value="mason">Mason</option>
->         <option value="carpenter">Carpenter</option>
->         <option value="mep">MEP</option>
->       </select>
->     </div>
->   );
-> }
-> ```
+> **Solution (Ex 3 (`DashboardFilters` with `useSearchParams`)):** [[Data Viz, Forms & React Flow Canvas — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~20 min) — Quick Wrap & Visual Polish
 
@@ -4302,7 +2402,7 @@ Expected output: a crisp, non-jittering KPI card that drops straight into a 4-co
 
 ---
 
-<!-- [19/31] Full Stack Developer Roadmap/Track A - Core Full Stack/Docker Compose, Nginx & Testing (Pytest).md -->
+<!-- [19/32] Full Stack Developer Roadmap/Track A - Core Full Stack/Docker Compose, Nginx & Testing (Pytest).md -->
 
 # Docker Compose, Nginx & Testing (Pytest)
 
@@ -4344,40 +2444,7 @@ Expected output: `migrate` exits `0`, `postgres`/`backend`/`frontend` show healt
 
 *See how a 20-line fixture gives every single test a spotless, isolated database:*
 
-> [!check]- Solution — Ex 1 (Run Pytest & `conftest.py` Fixture)
-> ```bash
-> cd backend
-> uv run --with pytest --with httpx --with . pytest -v
-> rg -n -C 5 "@pytest.fixture|override|rollback|tmp_path" tests/
-> ```
-> ```python
-> import pytest
-> from fastapi.testclient import TestClient
-> from sqlalchemy import create_engine
-> from sqlalchemy.orm import sessionmaker
-> from app.db import get_db
-> from app.main import app
-> from app.models import Base
->
-> @pytest.fixture()
-> def db_session():
->     engine = create_engine("sqlite+pysqlite:///:memory:", connect_args={"check_same_thread": False})
->     Base.metadata.create_all(engine)
->     TestingSession = sessionmaker(bind=engine, expire_on_commit=False)
->     with TestingSession() as session:
->         yield session
->     Base.metadata.drop_all(engine)
->
-> @pytest.fixture()
-> def client(db_session):
->     def _override_db():
->         yield db_session
->     app.dependency_overrides[get_db] = _override_db
->     with TestClient(app) as c:
->         yield c
->     app.dependency_overrides.clear()
-> ```
-> For PG-only features (RLS, `NUMERIC`, `EXPLAIN`), set `TEST_DATABASE_URL` to a throwaway Postgres container with rolled-back transactions.
+> **Solution (Ex 1 (Run Pytest & `conftest.py` Fixture)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~35 min) — Hardened Nginx Reverse Proxy
 
@@ -4393,45 +2460,7 @@ Expected output: `migrate` exits `0`, `postgres`/`backend`/`frontend` show healt
 
 *Drop in this hardened `default.conf` and verify it passes `nginx -t`:*
 
-> [!check]- Solution — Ex 2 (Hardened `frontend/nginx/default.conf`)
-> ```nginx
-> limit_req_zone $binary_remote_addr zone=login_limit:10m rate=5r/m;
-> server {
->     listen 80;
->     server_name _;
->     client_max_body_size 10m;
->     server_tokens off;
->     add_header X-Content-Type-Options "nosniff" always;
->     add_header X-Frame-Options "DENY" always;
->     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
->     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
->     location = /api/auth/login {
->         limit_req zone=login_limit burst=10 nodelay;
->         limit_req_status 429;
->         proxy_pass http://backend:8000;
->         proxy_set_header Host $host;
->         proxy_set_header X-Real-IP $remote_addr;
->         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
->         proxy_set_header X-Forwarded-Proto $scheme;
->     }
->     location /api/ {
->         proxy_pass http://backend:8000;
->         proxy_http_version 1.1;
->         proxy_set_header Host $host;
->         proxy_set_header X-Real-IP $remote_addr;
->         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
->         proxy_set_header X-Forwarded-Proto $scheme;
->     }
->     location / {
->         root /usr/share/nginx/html;
->         try_files $uri $uri/ /index.html;
->     }
-> }
-> ```
-> ```bash
-> docker compose exec frontend nginx -t
-> curl -I http://localhost/ | grep -iE "x-content-type-options|x-frame-options|server:"
-> ```
+> **Solution (Ex 2 (Hardened `frontend/nginx/default.conf`)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~45 min) — Pytest Business Invariants & Playwright
 
@@ -4447,69 +2476,7 @@ Expected output: `migrate` exits `0`, `postgres`/`backend`/`frontend` show healt
 
 *Run these 5 tests and watch your core Con-Fin-Ops rules turn green in milliseconds:*
 
-> [!check]- Solution — Ex 3 (`test_confinops_core.py`)
-> ```python
-> from datetime import date, timedelta
-> import pytest
->
-> def process_checkin(worker: dict, today: date, idem_key: str, seen_keys: dict[str, dict]) -> dict:
->     if idem_key in seen_keys:
->         return seen_keys[idem_key]
->     if worker["induction_valid_until"] < today:
->         record = {"status": "RED", "reason": "induction_expired", "worker_id": worker["id"]}
->     else:
->         record = {"status": "GREEN", "reason": None, "worker_id": worker["id"]}
->     seen_keys[idem_key] = record
->     return record
->
-> ALLOWED_TRANSITIONS = {"OPEN": {"ASSIGNED"}, "ASSIGNED": {"RESOLVED"}, "RESOLVED": set()}
->
-> def transition_ticket(current: str, target: str) -> str:
->     if target not in ALLOWED_TRANSITIONS[current]:
->         raise ValueError(f"Illegal transition {current} -> {target}")
->     return target
->
-> def compute_ra_bill_paise(logs: list[dict], penalty_paise_per_open_critical: int = 0) -> int:
->     gross = sum(l["daily_rate_paise"] for l in logs if l["status"] == "GREEN")
->     open_critical = sum(1 for l in logs if l.get("open_critical_ticket"))
->     return max(0, gross - open_critical * penalty_paise_per_open_critical)
->
-> def test_1_valid_checkin_returns_green():
->     today = date(2026, 12, 26)
->     worker = {"id": "W-1", "induction_valid_until": today + timedelta(days=30)}
->     assert process_checkin(worker, today, "scan-001", {}) == {"status": "GREEN", "reason": None, "worker_id": "W-1"}
->
-> def test_2_expired_induction_is_rejected_red():
->     today = date(2026, 12, 26)
->     worker = {"id": "W-2", "induction_valid_until": today - timedelta(days=1)}
->     res = process_checkin(worker, today, "scan-002", {})
->     assert res["status"] == "RED" and res["reason"] == "induction_expired"
->
-> def test_3_duplicate_scan_is_idempotent():
->     today = date(2026, 12, 26)
->     worker = {"id": "W-3", "induction_valid_until": today + timedelta(days=10)}
->     seen: dict[str, dict] = {}
->     assert process_checkin(worker, today, "scan-dup-99", seen) == process_checkin(worker, today, "scan-dup-99", seen)
->     assert len(seen) == 1
->
-> def test_4_ticket_state_transitions_enforced():
->     assert transition_ticket("OPEN", "ASSIGNED") == "ASSIGNED"
->     assert transition_ticket("ASSIGNED", "RESOLVED") == "RESOLVED"
->     with pytest.raises(ValueError):
->         transition_ticket("OPEN", "RESOLVED")
->     with pytest.raises(ValueError):
->         transition_ticket("RESOLVED", "OPEN")
->
-> def test_5_ra_billing_math_uses_integer_paise():
->     logs = [
->         {"status": "GREEN", "daily_rate_paise": 65050},
->         {"status": "GREEN", "daily_rate_paise": 80000, "open_critical_ticket": True},
->         {"status": "RED", "daily_rate_paise": 70000},
->         {"status": "ABSENT", "daily_rate_paise": 70000},
->     ]
->     assert compute_ra_bill_paise(logs, penalty_paise_per_open_critical=10000) == 135050
-> ```
-> Run: `pytest backend/tests/test_confinops_core.py -v`
+> **Solution (Ex 3 (`test_confinops_core.py`)):** [[Docker Compose, Nginx & Testing (Pytest) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~25 min) — Track A Wrap & Merge Gate
 
@@ -4554,7 +2521,7 @@ Expected output: `migrate` exits `0`, `postgres`/`backend`/`frontend` show healt
 
 ---
 
-<!-- [20/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.1 Edge-AI Box & Camera Sizing (300ms Target).md -->
+<!-- [20/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.1 Edge-AI Box & Camera Sizing (300ms Target).md -->
 
 # C2.1 Edge-AI Box & Camera Sizing (300ms Target)
 
@@ -4614,92 +2581,11 @@ for n in 1 2 4; do python benchmarks/bench_streams.py --model weights/ppe_best.p
 
 - [ ] Benchmark **1, 2, and 4 simultaneous RTSP/MP4 streams** running your C1.2 **YOLO** model on your LOQ RTX 4060 and record exact GPU/**VRAM**/`ms` per frame.
 
-> [!check]- Solution — Ex 1 (Multi-Stream 1/2/4 Benchmark Harness — RTX 4060)
-> **`benchmarks/bench_streams.py`**
-> ```python
-> import argparse, statistics, time
-> from concurrent.futures import ThreadPoolExecutor
-> import cv2, torch
-> from ultralytics import YOLO
->
-> def read_frames(source: str, max_frames: int) -> list:
->     cap = cv2.VideoCapture(source)
->     frames = []
->     while len(frames) < max_frames:
->         ok, frame = cap.read()
->         if not ok:
->             cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
->             continue
->         frames.append(frame)
->     cap.release()
->     return frames
->
-> def main() -> None:
->     ap = argparse.ArgumentParser()
->     ap.add_argument("--model", default="weights/ppe_best.pt")
->     ap.add_argument("--source", required=True)
->     ap.add_argument("--streams", type=int, choices=[1, 2, 4], default=1)
->     ap.add_argument("--batches", type=int, default=60)
->     args = ap.parse_args()
->
->     model = YOLO(args.model)
->     with ThreadPoolExecutor(max_workers=args.streams) as ex:
->         stream_frames = list(ex.map(lambda _: read_frames(args.source, args.batches), range(args.streams)))
->     if torch.cuda.is_available():
->         torch.cuda.reset_peak_memory_stats()
->         _ = model.predict([stream_frames[s][0] for s in range(args.streams)], imgsz=640, verbose=False)
->         torch.cuda.synchronize()
->
->     batch_ms = []
->     for i in range(args.batches):
->         t0 = time.perf_counter()
->         _ = model.predict([stream_frames[s][i] for s in range(args.streams)], imgsz=640, conf=0.35, verbose=False)
->         if torch.cuda.is_available():
->             torch.cuda.synchronize()
->         batch_ms.append((time.perf_counter() - t0) * 1000.0)
->
->     s = sorted(batch_ms)
->     p50, p95 = statistics.median(s), s[min(len(s) - 1, int(0.95 * len(s)))]
->     vram_mb = (torch.cuda.max_memory_allocated() / (1024 ** 2)) if torch.cuda.is_available() else 0.0
->     print(f"streams={args.streams}  batch_p50={p50:.1f}ms  batch_p95={p95:.1f}ms  fps_per_cam={(1000.0 / p50) if p50 > 0 else 0.0:.1f}  peak_vram={vram_mb:.0f}MB  target<=300ms: {'PASS' if p95 <= 300 else 'FAIL'}")
->
-> if __name__ == "__main__":
->     main()
-> ```
-> **Run:** `for n in 1 2 4; do python benchmarks/bench_streams.py --model weights/ppe_best.pt --source sample_1080p.mp4 --streams $n; done` alongside `nvidia-smi --query-gpu=utilization.gpu,memory.used,temperature.gpu --format=csv -l 1`.
+> **Solution (Ex 1 (Multi-Stream 1/2/4 Benchmark Harness — RTX 4060)):** [[C2.1 Edge-AI Box & Camera Sizing (300ms Target) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] Benchmark 1 stream exported to **ONNX** (portable model format) on your headless **Raspberry Pi 5** (cross-links straight to **Robotics B6**!).
 
-> [!check]- Solution — Ex 2 (ONNX Export + RPi 5 `onnxruntime` CPU Benchmark)
-> **Export on LOQ:**
-> ```python
-> from ultralytics import YOLO
-> YOLO("weights/ppe_best.pt").export(format="onnx", imgsz=640, opset=17, simplify=True, dynamic=False)
-> ```
-> **Run on RPi 5 (`benchmarks/bench_rpi5_onnx.py`):**
-> ```python
-> import statistics, time
-> import cv2, numpy as np, onnxruntime as ort
->
-> sess = ort.InferenceSession("ppe_best.onnx", providers=["CPUExecutionProvider"])
-> input_name = sess.get_inputs()[0].name
-> cap = cv2.VideoCapture("sample_1080p.mp4")
-> latencies = []
-> for i in range(50):
->     ok, frame = cap.read()
->     if not ok:
->         break
->     t0 = time.perf_counter()
->     blob = np.expand_dims(cv2.resize(frame, (640, 640))[:, :, ::-1].transpose(2, 0, 1).astype(np.float32) / 255.0, axis=0)
->     _ = sess.run(None, {input_name: blob})
->     if i >= 5:
->         latencies.append((time.perf_counter() - t0) * 1000.0)
-> cap.release()
-> s = sorted(latencies)
-> p50, p95 = statistics.median(s), s[min(len(s) - 1, int(0.95 * len(s)))]
-> print(f"RPi5 ONNX CPU: n={len(s)}  p50={p50:.1f}ms  p95={p95:.1f}ms  fps={1000/p50:.2f}  <=300ms: {'PASS' if p95 <= 300 else 'FAIL'}")
-> ```
-> Plain RPi 5 CPU handles ~1 low-FPS (1–3 FPS) snapshot camera; **4+ cameras under 300 ms** require Jetson Orin Nano/NX or an accelerator HAT.
+> **Solution (Ex 2 (ONNX Export + RPi 5 `onnxruntime` CPU Benchmark)):** [[C2.1 Edge-AI Box & Camera Sizing (300ms Target) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~30 min) — Hardware Sizing Sheet
 
@@ -4713,17 +2599,7 @@ for n in 1 2 4; do python benchmarks/bench_streams.py --model weights/ppe_best.p
 
 - [ ] Write a 1-page hardware sizing sheet: *Cameras per Edge Box*, *Required **TOPS/VRAM*** (AI chip speed / GPU memory), *Thermal & Enclosure rating*, and *Fallback storage for 72 hr offline outage*.
 
-> [!check]- Solution — Ex 3 (1-Page Hardware Sizing Sheet — Verified Math)
-> | Deployment Tier | Cameras / Box | Recommended Compute | Target Spec (TOPS / RAM) | Enclosure & Thermal Rating | 72-Hr Offline Storage |
-> |---|---|---|---|---|---|
-> | **Pilot / Gate (1–2 cams)** | 1–2 PoE 4MP | RPi 5 (8GB) + AI HAT *or* Jetson Orin Nano 8GB | 13–67 TOPS INT8, 8 GB RAM | **IP65**, passive/filtered fan, **50 °C ambient** (shade hood) | **512 GB NVMe** (snapshots + 72h H.265) |
-> | **Standard Site (4 cams)** | 4 PoE 4MP | Jetson Orin Nano Super 8GB / Mini-PC + dGPU | 40–67 TOPS INT8, 8–16 GB RAM | **IP65** steel cabinet, dust filter, surge arrestor | **512 GB–1 TB NVMe** (ring buffer) |
-> | **Heavy High-Rise (8–12 cams)** | 8–12 PoE 4MP | Jetson Orin NX 16GB / Rugged RTX Box | 100+ TOPS INT8, 16 GB VRAM/RAM | **IP65** + active thermistor fan / mini AC | **2 TB NVMe** RAID/ring buffer |
->
-> **Verified storage & bandwidth math:**
-> - **1080p H.264 (4.0 Mbps):** `4.0 × 3600 / 8 = 1,800.0 MB/hr/cam` (**`1.76 GB/hr/cam`**) — LAN only.
-> - **72-hr buffer (4 cams, snapshots + JSON):** `4 × 200/day × 255 KB × 3 / 1024 = 597.7 MB`.
-> - **72-hr continuous H.265 (4 cams @ 2.0 Mbps):** `4 × (2.0 × 3600 / 8) × 72 / 1024 = 253.1 GB` → **512 GB NVMe** (>2× headroom).
+> **Solution (Ex 3 (1-Page Hardware Sizing Sheet — Verified Math)):** [[C2.1 Edge-AI Box & Camera Sizing (300ms Target) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~15 min) — Light Review & Ship Check
 
@@ -4767,7 +2643,7 @@ for n in 1 2 4; do python benchmarks/bench_streams.py --model weights/ppe_best.p
 
 ---
 
-<!-- [21/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.2 Gate Hardware, PDAs & Smart Helmet QR.md -->
+<!-- [21/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.2 Gate Hardware, PDAs & Smart Helmet QR.md -->
 
 # C2.2 Gate Hardware, PDAs & Smart Helmet QR
 
@@ -4815,53 +2691,7 @@ print(from_essl("site_mumbai_01", {"DeviceSName": "G1", "UserId": "1042", "LogDa
 
 - [ ] Map every field in your C1.1 `POST /api/v1/gate/events` contract against real published API/push schemas from **eSSL / ZKTeco / Matrix** (legacy biometric vendors) so integration becomes a thin adapter module.
 
-> [!check]- Solution — Ex 1 (Canonical Gate Vendor Adapter Module)
-> **`app/adapters/gate_vendors.py`**
-> ```python
-> import hashlib
-> from datetime import datetime, timedelta, timezone
->
-> IST = timezone(timedelta(hours=5, minutes=30))
->
-> def _parse_ist(ts_str: str) -> str:
->     dt = datetime.fromisoformat(ts_str.replace(" ", "T"))
->     return (dt.replace(tzinfo=IST) if dt.tzinfo is None else dt).isoformat()
->
-> def _stable_event_id(vendor: str, serial: str, user_id: str, ts_iso: str, direction: str) -> str:
->     raw = f"{vendor}:{serial}:{user_id}:{ts_iso}:{direction}".encode("utf-8")
->     return f"{vendor}_{hashlib.sha256(raw).hexdigest()[:16]}"
->
-> def from_essl(site_id: str, row: dict) -> dict:
->     ts = _parse_ist(row["LogDate"])
->     direction = "IN" if str(row.get("Direction", "in")).lower() in ("in", "0") else "OUT"
->     return {
->         "event_id": _stable_event_id("essl", row["DeviceSName"], row["UserId"], ts, direction),
->         "site_id": site_id, "worker_id": f"wrk_{row['UserId']}", "direction": direction,
->         "method": "FACE_TERM" if row.get("VerifyMode") == "FACE" else "BIOMETRIC",
->         "spoof_score": float(row.get("SpoofScore", 0.0)), "timestamp": ts,
->     }
->
-> def from_zkteco(site_id: str, row: dict) -> dict:
->     ts = _parse_ist(row["att_time"])
->     direction = "IN" if str(row.get("status", "0")) in ("0", "4") else "OUT"
->     return {
->         "event_id": _stable_event_id("zk", row["sn"], row["pin"], ts, direction),
->         "site_id": site_id, "worker_id": f"wrk_{row['pin']}", "direction": direction,
->         "method": "FACE_TERM" if str(row.get("verify", "")) == "15" else "RFID",
->         "spoof_score": 0.0, "timestamp": ts,
->     }
->
-> def from_matrix(site_id: str, row: dict) -> dict:
->     ts = _parse_ist(row["evtdatetime"])
->     direction = "IN" if str(row.get("entry_exit", "0")) == "0" else "OUT"
->     return {
->         "event_id": row.get("indexno") and f"mtx_{row['devid']}_{row['indexno']}" or _stable_event_id("mtx", row["devid"], row["userid"], ts, direction),
->         "site_id": site_id, "worker_id": f"wrk_{row['userid']}", "direction": direction,
->         "method": "FACE_TERM" if row.get("evttype") == "FR" else "RFID",
->         "spoof_score": float(row.get("spoof_score", 0.0)), "timestamp": ts,
->     }
-> ```
-> Deterministic `event_id` hashes `(vendor, serial, user_id, timestamp, direction)` so legacy retries deduplicate cleanly via `UNIQUE(event_id)`.
+> **Solution (Ex 1 (Canonical Gate Vendor Adapter Module)):** [[C2.2 Gate Hardware, PDAs & Smart Helmet QR — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~35 min) — Offline PDA Sync & ESP32 QR
 
@@ -4876,31 +2706,11 @@ print(from_essl("site_mumbai_01", {"DeviceSName": "G1", "UserId": "1042", "LogDa
 
 - [ ] Spec the exact **offline sync conflict rule** for Android **PDAs** (handheld scanners — e.g., timestamp + `event_id` idempotency + clock-drift tolerance!).
 
-> [!check]- Solution — Ex 2 (Offline PDA Sync & Clock-Drift Conflict Spec)
-> **SQLite queue (`pda_queue.db`):** assign UUID v4 `event_id = "pda_<device_id>_<uuid>"` at scan time; store `device_ts`, `monotonic_seq`, `synced_at IS NULL`; flush batches of 50 with backoff (`2s, 4s, 8s, ..., max 60s`), clearing only on HTTP `200`/`201`.
->
-> | Condition (`X-Device-Sent-At` header) | Rule | Status |
-> |---|---|---|
-> | Duplicate `event_id` | `ON CONFLICT (event_id) DO NOTHING` | `DUPLICATE_IGNORED` (200 OK) |
-> | `abs(server_now - X-Device-Sent-At) <= 5 min` | Trust `device_ts` | `ACCEPTED` |
-> | `abs(server_now - X-Device-Sent-At) > 5 min` | `event_ts = device_ts + (server_now - X-Device-Sent-At)`; keep raw `device_ts` | `ACCEPTED_CLOCK_ADJUSTED` |
-> | Same worker & `direction` within `120 s` | Suppress double-tap bounce | `DUPLICATE_DEBOUNCED` |
-> | `OUT` arrives before delayed `IN` | Insert both; recompute `DailyManDay` ordered by `event_ts ASC` | Reconciled |
+> **Solution (Ex 2 (Offline PDA Sync & Clock-Drift Conflict Spec)):** [[C2.2 Gate Hardware, PDAs & Smart Helmet QR — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] Compare unit economics: *Integrating existing eSSL gates + **QR** helmets* vs *buying new full-height facial turnstiles* per 500-worker site.
 
-> [!check]- Solution — Ex 3 (500-Worker Site Unit Economics — Verified Math)
-> | Line Item | Option A: Existing eSSL + QR Helmets | Option B: New Full-Height Facial Turnstiles |
-> |---|---|---|
-> | Gate Hardware / Lanes | ₹0 (reuse existing) | ₹4,80,000 (2× @ ₹2,40,000) |
-> | Facial Terminals (anti-spoof) | ₹0 (reuse) | ₹90,000 (2× @ ₹45,000) |
-> | Integration Adapter / Gateway | ₹25,000 (edge bridge + config) | ₹0 (native) |
-> | Rugged Android PDAs | ₹45,000 (2× @ ₹22,500) | ₹0 |
-> | Gate LED Display + Civil/Install | ₹18,000 (signage & mounting) | ₹1,15,000 (₹55,000 LED + ₹60,000 civil/install) |
-> | Smart Helmet QR/RFID Tags (500×) | ₹17,500 (500 × ₹35) | ₹17,500 (500 × ₹35 backup tags) |
-> | **Total One-Time CAPEX** | **₹1,05,500** | **₹7,02,500** |
->
-> Option A saves **₹5,97,000/site** (**`6.66×` lower CAPEX**) and launches in days — default wedge for brownfield sites; Option B fits greenfield Tier-1 towers.
+> **Solution (Ex 3 (500-Worker Site Unit Economics — Verified Math)):** [[C2.2 Gate Hardware, PDAs & Smart Helmet QR — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~15 min) — Light Review & Ship Check
 
@@ -4940,7 +2750,7 @@ print(from_essl("site_mumbai_01", {"DeviceSName": "G1", "UserId": "1042", "LogDa
 
 ---
 
-<!-- [22/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.1 WhatsApp Vernacular Voice Ingestion.md -->
+<!-- [22/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.1 WhatsApp Vernacular Voice Ingestion.md -->
 
 # C3.1 WhatsApp Vernacular Voice Ingestion
 *1-Week Module · Track C3 · Goal: Turn 2-minute vernacular WhatsApp voice notes into validated billing JSON behind a 1-tap confirm gate*
@@ -5006,42 +2816,7 @@ print(f"Confirm: {p.tower} Floor {p.floor} | {p.headcount} {p.trade} | {p.sqft:.
 
 - [ ] Record a 20-second Hindi/English/Hinglish voice note describing fake site progress (*"Tower B, 4th floor, 12 masons finished 350 sq ft plastering, cement delayed 1 hour"*).
 
-> [!check]- Solution — Ex 1 (WhatsApp HMAC Webhook + Sample Voice Test Harness)
-> **Script (~15–20 s, `sample_progress.ogg`):** *"Tower B, fourth floor — aaj 12 masons ne 350 square feet plastering complete kiya hai. Subah cement truck ek ghanta late aaya tha."*
->
-> **`app/routers/whatsapp.py`**
-> ```python
-> import hashlib, hmac, os
-> from fastapi import APIRouter, Header, HTTPException, Query, Request
-> from fastapi.responses import PlainTextResponse
->
-> router = APIRouter(prefix="/api/v1/whatsapp", tags=["whatsapp"])
-> VERIFY_TOKEN = os.getenv("WA_VERIFY_TOKEN", "dev-verify-token")
-> APP_SECRET = os.getenv("WA_APP_SECRET", "dev-app-secret")
->
-> @router.get("/webhook")
-> def verify_webhook(hub_mode: str = Query(..., alias="hub.mode"), hub_token: str = Query(..., alias="hub.verify_token"), hub_challenge: str = Query(..., alias="hub.challenge")):
->     if hub_mode == "subscribe" and hmac.compare_digest(hub_token, VERIFY_TOKEN):
->         return PlainTextResponse(hub_challenge)
->     raise HTTPException(status_code=403, detail="Invalid verify token")
->
-> @router.post("/webhook")
-> async def receive_webhook(request: Request, x_hub_signature_256: str = Header(..., alias="X-Hub-Signature-256")):
->     raw = await request.body()
->     expected = "sha256=" + hmac.new(APP_SECRET.encode("utf-8"), raw, hashlib.sha256).hexdigest()
->     if not hmac.compare_digest(expected, x_hub_signature_256):
->         raise HTTPException(status_code=401, detail="Invalid webhook signature")
->     body = await request.json()
->     media_items = [
->         {"from": msg["from"], "media_id": msg["audio"]["id"], "mime": msg["audio"]["mime_type"]}
->         for entry in body.get("entry", [])
->         for change in entry.get("changes", [])
->         for msg in change.get("value", {}).get("messages", [])
->         if msg.get("type") == "audio"
->     ]
->     return {"status": "queued", "audio_count": len(media_items)}
-> ```
-> Always compare signatures with `hmac.compare_digest`, never `==`.
+> **Solution (Ex 1 (WhatsApp HMAC Webhook + Sample Voice Test Harness)):** [[C3.1 WhatsApp Vernacular Voice Ingestion — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — Local LLM Structured Extract
 
@@ -5055,50 +2830,7 @@ print(f"Confirm: {p.tower} Floor {p.floor} | {p.headcount} {p.trade} | {p.sqft:.
 
 - [ ] Run `faster-whisper` (speech-to-text) locally on your LOQ and parse the transcript into strict **Pydantic JSON** (`tower`, `floor`, `trade`, `headcount`, `sqft`, `delay_reason`).
 
-> [!check]- Solution — Ex 2 (`faster-whisper` + Ollama Pydantic Extraction Pipeline)
-> **`voice/ingest_progress.py`**
-> ```python
-> import json, sys
-> from typing import Optional
-> import httpx
-> from faster_whisper import WhisperModel
-> from pydantic import BaseModel, Field
->
-> class DailyProgressExtract(BaseModel):
->     tower: str = Field(..., min_length=1)
->     floor: int = Field(..., ge=-5, le=120)
->     trade: str
->     headcount: int = Field(..., ge=0, le=5000)
->     sqft: float = Field(..., ge=0.0)
->     delay_reason: Optional[str] = None
->
-> def transcribe(audio_path: str) -> tuple[str, str]:
->     model = WhisperModel("medium", device="cuda", compute_type="int8_float16")
->     segments, info = model.transcribe(audio_path, vad_filter=True, beam_size=5, language=None)
->     return " ".join(seg.text.strip() for seg in segments).strip(), info.language
->
-> def extract_structured(transcript: str, ollama_url: str = "http://localhost:11434/api/chat") -> DailyProgressExtract:
->     prompt = (
->         "Extract Indian construction daily site progress strictly as JSON matching this schema:\n"
->         f"{json.dumps(DailyProgressExtract.model_json_schema())}\n"
->         "Normalize trade to UPPERCASE (MASON, CARPENTER, MEP, PAINTER). Translate delay_reason to concise English.\n"
->         f"Transcript:\n{transcript}"
->     )
->     resp = httpx.post(
->         ollama_url,
->         json={"model": "qwen2.5:7b-instruct", "stream": False, "format": DailyProgressExtract.model_json_schema(), "messages": [{"role": "user", "content": prompt}]},
->         timeout=60.0,
->     )
->     resp.raise_for_status()
->     return DailyProgressExtract.model_validate_json(resp.json()["message"]["content"])
->
-> if __name__ == "__main__":
->     transcript, lang = transcribe(sys.argv[1] if len(sys.argv) > 1 else "sample_progress.ogg")
->     parsed = extract_structured(transcript)
->     print(f"[{lang}] {transcript}\n{parsed.model_dump_json(indent=2)}")
->     print(f"Confirm: {parsed.tower} Floor {parsed.floor} | {parsed.headcount} {parsed.trade} | {parsed.sqft:.0f} sq ft | Delay: {parsed.delay_reason or 'None'}? Reply YES / EDIT")
-> ```
-> **Expected JSON:** `{"tower": "Tower B", "floor": 4, "trade": "MASON", "headcount": 12, "sqft": 350.0, "delay_reason": "Cement delayed 1 hour"}` — require supervisor `YES` reply before writing `ra_bill_lines`.
+> **Solution (Ex 2 (`faster-whisper` + Ollama Pydantic Extraction Pipeline)):** [[C3.1 WhatsApp Vernacular Voice Ingestion — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -5129,7 +2861,7 @@ print(f"Confirm: {p.tower} Floor {p.floor} | {p.headcount} {p.trade} | {p.sqft:.
 
 ---
 
-<!-- [23/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.2 SAM 2 Metrology & As-Built QA.md -->
+<!-- [23/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.2 SAM 2 Metrology & As-Built QA.md -->
 
 # C3.2 SAM 2 Metrology & As-Built QA
 *1-Week Module · Track C3 · Goal: Pair SAM 2 segmentation with camera calibration to verify column plumb & surface area*
@@ -5182,35 +2914,7 @@ print(f"tilt={tilt_deg:.2f}° | area={area_m2:.4f} m² ({area_m2 * 10.7639:.2f} 
 
 - [ ] Run the official `sam2` notebook on a construction column/wall photo and extract the vertical edge contour via OpenCV to measure pixel tilt angle relative to image vertical.
 
-> [!check]- Solution — Ex 1 (SAM 2 Mask → OpenCV Vertical Tilt & Calibrated Area)
-> **`vision/sam2_metrology.py`**
-> ```python
-> import math
-> import cv2
-> import numpy as np
-> from ultralytics import SAM
->
-> def measure_column_mask(image_path: str, bbox_xyxy: list[int], ref_mm: float = 200.0, ref_px: float = 80.0) -> dict:
->     if cv2.imread(image_path) is None:
->         raise FileNotFoundError(image_path)
->     res = SAM("sam2_b.pt")(image_path, bboxes=[bbox_xyxy], verbose=False)[0]
->     mask = (res.masks.data[0].cpu().numpy() > 0.5).astype(np.uint8) * 255
->     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
->     vx, vy, _, _ = cv2.fitLine(max(contours, key=cv2.contourArea), cv2.DIST_L2, 0, 0.01, 0.01).flatten()
->     tilt_deg = math.degrees(math.atan2(abs(float(vx)), abs(float(vy))))
->     scale_m_per_px = (ref_mm / 1000.0) / ref_px
->     mask_area_px = int(cv2.countNonZero(mask))
->     area_m2 = mask_area_px * (scale_m_per_px ** 2)
->     return {
->         "tilt_deg": round(tilt_deg, 2), "mask_area_px": mask_area_px,
->         "scale_mm_per_px": round(scale_m_per_px * 1000.0, 3),
->         "area_m2": round(area_m2, 4), "area_sqft": round(area_m2 * 10.7639, 2),
->     }
->
-> if __name__ == "__main__":
->     print(measure_column_mask("column_sample.jpg", [420, 90, 590, 540]))
-> ```
-> **Verified check:** `dx=12 px, dy=400 px` → **`1.72°`** tilt · `200 mm = 80 px` → **`2.5 mm/px`** · `180,000 px²` → **`1.1250 m²`** (**`12.11 sq ft`**).
+> **Solution (Ex 1 (SAM 2 Mask → OpenCV Vertical Tilt & Calibrated Area)):** [[C3.2 SAM 2 Metrology & As-Built QA — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~35 min) — Calibration & Error Margins
 
@@ -5224,14 +2928,7 @@ print(f"tilt={tilt_deg:.2f}° | area={area_m2:.4f} m² ({area_m2 * 10.7639:.2f} 
 
 - [ ] Document the exact **calibration & error-margin constraints** required before any builder can rely on vision **metrology** (image-based measurement) for structural **QA** sign-off.
 
-> [!check]- Solution — Ex 2 (Calibration & Structural QA Error-Margin Spec)
-> | Constraint | Requirement | Why |
-> |---|---|---|
-> | **Lens Undistortion** | Checkerboard `(K, dist)` (`>= 15` views, reproj err `< 0.5 px`) | Stops barrel distortion faking curved columns |
-> | **Coplanar Scale Marker** | Rigid ArUco/target (e.g., `200×200 mm`) on same plane | 10% depth mismatch ≈ 19% area error |
-> | **Perspective Rectification** | Roll/pitch `< 10°` or `cv2.getPerspectiveTransform` | Unrectified tilt mimics plumb error |
-> | **Error Margin Target** | Screening: `±2–5%` area, `±1.0°` tilt · Progress: `±1.5%` tripod · Structural sign-off: laser/total-station | IS-code mm tolerances exceed monocular RGB |
-> | **Human-in-the-Loop** | Flag `NEEDS_ENGINEER_CHECK` (NCR draft); never auto-reject pours | Preserves liability & trust |
+> **Solution (Ex 2 (Calibration & Structural QA Error-Margin Spec)):** [[C3.2 SAM 2 Metrology & As-Built QA — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -5264,7 +2961,7 @@ print(f"tilt={tilt_deg:.2f}° | area={area_m2:.4f} m² ({area_m2 * 10.7639:.2f} 
 
 ---
 
-<!-- [24/31] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/SQL Performance & Indexing.md -->
+<!-- [24/32] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/SQL Performance & Indexing.md -->
 
 # SQL Performance & Indexing
 *1-Week Module · Track D · Goal: Turn slow Seq Scans into fast composite Index Scans proven by EXPLAIN ANALYZE*
@@ -5315,25 +3012,7 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_gate_events_site_time_desc
 
 - [ ] Seed **50,000 synthetic `gate_events`** into PostgreSQL for Gaurav's Startup MVP.
 
-> [!check]- Solution — Ex 1 (50k-Row Seed SQL)
-> ```sql
-> CREATE TABLE IF NOT EXISTS gate_events (
->     id         BIGSERIAL PRIMARY KEY,
->     site_id    INTEGER     NOT NULL,
->     worker_id  INTEGER     NOT NULL,
->     status     TEXT        NOT NULL CHECK (status IN ('GREEN', 'RED')),
->     event_time TIMESTAMPTZ NOT NULL
-> );
-> INSERT INTO gate_events (site_id, worker_id, status, event_time)
-> SELECT
->     1 + (g % 50),
->     1 + (g % 5000),
->     CASE WHEN (g % 20) = 0 THEN 'RED' ELSE 'GREEN' END,
->     now() - ((random() * 30) || ' days')::interval
-> FROM generate_series(1, 50000) AS g;
-> ANALYZE gate_events;
-> SELECT count(*) FROM gate_events;
-> ```
+> **Solution (Ex 1 (50k-Row Seed SQL)):** [[SQL Performance & Indexing — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — `EXPLAIN ANALYZE` Plans (Part 1)
 
@@ -5347,27 +3026,7 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_gate_events_site_time_desc
 
 - [ ] Run `EXPLAIN ANALYZE` (real query timing + plan) on your daily headcount query *before* and *after* adding `(site_id, event_time DESC)` — record the millisecond drop!
 
-> [!check]- Solution — Ex 2 (Before / After `EXPLAIN ANALYZE`)
-> ```sql
-> EXPLAIN (ANALYZE, BUFFERS)
-> SELECT status, count(*) FROM gate_events
-> WHERE site_id = 17 AND event_time >= now() - interval '1 day' AND event_time < now()
-> GROUP BY status;
->
-> CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_gate_events_site_time_desc
->     ON gate_events (site_id, event_time DESC);
-> ANALYZE gate_events;
->
-> EXPLAIN (ANALYZE, BUFFERS)
-> SELECT status, count(*) FROM gate_events
-> WHERE site_id = 17 AND event_time >= now() - interval '1 day' AND event_time < now()
-> GROUP BY status;
-> ```
-> | Rows | Query Plan (Before) | Time (Before) | Query Plan (After) | Time (After) | Speedup |
-> |---|---|---|---|---|---|
-> | 50,000 | `Seq Scan` | _fill ms_ | `Index Scan` | _fill ms_ | _fill ×_ |
->
-> Index-Only Scan bonus: `ON gate_events (site_id, event_time DESC) INCLUDE (status)` (in Alembic use `op.get_context().autocommit_block()` for `CONCURRENTLY`).
+> **Solution (Ex 2 (Before / After `EXPLAIN ANALYZE`)):** [[SQL Performance & Indexing — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -5401,7 +3060,7 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_gate_events_site_time_desc
 
 ---
 
-<!-- [25/31] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/System Design (Scale & Reliability).md -->
+<!-- [25/32] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/System Design (Scale & Reliability).md -->
 
 # System Design (Scale & Reliability)
 *1-Week Module · Track D · Goal: Size a 50-site load estimate and design a resilient presigned-URL + outbox pipeline*
@@ -5454,20 +3113,7 @@ print(f"avg={avg_rps:.1f} RPS | burst={avg_rps*burst_x:.0f} RPS | snapshots={375
 
 - [ ] Sketch a 50-site, 50,000-worker load estimate for Gaurav's Startup: peak 8:30–9:30 AM check-in RPS (requests per second), snapshot JPEG storage per day, and DB rows/month.
 
-> [!check]- Solution — Ex 1 (50-Site, 50k-Worker Estimate)
-> **Assumptions:** 50 sites × 1,000 workers = **50,000 workers**; 10 cameras/site = **500 cameras**; 26 working days/month.
->
-> | Metric | Calculation | Result | Engineering Takeaway |
-> |---|---|---|---|
-> | **Morning check-ins/day** | 50,000 entries + 50,000 exits | **100,000 scans/day** | Trivial for 1 Postgres node |
-> | **Avg check-in RPS (8:30–9:30 AM)** | 50,000 ÷ 3,600 s | **~14 RPS** | Easily handled by 1 FastAPI worker |
-> | **Peak burst RPS (10× micro-burst)** | e.g., shift buses arriving together | **~140 RPS** | Add batching + connection pool (PgBouncer) |
-> | **Violation events/day** | ~1.5% of worker-shifts = 750/day (×5× safety buffer) | **~3,750 events/day** | Even 50k/day is tiny for Postgres |
-> | **Snapshot JPEG storage/day** | 3,750 × 200 KB (violation crops only — NOT raw video!) | **~750 MB/day (~22 GB/mo)** | S3/R2 cheap; **never** store blobs in Postgres! |
-> | **With full-day audit crops (1/worker/day)** | 50,000 × 150 KB | **~7.5 GB/day (~195 GB/mo)** | Add 90-day lifecycle policy to cold storage |
-> | **DB rows/month** | `(100k gate + 4k safety) × 26` | **~2.7M rows/month** | Single Postgres handles ~100M+ rows easily with `(site_id, event_time DESC)` index! |
->
-> No K8s/Kafka needed at 50 sites — 1 indexed PG16 + 2–3 FastAPI replicas + object storage has >10× headroom.
+> **Solution (Ex 1 (50-Site, 50k-Worker Estimate)):** [[System Design (Scale & Reliability) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Outbox & AI Pipelines
 
@@ -5482,36 +3128,7 @@ print(f"avg={avg_rps:.1f} RPS | burst={avg_rps*burst_x:.0f} RPS | snapshots={375
 
 - [ ] Pick one bottleneck in that sketch (e.g., bursty 9 AM gate scans or video snapshot uploads) and design the simplest fix (batch ingestion, object storage presigned URLs (short-lived direct upload links), Redis/worker queue).
 
-> [!check]- Solution — Ex 2 (Presigned URLs + Transactional Outbox)
-> ```text
-> [Edge Box / Gate PDA]
->    │ 1. Request short-lived upload URL (tiny JSON)
->    ▼
-> [FastAPI (stateless x2)] ──► Issues S3/R2 Presigned PUT URL (60s TTL, max 2 MB)
->    │ 2. Edge uploads JPEG DIRECTLY to Object Storage (zero bytes through FastAPI!)
->    ▼
-> [Edge Box] ──► POST /api/events/batch (up to 50 events + idempotency_key)
->    ▼
-> [PostgreSQL 16] (ONE ACID Transaction)
->    ├── INSERT INTO gate_events / safety_events ON CONFLICT (idempotency_key) DO NOTHING
->    └── INSERT INTO outbox_events (topic='billing.certified', payload=..., status='PENDING')
->          ▼
-> [Outbox Worker (poll every 2s w/ FOR UPDATE SKIP LOCKED)]
->    └── POST HMAC-signed webhook -> ERP / NBFC (exponential backoff: 2s, 10s, 60s, dead-letter after 8 tries)
-> ```
-> ```sql
-> WITH next_batch AS (
->     SELECT id FROM outbox_events
->     WHERE status = 'PENDING' AND next_attempt_at <= now()
->     ORDER BY created_at LIMIT 20
->     FOR UPDATE SKIP LOCKED
-> )
-> UPDATE outbox_events o
-> SET status = 'IN_FLIGHT', attempts = attempts + 1
-> FROM next_batch nb
-> WHERE o.id = nb.id
-> RETURNING o.*;
-> ```
+> **Solution (Ex 2 (Presigned URLs + Transactional Outbox)):** [[System Design (Scale & Reliability) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -5550,7 +3167,7 @@ print(f"avg={avg_rps:.1f} RPS | burst={avg_rps*burst_x:.0f} RPS | snapshots={375
 
 ---
 
-<!-- [26/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.3 Audio Alerts & Material-Equipment IoT.md -->
+<!-- [26/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.3 Audio Alerts & Material-Equipment IoT.md -->
 
 # C2.3 Audio Alerts & Material-Equipment IoT
 
@@ -5597,67 +3214,7 @@ ALERT_MODE=muted python -c "from vision.alerts import build_alert_adapter; build
 
 - [ ] Replace your C1.2 local audio alert log with a clean `AlertTriggerAdapter` interface (swappable driver supporting `LocalSound`, `WebhookSpeaker`, and `Muted`).
 
-> [!check]- Solution — Ex 1 (`AlertTriggerAdapter` Interface + Factory)
-> **`vision/alerts.py`**
-> ```python
-> import os, subprocess
-> from abc import ABC, abstractmethod
-> import httpx
->
-> VOICE_CLIP_MAP = {
->     "NO_HELMET": "helmet_warning_hi_en.wav",
->     "NO_VEST": "vest_warning_hi_en.wav",
->     "ZONE_INTRUSION": "restricted_zone_alarm_hi_en.wav",
-> }
->
-> class AlertTriggerAdapter(ABC):
->     @abstractmethod
->     def trigger(self, site_id: str, zone_id: str, violation_type: str) -> bool: ...
->
-> class MutedAdapter(AlertTriggerAdapter):
->     def trigger(self, site_id: str, zone_id: str, violation_type: str) -> bool:
->         print(f"[ALERT:MUTED] site={site_id} zone={zone_id} type={violation_type}")
->         return True
->
-> class LocalSoundAdapter(AlertTriggerAdapter):
->     def __init__(self, clips_dir: str = "assets/audio") -> None:
->         self.clips_dir = clips_dir
->
->     def trigger(self, site_id: str, zone_id: str, violation_type: str) -> bool:
->         clip = os.path.join(self.clips_dir, VOICE_CLIP_MAP.get(violation_type, "helmet_warning_hi_en.wav"))
->         if not os.path.exists(clip):
->             print(f"[ALERT:LOCAL_FALLBACK] missing {clip} ({violation_type})")
->             return False
->         subprocess.Popen(["aplay", "-q", clip], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
->         return True
->
-> class WebhookSpeakerAdapter(AlertTriggerAdapter):
->     def __init__(self, speaker_url: str, token: str, timeout: float = 2.0) -> None:
->         self.speaker_url, self.token, self.timeout = speaker_url, token, timeout
->
->     def trigger(self, site_id: str, zone_id: str, violation_type: str) -> bool:
->         clip = VOICE_CLIP_MAP.get(violation_type, "helmet_warning_hi_en.wav")
->         try:
->             r = httpx.post(
->                 self.speaker_url,
->                 json={"clip": clip, "site_id": site_id, "zone_id": zone_id, "volume": 80, "repeat": 2},
->                 headers={"Authorization": f"Bearer {self.token}"},
->                 timeout=self.timeout,
->             )
->             return r.status_code in (200, 202, 204)
->         except httpx.HTTPError as exc:
->             print(f"[ALERT:SPEAKER_ERR] {exc}")
->             return False
->
-> def build_alert_adapter() -> AlertTriggerAdapter:
->     mode = os.getenv("ALERT_MODE", "muted").lower()
->     if mode == "local":
->         return LocalSoundAdapter()
->     if mode == "speaker":
->         return WebhookSpeakerAdapter(os.environ["SPEAKER_URL"], os.environ["SPEAKER_TOKEN"])
->     return MutedAdapter()
-> ```
-> **Env toggle:** `ALERT_MODE=muted` (CI) | `local` (laptop) | `speaker` (PoE horn on VLAN 30).
+> **Solution (Ex 1 (`AlertTriggerAdapter` Interface + Factory)):** [[C2.3 Audio Alerts & Material-Equipment IoT — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~35 min) — Weighbridge LPR & MQTT
 
@@ -5672,27 +3229,7 @@ ALERT_MODE=muted python -c "from vision.alerts import build_alert_adapter; build
 
 - [ ] Sketch a lightweight **MQTT** (sensor messaging protocol) topic schema for dust, noise, and crane-load telemetry (`site/{site_id}/sensor/{type}`) so future **IoT** feeds slot straight into FastAPI + Postgres.
 
-> [!check]- Solution — Ex 2 (MQTT Topic Schema, Payloads & Postgres Table)
-> | Topic | QoS | Retain | Rate | Payload Fields |
-> |---|---|---|---|---|
-> | `site/{site_id}/sensor/dust` | `0` | `true` | 1 / 30 s | `device_id`, `pm25_ugm3`, `pm10_ugm3`, `temp_c`, `rh_pct`, `ts` |
-> | `site/{site_id}/sensor/noise` | `0` | `true` | 1 / 10 s | `device_id`, `dba_avg`, `dba_peak`, `limit_dba`, `ts` |
-> | `site/{site_id}/sensor/crane_load` | `1` | `true` | 1 / 2 s | `crane_id`, `hook_load_kg`, `rated_load_kg`, `wind_kmh`, `boom_angle_deg`, `overload`, `ts` |
-> | `site/{site_id}/weighbridge/event` | `1` | `false` | on event | `event_id`, `plate_no`, `gross_kg`, `tare_kg`, `net_kg`, `material`, `boq_po_id`, `ts` |
-> | `site/{site_id}/alert/speaker` | `1` | `false` | on trigger | `zone_id`, `violation_type`, `clip`, `ts` |
->
-> **Sample `crane_load` (auto-tickets on `overload: true` or `wind_kmh >= 40`):**
-> ```json
-> {"device_id": "crane_bb_02", "crane_id": "TC-02", "hook_load_kg": 4380, "rated_load_kg": 4000, "wind_kmh": 31.4, "boom_angle_deg": 42.0, "overload": true, "ts": "2026-12-23T14:22:10+05:30"}
-> ```
-> ```sql
-> CREATE TABLE iot_telemetry (
->   id BIGSERIAL PRIMARY KEY, site_id TEXT NOT NULL, sensor_type TEXT NOT NULL,
->   device_id TEXT NOT NULL, payload JSONB NOT NULL, is_alert BOOLEAN NOT NULL DEFAULT FALSE,
->   recorded_at TIMESTAMPTZ NOT NULL
-> );
-> CREATE INDEX ix_iot_site_type_ts ON iot_telemetry (site_id, sensor_type, recorded_at DESC);
-> ```
+> **Solution (Ex 2 (MQTT Topic Schema, Payloads & Postgres Table)):** [[C2.3 Audio Alerts & Material-Equipment IoT — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~15 min) — Light Review & Ship Check
 
@@ -5734,7 +3271,7 @@ ALERT_MODE=muted python -c "from vision.alerts import build_alert_adapter; build
 
 ---
 
-<!-- [27/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.4 Pilot Site BOM & Network Topology.md -->
+<!-- [27/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C2 - Post-MVP Hardware/C2.4 Pilot Site BOM & Network Topology.md -->
 
 # C2.4 Pilot Site BOM & Network Topology
 
@@ -5796,44 +3333,11 @@ python -c "lan_mb_hr=4.0*3600/8; wan_mb_hr=2.5; print(f'LAN={lan_mb_hr:.0f} MB/h
 
 - [ ] Build a clean pilot **Bill of Materials (BOM)** spreadsheet covering a 1-gate, 2-camera test deployment: cameras, **PoE** (Power over Ethernet) switch, Edge AI box, **UPS** (battery backup), **IP65** box, Cat6 cabling, IP speaker, 4G/5G failover router, and **QR** helmet tags.
 
-> [!check]- Solution — Ex 1 (1-Gate, 2-Camera Pilot BOM — Verified Math, INR)
-> | Item | Qty | Unit (₹) | Total (₹) | Spec |
-> |---|---:|---:|---:|---|
-> | 4MP PoE IP Camera (IP66, IR, WDR, RTSP/ONVIF) | 2 | 5,500 | 11,000 | Gate + crane/excavation |
-> | 8-Port Managed PoE+ Switch (802.1Q VLAN) | 1 | 7,500 | 7,500 | VLAN 10 / 20 / 30 |
-> | Edge AI Box (Jetson Orin Nano 8GB Super + 512GB NVMe) | 1 | 32,000 | 32,000 | Local YOLO + 72h buffer |
-> | Line-Interactive UPS (1 kVA) | 1 | 6,500 | 6,500 | ~45–60 min ride-through |
-> | IP65 Enclosure + DIN Rail + Fan/Filter | 1 | 5,500 | 5,500 | Shaded gate cabin |
-> | Cat6 Outdoor UV/Armored Cable (150 m + RJ45 + glands) | 1 | 6,000 | 6,000 | Pole-to-cabin runs |
-> | IP Horn Loudspeaker (PoE / HTTP / SIP) | 1 | 8,500 | 8,500 | Hindi/Marathi/EN deterrence |
-> | Industrial 4G/5G Failover Router (WireGuard) | 1 | 9,500 | 9,500 | Dual-SIM outbound uplink |
-> | UV-Laminated Smart Helmet QR/RFID Tags | 100 | 35 | 3,500 | Pilot cohort |
-> | Surge Protector + Earthing Kit | 1 | 2,500 | 2,500 | Lightning protection |
-> | **Subtotal (Ex-GST)** | — | — | **92,500** | *Verified* |
-> | **GST (18%)** | — | — | **16,650** | Claimable B2B credit |
-> | **Total Pilot BOM (Incl. GST)** | — | — | **₹1,09,150** | *Excl. SIM/cloud (~₹2.5k–₹5k/mo)* |
->
-> Keep **1 spare camera + 1 spare SIM** on site during the first 14 days.
+> **Solution (Ex 1 (1-Gate, 2-Camera Pilot BOM — Verified Math, INR)):** [[C2.4 Pilot Site BOM & Network Topology — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] Write a 1-page **Site IT & Firewall Checklist** you can hand straight to a Tier-1 developer's IT head (outbound ports, **VPN**, bandwidth estimate `MB/hr` per camera).
 
-> [!check]- Solution — Ex 2 (Site IT & Firewall Handover Checklist)
-> **1. VLAN Segmentation**
-> | VLAN | Subnet | Devices | Inter-VLAN Access | Internet |
-> |---|---|---|---|---|
-> | **VLAN 10** | `10.10.0.0/24` | IP Cameras, Edge AI Box (`eth0`) | Edge AI pulls RTSP (`554`) only | **DENY ALL** |
-> | **VLAN 20** | `10.20.0.0/24` | Gate Terminal, PDA Wi-Fi AP, LED Board | Push to Edge AI (`443`/`8000`) | **DENY ALL** |
-> | **VLAN 30** | `10.30.0.0/24` | IP Horn Speaker, Dust/Crane IoT | Edge AI triggers speaker/MQTT (`1883`) | **DENY ALL** |
-> | **VLAN 99** | `10.99.0.0/24` | Edge AI Box uplink (`eth1`), 4G Router | Outbound-only gateway | **ALLOW EGRESS** |
->
-> **2. Firewall Rules:** **Inbound DROP ALL** (block TCP `554`, `22`, `80/8080/443`, `4370`). **Outbound VLAN 99:** allow **UDP `51820`** (WireGuard), **TCP `443`** (TLS 1.3 sync), **UDP `123`** (NTP). Disable UPnP, P2P cloud, and default passwords.
->
-> **3. Bandwidth Budget (Verified):** LAN (1080p H.264 @ 4.0 Mbps) = **`1,800.0 MB/hr/cam`** (**`1.76 GB/hr/cam`**). WAN upload (5 KB JSON + 250 KB JPEG × 10–30/hr) ≈ **`2.5–7.5 MB/hr/cam`** (<10–15 GB/mo for 2 cams).
->
-> **4. Sign-Off:**
-> - [ ] Static DHCP reservations set for Edge Box, cameras, gate terminal, and speaker.
-> - [ ] External port scan confirms zero inbound open ports on site public IP.
-> - [ ] WireGuard tunnel auto-reconnect verified after simulated 5-minute power/SIM failover.
+> **Solution (Ex 2 (Site IT & Firewall Handover Checklist)):** [[C2.4 Pilot Site BOM & Network Topology — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~15 min) — Light Review & Ship Check
 
@@ -5874,7 +3378,7 @@ python -c "lan_mb_hr=4.0*3600/8; wan_mb_hr=2.5; print(f'LAN={lan_mb_hr:.0f} MB/h
 
 ---
 
-<!-- [28/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.3 BIM Pin-Drop NCR, RFI & CXO Rollup.md -->
+<!-- [28/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.3 BIM Pin-Drop NCR, RFI & CXO Rollup.md -->
 
 # C3.3 BIM Pin-Drop NCR, RFI & CXO Rollup
 *1-Week Module · Track C3 · Goal: Pin NCR/RFI defects on 2D plans (or 3D BIM) and roll sites into a CPI score*
@@ -5922,87 +3426,7 @@ print(f"Tier-1: {cpi(92, 95, 98)} | Watchlist: {cpi(74, 82, 86)} | Hold: {cpi(48
 
 - [ ] Build a clean 2D floor-plan pin-drop prototype in React: click anywhere on an SVG/image plan → drop a color-coded marker (**`NCR`** red defect / **`RFI`** amber question / `Closed` green) stored with normalized `(x, y)` coordinates in Postgres!
 
-> [!check]- Solution — Ex 1 (2D Floor-Plan Pin-Drop + Optional R3F 3D Pin Component)
-> ```sql
-> CREATE TABLE floor_plan_pins (
->   id BIGSERIAL PRIMARY KEY, site_id TEXT NOT NULL, floor_id TEXT NOT NULL,
->   pin_type TEXT NOT NULL CHECK (pin_type IN ('NCR', 'RFI')),
->   status TEXT NOT NULL CHECK (status IN ('OPEN', 'CLOSED')) DEFAULT 'OPEN',
->   x_pct NUMERIC(6, 5) NOT NULL CHECK (x_pct >= 0 AND x_pct <= 1),
->   y_pct NUMERIC(6, 5) NOT NULL CHECK (y_pct >= 0 AND y_pct <= 1),
->   note TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-> );
-> ```
-> **`src/components/FloorPlanPinDrop.tsx`**
-> ```tsx
-> import React, { useState } from "react";
->
-> interface Pin { id: number; pin_type: "NCR" | "RFI"; status: "OPEN" | "CLOSED"; x_pct: number; y_pct: number; note: string; }
-> const pinColor = (p: Pin) => (p.status === "CLOSED" ? "bg-emerald-500" : p.pin_type === "NCR" ? "bg-rose-500" : "bg-amber-400");
->
-> export const FloorPlanPinDrop: React.FC<{ imageUrl: string; apiBase: string; siteId: string; floorId: string }> = ({ imageUrl, apiBase, siteId, floorId }) => {
->   const [pins, setPins] = useState<Pin[]>([]);
->   const [pinType, setPinType] = useState<"NCR" | "RFI">("NCR");
->
->   const handlePlanClick = async (e: React.MouseEvent<HTMLDivElement>) => {
->     const rect = e.currentTarget.getBoundingClientRect();
->     const x_pct = Number(((e.clientX - rect.left) / rect.width).toFixed(5));
->     const y_pct = Number(((e.clientY - rect.top) / rect.height).toFixed(5));
->     const note = window.prompt(`${pinType} note:`, pinType === "NCR" ? "Honeycombing on column C4" : "Clarify slab sleeve offset");
->     if (!note) return;
->     const res = await fetch(`${apiBase}/api/v1/pins`, {
->       method: "POST", headers: { "Content-Type": "application/json" },
->       body: JSON.stringify({ site_id: siteId, floor_id: floorId, pin_type: pinType, status: "OPEN", x_pct, y_pct, note }),
->     });
->     setPins((prev) => [...prev, (await res.json()) as Pin]);
->   };
->
->   return (
->     <div className="space-y-3">
->       <div className="flex gap-2">
->         {(["NCR", "RFI"] as const).map((t) => (
->           <button key={t} onClick={() => setPinType(t)} className={`px-3 py-1 rounded text-xs font-semibold ${pinType === t ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-300"}`}>
->             Drop {t}
->           </button>
->         ))}
->       </div>
->       <div className="relative cursor-crosshair border border-slate-700 rounded-lg overflow-hidden" onClick={handlePlanClick}>
->         <img src={imageUrl} alt="Floor plan" className="w-full block select-none" />
->         {pins.map((p) => (
->           <button key={p.id} title={`${p.pin_type} (${p.status}): ${p.note}`} onClick={(ev) => ev.stopPropagation()} style={{ left: `${p.x_pct * 100}%`, top: `${p.y_pct * 100}%` }} className={`absolute -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 border-white shadow ${pinColor(p)}`} />
->         ))}
->       </div>
->     </div>
->   );
-> };
-> ```
-> **3D upgrade (`BimPinScene.tsx`):**
-> ```tsx
-> import React, { useState } from "react";
-> import { Canvas } from "@react-three/fiber";
-> import { OrbitControls } from "@react-three/drei";
->
-> export const BimPinScene: React.FC = () => {
->   const [pins, setPins] = useState<[number, number, number][]>([]);
->   return (
->     <Canvas camera={{ position: [6, 5, 6], fov: 45 }} className="h-80 rounded-lg bg-slate-950">
->       <ambientLight intensity={0.7} />
->       <directionalLight position={[8, 10, 5]} intensity={1} />
->       <mesh onClick={(e) => { e.stopPropagation(); setPins((p) => [...p, [e.point.x, e.point.y, e.point.z]]); }}>
->         <boxGeometry args={[6, 0.3, 4]} />
->         <meshStandardMaterial color="#334155" />
->       </mesh>
->       {pins.map((pos, idx) => (
->         <mesh key={idx} position={[pos[0], pos[1] + 0.25, pos[2]]}>
->           <sphereGeometry args={[0.16, 16, 16]} />
->           <meshStandardMaterial color="#f43f5e" />
->         </mesh>
->       ))}
->       <OrbitControls />
->     </Canvas>
->   );
-> };
-> ```
+> **Solution (Ex 1 (2D Floor-Plan Pin-Drop + Optional R3F 3D Pin Component)):** [[C3.3 BIM Pin-Drop NCR, RFI & CXO Rollup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~35 min) — CXO Rollup & CPI
 
@@ -6016,21 +3440,7 @@ print(f"Tier-1: {cpi(92, 95, 98)} | Watchlist: {cpi(74, 82, 86)} | Hold: {cpi(48
 
 - [ ] Write the formula for a basic **Contractor Performance Index** combining *Safety Score (**MTTR** + **PPE %**)*, *Attendance Reliability*, and *Verified vs Claimed **JMS** (paper claim) accuracy*.
 
-> [!check]- Solution — Ex 2 (Contractor Performance Index Formula & Worked Examples)
-> $$\text{CPI} = 0.40 \cdot S_{\text{safety}} + 0.30 \cdot S_{\text{attendance}} + 0.30 \cdot S_{\text{jms}}$$
-> - **`S_safety`:** `0.60 × PPE_compliance_pct + 0.40 × max(0, 100 − 4 × max(0, MTTR_min − 5))`
-> - **`S_attendance`:** `min(100, 100 × green_man_days / scheduled_man_days)`
-> - **`S_jms`:** `max(0, 100 × (1 − abs(claimed_days − verified_days) / max(1, claimed_days)))`
->
-> ```python
-> def contractor_performance_index(safety_score: float, attendance_score: float, jms_accuracy: float) -> float:
->     return round(0.40 * safety_score + 0.30 * attendance_score + 0.30 * jms_accuracy, 1)
->
-> print("Tier-1 Reliable:", contractor_performance_index(92, 95, 98))  # 94.7 -> Instant NBFC
-> print("Watchlist:      ", contractor_performance_index(74, 82, 86))  # 80.0 -> Standard Review
-> print("High-Risk:      ", contractor_performance_index(48, 65, 58))  # 56.1 -> Hold Payout
-> ```
-> **CPI ≥ 85** unlocks same-day NBFC financing; **CPI < 65** requires project-director sign-off.
+> **Solution (Ex 2 (Contractor Performance Index Formula & Worked Examples)):** [[C3.3 BIM Pin-Drop NCR, RFI & CXO Rollup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -6062,7 +3472,7 @@ print(f"Tier-1: {cpi(92, 95, 98)} | Watchlist: {cpi(74, 82, 86)} | Hold: {cpi(48
 
 ---
 
-<!-- [29/31] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.4 DPDP Privacy, Aadhaar & Fintech Rails.md -->
+<!-- [29/32] Full Stack Developer Roadmap/Track C - Gaurav's Startup/C3 - Enterprise & Scale/C3.4 DPDP Privacy, Aadhaar & Fintech Rails.md -->
 
 # C3.4 DPDP Privacy, Aadhaar & Fintech Rails
 *1-Week Module · Track C3 · Goal: Lock down DPDP privacy, tokenized KYC, and integer-paise escrow rails before live payouts*
@@ -6118,50 +3528,7 @@ print(f"gross=₹{gross_paise/100:,.2f} | fee=₹{fee_paise/100:,.2f} | net=₹{
 
 - [ ] Audit your MVP `workers` table: confirm **no plaintext Aadhaar number, PAN, or raw face image** (protected **PII**) ever leaves the edge/**KYC** boundary or lands in application logs!
 
-> [!check]- Solution — Ex 1 (Tokenized Schema + Automated PII Audit Script)
-> ```sql
-> CREATE TABLE workers (
->   worker_id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, site_id TEXT NOT NULL, trade TEXT NOT NULL,
->   kyc_verified BOOLEAN NOT NULL DEFAULT FALSE, provider_ref_id TEXT UNIQUE, id_last4 CHAR(4),
->   induction_expires_at DATE NOT NULL, consent_version TEXT NOT NULL, consent_lang TEXT NOT NULL,
->   retention_until DATE NOT NULL
-> );
-> ```
-> **`scripts/audit_pii.py`**
-> ```python
-> import pathlib, re, sys
->
-> PATTERNS = {
->     "RAW_AADHAAR_CANDIDATE": re.compile(r"(?<!\d)[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}(?!\d)"),
->     "RAW_PAN": re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b"),
->     "INLINE_IMAGE_BLOB": re.compile(r"data:image/(jpeg|jpg|png);base64,[A-Za-z0-9+/=]{100,}"),
-> }
-> FORBIDDEN_COLUMNS = {"aadhaar", "aadhaar_no", "aadhaar_number", "pan", "pan_number", "face_template", "fingerprint"}
->
-> def scan_logs_and_sql(root: str = ".") -> int:
->     hits = 0
->     for path in pathlib.Path(root).rglob("*"):
->         if path.suffix not in {".log", ".json", ".sql", ".py"} or ".git" in path.parts:
->             continue
->         text = path.read_text(encoding="utf-8", errors="ignore")
->         for label, rx in PATTERNS.items():
->             for m in rx.finditer(text):
->                 print(f"FAIL [{label}] {path}: {m.group(0)[:24]}...")
->                 hits += 1
->         if path.suffix == ".sql":
->             lower = text.lower()
->             for col in FORBIDDEN_COLUMNS:
->                 if re.search(rf"\b{col}\b\s+(text|varchar|char|bytea)", lower):
->                     print(f"FAIL [FORBIDDEN_COL] {path}: column '{col}'")
->                     hits += 1
->     if hits == 0:
->         print("PASS: Zero plaintext Aadhaar, PAN, forbidden columns, or raw face blobs found.")
->     return hits
->
-> if __name__ == "__main__":
->     sys.exit(1 if scan_logs_and_sql(sys.argv[1] if len(sys.argv) > 1 else ".") > 0 else 0)
-> ```
-> **Run:** `python scripts/audit_pii.py ./logs` and `python scripts/audit_pii.py ./migrations` (non-zero exit blocks CI).
+> **Solution (Ex 1 (Tokenized Schema + Automated PII Audit Script)):** [[C3.4 DPDP Privacy, Aadhaar & Fintech Rails — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~40 min) — RLS, DPDP & Escrow Ledger
 
@@ -6176,29 +3543,7 @@ print(f"gross=₹{gross_paise/100:,.2f} | fee=₹{fee_paise/100:,.2f} | net=₹{
 
 - [ ] Draft a 1-page **Data Flow & Consent Diagram** separating **PII** (isolated encrypted vault) from analytics/dashboard telemetry (tokenized worker IDs).
 
-> [!check]- Solution — Ex 2 (DPDP Data Flow Diagram + NBFC Escrow Ledger Schema)
-> ```mermaid
-> flowchart LR
->   W["Worker Onboarding (Vernacular Consent: HI/MR/EN)"] --> KYC["Licensed KYC / Gate Provider (Edge Boundary)"]
->   KYC -->|"Opaque provider_ref_id + kyc_verified=true"| V[("Isolated Consent & KYC Vault (RLS + KMS)")]
->   KYC -->|"Tokenized worker_id only (NO Aadhaar/Face)"| APP[("Core DB: gate_events / ra_bill_lines")]
->   APP --> DASH["Command Center / CXO Analytics (Zero PII)"]
->   APP -->|"Signed Outbox Webhook (HMAC)"| NBFC["NBFC Financing / Acko Insurance / SAP ERP"]
-> ```
-> **DPDP policy:** attendance/safety/RA billing purpose only · immutable `(worker_id, consent_lang, purpose_code, consented_at, withdrawn_at)` · snapshots purged after `90–180 days`, tokenized audit hashes kept `7–8 years`.
->
-> ```sql
-> CREATE TABLE escrow_settlements (
->   id BIGSERIAL PRIMARY KEY, ra_bill_id TEXT NOT NULL UNIQUE, site_id TEXT NOT NULL, subcontractor_id TEXT NOT NULL,
->   gross_certified_paise BIGINT NOT NULL CHECK (gross_certified_paise > 0),
->   platform_fee_bps INTEGER NOT NULL CHECK (platform_fee_bps >= 0 AND platform_fee_bps <= 500),
->   platform_fee_paise BIGINT NOT NULL GENERATED ALWAYS AS ((gross_certified_paise * platform_fee_bps) / 10000) STORED,
->   net_subcontractor_paise BIGINT NOT NULL GENERATED ALWAYS AS (gross_certified_paise - ((gross_certified_paise * platform_fee_bps) / 10000)) STORED,
->   nbfc_partner_ref TEXT, status TEXT NOT NULL CHECK (status IN ('PENDING', 'DISBURSED', 'HELD_AUDIT')),
->   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-> );
-> ```
-> **Verified (`100 bps = 1.00%` on ₹5,00,000):** gross `50,000,000` p (`₹5,00,000.00`) · fee `500,000` p (`₹5,000.00`) · net `49,500,000` p (`₹4,95,000.00`). Settle real funds only via RBI-licensed escrow/NBFC partners.
+> **Solution (Ex 2 (DPDP Data Flow Diagram + NBFC Escrow Ledger Schema)):** [[C3.4 DPDP Privacy, Aadhaar & Fintech Rails — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -6234,7 +3579,7 @@ print(f"gross=₹{gross_paise/100:,.2f} | fee=₹{fee_paise/100:,.2f} | net=₹{
 
 ---
 
-<!-- [30/31] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/DSA Interview Track (Lean).md -->
+<!-- [30/32] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/DSA Interview Track (Lean).md -->
 
 # DSA Interview Track (Lean)
 *1-Week Module · Track D · Goal: Ship 2–3 pattern-focused problems in Python & port 1 to Modern C++17*
@@ -6283,62 +3628,7 @@ print(f"Flagged overlap: {overlap} min")
 
 - [ ] Pick 1 pattern per week (e.g., **Intervals** for shift overlap/overtime detection in Gaurav's Startup, **Priority Queues / Graphs** for A\* (heuristic grid search) in Robotics!).
 
-> [!check]- Solution — Ex 1 (Python: Intervals Shift Overlap + A\* Grid)
-> ```python
-> def merge_shifts(intervals: list[tuple[int, int]]) -> tuple[list[tuple[int, int]], int]:
->     if not intervals:
->         return [], 0
->     ordered = sorted(intervals, key=lambda x: x[0])
->     merged = [list(ordered[0])]
->     overlap = 0
->     for start, end in ordered[1:]:
->         prev = merged[-1]
->         if start < prev[1]:
->             overlap += min(prev[1], end) - start
->             prev[1] = max(prev[1], end)
->         else:
->             merged.append([start, end])
->     return [(s, e) for s, e in merged], overlap
->
-> merged, dup_mins = merge_shifts([(480, 720), (690, 960), (1020, 1200)])
-> assert merged == [(480, 960), (1020, 1200)] and dup_mins == 30
-> print("Merged:", merged, "| Flagged overlap min:", dup_mins)
-> ```
-> ```python
-> import heapq
->
-> def astar_grid(grid: list[list[int]], start: tuple[int, int], goal: tuple[int, int]) -> list[tuple[int, int]]:
->     rows, cols = len(grid), len(grid[0])
->     h = lambda p: abs(p[0] - goal[0]) + abs(p[1] - goal[1])
->     pq: list[tuple[int, int, tuple[int, int]]] = [(h(start), 0, start)]
->     g_score = {start: 0}
->     parent: dict[tuple[int, int], tuple[int, int]] = {}
->     while pq:
->         _, g, curr = heapq.heappop(pq)
->         if curr == goal:
->             path = [curr]
->             while curr in parent:
->                 curr = parent[curr]
->                 path.append(curr)
->             return list(reversed(path))
->         if g > g_score.get(curr, float("inf")):
->             continue
->         r, c = curr
->         for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
->             nr, nc = r + dr, c + dc
->             if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 0:
->                 nxt, ng = (nr, nc), g + 1
->                 if ng < g_score.get(nxt, float("inf")):
->                     g_score[nxt] = ng
->                     parent[nxt] = curr
->                     heapq.heappush(pq, (ng + h(nxt), ng, nxt))
->     return []
->
-> grid = [[0, 0, 0, 0], [1, 1, 0, 1], [0, 0, 0, 0]]
-> path = astar_grid(grid, (0, 0), (2, 0))
-> assert path[0] == (0, 0) and path[-1] == (2, 0) and len(path) == 7
-> print("A* path:", path)
-> ```
+> **Solution (Ex 1 (Python: Intervals Shift Overlap + A\* Grid)):** [[DSA Interview Track (Lean) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~30 min) — Port 1 to Modern C++17
 
@@ -6352,45 +3642,7 @@ print(f"Flagged overlap: {overlap} min")
 
 - [ ] Solve 2 problems in Python **and** port 1 per fortnight into **Modern C++** (using `std::vector` and `const&` — directly feeds Robotics B1!).
 
-> [!check]- Solution — Ex 2 (Modern C++17 `merge_shifts`)
-> Compile: `g++ -std=c++17 -O2 -Wall -Wextra merge_shifts.cpp -o merge_shifts && ./merge_shifts`
-> ```cpp
-> #include <algorithm>
-> #include <cassert>
-> #include <iostream>
-> #include <utility>
-> #include <vector>
->
-> using Interval = std::pair<int, int>;
->
-> std::pair<std::vector<Interval>, int> merge_shifts(std::vector<Interval> intervals) {
->     if (intervals.empty()) return {{}, 0};
->     std::sort(intervals.begin(), intervals.end(),
->               [](const Interval& a, const Interval& b) { return a.first < b.first; });
->     std::vector<Interval> merged;
->     merged.reserve(intervals.size());
->     merged.push_back(intervals.front());
->     int overlap_minutes = 0;
->     for (std::size_t i = 1; i < intervals.size(); ++i) {
->         auto& prev = merged.back();
->         const auto& curr = intervals[i];
->         if (curr.first < prev.second) {
->             overlap_minutes += std::min(prev.second, curr.second) - curr.first;
->             prev.second = std::max(prev.second, curr.second);
->         } else {
->             merged.push_back(curr);
->         }
->     }
->     return {merged, overlap_minutes};
-> }
->
-> int main() {
->     auto [merged, dup_mins] = merge_shifts({{480, 720}, {690, 960}, {1020, 1200}});
->     assert(merged.size() == 2 && merged[0].first == 480 && merged[0].second == 960 && dup_mins == 30);
->     std::cout << "Merged count: " << merged.size() << " | Overlap min: " << dup_mins << "\n";
->     return 0;
-> }
-> ```
+> **Solution (Ex 2 (Modern C++17 `merge_shifts`)):** [[DSA Interview Track (Lean) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -6426,7 +3678,7 @@ print(f"Flagged overlap: {overlap} min")
 
 ---
 
-<!-- [31/31] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/Robotics Synergy Bridge (Shared CV & Edge).md -->
+<!-- [31/32] Full Stack Developer Roadmap/Track D - Lean CS & Bridge/Robotics Synergy Bridge (Shared CV & Edge).md -->
 
 # Robotics Synergy Bridge (Shared CV & Edge)
 *1-Week Module · Track D · Goal: Write one framework-agnostic detector class and reuse it across FastAPI & ROS 2*
@@ -6486,31 +3738,7 @@ print(asdict(Detection("no_helmet", 0.91, (120, 48, 210, 165))))
 
 - [ ] Keep **one shared `vision-benchmarks.md`** recording every FPS / latency (`p50`, `p95`) run on your Lenovo LOQ RTX 4060 and Raspberry Pi 5 — reuse those numbers in *both* Gaurav's hardware spec AND your `robotics-portfolio` README!
 
-> [!check]- Solution — Ex 1 (`vision-benchmarks.md` + `bench_detector.py`)
-> ```markdown
-> # Shared Vision Benchmarks (Con-Fin-Ops Edge + Robotics B3/B6)
-> | Date | Device | Model & Format | Input Size | Preprocess (ms) | Inference (ms) | Total (ms) | FPS | Peak RAM / VRAM | Notes |
-> |---|---|---|---|---|---|---|---|---|---|
-> | 2026-12-26 | Lenovo LOQ RTX 4060 | YOLOv10n (FP16 TensorRT) | 640×640 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | Baseline GPU |
-> | 2026-12-26 | RPi 5 (8GB, ARM64) | YOLOv10n (ONNX INT8/FP32) | 640×640 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | Target ≤300 ms |
-> ```
-> ```python
-> import time, numpy as np
->
-> def benchmark_detector(detector, frames: int = 100, warmup: int = 10, size: tuple[int, int] = (640, 640)):
->     dummy = np.zeros((size[1], size[0], 3), dtype=np.uint8)
->     for _ in range(warmup):
->         detector.detect(dummy)
->     latencies_ms = []
->     for _ in range(frames):
->         t0 = time.perf_counter()
->         detector.detect(dummy)
->         latencies_ms.append((time.perf_counter() - t0) * 1000.0)
->     arr = np.array(latencies_ms)
->     p50, p95 = float(np.percentile(arr, 50)), float(np.percentile(arr, 95))
->     print(f"p50={p50:.1f} ms | p95={p95:.1f} ms | mean_FPS={1000.0 / arr.mean():.1f}")
-> ```
-> Track `p95` tail latency against Gaurav's ~300 ms alert SLA.
+> **Solution (Ex 1 (`vision-benchmarks.md` + `bench_detector.py`)):** [[Robotics Synergy Bridge (Shared CV & Edge) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~40 min) — One Edge Box (RPi 5)
 
@@ -6525,70 +3753,7 @@ print(asdict(Detection("no_helmet", 0.91, (120, 48, 210, 165))))
 
 - [ ] When you wrap YOLO in a ROS 2 node for Robotics B3, reuse the exact detector class you wrote for Gaurav's `C1.2` PPE (Personal Protective Equipment) pipeline.
 
-> [!check]- Solution — Ex 2 (`shared_vision/detector.py` + ROS 2 Wrapper)
-> ```python
-> from dataclasses import dataclass
-> import numpy as np
->
-> @dataclass(frozen=True)
-> class Detection:
->     label: str
->     confidence: float
->     bbox_xyxy: tuple[int, int, int, int]
->
-> class PPEDetector:
->     def __init__(self, weights_path: str, conf_thresh: float = 0.45):
->         from ultralytics import YOLO
->         self.model = YOLO(weights_path)
->         self.conf_thresh = conf_thresh
->
->     def detect(self, frame_bgr: np.ndarray) -> list[Detection]:
->         results = self.model.predict(frame_bgr, conf=self.conf_thresh, verbose=False)
->         out: list[Detection] = []
->         for r in results:
->             for box in r.boxes:
->                 x1, y1, x2, y2 = (int(v) for v in box.xyxy[0].tolist())
->                 out.append(Detection(
->                     label=r.names[int(box.cls[0])],
->                     confidence=float(box.conf[0]),
->                     bbox_xyxy=(x1, y1, x2, y2),
->                 ))
->         return out
-> ```
-> ```python
-> import json
-> from dataclasses import asdict
-> import rclpy
-> from rclpy.node import Node
-> from sensor_msgs.msg import Image
-> from std_msgs.msg import String
-> from cv_bridge import CvBridge
-> from shared_vision.detector import PPEDetector
->
-> class PPEDetectorNode(Node):
->     def __init__(self):
->         super().__init__("ppe_detector_node")
->         self.detector = PPEDetector(self.declare_parameter("weights_path", "yolov10n.onnx").value)
->         self.bridge = CvBridge()
->         self.pub = self.create_publisher(String, "/perception/detections", 10)
->         self.create_subscription(Image, "/camera/image_raw", self._on_image, 10)
->
->     def _on_image(self, msg: Image) -> None:
->         frame_bgr = self.bridge.imgmsg_to_cv2(msg, desired_encoding="bgr8")
->         dets = [asdict(d) for d in self.detector.detect(frame_bgr)]
->         out = String()
->         out.data = json.dumps({"stamp_sec": msg.header.stamp.sec, "detections": dets})
->         self.pub.publish(out)
->
-> def main(args=None):
->     rclpy.init(args=args)
->     node = PPEDetectorNode()
->     try:
->         rclpy.spin(node)
->     finally:
->         node.destroy_node()
->         rclpy.shutdown()
-> ```
+> **Solution (Ex 2 (`shared_vision/detector.py` + ROS 2 Wrapper)):** [[Robotics Synergy Bridge (Shared CV & Edge) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -6626,14 +3791,43 @@ print(asdict(Detection("no_helmet", 0.91, (120, 48, 210, 165))))
 
 ---
 
+<!-- [32/32] Full Stack Developer Roadmap/confinops-backlog.md -->
+
+# Con-Fin-Ops Startup Backlog (Moved Out of Core Study Plan)
+
+*Per [[2027-2028 Master Plan]], these items belong to **Gaurav's startup backlog** — not your core daily Full Stack AI / Robotics study track. Pull one feature here only when a startup milestone requires it.*
+
+## Hardware & Edge Selection (`C2`)
+- `C2.1` Edge-AI Box & Camera Sizing (300ms target)
+- `C2.2` Gate Hardware, PDAs & Smart Helmet QR
+- `C2.3` Audio Alerts & Material-Equipment IoT
+- `C2.4` Pilot Site BOM & Network Topology
+
+## Enterprise & Domain-Specific (`C3`)
+- `C3.1` WhatsApp Vernacular Voice Ingestion
+- `C3.2` SAM 2 Metrology & As-Built QA
+- `C3.3` BIM Pin-Drop NCR, RFI & CXO Rollup
+- `C3.4` DPDP Privacy, Aadhaar & Fintech Rails
+
+## Rule
+- Keep **one active feature at a time** across `SCARF` and `Con-Fin-Ops`.
+- Core study flagship stays **`SCARF`** (see Section 3C of [[2027-2028 Master Plan]]).
+
+
+---
+
 # Google Deepmind Robotics Roadmap
 
 
 ---
 
-<!-- [1/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/00. Roadmap Hub & Parallel Study Plan.md -->
+<!-- [1/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/00. Roadmap Hub & Parallel Study Plan.md -->
 
 # Roadmap Hub & Parallel Study Plan
+
+> [!important] 2027–2028 Phased Plan ([[2027-2028 Master Plan]])
+> Switch from parallel tracks to **one robotics phase at a time with pass/fail gates**. Exercise solutions are now in `solutions/` (try 30 min first!), and use [[TEMPLATE|lab-notebook/TEMPLATE.md]] for every experiment.
+
 
 *1-Week Module · 00 - Start Here · Goal: Launch your ₹0 Sim → Humanoid parallel study loop on LOQ + RPi 5*
 
@@ -6697,13 +3891,7 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader &&
 
 > **Why it matters:** Anchors the 4 robotics pillars (perception, estimation/planning, control/sim, learning) and the `branch → commit → push` workflow before you write code.
 
-> [!check]- Solution — Hardware & Compute Setup Quick Check
-> ```bash
-> nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
-> ls -l /dev/video*
-> ssh rpi5 "uname -a && nproc"
-> ```
-> **Pass:** RTX 4060 `VRAM` (GPU memory) noted (4 vs 8 GB), `/dev/video0` visible, passwordless `ssh rpi5` (`SSH` = remote terminal login) working.
+> **Solution (Hardware & Compute Setup Quick Check):** [[00. Roadmap Hub & Parallel Study Plan — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Kevin Wood Spine (ROS 2 & OpenCV Part 1)
 
@@ -6714,11 +3902,7 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader &&
 
 > **Why it matters:** Introduces `ROS 2` nodes/topics/services/actions and how `/dev/video0` webcam frames flow into perception code.
 
-> [!check]- Solution — Recommended Starter Pairs
-> Stick with **one** for 2 weeks:
-> - **Math + Sim:** `Linear Algebra & 3D Transforms` (35m) + `MuJoCo Core` (60m) — load Unitree G1 / cartpole, test `mj_step` (advance physics 1 step).
-> - **AI + Middleware:** `Perceptron & Gradient Descent` (35m) + `ROS 2 Jazzy Core` (60m) — pub/sub between LOQ and RPi 5.
-> - **Log (10m):** commit + 3 lines: *(1) ran, (2) broke, (3) root cause / next*.
+> **Solution (Recommended Starter Pairs):** [[00. Roadmap Hub & Parallel Study Plan — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~40 min) — Dynamics, RL & Learning Hubs
 
@@ -6729,11 +3913,7 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader &&
 
 > **Why it matters:** Shows the core `RL` (reinforcement learning) loop: `obs` (sensor reading) → policy → action → `mj_step` (physics step) → reward.
 
-> [!check]- Solution — Portfolio Milestone Targets
-> 1. **Stage 1 (Wk 1–3):** `opencv-aruco-tracker` — `6DoF` (3D position + rotation) webcam pose + Rerun + LOQ vs RPi 5 `FPS` (frames per second).
-> 2. **Stage 2 (Mo 1–2):** `mujoco-ros2-bridge` — MuJoCo (LOQ) ↔ `ROS 2` (robot middleware) `PID`/`MPC` (feedback / look-ahead controllers) on RPi 5 + latency plot.
-> 3. **Stage 3 (Mo 2–4):** `g1-locomotion-rl` — `PPO` (RL algorithm) humanoid walking + `DR` (domain randomization) + push-recovery video.
-> 4. **Stage 4 (Mo 4–6):** `aloha-lerobot-eval` — `ACT`/`Diffusion`/`SmolVLA` (AI manipulation policies) over 20 rollouts + post-mortem.
+> **Solution (Portfolio Milestone Targets):** [[00. Roadmap Hub & Parallel Study Plan — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -6759,9 +3939,13 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader &&
 
 ---
 
-<!-- [2/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/01. Hardware & Compute Setup (LOQ + RPi 5).md -->
+<!-- [2/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/01. Hardware & Compute Setup (LOQ + RPi 5).md -->
 
 # Hardware & Compute Setup (LOQ + RPi 5)
+
+> [!important] 2027 Container Standard ([[2027-2028 Master Plan]])
+> Keep Arch + Ubuntu dual-boot, but run all robotics inside **one pinned ROS 2 Jazzy Docker container** (supported to May 2029). Move to Lyrical only once all required packages support it.
+
 
 *1-Week Module · 00 - Start Here · Goal: Verify GPU VRAM, webcam FPS, dual-boot Linux, and headless RPi 5 SSH*
 
@@ -6806,51 +3990,15 @@ python3 -c "import torch; print(torch.cuda.is_available())"
 
 - [x] **Ex 1 (VRAM Audit):** Run `nvidia-smi` on Linux and write your exact `GPU` model + `VRAM` (GPU memory) + driver version at the bottom of this note.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> nvidia-smi
-> nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
-> python3 -c "import torch; print('CUDA:', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')"
-> ```
-> Log format: `GPU: NVIDIA GeForce RTX 4060 Laptop GPU | VRAM: 8188 MiB (or 4096 MiB) | Driver: 550.xx.xx | CUDA: True`. If `CUDA: False`, boot Linux and match PyTorch's CUDA wheel to `nvidia-smi`.
+> **Solution (Ex 1):** [[01. Hardware & Compute Setup (LOQ + RPi 5) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [x] **Ex 2 (Fast Python Tooling):** Install `uv` (fast Python package manager: `curl -LsSf https://astral.sh/uv/install.sh | sh`) and create a clean `robotics` `venv` (isolated virtual environment) with `mujoco` and `opencv-python`.
 
-> [!check]- Solution — Ex 2
-> ```bash
-> curl -LsSf https://astral.sh/uv/install.sh | sh
-> source "$HOME/.local/bin/env"
-> mkdir -p ~/robotics-env && cd ~/robotics-env
-> uv venv robotics --python 3.11
-> source robotics/bin/activate
-> uv pip install mujoco opencv-python numpy matplotlib
-> python -c "import mujoco, cv2; print('mujoco:', mujoco.__version__, 'cv2:', cv2.__version__)"
-> ```
-> Isolates pip wheels from `/opt/ros/jazzy` at 10–20× pip speed.
+> **Solution (Ex 2):** [[01. Hardware & Compute Setup (LOQ + RPi 5) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [x] **Ex 3 (Webcam Check):** Write a 10-line Python script using `cv2.VideoCapture(0)` that displays your webcam feed and prints its live `FPS` (frames per second); exit on `q`.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import time, cv2
-> cap = cv2.VideoCapture(0)
-> assert cap.isOpened(), "Could not open /dev/video0"
-> prev = time.perf_counter()
-> while True:
->     ok, frame = cap.read()
->     if not ok:
->         break
->     now = time.perf_counter()
->     fps = 1.0 / max(now - prev, 1e-6)  # avoid divide-by-zero if delta is tiny
->     prev = now
->     cv2.putText(frame, f"FPS: {fps:5.1f}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 0), 2)
->     cv2.imshow("LOQ Webcam Check", frame)
->     if (cv2.waitKey(1) & 0xFF) == ord("q"):
->         break
-> cap.release()
-> cv2.destroyAllWindows()
-> ```
-> Expect `FPS: ~30.0`. If `/dev/video0` fails, try index `1` or `2`.
+> **Solution (Ex 3):** [[01. Hardware & Compute Setup (LOQ + RPi 5) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Dual-Boot Arch, Ubuntu & ROS 2
 
@@ -6872,42 +4020,23 @@ python3 -c "import torch; print(torch.cuda.is_available())"
 
 - [ ] **Ex 4 (SSH Alias):** Configure `~/.ssh/config` on your LOQ so `ssh rpi5` (`SSH` = encrypted remote login) logs into your Raspberry Pi 5 without typing its IP or password.
 
-> [!check]- Solution — Ex 4
-> ```bash
-> ssh-keygen -t ed25519 -C "loq-to-rpi5"
-> ssh-copy-id ubuntu@rpi5.local
-> cat <<'EOF' >> ~/.ssh/config
-> Host rpi5
->     HostName rpi5.local
->     User ubuntu
->     IdentityFile ~/.ssh/id_ed25519
->     ServerAliveInterval 30
-> EOF
-> chmod 600 ~/.ssh/config
-> ssh rpi5 "hostname && free -h"
-> ```
-> If `mDNS` (`.local` name lookup) fails, swap `HostName` for the Pi's static IP (`hostname -I`).
+> **Solution (Ex 4):** [[01. Hardware & Compute Setup (LOQ + RPi 5) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
-### Day 4 (~50 min, Moved to Thursday) — ROS 2 Video, Docs, MuJoCo & Git Sync
+### Day 4 (~50 min) — ROS 2 Jazzy (Docker), Docs, MuJoCo & Git Sync
 
 - [ ] Watch [ROS 2 Jazzy on RPi 5 & Ubuntu](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) *(cap at 50m slice per session)*
-- [ ] Skim [ROS 2 Lyrical Docs](https://docs.ros.org/en/lyrical/index.html) *(or [Jazzy Docs](https://docs.ros.org/en/jazzy/index.html))*
-- [ ] Install ROS 2 Lyrical Luth on RPi 5 & match `ROS_DOMAIN_ID` with LOQ
+- [ ] Skim [ROS 2 Jazzy Docs](https://docs.ros.org/en/jazzy/index.html) *(optional later: [Lyrical Docs](https://docs.ros.org/en/lyrical/index.html))*
+- [ ] Pin **ROS 2 Jazzy in Docker** on LOQ & RPi 5 & match `ROS_DOMAIN_ID`
 - [ ] Review SSH/branch/push in [Git & GitHub Crash Course](https://www.youtube.com/watch?v=mAFoROnOfHs)
 - [ ] Skim [MuJoCo Repo](https://github.com/google-deepmind/mujoco) & [LeRobot Docs](https://huggingface.co/docs/lerobot/en/installation)
 
-> **Why it matters:** Keeps all ROS 2 theory and setup grouped cleanly on Thursday right after the Pi 5 camera + PPE model work.
+> **Why it matters:** Running ROS 2 Jazzy in one pinned container keeps your LOQ and RPi 5 reproducible (supported to May 2029) without OS conflicts.
 
 **Try it:**
 
 - [ ] **Ex 5 (First Sim Sanity Check):** Run `python -m mujoco.viewer` and drag-drop a robot `XML` (`MJCF` model file) from `mujoco_menagerie` (e.g., Unitree G1) to watch physics live!
 
-> [!check]- Solution — Ex 5
-> ```bash
-> source ~/robotics-env/robotics/bin/activate
-> python -m mujoco.viewer --mjcf ~/mujoco_menagerie/unitree_g1/scene.xml
-> ```
-> Controls: **Space** pause/step · **Left/Right/Scroll** orbit/pan/zoom · **Double-click + Ctrl+Right-drag** push force. G1 collapses under gravity until Module B4 adds control.
+> **Solution (Ex 5):** [[01. Hardware & Compute Setup (LOQ + RPi 5) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -6933,9 +4062,13 @@ python3 -c "import torch; print(torch.cuda.is_available())"
 
 ---
 
-<!-- [3/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/02. Capstone Progression (Sim to Humanoid).md -->
+<!-- [3/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/00 - Start Here/02. Capstone Progression (Sim to Humanoid).md -->
 
 # Capstone Progression (Sim → Humanoid Portfolio)
+
+> [!important] Updated to Phases 0–7 ([[2027-2028 Master Plan]])
+> **Phase 0 (Jan 2027):** AI calisthenics rep judge · **Mar–May:** Pan-tilt head (CAD→Sim→Real) · **Phase 1:** Digital twin · **Phase 2:** Balance lab (PID/LQR/MPC+KF) · **Phase 3:** Walk + JAX + G1 · **Phase 4:** Calisthenics on humanoid (GMR+mjlab) · **Phase 5:** Design humanoid in sim · **Phase 6:** 1 joint → 1 leg (2028, funded) · **Phase 7:** Full build.
+
 
 *1-Week Module · 00 - Start Here · Goal: Scaffold your public 5-stage robotics-portfolio repo and Sim → Humanoid roadmap*
 
@@ -6975,27 +4108,7 @@ mkdir -p ~/robotics-portfolio/{stage1_perception,stage2_bridge,stage3_humanoid_r
 
 - [ ] Create a public GitHub repo `robotics-portfolio` with a clean README outlining Stages 1–4.
 
-> [!check]- Solution — `robotics-portfolio` Repo Setup & README Skeleton
-> ```bash
-> mkdir -p ~/robotics-portfolio/{stage1_perception,stage2_bridge,stage3_humanoid_rl,stage4_manipulation_vla}
-> cd ~/robotics-portfolio && git init -b main
-> cat <<'EOF' > README.md
-> # Robotics Portfolio (Sim → Humanoid)
->
-> | Stage | Project | Stack | Status | Key Artifact |
-> |---|---|---|---|---|
-> | 1 | Live Perception Node | OpenCV, ArUco, YOLO/TAPNet, Rerun | In Progress | 30s clip + FPS table |
-> | 2 | Distributed Sim-to-Edge Bridge | MuJoCo (LOQ) ↔ ROS 2 Jazzy (RPi 5) | Queued | DDS latency plot |
-> | 3 | Unitree G1 RL Locomotion | `mujoco_playground` / Isaac Lab, PPO | Queued | Push-recovery side-by-side |
-> | 4 | Bimanual Manipulation & VLA | `aloha_sim`, `lerobot`, ACT/SmolVLA | Queued | 20-rollout eval + post-mortem |
->
-> ## Compute Setup
-> - Workstation: Lenovo LOQ (RTX 4060, 32 GB RAM, dual-boot Linux)
-> - Edge node: Raspberry Pi 5 (headless Ubuntu, ROS 2 Jazzy over SSH/LAN)
-> EOF
-> git add . && git commit -m "init: roadmap portfolio structure"
-> ```
-> Per stage: `README.md`, runnable script, `media/` demo, and **What broke & why**.
+> **Solution (`robotics-portfolio` Repo Setup & README Skeleton):** [[02. Capstone Progression (Sim to Humanoid) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~35 min) — Locomotion vs Manipulation
 
@@ -7009,8 +4122,7 @@ mkdir -p ~/robotics-portfolio/{stage1_perception,stage2_bridge,stage3_humanoid_r
 
 - [ ] Pick a target date for Stage 1's 30-second video demo and log it in your `Daily Routine/`.
 
-> [!check]- Solution — Realistic Stage 1 Sprint Schedule
-> **21 days total:** **Wk 1** webcam + ArUco `6DoF` (`rvec` = rotation vector, `tvec` = translation vector) @ 30 `FPS` · **Wk 2** Rerun 3D axes + YOLO/TAPNet + RPi 5 `FPS` · **Wk 3** 30s capture + FPS table, tag `stage1-v1.0`. Ship minimal end-to-end first.
+> **Solution (Realistic Stage 1 Sprint Schedule):** [[02. Capstone Progression (Sim to Humanoid) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~25 min) — Hardware Endgame
 
@@ -7024,10 +4136,7 @@ mkdir -p ~/robotics-portfolio/{stage1_perception,stage2_bridge,stage3_humanoid_r
 
 - [ ] Write 3 questions you'd want a DeepMind/Figure interviewer to ask you about your Stage 3 humanoid policy.
 
-> [!check]- Solution — 3 Strong Interviewer Questions (& What Your Code Must Answer)
-> 1. **"No-DR vs DR ablation — which randomized parameter mattered most?"** → Video + reward curve across friction, mass, pushes, delay.
-> 2. **"How did reward shaping kill foot-dragging / jittery torques?"** → Exact penalties (`||a_t - a_{t-1}||²` = action-jumpiness penalty, torque, air-time) + before/after clip.
-> 3. **"Control Hz vs inference latency — what happens with 20 ms obs lag?"** → Physics `dt` (time step, 200–500 `Hz`), policy `Hz` (50 Hz), `ONNX` (portable model format) ms, injected 20 ms lag test.
+> **Solution (3 Strong Interviewer Questions (& What Your Code Must Answer)):** [[02. Capstone Progression (Sim to Humanoid) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -7053,7 +4162,7 @@ mkdir -p ~/robotics-portfolio/{stage1_perception,stage2_bridge,stage3_humanoid_r
 
 ---
 
-<!-- [4/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Function, Limits & Derivatives.md -->
+<!-- [4/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Function, Limits & Derivatives.md -->
 
 # Functions, Limits & Derivatives
 
@@ -7102,21 +4211,7 @@ print(f"num={num_vel:.9f} | true={true_vel:.9f} | err={abs(num_vel - true_vel):.
 
 - [ ] **Ex 1 (Numerical Derivative):** In Python, approximate $d/dt\,\sin(2t)$ using finite differences `(f(t+h)-f(t-h))/(2*h)` (`h` = tiny step size) for `h = 1e-1, 1e-4, 1e-8` and plot the error vs `2*cos(2t)`.
 
-> [!check]- Solution — Ex 1
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
-> f = lambda t: np.sin(2.0 * t)
-> df_true = lambda t: 2.0 * np.cos(2.0 * t)  # exact analytical derivative
-> t = np.linspace(0, 2 * np.pi, 400)
-> for h in [1e-1, 1e-4, 1e-8]:  # test large, medium, and tiny step sizes
->     err = np.abs((f(t + h) - f(t - h)) / (2.0 * h) - df_true(t))
->     print(f"h={h:.0e}  max_err={err.max():.2e}")
->     plt.semilogy(t, err + 1e-16, label=f"h={h:.0e}")
-> plt.xlabel("t (s)"); plt.ylabel("|approx - true|")
-> plt.title("Central Finite-Difference Error for d/dt sin(2t)")
-> plt.grid(True); plt.legend(); plt.show()
-> ```
-> At `t = 0.7` (`true = 0.339934285800`): `h=1e-1` → `err=2.26e-03`, `h=1e-4` → `err=2.27e-09`, `h=1e-8` → `err=4.75e-10` (rounding floor near `h ≈ ε^(1/3) ≈ 6e-6`, where `ε` = float rounding precision).
+> **Solution (Ex 1):** [[Function, Limits & Derivatives — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -7132,16 +4227,7 @@ print(f"num={num_vel:.9f} | true={true_vel:.9f} | err={abs(num_vel - true_vel):.
 
 - [ ] **Ex 2 (Robot Stopping Distance):** Given max deceleration $a_{\max} = 3\,\text{m/s}^2$, write a function that predicts stopping time and distance from initial speed $v_0$.
 
-> [!check]- Solution — Ex 2
-> ```python
-> def stopping_profile(v0: float, a_max: float = 3.0) -> tuple[float, float]:
->     assert v0 >= 0 and a_max > 0
->     return v0 / a_max, (v0 ** 2) / (2 * a_max)  # (t_stop, d_stop)
-> for v0 in [1.0, 3.0, 6.0]:
->     t_s, d_s = stopping_profile(v0, a_max=3.0)
->     print(f"v0={v0:.1f} m/s -> t_stop={t_s:.3f} s, d_stop={d_s:.3f} m")
-> ```
-> Output: `1.0 → 0.333 s, 0.167 m` · `3.0 → 1.000 s, 1.500 m` · `6.0 → 2.000 s, 6.000 m` (2× speed → 4× distance).
+> **Solution (Ex 2):** [[Function, Limits & Derivatives — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -7169,7 +4255,7 @@ print(f"num={num_vel:.9f} | true={true_vel:.9f} | err={abs(num_vel - true_vel):.
 
 ---
 
-<!-- [5/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Calculus II & Differential Eqs.md -->
+<!-- [5/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Calculus II & Differential Eqs.md -->
 
 # Calculus II & Differential Equations
 
@@ -7221,32 +4307,7 @@ print(f"E_explicit={0.5*m*v_e**2+0.5*k*x_e**2:.2f} J | E_semi={0.5*m*v_s**2+0.5*
 
 - [ ] **Ex 1 (30 lines of Python):** Simulate a mass-spring-damper ($m=1, k=10$) (`m` = mass, `k` = stiffness) with **Euler** vs **semi-implicit Euler** (`v` updated *before* `x`) for 10 seconds at `dt=0.05` (time step). Plot total energy $E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2$ — watch Euler explode while semi-implicit stays bounded!
 
-> [!check]- Solution — Ex 1
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
-> m, k, c, dt = 1.0, 10.0, 0.0, 0.05  # mass, spring k, damping c, time step
-> steps = int(10.0 / dt)
-> t = np.arange(steps + 1) * dt
-> def run(semi_implicit: bool):
->     x, v = 1.0, 0.0  # start stretched to x=1 m, at rest
->     energies = [0.5 * m * v**2 + 0.5 * k * x**2]  # kinetic + spring energy
->     for _ in range(steps):
->         a = (-c * v - k * x) / m  # F = ma acceleration
->         if semi_implicit:
->             v += a * dt; x += v * dt  # update v first -> keeps energy bounded
->         else:
->             x_new = x + v * dt; v += a * dt; x = x_new  # explicit Euler drifts
->         energies.append(0.5 * m * v**2 + 0.5 * k * x**2)
->     return np.array(energies)
-> e_exp, e_sym = run(False), run(True)
-> print(f"Explicit Euler: E0={e_exp[0]:.2f} -> E_end={e_exp[-1]:.2f}")
-> print(f"Semi-implicit : E0={e_sym[0]:.2f} -> E_end={e_sym[-1]:.2f} (max={e_sym.max():.2f})")
-> plt.plot(t, e_exp, label="Explicit Euler")
-> plt.plot(t, e_sym, label="Semi-implicit Euler")
-> plt.xlabel("Time (s)"); plt.ylabel("Total Energy (J)")
-> plt.legend(); plt.grid(True); plt.show()
-> ```
-> Explicit Euler blows up `5.00 → 697.82 J`; semi-implicit stays bounded (`max = 5.43 J`, `E_end = 4.82 J`).
+> **Solution (Ex 1):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -7271,54 +4332,11 @@ print(f"E_explicit={0.5*m*v_e**2+0.5*k*x_e**2:.2f} J | E_semi={0.5*m*v_s**2+0.5*
 
 - [ ] **Ex 2 (Damping Tuning):** Test $c = 0$ (undamped), $c = 2$ (underdamped), $c = 2\sqrt{km}$ (critically damped), and $c = 15$ (overdamped) (`c` = damping). Which one reaches the target fastest *without* overshoot?
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
-> m, k, dt, T = 1.0, 10.0, 0.01, 6.0  # T = total sim time (s)
-> t = np.arange(int(T / dt) + 1) * dt
-> for label, c in [("undamped", 0.0), ("underdamped", 2.0), ("critical", 2 * np.sqrt(k * m)), ("overdamped", 15.0)]:
->     x, v, xs = 1.0, 0.0, [1.0]
->     for _ in range(len(t) - 1):
->         a = (-c * v - k * x) / m
->         v += a * dt; x += v * dt
->         xs.append(x)
->     xs = np.array(xs)
->     out_idx = np.where(np.abs(xs) >= 0.02)[0]  # 2% settling threshold
->     t_settle = t[out_idx[-1]] if len(out_idx) else 0.0
->     print(f"{label:12s} c={c:5.3f}  min_x={xs.min():7.4f}  settle(2%)={t_settle:.2f}s")
->     plt.plot(t, xs, label=f"{label} (c={c:.2f})")
-> plt.axhline(0, color="k", linestyle="--", linewidth=0.8)
-> plt.xlabel("Time (s)"); plt.ylabel("x (m)"); plt.legend(); plt.grid(True); plt.show()
-> ```
-> Output: `undamped` oscillates forever · `underdamped` (`-0.3489`, `3.51 s`) · **`critical` (`c=6.325`): 0 overshoot, fastest (`1.86 s`)** · `overdamped` (`0.0320`, `5.67 s`).
+> **Solution (Ex 2):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Double Pendulum Chaos):** Write an `RK4` (4th-order Runge-Kutta) stepper for a simple pendulum $\ddot{\theta} = -(g/L)\sin(\theta)$ (`g` = gravity, `L` = rod length) and compare small angle ($5^\circ$) vs large angle ($150^\circ$).
 
-> [!check]- Solution — Ex 3
-> ```python
-> import math
-> g, L, dt = 9.81, 1.0, 0.001  # gravity (m/s^2), length (m), time step (s)
-> def f(theta, omega):
->     return omega, -(g / L) * math.sin(theta)  # (d_theta/dt, d_omega/dt)
-> def measure_period(deg: float) -> float:
->     theta, omega = math.radians(deg), 0.0
->     prev_om = omega
->     for i in range(1, 10001):
->         k1 = f(theta, omega)  # 4 slope samples for RK4
->         k2 = f(theta + 0.5*dt*k1[0], omega + 0.5*dt*k1[1])
->         k3 = f(theta + 0.5*dt*k2[0], omega + 0.5*dt*k2[1])
->         k4 = f(theta + dt*k3[0],     omega + dt*k3[1])
->         theta += (dt / 6.0) * (k1[0] + 2*k2[0] + 2*k3[0] + k4[0])
->         omega += (dt / 6.0) * (k1[1] + 2*k2[1] + 2*k3[1] + k4[1])
->         if prev_om < 0 and omega >= 0 and theta < 0:
->             return 2.0 * i * dt  # half-period * 2 = full swing period
->         prev_om = omega
->     return float("nan")
-> print(f"Small-angle formula: {2 * math.pi * math.sqrt(L / g):.4f} s")
-> print(f"RK4 at   5°        : {measure_period(5):.4f} s")
-> print(f"RK4 at 150°        : {measure_period(150):.4f} s")
-> ```
-> Linear $2\pi\sqrt{L/g} = 2.0061\text{ s}$ · RK4 `5°`: `2.0080 s` · RK4 `150°`: `3.5360 s` (76% slower — nonlinear $\sin\theta$).
+> **Solution (Ex 3):** [[Calculus II & Differential Eqs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -7348,7 +4366,7 @@ print(f"E_explicit={0.5*m*v_e**2+0.5*k*x_e**2:.2f} J | E_semi={0.5*m*v_s**2+0.5*
 
 ---
 
-<!-- [6/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/C# & Simulation Loop (Unity).md -->
+<!-- [6/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/C# & Simulation Loop (Unity).md -->
 
 # C# & Simulation Loop (Unity — Lean Intuition Track)
 
@@ -7395,21 +4413,7 @@ print(f"variable Update x={x_var:.3f}  |  fixed 50Hz FixedUpdate x={x_fix:.3f}")
 
 - [ ] **Ex 1 (Local vs World Vectors):** Spawn a parent cube (robot torso) and child cube (arm). Rotate the parent 45° and log both `child.position` (world frame) and `child.localPosition` (torso frame) — that's literally **TF2** (transform tracking) in ROS 2!
 
-> [!check]- Solution — Ex 1
-> Attach to child cube placed at `(1, 0, 0)` under parent at origin:
-> ```csharp
-> using UnityEngine;
-> public class FrameLogger : MonoBehaviour
-> {
->     void Start()
->     {
->         transform.parent.rotation = Quaternion.Euler(0f, 45f, 0f);  // rotate torso 45° around Y
->         Debug.Log($"localPosition (torso frame): {transform.localPosition}");
->         Debug.Log($"position      (world frame): {transform.position}");
->     }
-> }
-> ```
-> Output: `localPosition = (1.00, 0.00, 0.00)` (unchanged) · `position = (0.71, 0.00, -0.71)` (left-handed Y-up; matches TF2 `lookup_transform("world", "arm")`).
+> **Solution (Ex 1):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~50 min) — Unity Loop & Physics *(Part 1 slice)*
 
@@ -7423,39 +4427,11 @@ print(f"variable Update x={x_var:.3f}  |  fixed 50Hz FixedUpdate x={x_fix:.3f}")
 
 - [ ] **Ex 2 (Break Physics):** Apply a spring force inside `Update()` vs `FixedUpdate()` while varying `Application.targetFrameRate` between 15 and 120 FPS (frames per second). Observe the instability in `Update()`.
 
-> [!check]- Solution — Ex 2
-> ```csharp
-> using UnityEngine;
-> [RequireComponent(typeof(Rigidbody))]
-> public class SpringBreakDemo : MonoBehaviour
-> {
->     public bool useFixedUpdate = false;
->     public float stiffness = 80f, damping = 1.5f;  // spring pull & drag strength
->     public int targetFps = 15;
->     private Rigidbody rb;  // attached physics body
->     void Awake()
->     {
->         QualitySettings.vSyncCount = 0;
->         Application.targetFrameRate = targetFps;
->         rb = GetComponent<Rigidbody>();
->     }
->     void ApplySpring() => rb.AddForce(-stiffness * transform.position - damping * rb.linearVelocity);
->     void Update()      { if (!useFixedUpdate) ApplySpring(); }
->     void FixedUpdate() { if (useFixedUpdate)  ApplySpring(); }
-> }
-> ```
-> `Update()` makes the spring 8× stiffer at 120 FPS vs 15 FPS; `FixedUpdate()` stays identical at 50 Hz. *(Older Unity: `rb.velocity`.)*
+> **Solution (Ex 2):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Transition Bridge):** Map 5 Unity concepts to their robotics equivalents: `Transform` → TF frame / `mjBody`, `Rigidbody` → link inertia, `ConfigurableJoint` → MJCF joint, `Raycast` → LiDAR beam, `FixedUpdate` → `mj_step` (one MuJoCo physics step).
 
-> [!check]- Solution — Ex 3 (Complete Robotics Translation Table)
-> | Unity Concept | ROS 2 / URDF | MuJoCo (MJCF / Python) | What It Actually Represents |
-> |---|---|---|---|
-> | `Transform` | TF2 frame (`geometry_msgs/TransformStamped`) | `<body pos="..." quat="...">` (`mjBody`) | 3D pose (position + quaternion) relative to parent frame |
-> | `Rigidbody` | `<inertial>` (`mass`, `origin`, `ixx..izz`) | `<inertial mass="..." diaginertia="...">` | Mass, center of mass & rotational inertia tensor |
-> | `ConfigurableJoint` | `<joint type="revolute\|prismatic">` | `<joint type="hinge\|slide" axis="...">` | Kinematic constraint, limits, axis & joint damping |
-> | `Physics.Raycast` | `sensor_msgs/LaserScan` / LiDAR beam | `mj_ray` / `<rangefinder>` sensor | Distance-to-first-surface collision query |
-> | `FixedUpdate()` | `ros2_control` fixed-rate loop (`update()`) | `mujoco.mj_step(model, data)` | Deterministic fixed-`dt` physics integration tick |
+> **Solution (Ex 3 (Complete Robotics Translation Table)):** [[C# & Simulation Loop (Unity) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -7481,7 +4457,7 @@ print(f"variable Update x={x_var:.3f}  |  fixed 50Hz FixedUpdate x={x_fix:.3f}")
 
 ---
 
-<!-- [7/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/A-Star Pathfinding & Grids (Sebastian Lague).md -->
+<!-- [7/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/A-Star Pathfinding & Grids (Sebastian Lague).md -->
 
 # A* Pathfinding & Grids (Sebastian Lague)
 
@@ -7521,41 +4497,7 @@ for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
 
 - [ ] **Ex 1 (Watch + Implement):** Follow Sebastian Lague's A* E01–E03 in Unity *or* implement A* on a 20×20 NumPy occupancy grid (0 = free, 1 = wall) in Python.
 
-> [!check]- Solution — Ex 1 (Complete 8-Connected A* in Python)
-> ```python
-> import heapq, math, numpy as np
-> def astar(grid: np.ndarray, start: tuple[int, int], goal: tuple[int, int], weight: float = 1.0):
->     H, W = grid.shape  # grid height (rows) and width (cols)
->     h = lambda a, b: weight * math.hypot(a[0] - b[0], a[1] - b[1])  # weighted Euclidean heuristic
->     pq, best_g, parent, expanded = [(h(start, goal), 0.0, start)], {start: 0.0}, {}, 0  # min-heap of (f, g, cell)
->     while pq:
->         _, g, cur = heapq.heappop(pq)
->         if g > best_g.get(cur, float("inf")):
->             continue
->         expanded += 1
->         if cur == goal:
->             path = [cur]
->             while cur in parent:
->                 cur = parent[cur]; path.append(cur)
->             return path[::-1], expanded, g
->         r, c = cur
->         for dr in (-1, 0, 1):  # row step
->             for dc in (-1, 0, 1):  # col step
->                 if dr == 0 and dc == 0:
->                     continue
->                 nr, nc = r + dr, c + dc  # neighbor row, col
->                 if 0 <= nr < H and 0 <= nc < W and grid[nr, nc] == 0:
->                     ng = g + math.hypot(dr, dc)  # new exact cost g(n)
->                     if ng < best_g.get((nr, nc), float("inf")):
->                         best_g[(nr, nc)], parent[(nr, nc)] = ng, cur
->                         heapq.heappush(pq, (ng + h((nr, nc), goal), ng, (nr, nc)))
->     return None, expanded, float("inf")
-> grid = np.zeros((20, 20), dtype=int)
-> grid[3:14, 10] = 1; grid[3, 6:11] = 1; grid[13, 6:11] = 1
-> path, expanded, length = astar(grid, (10, 2), (10, 18), weight=1.0)
-> print(f"Found path: {len(path)} waypoints, length={length:.2f}, expanded={expanded}")
-> ```
-> Output: `length = 19.31`, `expanded = 94` on 400 cells.
+> **Solution (Ex 1 (Complete 8-Connected A* in Python)):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Heap Speedup
 
@@ -7569,14 +4511,7 @@ for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
 
 - [ ] **Ex 2 (Compare Heuristics):** Run your A* with (a) `h = 0` (Dijkstra, blind shortest-path search), (b) Manhattan/Euclidean `h` (straight-line/grid distance estimate), and (c) `h * 5` (weighted/greedy, trades optimality for speed). Log **nodes expanded** and **path length** for each!
 
-> [!check]- Solution — Ex 2
-> Run below `astar(...)` from **Ex 1**:
-> ```python
-> for label, w in [("Dijkstra (h=0)", 0.0), ("Euclidean (w=1)", 1.0), ("Greedy (w=5)", 5.0)]:
->     _, expanded, length = astar(grid, (10, 2), (10, 18), weight=w)
->     print(f"{label:16s}: expanded={expanded:3d}  path_len={length:.2f}")
-> ```
-> Verified: `Dijkstra (h=0)`: `333`, `19.31` · `Euclidean (w=1)`: `94`, `19.31` (3.5× fewer, optimal) · `Greedy (w=5)`: `82`, `20.49` (suboptimal).
+> **Solution (Ex 2):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — Nav2 Costmaps
 
@@ -7590,23 +4525,7 @@ for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
 
 - [ ] **Ex 3 (Inflation Radius):** Robots aren't 1-pixel dots! Inflate every obstacle cell by 1–2 cells (just like **Nav2 costmaps**, padded safety maps) and watch the planner safely hug corners with clearance.
 
-> [!check]- Solution — Ex 3
-> ```python
-> def inflate_obstacles(grid: np.ndarray, radius: int = 1) -> np.ndarray:
->     H, W = grid.shape
->     inflated = grid.copy()
->     for r, c in zip(*np.where(grid == 1)):
->         for dr in range(-radius, radius + 1):
->             for dc in range(-radius, radius + 1):
->                 nr, nc = r + dr, c + dc
->                 if 0 <= nr < H and 0 <= nc < W and dr*dr + dc*dc <= radius*radius:
->                     inflated[nr, nc] = 1
->     return inflated
-> safe_grid = inflate_obstacles(grid, radius=1)
-> path_safe, exp_safe, len_safe = astar(safe_grid, (10, 2), (10, 18), weight=1.0)
-> print(f"Original path_len={astar(grid, (10, 2), (10, 18))[2]:.2f}  ->  Inflated(r=1) path_len={len_safe:.2f} (expanded={exp_safe})")
-> ```
-> Keeps ≥1 full cell clearance around every corner (like Nav2 `inflation_layer`).
+> **Solution (Ex 3):** [[A-Star Pathfinding & Grids (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -7632,9 +4551,13 @@ for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
 
 ---
 
-<!-- [8/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ROS 2 Jazzy Core.md -->
+<!-- [8/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ROS 2 Jazzy Core.md -->
 
 # ROS 2 Jazzy Core (`ros2/ros2`)
+
+> [!important] 2027 Container Standard ([[2027-2028 Master Plan]])
+> Run **ROS 2 Jazzy in Docker** as your pinned environment (supported to May 2029). Move to Lyrical only once your packages support it.
+
 
 *1-Week Module · Module B1 · Goal: Connect perception, planning, simulation, and motor nodes cleanly across machines with ROS 2 Jazzy*
 
@@ -7678,26 +4601,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 1 (CLI Mastery):** Install ROS 2 Jazzy (Ubuntu 24.04 or Docker) and complete the official *Beginner: CLI tools* tutorials (`turtlesim`, `rqt`, `ros2 node/topic/service`).
 
-> [!check]- Solution — Ex 1
-> ```bash
-> # Docker option (or native Ubuntu 24.04: ros-jazzy-desktop)
-> docker run -it --rm --net=host -e DISPLAY=$DISPLAY \
->   -v /tmp/.X11-unix:/tmp/.X11-unix osrf/ros:jazzy-desktop bash
-> source /opt/ros/jazzy/setup.bash
-> # Terminal A:
-> ros2 run turtlesim turtlesim_node
-> # Terminal B:
-> source /opt/ros/jazzy/setup.bash
-> ros2 node list && ros2 topic list -t
-> ros2 topic echo /turtle1/pose --once
-> ros2 topic pub --rate 1 /turtle1/cmd_vel geometry_msgs/msg/Twist \
->   "{linear: {x: 1.5, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.0}}"
-> # Terminal C:
-> ros2 service list -t
-> ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, theta: 0.5, name: 'bot2'}"
-> rqt_graph
-> ```
-> **Expected:** Turtle draws a circle, `bot2` spawns at `(2, 2)`, and `rqt_graph` links CLI publisher → `/turtlesim`.
+> **Solution (Ex 1):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~50 min) — Python Pub/Sub (`rclpy`)
 
@@ -7711,92 +4615,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 2 (First Pub/Sub):** Write a Python publisher sending simulated joint angles (`sin(t)`) at 50 Hz (updates/sec) and a subscriber computing angular velocity via finite differences (`(q - prev_q) / dt`).
 
-> [!check]- Solution — Ex 2
-> ```bash
-> mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-> ros2 pkg create --build-type ament_python joint_sim --dependencies rclpy sensor_msgs
-> ```
-> `~/ros2_ws/src/joint_sim/joint_sim/joint_pub.py`:
-> ```python
-> import math
-> import rclpy
-> from rclpy.node import Node
-> from sensor_msgs.msg import JointState
->
-> class JointPub(Node):
->     def __init__(self):
->         super().__init__("joint_pub")
->         self.pub = self.create_publisher(JointState, "/sim/joint_states", 10)
->         self.t0 = self.get_clock().now()
->         self.timer = self.create_timer(1.0 / 50.0, self.tick)
->     def tick(self):
->         now = self.get_clock().now()
->         t = (now - self.t0).nanoseconds * 1e-9
->         msg = JointState()
->         msg.header.stamp = now.to_msg()
->         msg.name = ["shoulder_pitch"]
->         msg.position = [math.sin(t)]
->         self.pub.publish(msg)
->
-> def main():
->     rclpy.init()
->     node = JointPub()
->     try:
->         rclpy.spin(node)
->     except KeyboardInterrupt:
->         pass
->     finally:
->         node.destroy_node()
->         rclpy.shutdown()
-> ```
-> `~/ros2_ws/src/joint_sim/joint_sim/joint_vel_sub.py`:
-> ```python
-> import rclpy
-> from rclpy.node import Node
-> from sensor_msgs.msg import JointState
->
-> class JointVelSub(Node):
->     def __init__(self):
->         super().__init__("joint_vel_sub")
->         self.sub = self.create_subscription(JointState, "/sim/joint_states", self.cb, 10)
->         self.prev_t = self.prev_q = None
->         self.count = 0
->     def cb(self, msg: JointState):
->         t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
->         q = msg.position[0]
->         if self.prev_t is not None and (t - self.prev_t) > 1e-6:
->             dt = t - self.prev_t
->             dq_dt = (q - self.prev_q) / dt
->             self.count += 1
->             if self.count % 25 == 0:
->                 self.get_logger().info(f"q={q:+.3f} rad  dq/dt={dq_dt:+.3f} rad/s  dt={dt*1e3:.1f} ms")
->         self.prev_t, self.prev_q = t, q
->
-> def main():
->     rclpy.init()
->     node = JointVelSub()
->     try:
->         rclpy.spin(node)
->     except KeyboardInterrupt:
->         pass
->     finally:
->         node.destroy_node()
->         rclpy.shutdown()
-> ```
-> `setup.py` `entry_points`:
-> ```python
-> "console_scripts": [
->     "joint_pub = joint_sim.joint_pub:main",
->     "joint_vel_sub = joint_sim.joint_vel_sub:main",
-> ],
-> ```
-> ```bash
-> cd ~/ros2_ws && colcon build --packages-select joint_sim --symlink-install
-> source install/setup.bash
-> ros2 run joint_sim joint_pub      # Terminal A
-> ros2 run joint_sim joint_vel_sub  # Terminal B (after sourcing install/setup.bash)
-> ```
-> **Expected:** `q` in `[-1, +1]`, `dq/dt ≈ cos(t)`, `dt ≈ 20.0 ms`, `ros2 topic hz /sim/joint_states` ≈ `50.0 Hz`.
+> **Solution (Ex 2):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~40 min) — QoS & Reliability Rules
 
@@ -7809,54 +4628,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 3 (Latency & QoS):** Experiment with `RELIABLE` vs `BEST_EFFORT` **QoS** (delivery reliability policy) on a high-rate topic and measure actual Hz with `ros2 topic hz`.
 
-> [!check]- Solution — Ex 3
-> `~/ros2_ws/src/joint_sim/joint_sim/qos_pub.py`:
-> ```python
-> import rclpy
-> from rclpy.node import Node
-> from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
-> from std_msgs.msg import Float64
->
-> class QoSPub(Node):
->     def __init__(self):
->         super().__init__("qos_pub")
->         self.declare_parameter("reliability", "reliable")
->         mode = self.get_parameter("reliability").value
->         qos = QoSProfile(
->             history=HistoryPolicy.KEEP_LAST,
->             depth=10,
->             reliability=ReliabilityPolicy.BEST_EFFORT if mode == "best_effort" else ReliabilityPolicy.RELIABLE,
->         )
->         self.pub = self.create_publisher(Float64, "/imu/sim_rate", qos)
->         self.seq = 0
->         self.timer = self.create_timer(1.0 / 200.0, self.tick)
->         self.get_logger().info(f"QoS={mode.upper()}")
->     def tick(self):
->         msg = Float64()
->         msg.data = float(self.seq)
->         self.seq += 1
->         self.pub.publish(msg)
->
-> def main():
->     rclpy.init()
->     node = QoSPub()
->     try:
->         rclpy.spin(node)
->     except KeyboardInterrupt:
->         pass
->     finally:
->         node.destroy_node()
->         rclpy.shutdown()
-> ```
-> Add `"qos_pub = joint_sim.qos_pub:main"` to `setup.py`, rebuild (`colcon build --packages-select joint_sim --symlink-install`), then compare:
-> ```bash
-> ros2 run joint_sim qos_pub --ros-args -p reliability:=reliable
-> ros2 topic info -v /imu/sim_rate && ros2 topic hz /imu/sim_rate
-> ros2 run joint_sim qos_pub --ros-args -p reliability:=best_effort
-> ros2 topic hz /imu/sim_rate --qos-reliability best_effort  # ~200 Hz
-> ros2 topic hz /imu/sim_rate --qos-reliability reliable     # incompatible QoS -> 0 msgs
-> ```
-> **Expected:** Matching QoS hits ~200 Hz (`BEST_EFFORT` lowers Wi-Fi/Pi jitter); `BEST_EFFORT` pub + `RELIABLE` sub logs a warning and delivers 0 messages.
+> **Solution (Ex 3):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~50 min) — Services, Launch & Composition
 
@@ -7878,18 +4650,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 - [ ] **Ex 4 (ROS 2 Bag):** Record 10 seconds with `ros2 bag record -a`, kill the publisher, and replay it into your subscriber!
 
-> [!check]- Solution — Ex 4
-> ```bash
-> source ~/ros2_ws/install/setup.bash
-> ros2 run joint_sim joint_pub                                    # Terminal A
-> mkdir -p ~/ros2_bags && cd ~/ros2_bags
-> timeout 10s ros2 bag record -a -o joint_run && ros2 bag info joint_run  # Terminal B (MCAP, ~500 msgs)
-> # Ctrl+C Terminal A; verify Publisher count: 0
-> ros2 topic info /sim/joint_states
-> ros2 run joint_sim joint_vel_sub                                # Terminal C
-> ros2 bag play joint_run                                         # Terminal B (add --rate 0.5 for slow-mo)
-> ```
-> **Expected:** `Storage id: mcap`, ~10 s / ~500 msgs; `joint_vel_sub` prints identical `q`, `dq/dt`, `dt ≈ 20.0 ms` with no live publisher.
+> **Solution (Ex 4):** [[ROS 2 Jazzy Core — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -7930,7 +4691,7 @@ ros2 run demo_nodes_cpp talker & ros2 topic echo /chatter --once
 
 ---
 
-<!-- [9/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Modern C++ & CMake for Robotics.md -->
+<!-- [9/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Modern C++ & CMake for Robotics.md -->
 
 # Modern C++ & CMake for Robotics
 
@@ -7990,57 +4751,7 @@ g++ -std=c++17 -O2 quick_tick.cpp -o quick_tick && ./quick_tick
 
 - [ ] **Ex 2 (Smart Pointers & Const Ref):** Write a C++ `PIDController` (Proportional-Integral-Derivative feedback loop) class accepting `const double&` references and storing a pre-allocated buffer (zero `new`/`malloc` inside `update()`!).
 
-> [!check]- Solution — Ex 2
-> `pid_demo.cpp`:
-> ```cpp
-> #include <algorithm>
-> #include <array>
-> #include <cstddef>
-> #include <iostream>
-> #include <memory>
->
-> template <std::size_t HistorySize = 1024>
-> class PIDController {
-> public:
->   PIDController(double kp, double ki, double kd, double u_max)
->     : kp_(kp), ki_(ki), kd_(kd), u_max_(u_max) {}
->   double update(const double & target, const double & meas, const double & dt) {
->     const double err = target - meas;
->     const double deriv = has_prev_ ? (err - prev_err_) / dt : 0.0;
->     const double candidate_i = integral_ + err * dt;
->     const double u_unsat = kp_ * err + ki_ * candidate_i + kd_ * deriv;
->     const double u = std::clamp(u_unsat, -u_max_, u_max_);
->     if (u == u_unsat || (err * u_unsat < 0.0)) integral_ = candidate_i;
->     prev_err_ = err; has_prev_ = true;
->     error_buf_[head_] = err;
->     head_ = (head_ + 1) % HistorySize;
->     return u;
->   }
->   const std::array<double, HistorySize> & history() const { return error_buf_; }
-> private:
->   double kp_, ki_, kd_, u_max_, integral_{0.0}, prev_err_{0.0};
->   bool has_prev_{false};
->   std::array<double, HistorySize> error_buf_{};
->   std::size_t head_{0};
-> };
->
-> int main() {
->   auto pid = std::make_unique<PIDController<256>>(8.0, 2.0, 1.5, 15.0);
->   double y = 0.0, v = 0.0;
->   constexpr double dt = 0.01;
->   for (int i = 0; i < 400; ++i) {
->     const double u = pid->update(1.0, y, dt);
->     v += u * dt; y += v * dt;
->     if (i % 100 == 0 || i == 399)
->       std::cout << "t=" << i * dt << "s  y=" << y << "  u=" << u << "\n";
->   }
->   return 0;
-> }
-> ```
-> ```bash
-> g++ -std=c++17 -O2 -Wall -Wextra -Werror pid_demo.cpp -o pid_demo && ./pid_demo
-> ```
-> **Expected:** Zero warnings, zero heap allocations in `update()`, `y → ~1.0` by `t=3.99s`.
+> **Solution (Ex 2):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Smart Pointers & Project Setup
 
@@ -8062,112 +4773,7 @@ g++ -std=c++17 -O2 quick_tick.cpp -o quick_tick && ./quick_tick
 
 - [ ] **Ex 1 (Port Your ROS 2 Node):** Rewrite your Python joint-angle publisher/subscriber from [[ROS 2 Jazzy Core]] in **C++** using `rclcpp` (ROS 2's C++ library), `CMakeLists.txt`, and `colcon build`.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> cd ~/ros2_ws/src
-> ros2 pkg create --build-type ament_cmake joint_sim_cpp --dependencies rclcpp sensor_msgs
-> ```
-> `src/joint_pub.cpp`:
-> ```cpp
-> #include <chrono>
-> #include <cmath>
-> #include <memory>
-> #include "rclcpp/rclcpp.hpp"
-> #include "sensor_msgs/msg/joint_state.hpp"
-> using namespace std::chrono_literals;
->
-> class JointPub : public rclcpp::Node {
-> public:
->   JointPub() : Node("joint_pub_cpp"), start_(this->now()) {
->     pub_ = this->create_publisher<sensor_msgs::msg::JointState>("/sim/joint_states", 10);
->     msg_.name = {"shoulder_pitch"};
->     msg_.position.resize(1);
->     timer_ = this->create_wall_timer(20ms, [this]() { tick(); });
->   }
-> private:
->   void tick() {
->     const auto now = this->now();
->     msg_.header.stamp = now;
->     msg_.position[0] = std::sin((now - start_).seconds());
->     pub_->publish(msg_);
->   }
->   rclcpp::Time start_;
->   sensor_msgs::msg::JointState msg_;
->   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr pub_;
->   rclcpp::TimerBase::SharedPtr timer_;
-> };
->
-> int main(int argc, char ** argv) {
->   rclcpp::init(argc, argv);
->   rclcpp::spin(std::make_shared<JointPub>());
->   rclcpp::shutdown();
->   return 0;
-> }
-> ```
-> `src/joint_vel_sub.cpp`:
-> ```cpp
-> #include <memory>
-> #include "rclcpp/rclcpp.hpp"
-> #include "sensor_msgs/msg/joint_state.hpp"
->
-> class JointVelSub : public rclcpp::Node {
-> public:
->   JointVelSub() : Node("joint_vel_sub_cpp") {
->     sub_ = this->create_subscription<sensor_msgs::msg::JointState>(
->       "/sim/joint_states", 10,
->       [this](const sensor_msgs::msg::JointState::ConstSharedPtr msg) { cb(msg); });
->   }
-> private:
->   void cb(const sensor_msgs::msg::JointState::ConstSharedPtr & msg) {
->     if (msg->position.empty()) return;
->     const double t = rclcpp::Time(msg->header.stamp).seconds();
->     const double q = msg->position[0];
->     if (has_prev_ && (t - prev_t_) > 1e-6) {
->       const double dt = t - prev_t_;
->       if (++count_ % 25 == 0)
->         RCLCPP_INFO(this->get_logger(), "q=%+.3f rad  dq/dt=%+.3f rad/s  dt=%.1f ms",
->                     q, (q - prev_q_) / dt, dt * 1e3);
->     }
->     prev_t_ = t; prev_q_ = q; has_prev_ = true;
->   }
->   bool has_prev_{false};
->   double prev_t_{0.0}, prev_q_{0.0};
->   size_t count_{0};
->   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr sub_;
-> };
->
-> int main(int argc, char ** argv) {
->   rclcpp::init(argc, argv);
->   rclcpp::spin(std::make_shared<JointVelSub>());
->   rclcpp::shutdown();
->   return 0;
-> }
-> ```
-> `CMakeLists.txt`:
-> ```cmake
-> cmake_minimum_required(VERSION 3.16)
-> project(joint_sim_cpp)
-> set(CMAKE_CXX_STANDARD 17)
-> set(CMAKE_CXX_STANDARD_REQUIRED ON)
-> if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
->   add_compile_options(-Wall -Wextra -Wpedantic)
-> endif()
-> find_package(ament_cmake REQUIRED)
-> find_package(rclcpp REQUIRED)
-> find_package(sensor_msgs REQUIRED)
-> add_executable(joint_pub src/joint_pub.cpp)
-> ament_target_dependencies(joint_pub rclcpp sensor_msgs)
-> add_executable(joint_vel_sub src/joint_vel_sub.cpp)
-> ament_target_dependencies(joint_vel_sub rclcpp sensor_msgs)
-> install(TARGETS joint_pub joint_vel_sub DESTINATION lib/${PROJECT_NAME})
-> ament_package()
-> ```
-> ```bash
-> cd ~/ros2_ws && colcon build --packages-select joint_sim_cpp && source install/setup.bash
-> ros2 run joint_sim_cpp joint_pub      # Terminal A
-> ros2 run joint_sim_cpp joint_vel_sub  # Terminal B
-> ```
-> **Expected:** Zero warnings; `dt=20.0 ms`, `dq/dt ≈ cos(t)`. Interoperates directly with the Python `joint_vel_sub` over DDS.
+> **Solution (Ex 1):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~45 min) — `rclcpp` & Jitter Bench
 
@@ -8181,51 +4787,7 @@ g++ -std=c++17 -O2 quick_tick.cpp -o quick_tick && ./quick_tick
 
 - [ ] **Ex 3 (Benchmark Loop Jitter):** Measure max/`p99` (worst 1%) loop latency of a 1 kHz control loop in Python vs C++ over 10,000 ticks and compare worst-case spikes.
 
-> [!check]- Solution — Ex 3
-> `jitter_bench.py`:
-> ```python
-> import time
-> import numpy as np
->
-> N, period_ns = 10_000, 1_000_000
-> jitter_us = np.empty(N, dtype=np.float64)
-> next_t = time.perf_counter_ns()
-> for i in range(N):
->     next_t += period_ns
->     while time.perf_counter_ns() < next_t:
->         pass
->     jitter_us[i] = (time.perf_counter_ns() - next_t) / 1e3
-> print(f"Python | p50={np.percentile(jitter_us, 50):.2f} us  p99={np.percentile(jitter_us, 99):.2f} us  max={jitter_us.max():.2f} us")
-> ```
-> `jitter_bench.cpp`:
-> ```cpp
-> #include <algorithm>
-> #include <array>
-> #include <chrono>
-> #include <iostream>
->
-> int main() {
->   using clock = std::chrono::steady_clock;
->   constexpr int N = 10000;
->   constexpr auto period = std::chrono::microseconds(1000);
->   std::array<double, N> jitter_us{};
->   auto next_t = clock::now();
->   for (int i = 0; i < N; ++i) {
->     next_t += period;
->     while (clock::now() < next_t) {}
->     jitter_us[i] = std::chrono::duration<double, std::micro>(clock::now() - next_t).count();
->   }
->   std::sort(jitter_us.begin(), jitter_us.end());
->   std::cout << "C++    | p50=" << jitter_us[N / 2] << " us  p99=" << jitter_us[static_cast<int>(N * 0.99)]
->             << " us  max=" << jitter_us[N - 1] << " us\n";
->   return 0;
-> }
-> ```
-> ```bash
-> python3 jitter_bench.py
-> g++ -std=c++17 -O2 jitter_bench.cpp -o jitter_bench && ./jitter_bench
-> ```
-> **Expected:** Non-RT Linux: C++ `p50 ~0.1–0.5 µs`, `p99 ~1–5 µs`; Python `p99`/`max` 5–50× higher (add `tmp = [0] * 10_000` in Python loop to trigger GC spikes).
+> **Solution (Ex 3):** [[Modern C++ & CMake for Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~25 min) — Review & C++ ↔ Python Interop Check
 
@@ -8280,7 +4842,7 @@ g++ -std=c++17 -O2 quick_tick.cpp -o quick_tick && ./quick_tick
 
 ---
 
-<!-- [10/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/URDF, TF2 & RViz2.md -->
+<!-- [10/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/URDF, TF2 & RViz2.md -->
 
 # URDF, TF2 & RViz2
 
@@ -8328,57 +4890,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 1 (Build a 3-Link Arm URDF):** Create a `my_arm.urdf` with base + 2 revolute (hinge) joints + a camera link, and drag sliders in `joint_state_publisher_gui` inside **RViz2** (ROS 2 3D viewer).
 
-> [!check]- Solution — Ex 1
-> `~/ros2_ws/my_arm.urdf`:
-> ```xml
-> <?xml version="1.0"?>
-> <robot name="my_arm">
->   <material name="slate"><color rgba="0.25 0.30 0.38 1.0"/></material>
->   <material name="amber"><color rgba="0.92 0.58 0.15 1.0"/></material>
->   <material name="cyan"><color rgba="0.15 0.72 0.85 1.0"/></material>
->   <link name="base_link">
->     <visual><origin xyz="0 0 0.05" rpy="0 0 0"/><geometry><cylinder radius="0.10" length="0.10"/></geometry><material name="slate"/></visual>
->     <collision><origin xyz="0 0 0.05" rpy="0 0 0"/><geometry><cylinder radius="0.10" length="0.10"/></geometry></collision>
->     <inertial><origin xyz="0 0 0.05"/><mass value="2.0"/><inertia ixx="0.0067" ixy="0" ixz="0" iyy="0.0067" iyz="0" izz="0.0100"/></inertial>
->   </link>
->   <link name="link_1">
->     <visual><origin xyz="0 0 0.20" rpy="0 0 0"/><geometry><box size="0.05 0.05 0.40"/></geometry><material name="amber"/></visual>
->     <collision><origin xyz="0 0 0.20" rpy="0 0 0"/><geometry><box size="0.05 0.05 0.40"/></geometry></collision>
->     <inertial><origin xyz="0 0 0.20"/><mass value="1.0"/><inertia ixx="0.0135" ixy="0" ixz="0" iyy="0.0135" iyz="0" izz="0.0004"/></inertial>
->   </link>
->   <link name="link_2">
->     <visual><origin xyz="0 0 0.15" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.30"/></geometry><material name="amber"/></visual>
->     <collision><origin xyz="0 0 0.15" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.30"/></geometry></collision>
->     <inertial><origin xyz="0 0 0.15"/><mass value="0.6"/><inertia ixx="0.0046" ixy="0" ixz="0" iyy="0.0046" iyz="0" izz="0.0002"/></inertial>
->   </link>
->   <link name="camera_link">
->     <visual><geometry><box size="0.04 0.08 0.03"/></geometry><material name="cyan"/></visual>
->   </link>
->   <link name="camera_optical_frame"/>
->   <joint name="shoulder_pitch" type="revolute">
->     <parent link="base_link"/><child link="link_1"/><origin xyz="0 0 0.10" rpy="0 0 0"/>
->     <axis xyz="0 1 0"/><limit lower="-1.57" upper="1.57" effort="20.0" velocity="2.0"/>
->   </joint>
->   <joint name="elbow_pitch" type="revolute">
->     <parent link="link_1"/><child link="link_2"/><origin xyz="0 0 0.40" rpy="0 0 0"/>
->     <axis xyz="0 1 0"/><limit lower="-2.20" upper="2.20" effort="15.0" velocity="2.5"/>
->   </joint>
->   <joint name="camera_mount" type="fixed">
->     <parent link="link_2"/><child link="camera_link"/><origin xyz="0.03 0 0.30" rpy="0 0 0"/>
->   </joint>
->   <!-- REP-103 optical: Z fwd, X right, Y down -->
->   <joint name="camera_optical_joint" type="fixed">
->     <parent link="camera_link"/><child link="camera_optical_frame"/><origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963"/>
->   </joint>
-> </robot>
-> ```
-> ```bash
-> sudo apt install -y ros-jazzy-urdf-tutorial ros-jazzy-joint-state-publisher-gui \
->   ros-jazzy-robot-state-publisher liburdfdom-tools
-> check_urdf ~/ros2_ws/my_arm.urdf
-> ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
-> ```
-> **Expected:** `check_urdf` succeeds with `root Link: base_link`; add **TF** in RViz2 and drag sliders.
+> **Solution (Ex 1):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — TF2 & `robot_state_publisher`
 
@@ -8392,15 +4904,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 2 (Inspect the TF Tree):** Generate a live **TF** (coordinate-frame) graph PDF (`ros2 run tf2_tools view_frames`) and verify there are no disconnected roots or cycles.
 
-> [!check]- Solution — Ex 2
-> While **Ex 1** is running:
-> ```bash
-> cd /tmp
-> ros2 run tf2_tools view_frames
-> ros2 run tf2_ros tf2_echo base_link camera_optical_frame
-> ls -la frames_*.pdf && xdg-open frames_*.pdf
-> ```
-> **Expected:** Chain `base_link → link_1 → link_2 → camera_link → camera_optical_frame` (revolute on `/tf`, fixed on `/tf_static`). At zero angles, `tf2_echo` translation = `[0.030, 0.000, 0.800]`.
+> **Solution (Ex 2):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — Xacro Macros & Reusable Links
 
@@ -8421,15 +4925,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 - [ ] **Ex 3 (URDF → MJCF Awareness):** Compare a simple URDF side-by-side with a MuJoCo XML (`.xml` **MJCF**, MuJoCo's native format) file from `mujoco_menagerie` — list 3 differences (e.g., collision/inertial defaults, actuator definitions, closed kinematic loops).
 
-> [!check]- Solution — Ex 3
-> | Aspect | URDF (ROS 2) | MJCF (MuJoCo XML) |
-> |---|---|---|
-> | **Graph** | Strict tree only (no closed loops) | Closed loops via `<equality><connect/>`/`<weld>` |
-> | **Actuators/defaults** | None native (`ros2_control` YAML); repeat `<inertial>` | Built-in `<actuator>` + `<default>` inheritance |
-> | **Contacts/inertia** | Explicit `<inertia>`, contacts external | `inertiafromgeom="auto"`, solver params (`solref`, `solimp`, `condim`) on `<geom>` |
-> | **Angles** | Always radians | Defaults to **degrees** unless `<compiler angle="radian"/>` |
->
-> Convert via `mujoco.MjModel.from_xml_path("my_arm.urdf")` → `mujoco.mj_saveLastXML("my_arm_mjcf.xml", model)`.
+> **Solution (Ex 3):** [[URDF, TF2 & RViz2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Frame & Inertia Sanity Check
 
@@ -8475,7 +4971,7 @@ ros2 launch urdf_tutorial display.launch.py model:=$HOME/ros2_ws/my_arm.urdf
 
 ---
 
-<!-- [11/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/Modern Robotics (Kinematics & Dynamics).md -->
+<!-- [11/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/Modern Robotics (Kinematics & Dynamics).md -->
 
 # Modern Robotics + Robotics Toolbox Hub (Ch. 2–13)
 
@@ -8530,16 +5026,7 @@ print("Panda qr pos (m):", panda.fkine(panda.qr).t.round(4))
 
 - [ ] Run the 6-line hello-world below and verify both `SE3` (4×4 pose matrix) and `Panda` (7-joint arm model) load cleanly.
 
-> [!check]- Solution — Sanity Check
-> ```python
-> import roboticstoolbox as rtb
-> from spatialmath import SE3
-> panda = rtb.models.Panda()
-> T = panda.fkine(panda.qr)
-> print("Panda qr pose:\n", T)
-> print("Position (m):", T.t.round(4))
-> ```
-> **Expected:** prints a 4×4 `SE3` matrix with position `[0.484, 0.0, 0.4126]` m (roughly half a meter in front of the base).
+> **Solution (Sanity Check):** [[Modern Robotics (Kinematics & Dynamics) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~20 min) — Complete Ch. 2–13 Lecture Map
 
@@ -8629,7 +5116,7 @@ print("Panda qr pos (m):", panda.fkine(panda.qr).t.round(4))
 
 ---
 
-<!-- [12/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB).md -->
+<!-- [12/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB).md -->
 
 # MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)
 
@@ -8682,26 +5169,7 @@ print("Panda hand (m):", T.t.round(3))
 
 - [ ] **Run it:** Load a 7-joint `Panda` and check its DOF (`panda.n` = joint count) and joint limits (`panda.qlim` = min/max angle in `rad`, radians). Then sample a tiny 2-joint arm's workspace cloud.
 
-> [!check]- Example + Solution — Ch. 2 (DOF & Workspace)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
-> import roboticstoolbox as rtb
->
-> # 1) Every Panda joint adds 1 DOF -> C-space is 7-dimensional
-> panda = rtb.models.Panda()
-> print("Panda DOF:", panda.n)            # 7
-> print("Joint 1 limits (rad):", panda.qlim[:, 0].round(2))
->
-> # 2) 2-link arm workspace = every (x, y) the fingertip can reach
-> q1 = np.random.uniform(-np.pi / 2, np.pi / 2, 1500)
-> q2 = np.random.uniform(0, np.deg2rad(150), 1500)
-> x = 0.6 * np.cos(q1) + 0.4 * np.cos(q1 + q2)
-> y = 0.6 * np.sin(q1) + 0.4 * np.sin(q1 + q2)
-> plt.scatter(x, y, s=3, alpha=0.4); plt.axis("equal"); plt.grid(True)
-> plt.title("2R Workspace (limited joints)"); plt.show()
-> ```
-> **What you see:** `Panda DOF: 7`, plus a crescent-shaped reachable area (task space = `(x, y)` plane; workspace = just the dots the arm can actually touch).
+> **Solution (Example + Solution — Ch. 2 (DOF & Workspace)):** [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Chapter 3 (Part 1): Rotations & `SO(3)`
 
@@ -8732,28 +5200,7 @@ print("Panda hand (m):", T.t.round(3))
 
 - [ ] **Run it:** Use `SO3.Exp` (matrix exponential; spin 90° around Z), chain `SE3` frames (world → torso → camera), and print `Puma560`'s joint screw twists (`twists()`). Inside the code, `R.R.T @ R.R` checks orthogonality (`.T` = transpose, swaps rows and columns; `@` = matrix multiply).
 
-> [!check]- Example + Solution — Ch. 3 (Frames, Exp & Twists)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
-> from spatialmath import SO3, SE3
->
-> # 3.2.3: Matrix exponential e^([w] * theta) builds a rotation directly
-> R = SO3.Exp([0, 0, np.pi / 2])          # 90 deg around Z
-> print("Is valid SO(3)?", np.allclose(R.R.T @ R.R, np.eye(3)))
->
-> # 3.3.1: Chain transforms left-to-right (world -> torso -> camera)
-> T_world_torso = SE3.Trans(0, 0, 1.0) * SE3.Rz(90, unit="deg")
-> T_torso_cam = SE3.Trans(0.2, 0, 0.4)
-> T_world_cam = T_world_torso * T_torso_cam
-> print("Camera position in world:", T_world_cam.t.round(3))  # [0, 0.2, 1.4]
->
-> # 3.3.2: Real screw axes (twists) of a 6-axis robot arm
-> puma = rtb.models.DH.Puma560()
-> tw, T0 = puma.twists()
-> print("Joint 1 twist (v, w):", tw[0].v.round(2), tw[0].w.round(2))
-> ```
-> **What you see:** `T_world_torso * T_torso_cam` cancels the middle `torso` frame automatically, and `puma.twists()` prints each joint's screw axis.
+> **Solution (Example + Solution — Ch. 3 (Frames, Exp & Twists)):** [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~40 min) — Chapter 4: Forward Kinematics (`PoE`)
 
@@ -8770,25 +5217,7 @@ print("Panda hand (m):", T.t.round(3))
 
 - [ ] **Run it:** Build your own 3-joint arm in 2 lines with `ET` (Elementary Transform — one shift like `tz` or rotation like `Rz`), move it to `[0, 0.5, -0.5]`, and compare with `Panda().fkine()` (computes `FK`).
 
-> [!check]- Example + Solution — Ch. 4 (Build & Move an Arm)
-> ```python
-> import roboticstoolbox as rtb
-> from roboticstoolbox import ET, Robot
->
-> # Chain elementary transforms: go up 0.3m, rotate Z, tilt Y, go 0.4m, tilt Y, go 0.3m
-> e = ET.tz(0.3) * ET.Rz() * ET.Ry() * ET.tx(0.4) * ET.Ry() * ET.tx(0.3)
-> arm = Robot(e, name="My3R")
->
-> T_tip = arm.fkine([0.0, 0.5, -0.5])
-> print("My3R hand position (m):", T_tip.t.round(3))
->
-> # Same fkine() call works on real robot models:
-> panda = rtb.models.Panda()
-> print("Panda ready pos (m):  ", panda.fkine(panda.qr).t.round(3))
-> # Uncomment to view it in 3D locally:
-> # arm.plot([0.0, 0.5, -0.5], backend="pyplot", block=True)
-> ```
-> **What you see:** `arm.fkine(q)` returns the exact 4×4 hand pose for any joint angles you pass in.
+> **Solution (Example + Solution — Ch. 4 (Build & Move an Arm)):** [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Week 1 Review
 
@@ -8837,7 +5266,7 @@ print("Panda hand (m):", T.t.round(3))
 
 ---
 
-<!-- [13/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB).md -->
+<!-- [13/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB).md -->
 
 # MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB)
 
@@ -8896,22 +5325,7 @@ print(f"IK ok={sol.success} | err={np.linalg.norm(panda.fkine(sol.q).t - goal.t)
 
 - [ ] **Run it:** Ask `Panda` how hard each motor must push (`τ` = torque in `Nm`) to press down with `10 N` (`F_down` via `J.T @ F_down`, where `J` = Jacobian, `.T` = transpose, `@` = matrix multiply), and compare `manipulability()` folded (`qr`) vs fully straight (`qz`).
 
-> [!check]- Example + Solution — Ch. 5 (`J`, `τ = JᵀF` & Singularities)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
->
-> panda = rtb.models.Panda()
-> J = panda.jacob0(panda.qr)                 # 6x7: rows are [vx, vy, vz, wx, wy, wz]
-> F_down = np.array([0, 0, -10.0, 0, 0, 0])  # push straight down with 10 N
-> tau = J.T @ F_down                         # motor torques required
-> print("Torques (Nm):", np.round(tau, 2))
->
-> # Higher manipulability = easier to move in every direction
-> print("Ready pose manip:   ", round(panda.manipulability(panda.qr), 4))
-> print("Straight pose manip:", round(panda.manipulability(panda.qz), 4))
-> ```
-> **What you see:** One line `J.T @ F_down` gives all 7 motor torques, and stretching the arm straight (`qz`) kills manipulability (near a singularity!).
+> **Solution (Example + Solution — Ch. 5 (`J`, `τ = JᵀF` & Singularities)):** [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Chapter 6: Inverse Kinematics
 
@@ -8928,26 +5342,7 @@ print(f"IK ok={sol.success} | err={np.linalg.norm(panda.fkine(sol.q).t - goal.t)
 
 - [ ] **Run it:** Pick a target pose pointing straight down, solve it numerically on `Panda` (`ik_LM` = iterative Levenberg-Marquardt solver), and solve it analytically (exact formula!) on `Puma560` (`ikine_a`).
 
-> [!check]- Example + Solution — Ch. 6 (Numerical vs Analytic IK)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
-> from spatialmath import SE3
->
-> # Numerical IK on 7-DOF Panda (Levenberg-Marquardt = damped Newton-Raphson)
-> panda = rtb.models.Panda()
-> goal = SE3.Trans(0.6, -0.3, 0.1) * SE3.OA([0, 1, 0], [0, 0, -1])
-> sol = panda.ik_LM(goal)
-> err_mm = np.linalg.norm(panda.fkine(sol.q).t - goal.t) * 1000
-> print(f"Panda IK success={sol.success} | error={err_mm:.3f} mm")
->
-> # Analytic (closed-form) IK on 6-DOF Puma560 — choose elbow/wrist branch "lun"
-> puma = rtb.models.DH.Puma560()
-> T = puma.fkine([0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
-> sol_a = puma.ikine_a(T, config="lun")
-> print(f"Puma analytic success={sol_a.success}")
-> ```
-> **What you see:** `ik_LM` converges on any arm in a few iterations; `ikine_a` computes an exact closed-form pose for arms with a spherical wrist.
+> **Solution (Example + Solution — Ch. 6 (Numerical vs Analytic IK)):** [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~30 min) — Chapter 7: Kinematics of Closed Chains
 
@@ -8962,26 +5357,7 @@ print(f"IK ok={sol.success} | err={np.linalg.norm(panda.fkine(sol.q).t - goal.t)
 
 - [ ] **Run it:** Solve a classic 4-bar linkage loop equation in 10 lines with `scipy.optimize.root`.
 
-> [!check]- Example + Solution — Ch. 7 (4-Bar Loop Closure)
-> ```python
-> import numpy as np
-> from scipy.optimize import root
->
-> d, a, b, c = 4.0, 2.0, 4.0, 3.0   # base, crank, coupler, rocker lengths
-> th1 = np.deg2rad(40.0)            # input motor angle
->
-> def gap(angles):
->     th2, th3 = angles
->     return np.array([
->         a * np.cos(th1) + b * np.cos(th2) - (d + c * np.cos(th3)),
->         a * np.sin(th1) + b * np.sin(th2) - c * np.sin(th3),
->     ])
->
-> res = root(gap, x0=np.deg2rad([30, 90]))
-> print("Closed! th2, th3 (deg):", np.round(np.rad2deg(res.x), 2))
-> print("Tip gap (m):", f"{np.linalg.norm(res.fun):.2e}")
-> ```
-> **What you see:** When the gap hits `~0`, the loop closes — the exact idea behind parallel humanoid ankles (and MuJoCo equality constraints later in B4!).
+> **Solution (Example + Solution — Ch. 7 (4-Bar Loop Closure)):** [[MR Part 2 — Jacobians, IK & Closed Chains (Ch. 5–7 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Week 2 Review
 
@@ -9036,7 +5412,7 @@ print(f"IK ok={sol.success} | err={np.linalg.norm(panda.fkine(sol.q).t - goal.t)
 
 ---
 
-<!-- [14/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB).md -->
+<!-- [14/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB).md -->
 
 # MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB)
 
@@ -9099,27 +5475,7 @@ print("Gravity hold torques (Nm):", np.round(puma.gravload(puma.qn), 2))
 
 - [ ] **Run it:** Load `Puma560` (ships with full link masses & inertias), print the torques needed just to **hold still against gravity** (`gravload`), and confirm `M·q̈ + C·q̇ + g == rne` (`rne` = fast Recursive Newton-Euler; bonus uses `fdyn` = forward dynamics).
 
-> [!check]- Example + Solution — Ch. 8 (Gravity, Mass Matrix & `rne`)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
->
-> puma = rtb.models.DH.Puma560().nofriction()
-> q = puma.qn
-> qd = np.array([0.2, -0.3, 0.4, -0.1, 0.2, 0.0])
-> qdd = np.array([0.5, 0.1, -0.2, 0.3, -0.1, 0.2])
->
-> g = puma.gravload(q)          # torque just to resist gravity
-> tau_eq = puma.inertia(q) @ qdd + puma.coriolis(q, qd) @ qd + g
-> tau_rne = puma.rne(q, qd, qdd)
-> print("Gravity hold torque (Nm):", np.round(g, 2))
-> print("Match |eq - rne|:", f"{np.max(np.abs(tau_eq - tau_rne)):.2e}")
->
-> # Bonus (8.5): Drop the arm with zero motor torque for 1 second!
-> sim = puma.fdyn(1.0, q, dt=0.02)
-> print("Simulated steps:", len(sim.t), "| final J2 (deg):", round(np.rad2deg(sim.q[-1, 1]), 1))
-> ```
-> **What you see:** `J2` (shoulder) works hardest against gravity, and the slow Lagrangian sum matches fast recursive Newton-Euler (`rne`)!
+> **Solution (Example + Solution — Ch. 8 (Gravity, Mass Matrix & `rne`)):** [[MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~35 min) — Chapter 9 (Part 1): Point-to-Point & Via-Point Trajectories
 
@@ -9144,28 +5500,7 @@ print("Gravity hold torques (Nm):", np.round(puma.gravload(puma.qn), 2))
 
 - [ ] **Run it:** Compare `rtb.jtraj` (joint-space trajectory — smooth bell-shaped joint curve) with `rtb.ctraj` (Cartesian trajectory — straight-line hand path). *(See also `quintic_polynomials_planner.py` in [[PythonRobotics Algorithms]]!)*
 
-> [!check]- Example + Solution — Ch. 9 (`jtraj` vs `ctraj`)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
-> import roboticstoolbox as rtb
-> from spatialmath import SE3
->
-> panda = rtb.models.Panda()
-> q0 = panda.qr
-> T0 = panda.fkine(q0)
-> T1 = SE3.Trans(0.0, 0.35, -0.15) * T0
-> q1 = panda.ik_LM(T1, q0=q0).q
->
-> jt = rtb.jtraj(q0, q1, 50)                        # joint-space quintic
-> p_joint = np.array([panda.fkine(q).t for q in jt.q])
-> p_cart = np.array([T.t for T in rtb.ctraj(T0, T1, 50)])  # straight screw path
->
-> plt.plot(p_joint[:, 0], p_joint[:, 1], "o-", ms=3, label="jtraj (curved hand)")
-> plt.plot(p_cart[:, 0], p_cart[:, 1], "--", lw=2, label="ctraj (straight hand)")
-> plt.axis("equal"); plt.grid(True); plt.legend(); plt.title("jtraj vs ctraj"); plt.show()
-> ```
-> **What you see:** `jtraj` curves outward but keeps every joint smooth; `ctraj` draws a ruler-straight line (great for welding/wiping).
+> **Solution (Example + Solution — Ch. 9 (`jtraj` vs `ctraj`)):** [[MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9203,7 +5538,7 @@ print("Gravity hold torques (Nm):", np.round(puma.gravload(puma.qn), 2))
 
 ---
 
-<!-- [15/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/OpenCV & Camera Calibration.md -->
+<!-- [15/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/OpenCV & Camera Calibration.md -->
 
 # OpenCV & Camera Calibration (`opencv/opencv`)
 
@@ -9248,55 +5583,7 @@ print(f"ok={ok} shape={frame.shape if ok else None} | est depth Z = {fx * W_m / 
 
 - [ ] **Ex 1 (Live Color Tracker):** Track a brightly colored object (bottle cap / sticky note) in `HSV` color space (separates color from brightness) via webcam and overlay its centroid `(u, v)` (center pixel) + velocity vector.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> pip install opencv-python numpy
-> ```
-> `hsv_tracker.py` (green `[35,90,90]..[85,255,255]`; blue `[100,120,70]..[130,255,255]`):
-> ```python
-> import time
-> import cv2
-> import numpy as np
->
-> LOWER = np.array([35, 90, 90], dtype=np.uint8)
-> UPPER = np.array([85, 255, 255], dtype=np.uint8)
-> kernel = np.ones((5, 5), np.uint8)
-> cap = cv2.VideoCapture(0)
-> prev_pt = prev_t = None
->
-> while cap.isOpened():
->     ok, frame = cap.read()
->     if not ok:
->         break
->     now = time.perf_counter()
->     mask = cv2.inRange(cv2.cvtColor(frame, cv2.COLOR_BGR2HSV), LOWER, UPPER)
->     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
->     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
->     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
->     if contours:
->         largest = max(contours, key=cv2.contourArea)
->         if cv2.contourArea(largest) > 400:
->             M = cv2.moments(largest)
->             if M["m00"] > 0:
->                 u, v = int(M["m10"] / M["m00"]), int(M["m01"] / M["m00"])
->                 cv2.circle(frame, (u, v), 8, (0, 255, 0), -1)
->                 if prev_pt is not None and (now - prev_t) > 1e-3:
->                     dt = now - prev_t
->                     vx, vy = (u - prev_pt[0]) / dt, (v - prev_pt[1]) / dt
->                     cv2.arrowedLine(frame, (u, v), (int(u + 0.1 * vx), int(v + 0.1 * vy)), (0, 165, 255), 3)
->                     cv2.putText(frame, f"({u},{v}) v=({vx:+.0f},{vy:+.0f}) px/s",
->                                 (u + 12, v - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 2)
->                 prev_pt, prev_t = (u, v), now
->     else:
->         prev_pt = None
->     cv2.imshow("HSV Tracker (q to quit)", frame)
->     cv2.imshow("Mask", mask)
->     if cv2.waitKey(1) & 0xFF == ord("q"):
->         break
-> cap.release()
-> cv2.destroyAllWindows()
-> ```
-> Run `python3 hsv_tracker.py`. **Expected:** White mask blob + live centroid `(u, v)` and orange velocity arrow.
+> **Solution (Ex 1):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9312,57 +5599,7 @@ print(f"ok={ok} shape={frame.shape if ok else None} | est depth Z = {fx * W_m / 
 
 - [ ] **Ex 2 (Calibrate Your LOQ Webcam):** Display a checkerboard on your phone, take 15–20 angled webcam photos, and run `cv2.calibrateCamera()` to print your camera matrix `K` (focal lengths & image center) and distortion coeffs `D` (lens-curve fix numbers)!
 
-> [!check]- Solution — Ex 2
-> `calibrate_webcam.py` (`9×6` inner corners, measure `SQUARE_M` with a ruler):
-> ```python
-> import glob
-> import os
-> import cv2
-> import numpy as np
->
-> PATTERN, SQUARE_M, SAVE_DIR = (9, 6), 0.020, "calib_imgs"
-> os.makedirs(SAVE_DIR, exist_ok=True)
-> cap, saved = cv2.VideoCapture(0), 0
-> print("SPACE=capture, q=calibrate (need >=10 angled views).")
-> while cap.isOpened() and saved < 20:
->     ok, frame = cap.read()
->     if not ok:
->         break
->     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
->     found, corners = cv2.findChessboardCorners(gray, PATTERN, None)
->     vis = frame.copy()
->     if found:
->         cv2.drawChessboardCorners(vis, PATTERN, corners, found)
->     cv2.putText(vis, f"Saved: {saved}/20  detected={found}",
->                 (15, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0) if found else (0, 0, 255), 2)
->     cv2.imshow("Calibration Capture", vis)
->     key = cv2.waitKey(1) & 0xFF
->     if key == ord(" ") and found:
->         cv2.imwrite(os.path.join(SAVE_DIR, f"img_{saved:02d}.png"), frame)
->         saved += 1
->     elif key == ord("q"):
->         break
-> cap.release()
-> cv2.destroyAllWindows()
->
-> objp = np.zeros((PATTERN[0] * PATTERN[1], 3), np.float32)
-> objp[:, :2] = np.mgrid[0:PATTERN[0], 0:PATTERN[1]].T.reshape(-1, 2) * SQUARE_M
-> obj_pts, img_pts, img_shape = [], [], None
-> criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.001)
-> for path in sorted(glob.glob(os.path.join(SAVE_DIR, "*.png"))):
->     gray = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2GRAY)
->     img_shape = gray.shape[::-1]
->     found, corners = cv2.findChessboardCorners(gray, PATTERN, None)
->     if found:
->         obj_pts.append(objp)
->         img_pts.append(cv2.cornerSubPix(gray, corners, (11, 11), (-1, -1), criteria))
->
-> assert len(obj_pts) >= 10, f"Need >=10 valid views, got {len(obj_pts)}"
-> rms, K, D, _, _ = cv2.calibrateCamera(obj_pts, img_pts, img_shape, None, None)
-> print(f"RMS={rms:.3f} px\nK=\n{np.round(K, 2)}\nD={np.round(D, 5)}")
-> np.savez("camera_calib.npz", K=K, D=D, img_shape=img_shape, rms=rms)
-> ```
-> **Expected:** `RMS ~0.15–0.45 px`, `(cx, cy)` near image center, `fx ≈ fy` (`700–1100 px`).
+> **Solution (Ex 2):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9378,44 +5615,7 @@ print(f"ok={ok} shape={frame.shape if ok else None} | est depth Z = {fx * W_m / 
 
 - [ ] **Ex 3 (6DoF ArUco Pose):** Display an `ArUco` tag (square black-and-white fiducial marker) on your phone screen, detect it with `cv2.aruco`, estimate 3D pose (`solvePnP`), and draw RGB X/Y/Z coordinate axes locked onto the tag live!
 
-> [!check]- Solution — Ex 3
-> `aruco_pose.py` (OpenCV 4.7+ `ArucoDetector` + `SOLVEPNP_IPPE_SQUARE`):
-> ```python
-> import cv2
-> import numpy as np
->
-> aruco_dict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
-> cv2.imwrite("aruco_id0.png", cv2.aruco.generateImageMarker(aruco_dict, 0, 600))
-> MARKER_SIZE_M = 0.050  # measure displayed black square width in meters
-> calib = np.load("camera_calib.npz")
-> K, D = calib["K"], calib["D"]
-> h = MARKER_SIZE_M / 2.0
-> obj_corners = np.array([[-h, h, 0], [h, h, 0], [h, -h, 0], [-h, -h, 0]], dtype=np.float32)
-> detector = cv2.aruco.ArucoDetector(aruco_dict, cv2.aruco.DetectorParameters())
-> cap = cv2.VideoCapture(0)
->
-> while cap.isOpened():
->     ok, frame = cap.read()
->     if not ok:
->         break
->     corners, ids, _ = detector.detectMarkers(frame)
->     if ids is not None:
->         cv2.aruco.drawDetectedMarkers(frame, corners, ids)
->         for mc, mid in zip(corners, ids.flatten()):
->             ok_pnp, rvec, tvec = cv2.solvePnP(obj_corners, mc.reshape(4, 2), K, D, flags=cv2.SOLVEPNP_IPPE_SQUARE)
->             if ok_pnp:
->                 cv2.drawFrameAxes(frame, K, D, rvec, tvec, MARKER_SIZE_M * 0.7)
->                 x, y, z = tvec.flatten()
->                 c0 = tuple(mc[0, 0].astype(int))
->                 cv2.putText(frame, f"id={mid} xyz=({x:+.2f},{y:+.2f},{z:.2f}) m",
->                             (c0[0], c0[1] - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 255), 2)
->     cv2.imshow("6DoF ArUco Pose (q to quit)", frame)
->     if cv2.waitKey(1) & 0xFF == ord("q"):
->         break
-> cap.release()
-> cv2.destroyAllWindows()
-> ```
-> **Expected:** RGB axes lock onto tag; at `0.50 m` by ruler, `z` reads `~0.48–0.52 m`.
+> **Solution (Ex 3):** [[OpenCV & Camera Calibration — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9456,7 +5656,7 @@ print(f"ok={ok} shape={frame.shape if ok else None} | est depth Z = {fx * W_m / 
 
 ---
 
-<!-- [16/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/YOLO Real-Time Detection.md -->
+<!-- [16/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/YOLO Real-Time Detection.md -->
 
 # YOLO Real-Time Detection & Tracking
 
@@ -9503,49 +5703,7 @@ python3 -c "from ultralytics import YOLO; r=YOLO('yolo11n.pt').predict(source=0,
 
 - [ ] **Ex 1 (Live Webcam Inference):** Run a lightweight `YOLO` nano model (`det` + `pose` — boxes plus skeleton keypoints) on your LOQ RTX 4060 via webcam and log `FPS` (frames/sec) and inference `ms` (delay).
 
-> [!check]- Solution — Ex 1
-> ```bash
-> pip install ultralytics opencv-python
-> ```
-> `yolo_live.py`:
-> ```python
-> import time
-> import cv2
-> import torch
-> from ultralytics import YOLO
->
-> device = "cuda:0" if torch.cuda.is_available() else "cpu"
-> det_model, pose_model = YOLO("yolo11n.pt"), YOLO("yolo11n-pose.pt")
-> cap, t_prev, frame_i = cv2.VideoCapture(0), time.perf_counter(), 0
->
-> while cap.isOpened():
->     ok, frame = cap.read()
->     if not ok:
->         break
->     t0 = time.perf_counter()
->     det_res = det_model.predict(frame, device=device, imgsz=640, verbose=False)[0]
->     pose_res = pose_model.predict(frame, device=device, imgsz=640, verbose=False)[0]
->     infer_ms = (time.perf_counter() - t0) * 1e3
->     vis = det_res.plot()
->     if pose_res.keypoints is not None:
->         for person_kpts in pose_res.keypoints.xy.cpu().numpy():
->             for x, y in person_kpts:
->                 if x > 0 and y > 0:
->                     cv2.circle(vis, (int(x), int(y)), 3, (0, 255, 255), -1)
->     now = time.perf_counter()
->     fps, t_prev = 1.0 / max(now - t_prev, 1e-6), now
->     cv2.putText(vis, f"{device} | {fps:.1f} FPS | {infer_ms:.1f} ms",
->                 (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 255, 0), 2)
->     if frame_i % 30 == 0:
->         print(f"frame={frame_i:4d}  fps={fps:5.1f}  infer={infer_ms:5.1f} ms  dets={len(det_res.boxes)}")
->     frame_i += 1
->     cv2.imshow("YOLO11n Det + Pose (q to quit)", vis)
->     if cv2.waitKey(1) & 0xFF == ord("q"):
->         break
-> cap.release()
-> cv2.destroyAllWindows()
-> ```
-> **Expected:** RTX 4060 `det + pose` ~`10–25 ms` total (capped by 30 FPS webcam; first frame slower from CUDA warmup).
+> **Solution (Ex 1):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9561,37 +5719,7 @@ python3 -c "from ultralytics import YOLO; r=YOLO('yolo11n.pt').predict(source=0,
 
 - [ ] **Ex 2 (Export to ONNX):** Export the model to `ONNX` (`format="onnx"`, portable format) and compare PyTorch vs `ONNX Runtime` speed on **CPU** (prepares directly for your **RPi 5 Edge Track**!).
 
-> [!check]- Solution — Ex 2
-> ```bash
-> pip install onnx onnxruntime
-> ```
-> `bench_onnx_cpu.py`:
-> ```python
-> import time
-> import numpy as np
-> from ultralytics import YOLO
->
-> pt_model = YOLO("yolo11n.pt")
-> onnx_path = pt_model.export(format="onnx", imgsz=640, simplify=True)
-> onnx_model = YOLO(onnx_path, task="detect")
-> dummy = np.random.randint(0, 255, (480, 640, 3), dtype=np.uint8)
->
-> def bench(model, name, n_warmup=5, n_runs=30):
->     for _ in range(n_warmup):
->         model.predict(dummy, device="cpu", imgsz=640, verbose=False)
->     times = []
->     for _ in range(n_runs):
->         t0 = time.perf_counter()
->         model.predict(dummy, device="cpu", imgsz=640, verbose=False)
->         times.append((time.perf_counter() - t0) * 1e3)
->     arr = np.array(times)
->     print(f"{name:10s} | mean={arr.mean():6.1f} ms  p95={np.percentile(arr, 95):6.1f} ms  FPS={1000/arr.mean():5.1f}")
->     return arr.mean()
->
-> t_pt, t_ox = bench(pt_model, "PyTorch"), bench(onnx_model, "ONNX-CPU")
-> print(f"Speedup: {t_pt / t_ox:.2f}x")
-> ```
-> **Expected:** ONNX ~1.5×–3× faster on CPU (bigger on RPi 5); `imgsz=320` cuts latency ~3× more.
+> **Solution (Ex 2):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9607,76 +5735,7 @@ python3 -c "from ultralytics import YOLO; r=YOLO('yolo11n.pt').predict(source=0,
 
 - [ ] **Ex 3 (Publish to ROS 2):** Wrap detections inside a `ROS 2` node publishing bounding-box centers + class labels and view them in Rerun/Foxglove.
 
-> [!check]- Solution — Ex 3
-> `yolo_ros2_pub.py`:
-> ```python
-> import json
-> import cv2
-> import rclpy
-> from rclpy.node import Node
-> from std_msgs.msg import String
-> from sensor_msgs.msg import Image
-> from ultralytics import YOLO
->
-> class YoloDetectorNode(Node):
->     def __init__(self):
->         super().__init__("yolo_detector_node")
->         self.det_pub = self.create_publisher(String, "/perception/detections", 10)
->         self.img_pub = self.create_publisher(Image, "/perception/debug_image", 10)
->         self.model = YOLO("yolo11n.pt")
->         self.cap = cv2.VideoCapture(0)
->         self.timer = self.create_timer(1.0 / 15.0, self.tick)
->     def tick(self):
->         ok, frame = self.cap.read()
->         if not ok:
->             return
->         res = self.model.predict(frame, imgsz=640, conf=0.4, verbose=False)[0]
->         dets = []
->         for box in res.boxes:
->             x1, y1, x2, y2 = box.xyxy[0].tolist()
->             dets.append({
->                 "label": res.names[int(box.cls[0].item())],
->                 "conf": round(float(box.conf[0].item()), 3),
->                 "cx": round(0.5 * (x1 + x2), 1),
->                 "cy": round(0.5 * (y1 + y2), 1),
->             })
->         msg = String()
->         msg.data = json.dumps(dets)
->         self.det_pub.publish(msg)
->         vis_rgb = cv2.cvtColor(res.plot(), cv2.COLOR_BGR2RGB)
->         img_msg = Image()
->         img_msg.header.stamp = self.get_clock().now().to_msg()
->         img_msg.header.frame_id = "camera_optical_frame"
->         img_msg.height, img_msg.width = vis_rgb.shape[:2]
->         img_msg.encoding = "rgb8"
->         img_msg.step = vis_rgb.shape[1] * 3
->         img_msg.data = vis_rgb.tobytes()
->         self.img_pub.publish(img_msg)
->     def destroy_node(self):
->         self.cap.release()
->         super().destroy_node()
->
-> def main():
->     rclpy.init()
->     node = YoloDetectorNode()
->     try:
->         rclpy.spin(node)
->     except KeyboardInterrupt:
->         pass
->     finally:
->         node.destroy_node()
->         rclpy.shutdown()
->
-> if __name__ == "__main__":
->     main()
-> ```
-> ```bash
-> source /opt/ros/jazzy/setup.bash
-> python3 yolo_ros2_pub.py                                          # Terminal A
-> ros2 topic echo /perception/detections                            # Terminal B
-> ros2 launch foxglove_bridge foxglove_bridge_launch.xml port:=8765 # Terminal C
-> ```
-> **Expected:** Live JSON arrays (`label`, `conf`, `cx`, `cy`) + annotated stream in Foxglove.
+> **Solution (Ex 3):** [[YOLO Real-Time Detection — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9717,7 +5776,7 @@ python3 -c "from ultralytics import YOLO; r=YOLO('yolo11n.pt').predict(source=0,
 
 ---
 
-<!-- [17/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/KiCad PCB Design.md -->
+<!-- [17/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/KiCad PCB Design.md -->
 
 # KiCad PCB Design (`KiCad/kicad-source-mirror`)
 
@@ -9768,24 +5827,7 @@ for label, I, oz, dT in [("3.3V logic", 1.0, 1, 10), ("USB-C 5V", 3.0, 1, 10), (
 
 - [ ] **Ex 1 (Blink/Power Board):** Design a tiny 2-layer PCB (printed circuit board) schematic + layout: USB-C 5V → 3.3V buck regulator → LED + ESP32 header. Pass DRC (Design Rule Check) with **0 errors**!
 
-> [!check]- Solution — Ex 1
-> **1. Schematic checklist (KiCad 9):**
-> - **USB-C (5 V):** `VBUS→5V`, `GND→GND`, **two `5.1 kΩ` pull-downs** (`CC1→GND`, `CC2→GND`) for PD negotiation; `PWR_FLAG` on `5V`/`GND`.
-> - **Input protection:** `1–2 A` polyfuse + `5.6 V` TVS (`SMBJ5.0A`/`PESD5V`) + `10 µF` ceramic (`X5R/X7R`, `≥16 V`).
-> - **`5 V → 3.3 V` buck (`AP63203`/`TPS562201`, skip `AMS1117`):** `EN→5V` (or `100 kΩ` pull-up), `10 µF` + `100 nF` within `2 mm` of `VIN`; shielded `2.2–4.7 µH` inductor + `2×22 µF` X5R `C_out`; `FB` per datasheet (`PWR_FLAG` on `+3V3`).
-> - **LED (`Vf=2.0 V`, `I=5 mA`):** $R_{\text{led}} = \frac{3.3 - 2.0}{0.005} = 260\text{ }\Omega \implies \mathbf{270\text{ }\Omega}$ (`4.81 mA`) or **`330 Ω`** (`3.94 mA`).
-> - **ESP32 header:** `1×15`/`2×10` `2.54 mm` (`+3V3`, `GND`, `EN`, `GPIO0`, `TX0/RX0`, `SDA/SCL`) + local `100 nF` + `10 µF`.
-> **2. IPC-2221 external trace widths ($I = 0.048\,\Delta T^{0.44} A^{0.725}$, $1\text{ oz} = 35\text{ }\mu\text{m}$):**
->
-> | Rail / Current | Copper | $\Delta T$ | Min Width |
-> |---|---|---|---|
-> | `3.3 V` (`1.0 A`) | `1 oz` | `10 °C` | **`0.30 mm`** (use `0.5–0.8 mm`) |
-> | USB-C `5 V` (`3.0 A`) | `1 oz` | `10 °C` | **`1.37 mm`** (use `1.5 mm`/pour) |
-> | Sub-bus (`10 A`) | `2 oz` | `20 °C` | **`2.36 mm`** |
-> | Humanoid leg (`30 A`) | `2 oz` | `20 °C` | **`10.75 mm`** (pour + busbar) |
-> | Humanoid leg (`30 A`) | `3 oz` | `30 °C` | **`5.60 mm`** |
->
-> **3. Layout & DRC gate:** `F.Cu` signals + power polygons, `B.Cu` unbroken `GND` plane; tight `C_in→VIN→SW→L→C_out→GND` hot loop with `≥4` GND vias. JLCPCB/PCBWay mins: trace `≥0.15 mm` (`0.25 mm` default), clearance `≥0.15 mm`, via `0.6/0.3 mm`, edge `≥0.5 mm`, silkscreen `≥0.8/0.15 mm`. Pass **ERC (0 errors)** → fill zones (`B`) → **DRC (0 errors, 0 unconnected)**.
+> **Solution (Ex 1):** [[KiCad PCB Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~55 min) — 2-Layer Layout & DRC
 
@@ -9807,17 +5849,7 @@ for label, I, oz, dT in [("3.3V logic", 1.0, 1, 10), ("USB-C 5V", 3.0, 1, 10), (
 
 - [ ] **Ex 2 (Reverse Polarity Protection):** Add a P-channel MOSFET (electronic transistor switch) or diode protection circuit in **Falstad** and verify plugging the battery backward doesn't fry the load!
 
-> [!check]- Solution — Ex 2
-> **High-side P-FET wiring (`6S` / `24 V`):** Battery `+` → **Drain (`D`)** (body diode `D→S`), **Source (`S`)** → `+V_load` → load (`2.4 Ω` = `10 A`) → `GND`. **Gate (`G`)** → `47 kΩ` → `GND` + `12 V` Zener (cathode `S`, anode `G`) clamping $|V_{GS}| \le 12\text{ V}$ (below `±20 V` max; Zener current `~0.24 mA`, `2.7 mW`).
-> - **Correct (`+24 V`):** Body diode lifts `S` to `~23.3 V`; `V_G ≈ 11.3 V` → $V_{GS} = -12\text{ V}$ → FET **ON**, shorting body diode.
-> - **Reversed (`-24 V`):** Body diode reverse-biased; `S = G = 0 V` ($V_{GS} = 0$) → FET **OFF**, **zero load current**.
->
-> | Current | Schottky ($V_f = 0.35\text{ V}$) | P-FET ($R_{DS(\text{on})} = 15 / 10\text{ m}\Omega$) |
-> |---|---|---|
-> | `10 A` (`15 mΩ`) | `0.35 V`, **`3.50 W`** | `0.15 V`, **`1.50 W`** |
-> | `30 A` (`10 mΩ`) | `0.35 V`, **`10.50 W`** | `0.30 V`, **`9.00 W`** (`2×` FET = `4.5 W`) |
->
-> *(For `>30 A` continuous, use `LM74700` ideal-diode controller + `2 mΩ` N-FET → `1.8 W` at `30 A`.)*
+> **Solution (Ex 2):** [[KiCad PCB Design — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -9868,7 +5900,7 @@ for label, I, oz, dT in [("3.3V logic", 1.0, 1, 10), ("USB-C 5V", 3.0, 1, 10), (
 
 ---
 
-<!-- [18/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Circuits & Electronics Fundamentals.md -->
+<!-- [18/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Circuits & Electronics Fundamentals.md -->
 
 # Circuits & Electronics Fundamentals
 
@@ -9919,24 +5951,7 @@ for R_L in (100_000.0, 1_000.0, 100.0):
 
 - [ ] **Ex 1 (Voltage Divider & Pull-up):** Build a voltage divider (two resistors stepping voltage down) in Falstad stepping 5 V down to 3.3 V (safe for RPi 5 GPIO!). Test what happens when you attach a low-resistance load (`R_L`).
 
-> [!check]- Solution — Ex 1
-> **1. Unloaded divider:** $V_{\text{out}} = V_{\text{in}}\frac{R_2}{R_1+R_2} \implies \frac{R_2}{R_1+R_2} = \frac{3.3}{5.0} = 0.66 \implies \frac{R_2}{R_1} \approx 1.94$.
->
-> | Option (E24) | $R_1$ | $R_2$ | Unloaded $V_{\text{out}}$ | $I_q$ | $R_{\text{th}} = R_1 \parallel R_2$ |
-> |---|---|---|---|---|---|
-> | Low-Z signal | `1.0 kΩ` | `2.0 kΩ` | `3.333 V` | `1.667 mA` | `666.7 Ω` |
-> | Safe `<3.3 V` | `1.8 kΩ` | `3.3 kΩ` | `3.235 V` | `0.980 mA` | `1,164.7 Ω` |
-> | Low-power | `10 kΩ` | `20 kΩ` | `3.333 V` | `0.167 mA` | `6,666.7 Ω` |
->
-> **Falstad:** `5 V` source → `R1 = 1 kΩ` → `Vout` → `R2 = 2 kΩ` → `GND` (`RPi 5` internal pull-ups are `~50 kΩ`, strictly `3.3 V` — never pull up to `5 V`).
-> **2. Loaded divider ($R_L \parallel R_2$):** $R_{\text{eq}} = \frac{R_2 R_L}{R_2 + R_L}$, $V_{\text{out,loaded}} = V_{\text{in}}\frac{R_{\text{eq}}}{R_1 + R_{\text{eq}}}$.
->
-> | Divider ($R_1 / R_2$) | $R_L = 100\text{ k}\Omega$ (GPIO) | $R_L = 1\text{ k}\Omega$ | $R_L = 100\text{ }\Omega$ |
-> |---|---|---|---|
-> | `1 kΩ / 2 kΩ` | `3.311 V` (`-0.7%`) | `2.000 V` (`-40.0%`) | `0.435 V` (`-87.0%`) |
-> | `10 kΩ / 20 kΩ` | `3.125 V` (`-6.2%`) | `0.435 V` (`-87.0%`) | `0.049 V` (`-98.5%`) |
->
-> **Rule:** Keep $R_L \ge 10 R_{\text{th}}$ (`<10%` sag) or $100 R_{\text{th}}$ (`<1%`). Never power a load from a divider — use an op-amp buffer or `3.3 V` buck.
+> **Solution (Ex 1):** [[Circuits & Electronics Fundamentals — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Filtering & H-Bridge
 
@@ -9950,18 +5965,7 @@ for R_L in (100_000.0, 1_000.0, 100.0):
 
 - [ ] **Ex 2 (H-Bridge Direction):** Build a 4-switch H-bridge (reversing switch matrix) in Falstad to spin a DC motor forward, reverse, and brake!
 
-> [!check]- Solution — Ex 2
-> **Topology:** `12 V` top, `GND` bottom, SPST switches `S1`(TL), `S2`(TR), `S3`(BL), `S4`(BR) around motor (`R_m = 6 Ω`, `L_m = 5 mH`) between `A` and `B`, plus **4 antiparallel flyback diodes** (cathodes to `+12 V`, anodes to `GND`) clamping $V = L\,di/dt$.
->
-> | Mode | S1 | S2 | S3 | S4 | Path | Steady-state $I$ (`12 V / 6 Ω`) |
-> |---|---|---|---|---|---|---|
-> | **Forward** | ON | off | off | ON | `+12 V → S1 → A → B → S4 → GND` | `+2.0 A` |
-> | **Reverse** | off | ON | ON | off | `+12 V → S2 → B → A → S3 → GND` | `-2.0 A` |
-> | **Brake (low-side)** | off | off | ON | ON | `A ↔ B` shorted via `S3, S4` | Decays fast ($I^2R_m$ heat) |
-> | **Coast (Hi-Z)** | off | off | off | off | Open (flyback diodes clamp) | Freewheels to 0 |
-> | **SHOOT-THROUGH** | ON | — | ON | — | `+12 V → GND` short | **Forbidden — destroys PSU/FETs** |
->
-> **Brake vs coast:** Shorting `A–B` feeds back-EMF ($V_{\text{bemf}} = K_e\omega$) across $R_m$, giving opposing torque $\tau = K_t V_{\text{bemf}} / R_m$. Real MOSFET H-bridges need **`100–500 ns` dead-time** per leg.
+> **Solution (Ex 2):** [[Circuits & Electronics Fundamentals — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Hardware Prep
 
@@ -10016,7 +6020,7 @@ for R_L in (100_000.0, 1_000.0, 100.0):
 
 ---
 
-<!-- [19/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Linear Algebra & 3D Transforms.md -->
+<!-- [19/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Linear Algebra & 3D Transforms.md -->
 
 # Linear Algebra & 3D Transforms (SO(3) / SE(3))
 
@@ -10070,22 +6074,7 @@ print("p_tip:", np.round(p_tip, 4))
 
 > **Why a robot cares:** Proves rotating around Z never stretches or mirrors your robot link.
 
-> [!check]- Solution — Ex 1
-> ```python
-> import numpy as np
->
-> def Rz(theta: float) -> np.ndarray:
->     c, s = np.cos(theta), np.sin(theta)
->     return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
->
-> rng = np.random.default_rng(42)               # reproducible random numbers
-> for ang in rng.uniform(-np.pi, np.pi, 5):     # 5 random angles in radians
->     R = Rz(ang)
->     assert np.allclose(R.T @ R, np.eye(3))    # R.T undoes R!
->     assert np.isclose(np.linalg.det(R), 1.0)  # det=+1 means no stretch or mirror flip
->     print(f"theta={np.rad2deg(ang):6.1f}°  det={np.linalg.det(R):.6f}")
-> ```
-> **What you see:** `det=1.000000` for every angle (`np.allclose` ignores tiny `1e-16` rounding dust).
+> **Solution (Ex 1):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -10112,79 +6101,19 @@ print("p_tip:", np.round(p_tip, 4))
 
 > **Why a robot cares:** Exact same math a mobile robot arm uses to turn a joint angle into a world `(x, y)` point.
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def T2d(x: float, y: float, theta: float) -> np.ndarray:
->     c, s = np.cos(theta), np.sin(theta)
->     return np.array([[c, -s, x], [s, c, y], [0.0, 0.0, 1.0]])
->
-> T_wb = T2d(1.0, 0.5, np.deg2rad(30))                         # world -> base
-> T_bt = T2d(0.0, 0.0, np.deg2rad(45)) @ T2d(0.8, 0.0, 0.0)    # base -> tip
->
-> p_base = (T_wb @ np.array([0.0, 0.0, 1.0]))[:2]
-> p_tip = (T_wb @ T_bt @ np.array([0.0, 0.0, 1.0]))[:2]
-> print("p_base:", np.round(p_base, 4), "| p_tip:", np.round(p_tip, 4))
->
-> plt.plot([0, p_base[0], p_tip[0]], [0, p_base[1], p_tip[1]], "o-", lw=3)
-> plt.scatter([0], [0], s=80, label="world (0,0)")
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.title("2D Chain: world → base → arm_tip"); plt.show()
-> ```
-> **What you see:** `p_tip = [1.2071, 1.2727]` — arm points at `30° + 45° = 75°` automatically!
+> **Solution (Ex 2):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Gimbal Lock Demo):** Rotate a vector `v` with `pitch = 90°` and watch changing `roll` and `yaw` do the **exact same thing**.
 
 > **Why a robot cares:** Proves why Euler angles trap robot wrists and drones — and why real stacks use rotation matrices or quaternions.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import numpy as np
->
-> def Rx(a): c, s = np.cos(a), np.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]], float)
-> def Ry(a): c, s = np.cos(a), np.sin(a); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]], float)
-> def Rz(a): c, s = np.cos(a), np.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]], float)
-> def euler_zyx(roll, pitch, yaw): return Rz(yaw) @ Ry(pitch) @ Rx(roll)
->
-> v = np.array([1.0, 2.0, 3.0])
-> for deg in [15, 40, 75]:
->     t = np.deg2rad(deg)
->     via_yaw = euler_zyx(0.0, np.pi / 2, t) @ v     # move yaw by +t
->     via_roll = euler_zyx(-t, np.pi / 2, 0.0) @ v   # move roll by -t
->     print(f"θ={deg:2d}°  yaw={np.round(via_yaw, 3)}  roll={np.round(via_roll, 3)}")
->     assert np.allclose(via_yaw, via_roll)
-> ```
-> **What you see:** Both lines print identical vectors — at `pitch = 90°`, `yaw(+θ)` and `roll(-θ)` spin around the same axis (1 `DOF` = degree of freedom lost!).
+> **Solution (Ex 3):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 4 (Eigenvalues Intuition):** Transform a circle by `[[2, 1], [1, 2]]` and plot the two arrows that **only stretch and never rotate**.
 
 > **Why a robot cares:** Those stretch directions are the exact same math as a robot link's principal spin axes (inertia) and `PCA` (principal component analysis) on sensor data.
 
-> [!check]- Solution — Ex 4
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> A = np.array([[2.0, 1.0], [1.0, 2.0]])
-> vals, vecs = np.linalg.eig(A)                  # finds stretch amounts & directions
->
-> t = np.linspace(0, 2 * np.pi, 200)
-> circle = np.vstack([np.cos(t), np.sin(t)])     # 200 points on the unit circle
-> plt.plot(circle[0], circle[1], "--", label="unit circle")
-> plt.plot((A @ circle)[0], (A @ circle)[1], label="after A (ellipse)")
->
-> for lam, v in zip(vals, vecs.T):               # lam = eigenvalue (stretch), v = eigenvector
->     Av = A @ v
->     plt.quiver(0, 0, v[0], v[1], angles="xy", scale_units="xy", scale=1, color="black")
->     plt.quiver(0, 0, Av[0], Av[1], angles="xy", scale_units="xy", scale=1, color="red", alpha=0.6)
->     print(f"λ={lam:.1f}: v={np.round(v, 3)} → A@v={np.round(Av, 3)}")
->
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.title("Eigenvectors = Axes That Only Stretch"); plt.show()
-> ```
-> **What you see:** Black and red arrows line up perfectly — stretched `3×` along the diagonal and `1×` perpendicular, zero twisting!
+> **Solution (Ex 4):** [[Linear Algebra & 3D Transforms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -10214,7 +6143,7 @@ print("p_tip:", np.round(p_tip, 4))
 
 ---
 
-<!-- [20/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Probability & Estimation.md -->
+<!-- [20/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Probability & Estimation.md -->
 
 # Probability, Bayes & State Estimation
 
@@ -10276,16 +6205,7 @@ print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
 
 - [ ] **Ex 1 (Noisy Tracker):** Complete Chapters 1–4 of *Kalman and Bayesian Filters in Python* (Discrete Bayes + 1D Kalman Filter notebooks).
 
-> [!check]- Solution — Ex 1 (Core 1D Predict/Update Reference)
-> ```python
-> x_pred, P_pred = 1.0, 0.2**2  # predicted state & variance (m, m^2)
-> z_meas, R_meas = 1.3, 0.1**2  # camera measurement & noise variance
-> K = P_pred / (P_pred + R_meas)  # Kalman gain in [0, 1]
-> x_new = x_pred + K * (z_meas - x_pred)  # blend prediction & sensor
-> P_new = (1.0 - K) * P_pred  # updated variance shrinks
-> print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
-> ```
-> Output: `K=0.80, x_new=1.24 m, std_new=0.089 m` (`P_new < min(P_pred, R_meas)` always).
+> **Solution (Ex 1 (Core 1D Predict/Update Reference)):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -10301,56 +6221,11 @@ print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
 
 - [ ] **Ex 2 (Sensor Fusion Sim):** Generate a ground-truth sine-wave position. Add high-noise measurements + drifting velocity odometry (`odom`). Fuse them with a 2-state `[pos, vel]` Kalman filter and show `RMSE` (root mean square error) beats *both* individual sensors.
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> rng = np.random.default_rng(7)
-> dt, N = 0.1, 200
-> t = np.arange(N) * dt
-> x_true, v_true = np.sin(0.5 * t), 0.5 * np.cos(0.5 * t)
-> z_meas = x_true + rng.normal(0, 0.3, N)
-> v_odo = v_true + 0.15 + rng.normal(0, 0.05, N)
-> x_odo = np.cumsum(np.r_[0.0, v_odo[:-1] * dt])
-> x, P = np.array([0.0, 0.5]), np.eye(2)  # initial [pos, vel] and covariance P
-> F, H = np.array([[1.0, dt], [0.0, 1.0]]), np.array([[1.0, 0.0]])  # motion & sensor models
-> Q, R = np.diag([1e-3, 1e-2]), np.array([[0.3**2]])  # process & measurement noise
-> kf_pos = np.zeros(N)
-> for i in range(N):
->     x, P = F @ x, F @ P @ F.T + Q  # predict step (.T = transpose, @ = matmul)
->     y, S = z_meas[i] - (H @ x)[0], (H @ P @ H.T + R)[0, 0]  # innovation & its variance
->     K = (P @ H.T)[:, 0] / S  # Kalman gain
->     x, P = x + K * y, (np.eye(2) - np.outer(K, H[0])) @ P  # update step
->     kf_pos[i] = x[0]
-> rmse = lambda a, b: float(np.sqrt(np.mean((a - b) ** 2)))
-> print(f"RMSE raw meas : {rmse(z_meas, x_true):.3f} m")
-> print(f"RMSE odom only: {rmse(x_odo, x_true):.3f} m")
-> print(f"RMSE Kalman   : {rmse(kf_pos, x_true):.3f} m")
-> ```
-> Seed 7 RMSE: raw `0.298 m` · odom `1.784 m` · Kalman **`0.123 m`** (2.4× better than camera, 14× better than odom).
+> **Solution (Ex 2):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Break It On Purpose):** Set measurement noise `R` to `0.0001` (over-trust camera) vs `100` (ignore camera). Plot how the filter reacts to a sudden outlier spike!
 
-> [!check]- Solution — Ex 3
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
-> def run_1d_kf(z, R_val, Q_val=0.01):
->     x, P, est = 0.0, 1.0, []
->     for zi in z:
->         P = P + Q_val
->         K = P / (P + R_val)
->         x = x + K * (zi - x)
->         P = (1.0 - K) * P
->         est.append(x)
->     return np.array(est)
-> z = np.zeros(40); z[15] = 5.0  # inject a sudden 5 m outlier spike
-> for R_val, label in [(1e-4, "R=0.0001 (over-trust)"), (0.5, "R=0.5 (balanced)"), (100.0, "R=100 (ignore)")]:
->     est = run_1d_kf(z, R_val)
->     print(f"{label:22s}: peak response at outlier = {est[15]:.3f} m")
->     plt.plot(est, label=label)
-> plt.plot(z, "k--", alpha=0.4, label="raw z (with spike)")
-> plt.xlabel("step"); plt.ylabel("estimated x (m)"); plt.legend(); plt.grid(True); plt.show()
-> ```
-> `R=1e-4` snaps to `~4.95 m` · `R=0.5` bumps moderately · `R=100` ignores (`~0.05 m`) but lags fast motion. Real robots add **Mahalanobis gating** (`|y|/sqrt(S) > 3`, rejecting huge surprises).
+> **Solution (Ex 3):** [[Probability & Estimation — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -10380,7 +6255,7 @@ print(f"K={K:.2f}, x_new={x_new:.2f} m, std_new={P_new**0.5:.3f} m")
 
 ---
 
-<!-- [21/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Procedural Physics & Neural Nets (Sebastian Lague).md -->
+<!-- [21/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Procedural Physics & Neural Nets (Sebastian Lague).md -->
 
 # Procedural Physics & Neural Nets (Sebastian Lague)
 
@@ -10425,11 +6300,7 @@ print(f"y_hat={y_hat:.4f}  loss={0.5 * (y_hat - y) ** 2:.4f}")
 
 - [ ] **Ex 1 (Watch & Dissect):** Watch Sebastian's Neural Network video and trace **one forward pass + one gradient update** by hand for a 2→2→1 network (2 inputs, 2 hidden neurons, 1 output).
 
-> [!check]- Solution — Ex 1 (Exact Verified Numbers, Sigmoid + MSE)
-> `x=[1.0, 0.5]`, `y=1.0`, $L=\frac{1}{2}(\hat{y}-y)^2$, `lr=0.5`. Init: `w11=0.4, w12=-0.2, b1=0`, `w21=0.1, w22=0.6, b2=0`, `v1=0.5, v2=-0.5, b3=0`.
-> - **Forward ($\sigma$):** $z_1=0.3000 \Rightarrow a_1=0.5744$ · $z_2=0.4000 \Rightarrow a_2=0.5987$ · $z_3=-0.0121 \Rightarrow \hat{y}=0.4970$ · $L=0.1265$.
-> - **Backward:** $\delta_3=-0.1258$ · $\partial L/\partial v=[-0.0722, -0.0753]$ · $\delta_1=-0.0154, \delta_2=+0.0151$ · $\partial L/\partial w_{11}=-0.0154, w_{12}=-0.0077, w_{21}=+0.0151, w_{22}=+0.0076$.
-> - **After 1 step:** `v1=0.5361, v2=-0.4624, b3=0.0629, w11=0.4077, w12=-0.1962, w21=0.0924, w22=0.5962` → $\hat{y}: 0.4970 \to 0.5245$, $L: 0.1265 \to 0.1130$.
+> **Solution (Ex 1 (Exact Verified Numbers, Sigmoid + MSE)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~40 min) — Swarms & Rigid-Body Contrast
 
@@ -10443,76 +6314,11 @@ print(f"y_hat={y_hat:.4f}  loss={0.5 * (y_hat - y) ** 2:.4f}")
 
 - [ ] **Ex 2 (Mini Swarm / Gravity):** Code a 2D 50-agent Boids simulation (or 3-body gravity simulation) in Unity or Python/Pygame. Add an obstacle circle and observe how local repulsion breaks deadlocks.
 
-> [!check]- Solution — Ex 2 (50-Agent 2D Boids + Obstacle Avoidance)
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
-> rng, N, dt = np.random.default_rng(1), 50, 0.05  # N=agents, dt=time step
-> pos, vel = rng.uniform(-5, 5, (N, 2)), rng.normal(0, 1, (N, 2))
-> obs_c, obs_r = np.array([0.0, 0.0]), 1.6  # obstacle center & radius
-> def step_boids(pos, vel):
->     new_vel = vel.copy()
->     for i in range(N):
->         d = pos - pos[i]
->         dist = np.linalg.norm(d, axis=1)
->         nbrs, close = (dist > 0) & (dist < 2.5), (dist > 0) & (dist < 1.0)
->         acc = np.zeros(2)  # net acceleration
->         if close.any():
->             acc -= np.sum(d[close] / (dist[close, None] ** 2 + 1e-4), axis=0) * 1.5
->         if nbrs.any():
->             acc += (vel[nbrs].mean(axis=0) - vel[i]) * 0.8 + (pos[nbrs].mean(axis=0) - pos[i]) * 0.4
->         to_obs = pos[i] - obs_c
->         d_obs = np.linalg.norm(to_obs)
->         if d_obs < obs_r + 1.2:
->             n = to_obs / (d_obs + 1e-6)  # outward unit normal
->             acc += (n * 4.0 + np.array([-n[1], n[0]]) * 0.8) / max(d_obs - obs_r + 0.1, 0.1)
->         new_vel[i] += acc * dt
->         speed = np.linalg.norm(new_vel[i])
->         if speed > 3.0:
->             new_vel[i] *= 3.0 / speed
->     return (pos + new_vel * dt + 8.0) % 16.0 - 8.0, new_vel
-> for _ in range(120):
->     pos, vel = step_boids(pos, vel)
-> print(f"Final min obstacle clearance: {np.min(np.linalg.norm(pos - obs_c, axis=1) - obs_r):.2f}")
-> plt.quiver(pos[:, 0], pos[:, 1], vel[:, 0], vel[:, 1])
-> plt.gca().add_patch(plt.Circle(obs_c, obs_r, color="tab:red", alpha=0.35))
-> plt.axis("equal"); plt.grid(True); plt.title("50-Agent Boids Around Obstacle"); plt.show()
-> ```
-> Tangential term (`0.8 * [-ny, nx]`) breaks head-on deadlocks cleanly.
+> **Solution (Ex 2 (50-Agent 2D Boids + Obstacle Avoidance)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Bridge to PyTorch):** Rebuild a tiny 2D spiral classifier first using raw NumPy gradients, then in 15 lines of PyTorch — feel how `loss.backward()` (automatic backpropagation) automates exactly what you derived.
 
-> [!check]- Solution — Ex 3 (Side-by-Side NumPy vs PyTorch Spiral Classifier)
-> ```python
-> import numpy as np, torch, torch.nn as nn
-> rng = np.random.default_rng(0)
-> N, K = 100, 3  # N points per class, K classes
-> X = np.zeros((N * K, 2), dtype=np.float32)
-> y = np.zeros(N * K, dtype=np.int64)
-> for j in range(K):
->     ix = range(N * j, N * (j + 1))
->     r = np.linspace(0.0, 1.0, N)
->     t = np.linspace(j * 4, (j + 1) * 4, N) + rng.normal(0, 0.2, N)
->     X[ix], y[ix] = np.c_[r * np.sin(t), r * np.cos(t)], j
-> W1, b1 = 0.1 * rng.normal(size=(2, 64)), np.zeros((1, 64))
-> W2, b2 = 0.1 * rng.normal(size=(64, K)), np.zeros((1, K))
-> for _ in range(800):
->     h = np.maximum(0, X @ W1 + b1)  # ReLU hidden layer
->     logits = h @ W2 + b2  # raw class scores
->     exp = np.exp(logits - logits.max(axis=1, keepdims=True))
->     dlogits = exp / exp.sum(axis=1, keepdims=True)
->     dlogits[range(len(y)), y] -= 1; dlogits /= len(y)
->     dW2, db2 = h.T @ dlogits, dlogits.sum(axis=0, keepdims=True)
->     dh = (dlogits @ W2.T) * (h > 0)
->     W1 -= X.T @ dh; b1 -= dh.sum(axis=0, keepdims=True); W2 -= dW2; b2 -= db2
-> print("NumPy acc:", (logits.argmax(axis=1) == y).mean().round(3))
-> model = nn.Sequential(nn.Linear(2, 64), nn.ReLU(), nn.Linear(64, K))
-> opt = torch.optim.SGD(model.parameters(), lr=1.0)
-> Xt, yt = torch.from_numpy(X), torch.from_numpy(y)
-> for _ in range(800):
->     opt.zero_grad(); nn.functional.cross_entropy(model(Xt), yt).backward(); opt.step()
-> print("PyTorch acc:", (model(Xt).argmax(dim=1) == yt).float().mean().item())
-> ```
-> Both hit `> 0.96` accuracy; manual backprop collapses to `loss.backward()`.
+> **Solution (Ex 3 (Side-by-Side NumPy vs PyTorch Spiral Classifier)):** [[Procedural Physics & Neural Nets (Sebastian Lague) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -10538,7 +6344,7 @@ print(f"y_hat={y_hat:.4f}  loss={0.5 * (y_hat - y) ** 2:.4f}")
 
 ---
 
-<!-- [22/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Onshape CAD & Robot Frames.md -->
+<!-- [22/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Sim Intuition/Onshape CAD & Robot Frames.md -->
 
 # Onshape CAD & Robot Frames
 
@@ -10583,17 +6389,11 @@ print(f"Pivot inertia Iz ≈ (1/3) * m * L^2 = {(1/3) * m * L**2:.4f} kg·m²")
 
 - [ ] **Ex 1 (Browser Mastery):** Complete Onshape's *CAD Basics* path (Sketches, Extrude, Constraints, Assemblies, Revolute Mates).
 
-> [!check]- Solution — Ex 1 (Verification Checklist)
-> 1. **Fully constrained:** zero blue geometry (`Equal`, `Symmetric`, `Coincident`, `Dimension`).
-> 2. **Origin:** base hole at `(0, 0)` (clean exported frame).
-> 3. **Parametric:** change `#L` `150 → 200 mm` with zero red errors.
-> 4. **Mates:** `Fix` base, moving links on **Revolute Mate** (not `Fastened`).
-> 5. **Limits:** `Min = -90°`, `Max = +90°`.
+> **Solution (Ex 1 (Verification Checklist)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Design a 2-DOF Arm):** Model a simple 2-link arm with two revolute (hinge) joints (`2-DOF` = 2 degrees of freedom), assign materials, and inspect the **Mass Properties** panel (CoM + moments of inertia).
 
-> [!check]- Solution — Ex 2 (Reference Dimensions & Inertia Sanity Check)
-> Two links: `L = 200 mm`, `width = 24 mm`, `thickness = 12 mm`, pivot holes `Ø6 mm`. Compare `6061 Aluminum` (~2,700 kg/m³) vs `ABS/PLA` (~1,040–1,240 kg/m³) in **Display mass properties** (mass ~2.2–2.6× heavier; CoM near `(100 mm, 0, 0)`; take inertia about the **joint Mate Connector**). Hand check (`m=0.15 kg`, `L=0.20 m` pivoted at end): $I_z \approx \frac{1}{3}mL^2 = \mathbf{0.0020\,\text{kg}\cdot\text{m}^2}$.
+> **Solution (Ex 2 (Reference Dimensions & Inertia Sanity Check)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~35 min) — CAD → URDF/MJCF
 
@@ -10607,10 +6407,7 @@ print(f"Pivot inertia Iz ≈ (1/3) * m * L^2 = {(1/3) * m * L**2:.4f} kg·m²")
 
 - [ ] **Ex 3 (Study Real Humanoid CAD):** Inspect the repo structure of `Berkeley-Humanoid-Lite-Assets` to see how a real open-source humanoid converts Onshape assemblies into **URDF & MJCF** files for MuJoCo and Isaac Sim.
 
-> [!check]- Solution — Ex 3 (What to Look For in `Berkeley-Humanoid-Lite-Assets`)
-> 1. **`onshape-to-robot` JSON:** maps Mate Connectors → link tree & joint names.
-> 2. **Visual vs Collision meshes:** detailed STLs/OBJs vs simplified primitives (fast, snag-free contacts).
-> 3. **Format trifecta:** **URDF** (ROS 2 / RViz2 / MoveIt 2) · **MJCF `.xml`** (MuJoCo / `mujoco_playground`) · **USD** (Isaac Sim / Isaac Lab).
+> **Solution (Ex 3 (What to Look For in `Berkeley-Humanoid-Lite-Assets`)):** [[Onshape CAD & Robot Frames — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -10635,7 +6432,7 @@ print(f"Pivot inertia Iz ≈ (1/3) * m * L^2 = {(1/3) * m * L**2:.4f} kg·m²")
 
 ---
 
-<!-- [23/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ros2_control & Hardware Interfaces.md -->
+<!-- [23/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/ros2_control & Hardware Interfaces.md -->
 
 # `ros2_control` & Hardware Interfaces
 
@@ -10681,21 +6478,7 @@ ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64
 
 - [ ] **Ex 1 (Run RRBot Demo):** Install `ros-jazzy-ros2-control` and `ros-jazzy-ros2-controllers`, run the 2-joint `RRBot` (Revolute-Revolute Robot) demo, and list active controllers with `ros2 control list_controllers`.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> sudo apt update && sudo apt install -y \
->   ros-jazzy-ros2-control ros-jazzy-ros2-controllers \
->   ros-jazzy-ros2-control-demos ros-jazzy-xacro
-> source /opt/ros/jazzy/setup.bash
-> ros2 launch ros2_control_demo_example_1 rrbot.launch.py  # Terminal A
-> # Terminal B:
-> source /opt/ros/jazzy/setup.bash
-> ros2 control list_controllers
-> ros2 control list_hardware_interfaces
-> ros2 topic pub --once /forward_position_controller/commands \
->   std_msgs/msg/Float64MultiArray "{data: [0.5, -0.7]}"
-> ```
-> **Expected:** `joint_state_broadcaster` and `forward_position_controller` `active`; `joint1/2/position` claimed; RRBot moves to `[0.5, -0.7]` rad in RViz2.
+> **Solution (Ex 1):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — YAML Config & Live Switching
 
@@ -10709,28 +6492,7 @@ ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64
 
 - [ ] **Ex 2 (Controller Switching):** Switch dynamically between two controllers (e.g., `position` ↔ `velocity` controller) without restarting the robot node!
 
-> [!check]- Solution — Ex 2
-> Define both in `rrbot_controllers.yaml`:
-> ```yaml
-> controller_manager:
->   ros__parameters:
->     update_rate: 100
->     joint_state_broadcaster: { type: joint_state_broadcaster/JointStateBroadcaster }
->     forward_position_controller: { type: forward_command_controller/ForwardCommandController }
->     forward_velocity_controller: { type: forward_command_controller/ForwardCommandController }
-> forward_position_controller:
->   ros__parameters: { joints: [joint1, joint2], interface_name: position }
-> forward_velocity_controller:
->   ros__parameters: { joints: [joint1, joint2], interface_name: velocity }
-> ```
-> ```bash
-> ros2 control load_controller --set-state inactive forward_velocity_controller
-> ros2 control list_controllers
-> ros2 control switch_controllers --deactivate forward_position_controller --activate forward_velocity_controller
-> ros2 topic pub --rate 10 /forward_velocity_controller/commands std_msgs/msg/Float64MultiArray "{data: [0.3, -0.3]}"
-> ros2 control switch_controllers --deactivate forward_velocity_controller --activate forward_position_controller
-> ```
-> **Expected:** `Successfully switched controllers` (hardware interface must export both `position` and `velocity` command interfaces).
+> **Solution (Ex 2):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Hardware Interfaces (`SystemInterface`)
 
@@ -10743,56 +6505,7 @@ ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64
 
 - [ ] **Ex 3 (Mock vs Sim):** Map out how your future real humanoid's `SimpleFOC` (BLDC motor firmware) / **CAN** (Controller Area Network) motor bus would plug into `SystemInterface::read()` and `SystemInterface::write()`.
 
-> [!check]- Solution — Ex 3
-> ```cpp
-> #include <vector>
-> #include "hardware_interface/system_interface.hpp"
-> #include "hardware_interface/types/hardware_interface_type_values.hpp"
->
-> class CanBldcSystem : public hardware_interface::SystemInterface {
-> public:
->   hardware_interface::CallbackReturn on_init(const hardware_interface::HardwareInfo & info) override {
->     if (SystemInterface::on_init(info) != CallbackReturn::SUCCESS) return CallbackReturn::ERROR;
->     const size_t n = info_.joints.size();
->     pos_.assign(n, 0.0); vel_.assign(n, 0.0); eff_.assign(n, 0.0);
->     cmd_tau_.assign(n, 0.0); can_ids_.assign(n, 0);
->     for (size_t i = 0; i < n; ++i)
->       can_ids_[i] = std::stoi(info_.joints[i].parameters.at("can_id"));
->     return CallbackReturn::SUCCESS;
->   }
->   hardware_interface::CallbackReturn on_configure(const rclcpp_lifecycle::State &) override {
->     // Open SocketCAN (can0) or USB-serial SimpleFOC once (non-RT)
->     return CallbackReturn::SUCCESS;
->   }
->   std::vector<hardware_interface::StateInterface> export_state_interfaces() override {
->     std::vector<hardware_interface::StateInterface> out;
->     for (size_t i = 0; i < info_.joints.size(); ++i) {
->       out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_POSITION, &pos_[i]);
->       out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_VELOCITY, &vel_[i]);
->       out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_EFFORT, &eff_[i]);
->     }
->     return out;
->   }
->   std::vector<hardware_interface::CommandInterface> export_command_interfaces() override {
->     std::vector<hardware_interface::CommandInterface> out;
->     for (size_t i = 0; i < info_.joints.size(); ++i)
->       out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_EFFORT, &cmd_tau_[i]);
->     return out;
->   }
->   hardware_interface::return_type read(const rclcpp::Time &, const rclcpp::Duration &) override {
->     // Non-blocking recv(): unpack int16 q, dq, iq into pos_, vel_, eff_
->     return hardware_interface::return_type::OK;
->   }
->   hardware_interface::return_type write(const rclcpp::Time &, const rclcpp::Duration &) override {
->     // Clamp cmd_tau_, enforce watchdog (>20 ms stale -> zero torque), send CAN frames
->     return hardware_interface::return_type::OK;
->   }
-> private:
->   std::vector<int> can_ids_;
->   std::vector<double> pos_, vel_, eff_, cmd_tau_;
-> };
-> ```
-> **Swap rule:** Change `<plugin>` in URDF (`mock_components/GenericSystem` → `gz_ros2_control/GazeboSimSystem` → `my_hw/CanBldcSystem`) with zero controller edits.
+> **Solution (Ex 3):** [[ros2_control & Hardware Interfaces — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~25 min) — Safety Watchdogs & Plugin Swaps
 
@@ -10847,9 +6560,13 @@ ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64
 
 ---
 
-<!-- [24/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/SLAM Toolbox & Nav2.md -->
+<!-- [24/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/SLAM Toolbox & Nav2.md -->
 
 # SLAM Toolbox & Nav2 (Autonomous Navigation in Sim)
+
+> [!note] Status: **Deferred** ([[2027-2028 Master Plan]])
+> Useful for mobile wheeled robots, **not first** for balance and humanoid walking (Phases 0–5).
+
 
 *1-Week Module · Module B1 · Goal: Map a room with SLAM and drive a robot autonomously around live obstacles using Nav2*
 
@@ -10893,20 +6610,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 - [ ] **Ex 1 (Build a Map):** Launch a simulated differential-drive robot (Gazebo/TurtleBot3 or Isaac Sim) with `slam_toolbox`, teleop (keyboard-drive) it around a room with keyboard, and save the `.pgm`/`.yaml` map!
 
-> [!check]- Solution — Ex 1
-> ```bash
-> sudo apt update && sudo apt install -y \
->   ros-jazzy-turtlebot3-gazebo ros-jazzy-turtlebot3-navigation2 \
->   ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server ros-jazzy-teleop-twist-keyboard
-> export TURTLEBOT3_MODEL=waffle_pi
-> source /opt/ros/jazzy/setup.bash
-> ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py               # Terminal A
-> ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true      # Terminal B
-> rviz2                                                                   # Terminal C (add /map, /scan, TF)
-> ros2 run teleop_twist_keyboard teleop_twist_keyboard                    # Terminal D
-> mkdir -p ~/maps && ros2 run nav2_map_server map_saver_cli -f ~/maps/my_map  # Terminal E
-> ```
-> **Expected:** `my_map.pgm` (white=free, black=wall, gray=unknown) + `my_map.yaml` (`resolution: 0.05`). Always pass `use_sim_time:=true` to avoid TF extrapolation errors.
+> **Solution (Ex 1):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~50 min) — AMCL & Nav2 Autonomous Goal
 
@@ -10920,19 +6624,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 - [ ] **Ex 2 (Autonomous Nav2 Goal):** Load your saved map, launch **Nav2** (Navigation2), click **2D Goal Pose** in **RViz2** (ROS 2 3D viewer), and watch the robot plan and drive there.
 
-> [!check]- Solution — Ex 2
-> Stop SLAM Toolbox (Ctrl+C in Terminal B) so it doesn't fight AMCL on `map → odom`, keep Gazebo running:
-> ```bash
-> export TURTLEBOT3_MODEL=waffle_pi && source /opt/ros/jazzy/setup.bash
-> ros2 launch turtlebot3_navigation2 navigation2.launch.py use_sim_time:=true map:=$HOME/maps/my_map.yaml
-> ```
-> In RViz2: set **2D Pose Estimate** (align red scan dots to black walls), then click **Nav2 Goal**. CLI equivalent:
-> ```bash
-> ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
->   "{pose: {header: {frame_id: 'map'}, pose: {position: {x: 1.8, y: 0.5, z: 0.0}, orientation: {w: 1.0}}}}" \
->   --feedback
-> ```
-> **Expected:** `distance_remaining → ~0.0`; robot follows global path around pillars to target pose.
+> **Solution (Ex 2):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~40 min) — Costmaps & Dynamic Obstacles
 
@@ -10945,15 +6637,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 - [ ] **Ex 3 (Dynamic Obstacle Test):** Drop a box right onto the robot's path mid-run — inspect the **local costmap** (live danger grid around the robot) and tune inflation radius (safety margin) so it replans cleanly instead of getting stuck.
 
-> [!check]- Solution — Ex 3
-> Drag a 0.4 m Box onto the path in Gazebo while Nav2 drives, then live-tune inflation:
-> ```bash
-> ros2 param get /local_costmap/local_costmap inflation_layer.inflation_radius
-> ros2 param set /local_costmap/local_costmap inflation_layer.inflation_radius 0.55
-> ros2 param set /local_costmap/local_costmap inflation_layer.cost_scaling_factor 3.0
-> ros2 param set /global_costmap/global_costmap inflation_layer.inflation_radius 0.55
-> ```
-> In RViz2 (`/local_costmap/costmap`): too large (`1.2 m` in `1.0 m` gap) freezes/recovers; too small (`< robot_radius` ≈ `0.22 m`) clips corners; sweet spot ≈ `2 × robot_radius` (`0.45–0.55 m`, `cost_scaling_factor: 3.0–5.0`). Save in Nav2 params YAML.
+> **Solution (Ex 3):** [[SLAM Toolbox & Nav2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~25 min) — GPU 3D Mapping Preview
 
@@ -11008,7 +6692,7 @@ ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
 
 ---
 
-<!-- [25/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Rerun, Foxglove & MoveIt 2.md -->
+<!-- [25/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B1 - ROS 2 & Systems/Rerun, Foxglove & MoveIt 2.md -->
 
 # Rerun, Foxglove & MoveIt 2
 
@@ -11055,47 +6739,7 @@ for i in range(60):
 
 - [ ] **Ex 1 (First Rerun Log):** `pip install rerun-sdk` and log a 3D animated point cloud + your webcam image + a live sine-wave joint angle scalar curve in one Python viewer.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> pip install rerun-sdk opencv-python numpy
-> ```
-> `rerun_demo.py` (synthetic fallback if headless):
-> ```python
-> import math
-> import time
-> import cv2
-> import numpy as np
-> import rerun as rr
->
-> rr.init("robotics_quickstart", spawn=True)
-> rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
-> cap = cv2.VideoCapture(0)
-> base_pts = np.random.default_rng(0).uniform(-0.5, 0.5, size=(600, 3)).astype(np.float32)
-> try:
->     for step in range(150):
->         t = step * 0.05
->         rr.set_time_seconds("sim_time", t)
->         c, s = math.cos(t), math.sin(t)
->         R = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]], dtype=np.float32)
->         pts = base_pts @ R.T
->         pts[:, 2] += 0.25 * math.sin(2.0 * t)
->         colors = np.clip((base_pts + 0.5) * 255, 0, 255).astype(np.uint8)
->         rr.log("world/point_cloud", rr.Points3D(pts, colors=colors, radii=0.015))
->         ok, frame_bgr = cap.read() if cap.isOpened() else (False, None)
->         if not ok:
->             frame_rgb = np.zeros((240, 320, 3), dtype=np.uint8)
->             frame_rgb[..., 0] = int(127 + 127 * math.sin(t))
->             frame_rgb[..., 1] = np.linspace(0, 255, 320, dtype=np.uint8)[None, :]
->         else:
->             frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
->         rr.log("camera/rgb", rr.Image(frame_rgb))
->         q = math.sin(t)
->         rr.log("joints/shoulder_rad", rr.Scalars(q) if hasattr(rr, "Scalars") else rr.Scalar(q))
->         time.sleep(0.03)
-> finally:
->     cap.release()
-> ```
-> Run `python3 rerun_demo.py`. **Expected:** Viewer opens with 3 synced panels; scrub `sim_time`.
+> **Solution (Ex 1):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~30 min) — Foxglove & WebSocket Bridge
 
@@ -11109,14 +6753,7 @@ for i in range(60):
 
 - [ ] **Ex 2 (Foxglove ROS 2 Bridge):** Connect Foxglove to your running ROS 2 topics via `foxglove_bridge` (works over **LAN** [local network] to your **RPi 5** too!).
 
-> [!check]- Solution — Ex 2
-> ```bash
-> sudo apt update && sudo apt install -y ros-jazzy-foxglove-bridge
-> source ~/ros2_ws/install/setup.bash && ros2 run joint_sim joint_pub  # Terminal A
-> source /opt/ros/jazzy/setup.bash
-> ros2 launch foxglove_bridge foxglove_bridge_launch.xml port:=8765 address:=0.0.0.0  # Terminal B
-> ```
-> In Foxglove (`app.foxglove.dev` or desktop): **Open connection → Foxglove WebSocket** → `ws://localhost:8765` (or `ws://<RPI5_IP>:8765`). Add **Plot** (`/sim/joint_states.position[0]`) and **3D** panels. If blocked over LAN: `sudo ufw allow 8765/tcp`.
+> **Solution (Ex 2):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — MoveIt 2 Pipeline Architecture
 
@@ -11137,13 +6774,7 @@ for i in range(60):
 
 - [ ] **Ex 3 (MoveIt 2 Quickstart):** Run the MoveIt 2 Panda arm demo in **RViz2** (ROS 2's 3D viewer), drag the interactive 3D gripper marker around an obstacle, and watch **OMPL (RRT-Connect)** (sampling-based path planner) solve collision-free joint trajectories!
 
-> [!check]- Solution — Ex 3
-> ```bash
-> sudo apt update && sudo apt install -y ros-jazzy-moveit ros-jazzy-moveit-resources-panda-moveit-config
-> source /opt/ros/jazzy/setup.bash
-> ros2 launch moveit_resources_panda_moveit_config demo.launch.py
-> ```
-> In RViz2 **MotionPlanning**: add **Scene Objects → Box** (`0.2×0.2×0.5 m` at `x=0.45, y=0, z=0.45`) → **Context → Publish** → verify `OMPLPlanner` / `RRTConnect` → drag orange marker past box → **Plan & Execute**. **Expected:** `Solution found` (`<0.1 s`), collision-free trajectory.
+> **Solution (Ex 3):** [[Rerun, Foxglove & MoveIt 2 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~25 min) — Jazzy Config & Pick-and-Place Preview
 
@@ -11188,7 +6819,7 @@ for i in range(60):
 
 ---
 
-<!-- [26/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB).md -->
+<!-- [26/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB).md -->
 
 # MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB)
 
@@ -11249,25 +6880,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Draw a wall in `RTB`'s `BinaryOccupancyGrid` (2D free/blocked grid map) and let `PRMPlanner` (`PRM` = Probabilistic Roadmap) steer around it — then try `a_star.py` (`A*` grid search) / `rrt_star.py` (`RRT*` tree planner) in [[PythonRobotics Algorithms]] to watch the search tree grow live!
 
-> [!check]- Example + Solution — Ch. 10 (`PRMPlanner` Around a Wall)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
-> from roboticstoolbox.mobile import BinaryOccupancyGrid, PRMPlanner
->
-> grid = np.zeros((20, 20), dtype=int)
-> grid[4:16, 9:11] = 1                    # vertical wall in the middle
-> occ = BinaryOccupancyGrid(grid=grid)
->
-> prm = PRMPlanner(occ, seed=42)
-> prm.plan(npoints=120)                   # build roadmap of free points
-> path, _ = prm.query(start=(2, 2), goal=(17, 17))
->
-> occ.plot()
-> plt.plot(path[:, 0], path[:, 1], "r-o", ms=3, lw=2, label="PRM path")
-> plt.legend(); plt.title("MR Ch. 10 — PRM Planner"); plt.show()
-> ```
-> **What you see:** A clean path looping right around the wall without any hand-coded waypoints.
+> **Solution (Example + Solution — Ch. 10 (`PRMPlanner` Around a Wall)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~50 min) — Chapter 11 (Part 1): Error Dynamics & Velocity Control
 
@@ -11298,26 +6911,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Drive `Panda`'s hand to a goal pose (`Tep`) using `rtb.p_servo` (proportional velocity servo — pure first-order velocity error control, 11.3!; inside the loop, `pinv` = pseudoinverse of `jacobe(q)`, the body Jacobian), then jump to [[PID, LQR & State-Space Control]] for drone `PID` (Proportional-Integral-Derivative) & cart-pole `LQR` (Linear-Quadratic Regulator).
 
-> [!check]- Example + Solution — Ch. 11 (`p_servo` Velocity Control)
-> ```python
-> import numpy as np
-> import roboticstoolbox as rtb
-> from spatialmath import SE3
->
-> panda = rtb.models.Panda()
-> q = panda.qr.copy()
-> Tep = SE3.Trans(0.15, -0.1, 0.1) * panda.fkine(q)
->
-> for step in range(300):
->     v, arrived = rtb.p_servo(panda.fkine(q), Tep, gain=1.0, threshold=1e-3)
->     q += (np.linalg.pinv(panda.jacobe(q)) @ v) * 0.05
->     if arrived:
->         break
->
-> err_mm = np.linalg.norm(panda.fkine(q).t - Tep.t) * 1000
-> print(f"Arrived={arrived} in {step + 1} steps | error={err_mm:.3f} mm")
-> ```
-> **What you see:** Error decays smoothly to `< 1 mm` with zero overshoot — literal Ch. 11.2.2.1 + 11.3 first-order dynamics running on a 7-DOF arm.
+> **Solution (Example + Solution — Ch. 11 (`p_servo` Velocity Control)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~45 min) — Chapter 12 (Part 1): Contacts & Form Closure
 
@@ -11348,20 +6942,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Test if 4 frictionless finger pushes around a square lock it in **form closure** (geometric grip that blocks all motion without friction; change `0.5 → 0.0` to watch it unlock and spin!).
 
-> [!check]- Example + Solution — Ch. 12 (4-Finger Form Closure Check)
-> ```python
-> import numpy as np
-> from scipy.optimize import linprog
->
-> pts = np.array([[0.5, -1], [1, 0.5], [-0.5, 1], [-1, -0.5]], float)
-> normals = np.array([[0, 1], [-1, 0], [0, -1], [1, 0]], float)  # inward
->
-> tau = pts[:, 0] * normals[:, 1] - pts[:, 1] * normals[:, 0]
-> F = np.vstack([tau, normals[:, 0], normals[:, 1]])   # 3x4 wrench matrix
-> res = linprog(np.ones(4), A_eq=F, b_eq=np.zeros(3), bounds=(1.0, None))
-> print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", res.success)
-> ```
-> **What you see:** `Rank: 3 | Form closure: True` — the object can't slide or spin. Change `0.5 → 0.0` and `res.success` flips to `False`!
+> **Solution (Example + Solution — Ch. 12 (4-Finger Form Closure Check)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 7 (~55 min) — Chapter 13: Wheeled Mobile Robots
 
@@ -11386,34 +6967,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 - [ ] **Run it:** Drive a simulated `diff-drive` robot in a square with tiny wheel noise (`v` = forward speed, `w` = turn rate, `dt` = time step) to feel **odometry drift** — then jump straight to `extended_kalman_filter.py` (`EKF` = Extended Kalman Filter, fuses noisy sensors) & `pure_pursuit.py` in [[PythonRobotics Algorithms]]!
 
-> [!check]- Example + Solution — Ch. 13 (Diff-Drive Odometry Drift)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def step(s, v, w, dt=0.05):
->     x, y, th = s
->     return np.array([x + v * np.cos(th) * dt, y + v * np.sin(th) * dt, th + w * dt])
->
-> rng = np.random.default_rng(7)
-> s_true, s_odo, t_hist, o_hist = np.zeros(3), np.zeros(3), [], []
-> for _ in range(4):
->     for _ in range(40):
->         s_true = step(s_true, 1.0, 0.0)
->         s_odo = step(s_odo, 1.0 + rng.normal(0, 0.05), rng.normal(0, 0.04))
->         t_hist.append(s_true.copy()); o_hist.append(s_odo.copy())
->     for _ in range(31):
->         w = (np.pi / 2) / (31 * 0.05)
->         s_true = step(s_true, 0.0, w)
->         s_odo = step(s_odo, rng.normal(0, 0.02), w + rng.normal(0, 0.06))
->         t_hist.append(s_true.copy()); o_hist.append(s_odo.copy())
->
-> th, oh = np.array(t_hist), np.array(o_hist)
-> print("Drift (m):", round(float(np.linalg.norm(th[-1, :2] - oh[-1, :2])), 3))
-> plt.plot(th[:, 0], th[:, 1], label="true"); plt.plot(oh[:, 0], oh[:, 1], "--", label="noisy odo")
-> plt.axis("equal"); plt.grid(True); plt.legend(); plt.title("Why Odometry Needs EKF"); plt.show()
-> ```
-> **What you see:** Tiny wheel noise piles up into a big position error — the exact reason real robots fuse odometry with an **EKF** or **SLAM Toolbox**!
+> **Solution (Example + Solution — Ch. 13 (Diff-Drive Odometry Drift)):** [[MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -11460,7 +7014,7 @@ print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), 
 
 ---
 
-<!-- [27/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PID, LQR & State-Space Control.md -->
+<!-- [27/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PID, LQR & State-Space Control.md -->
 
 # PID, LQR & State-Space Control
 
@@ -11510,38 +7064,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 1 (Tune PID From Scratch):** Write a 1D drone-altitude **PID** (Proportional-Integral-Derivative) simulator (`m = 1 kg`, gravity `g = 9.81`). Step target `0 → 5 m`: observe pure P (oscillates forever), PD (steady-state droop under gravity!), and PID (zero steady-state error!).
 
-> [!check]- Solution — Ex 1
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def sim_drone(kp, ki, kd, target=5.0, T=15.0, dt=0.01):
->     m, g, n = 1.0, 9.81, int(T / dt)
->     t = np.arange(n) * dt
->     z = v = integ = 0.0
->     hist_z = np.zeros(n)
->     for i in range(n):
->         e = target - z
->         integ += e * dt
->         u = max(0.0, kp * e + ki * integ - kd * v)  # derivative-on-measurement
->         v += ((u - m * g) / m) * dt
->         z += v * dt
->         hist_z[i] = z
->     return t, hist_z
->
-> t, z_p = sim_drone(4.0, 0.0, 0.0)
-> _, z_pd = sim_drone(10.0, 0.0, 6.0)
-> _, z_pid = sim_drone(10.0, 4.0, 6.0)
-> print(f"P   final={z_p[-1]:.3f}  peak={z_p.max():.3f}")
-> print(f"PD  final={z_pd[-1]:.3f}  peak={z_pd.max():.3f}  (droop = mg/kp = 0.981 m)")
-> print(f"PID final={z_pid[-1]:.3f}  peak={z_pid.max():.3f}")
->
-> plt.plot(t, z_p, label="P"); plt.plot(t, z_pd, label="PD"); plt.plot(t, z_pid, label="PID")
-> plt.axhline(5.0, ls="--", color="k", alpha=0.5, label="target 5 m")
-> plt.xlabel("time (s)"); plt.ylabel("altitude (m)"); plt.grid(True); plt.legend()
-> plt.title("1D Drone Altitude: P vs PD vs PID"); plt.show()
-> ```
-> **Expected:** `P` oscillates (peak `5.097 m`), `PD` droops to `4.019 m`, `PID` hits `5.000 m` (peak `5.243 m`).
+> **Solution (Ex 1):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~30 min) — Actuator Saturation & Anti-Windup
 
@@ -11555,41 +7078,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 2 (Anti-Windup Trap):** Clamp max thrust to `15 N` and watch the `I` (integral) term wind up and cause huge overshoot — then add integral clamping!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> def sim_clamped(kp=10.0, ki=6.0, kd=6.0, u_max=15.0, anti_windup=False):
->     m, g, target, dt, n = 1.0, 9.81, 5.0, 0.01, 1500
->     t = np.arange(n) * dt
->     z = v = integ = 0.0
->     hist_z, hist_i = np.zeros(n), np.zeros(n)
->     for i in range(n):
->         e = target - z
->         cand_i = integ + e * dt
->         u_raw = kp * e + ki * cand_i - kd * v
->         u = float(np.clip(u_raw, 0.0, u_max))
->         if (not anti_windup) or (u == u_raw) or (e * (u_raw - u) < 0.0):
->             integ = cand_i
->         v += ((u - m * g) / m) * dt
->         z += v * dt
->         hist_z[i], hist_i[i] = z, integ
->     return t, hist_z, hist_i
->
-> t, z_bad, i_bad = sim_clamped(anti_windup=False)
-> _, z_ok, i_ok = sim_clamped(anti_windup=True)
-> print(f"No AW | peak={z_bad.max():.3f} m  final={z_bad[-1]:.3f} m")
-> print(f"AW    | peak={z_ok.max():.3f} m  final={z_ok[-1]:.3f} m")
->
-> fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True)
-> ax1.plot(t, z_bad, label="no AW"); ax1.plot(t, z_ok, label="clamped")
-> ax1.axhline(5.0, ls="--", color="k", alpha=0.5); ax1.set_ylabel("z (m)"); ax1.legend(); ax1.grid(True)
-> ax2.plot(t, i_bad, label="I wound up"); ax2.plot(t, i_ok, label="I clamped")
-> ax2.set_ylabel("integral"); ax2.set_xlabel("time (s)"); ax2.legend(); ax2.grid(True)
-> plt.show()
-> ```
-> **Expected:** Peak drops from `6.484 m` → `5.202 m` (for `ki=4.0`: `5.800 m` → `5.000 m`).
+> **Solution (Ex 2):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — State-Space & Observability
 
@@ -11611,59 +7100,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 - [ ] **Ex 3 (LQR Cart-Pole):** Linearize the cart-pole around $\theta = 0$ (straight upright), compute `K` (optimal gain matrix) with `scipy.linalg.solve_continuous_are`, and kick the pole with an impulse disturbance. How big a push can **LQR** survive?
 
-> [!check]- Solution — Ex 3
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
-> from scipy.linalg import solve_continuous_are
->
-> M, m, l, g = 1.0, 0.2, 0.5, 9.81
-> A = np.array([
->     [0.0, 1.0, 0.0, 0.0],
->     [0.0, 0.0, -m * g / M, 0.0],
->     [0.0, 0.0, 0.0, 1.0],
->     [0.0, 0.0, (M + m) * g / (M * l), 0.0],
-> ])
-> B = np.array([[0.0], [1.0 / M], [0.0], [-1.0 / (M * l)]])
-> Q = np.diag([1.0, 0.5, 20.0, 2.0])
-> R = np.array([[0.1]])
-> K = np.linalg.inv(R) @ B.T @ solve_continuous_are(A, B, Q, R)
-> print("K:", np.round(K, 3), "| poles:", np.round(np.linalg.eigvals(A - B @ K), 3))
->
-> def sim_nonlinear(theta_dot_kick, u_limit=30.0, dt=0.005, T=5.0):
->     x = np.array([0.0, 0.0, 0.0, theta_dot_kick])
->     steps = int(T / dt)
->     hist = np.zeros((steps, 4))
->     for i in range(steps):
->         hist[i] = x
->         u = float(np.clip((-K @ x).item(), -u_limit, u_limit))
->         p, pd, th, thd = x
->         s, c = np.sin(th), np.cos(th)
->         thdd = ((M + m) * g * s - c * (u + m * l * thd**2 * s)) / (l * (M + m * s * s))
->         pdd = (u + m * l * (thd**2 * s - thdd * c)) / (M + m)
->         xm = x + 0.5 * dt * np.array([pd, pdd, thd, thdd])
->         sm, cm = np.sin(xm[2]), np.cos(xm[2])
->         thddm = ((M + m) * g * sm - cm * (u + m * l * xm[3]**2 * sm)) / (l * (M + m * sm * sm))
->         pddm = (u + m * l * (xm[3]**2 * sm - thddm * cm)) / (M + m)
->         x = x + dt * np.array([xm[1], pddm, xm[3], thddm])
->     ok = np.max(np.abs(hist[:, 2])) < np.deg2rad(60) and abs(hist[-1, 2]) < 0.05
->     return np.arange(steps) * dt, hist, ok
->
-> max_kick = 0.0
-> for kick in np.arange(0.5, 8.0, 0.25):
->     if sim_nonlinear(kick)[2]:
->         max_kick = kick
->     else:
->         print(f"Fails at {kick:.2f} rad/s"); break
-> print(f"Max surviving kick (±30 N): {max_kick:.2f} rad/s")
->
-> t, hist, _ = sim_nonlinear(max_kick)
-> plt.plot(t, np.rad2deg(hist[:, 2]), label="pole (deg)")
-> plt.plot(t, hist[:, 0], label="cart (m)")
-> plt.xlabel("time (s)"); plt.grid(True); plt.legend()
-> plt.title(f"Cart-Pole LQR Recovery (kick={max_kick:.2f} rad/s)"); plt.show()
-> ```
-> **Expected:** All 4 closed-loop poles have negative real parts; past ~60°, linearization fails (motivates swing-up/MPC).
+> **Solution (Ex 3):** [[PID, LQR & State-Space Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — `Q`/`R` Tradeoff Experiment
 
@@ -11713,7 +7150,7 @@ print("K:", np.round(K, 2), "| stable:", np.all(np.real(np.linalg.eigvals(A - B 
 
 ---
 
-<!-- [28/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PythonRobotics Algorithms.md -->
+<!-- [28/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/PythonRobotics Algorithms.md -->
 
 # PythonRobotics Algorithms (`AtsushiSakai/PythonRobotics`)
 
@@ -11756,31 +7193,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 1 (Localization):** Run `extended_kalman_filter.py` (**EKF**) and `particle_filter.py` (**PF**). Break the initial pose guess badly — which recovers better?
 
-> [!check]- Solution — Ex 1
-> ```bash
-> git clone https://github.com/AtsushiSakai/PythonRobotics && cd PythonRobotics
-> pip install numpy scipy matplotlib cvxpy
-> python3 Localization/extended_kalman_filter/extended_kalman_filter.py
-> python3 Localization/particle_filter/particle_filter.py
-> python3 - <<'EOF'
-> import sys, numpy as np
-> sys.path += ["Localization/extended_kalman_filter", "Localization/particle_filter"]
-> import extended_kalman_filter as ekf, particle_filter as pf
-> xEst, PEst, xTrue = np.array([[10.0], [10.0], [np.pi / 2], [0.0]]), np.eye(4), np.zeros((4, 1))
-> for _ in range(100):
->     xTrue, z, _, ud = ekf.observation(xTrue, xTrue, ekf.calc_input())
->     xEst, PEst = ekf.ekf_estimation(xEst, PEst, z, ud)
-> print("EKF err:", round(np.linalg.norm(xEst[:2] - xTrue[:2]), 3), "m")
-> px = np.random.uniform(-10, 10, (4, pf.NP))
-> px[2, :] = np.random.uniform(-np.pi, np.pi, pf.NP)
-> pw, xTrue_pf, xDR = np.full((1, pf.NP), 1.0 / pf.NP), np.zeros((4, 1)), np.zeros((4, 1))
-> for _ in range(100):
->     xTrue_pf, z, xDR, ud = pf.observation(xTrue_pf, xDR, pf.calc_input())
->     xEst_pf, _, px, pw = pf.pf_localization(px, pw, z, ud)
-> print("PF  err:", round(np.linalg.norm(xEst_pf[:2] - xTrue_pf[:2]), 3), "m")
-> EOF
-> ```
-> **Takeaway:** PF's `NP=100` hypotheses recover faster from kidnapped/bad init; EKF diverges or lags (partially helped by larger initial `PEst = np.diag([25, 25, 4, 1])`).
+> **Solution (Ex 1):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~35 min) — LiDAR Ray-Casting Occupancy Mapping
 
@@ -11793,22 +7206,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 2 (Mapping):** Run `ray_casting_grid_map.py` and visualize how **LiDAR** (laser scanner) hits mark *occupied* and beams mark *free* space.
 
-> [!check]- Solution — Ex 2
-> ```bash
-> cd PythonRobotics
-> python3 Mapping/ray_casting_grid_map/ray_casting_grid_map.py
-> python3 - <<'EOF'
-> import sys, numpy as np
-> sys.path.append("Mapping/ray_casting_grid_map")
-> import ray_casting_grid_map as rcm
-> rcm.show_animation = False
-> ox, oy = np.array([2.0, 2.0, 2.0, -1.5, -1.5]), np.array([0.0, 0.5, 1.0, 1.0, 1.5])
-> pmap, *_ = rcm.generate_ray_casting_grid_map(ox, oy, 0.25, np.deg2rad(2.0))
-> arr = np.array(pmap)
-> print(f"shape={arr.shape} free={(arr==0).sum()} unknown={(arr==0.5).sum()} occ={(arr==1).sum()}")
-> EOF
-> ```
-> **Expected:** Rays carve free (`0.0`) up to hits (`1.0`); behind walls stays unknown (`0.5`).
+> **Solution (Ex 2):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~40 min) — Planning: `A*` vs `RRT*`
 
@@ -11822,37 +7220,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 3 (Planning):** Run `rrt_star.py` (**RRT*** sampling tree) vs `a_star.py` (**A*** grid search) on the same obstacle layout — compare speed vs smoothness vs optimality!
 
-> [!check]- Solution — Ex 3
-> ```bash
-> cd PythonRobotics
-> python3 PathPlanning/AStar/a_star.py && python3 PathPlanning/RRTStar/rrt_star.py
-> python3 - <<'EOF'
-> import sys, time, math
-> sys.path += ["PathPlanning/AStar", "PathPlanning/RRTStar"]
-> import a_star, rrt_star
-> a_star.show_animation = rrt_star.show_animation = False
-> path_len = lambda xs, ys: sum(math.hypot(x2 - x1, y2 - y1) for x1, y1, x2, y2 in zip(xs, ys, xs[1:], ys[1:]))
-> ox, oy = [], []
-> for i in range(15):
->     ox += [i, i, 0, 14]; oy += [0, 14, i, i]
-> for y in range(0, 10):
->     ox.append(5); oy.append(y)
-> for y in range(5, 15):
->     ox.append(10); oy.append(y)
-> t0 = time.perf_counter()
-> ax, ay = a_star.AStarPlanner(ox, oy, resolution=0.5, rr=0.6).planning(2.0, 2.0, 12.0, 12.0)
-> t_a = time.perf_counter() - t0
-> t0 = time.perf_counter()
-> rpath = rrt_star.RRTStar(start=[2, 2], goal=[12, 12], rand_area=[0, 14],
->                          obstacle_list=[(5, 4.5, 0.9), (10, 9.5, 0.9)], expand_dis=1.5, max_iter=300).planning(animation=False)
-> t_r = time.perf_counter() - t0
-> print(f"A*   time={t_a*1e3:6.1f} ms  len={path_len(ax, ay):.2f} m")
-> if rpath:
->     rx, ry = zip(*rpath)
->     print(f"RRT* time={t_r*1e3:6.1f} ms  len={path_len(rx, ry):.2f} m")
-> EOF
-> ```
-> **Expected:** `A*` is faster/grid-optimal in 2D; `RRT*` handles continuous/high-DOF spaces without explicit grids.
+> **Solution (Ex 3):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~35 min) — Path Tracking: Pure Pursuit vs MPC
 
@@ -11866,31 +7234,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 - [ ] **Ex 4 (Tracking):** Run `pure_pursuit.py` vs `model_predictive_speed_and_steer_control.py` (**MPC**, Model Predictive Control) on a curvy path and crank the speed up until pure pursuit cuts corners!
 
-> [!check]- Solution — Ex 4
-> ```bash
-> cd PythonRobotics
-> python3 PathTracking/pure_pursuit/pure_pursuit.py
-> python3 PathTracking/model_predictive_speed_and_steer_control/model_predictive_speed_and_steer_control.py
-> python3 - <<'EOF'
-> import sys, numpy as np
-> sys.path.append("PathTracking/pure_pursuit")
-> import pure_pursuit as pp
-> pp.show_animation = False
-> cx = np.arange(0, 50, 0.5)
-> cy = [np.sin(x / 5.0) * x / 2.0 for x in cx]
-> for speed_kmh in [10.0, 25.0, 45.0]:
->     state, course = pp.State(x=0.0, y=-3.0, yaw=0.0, v=0.0), pp.TargetCourse(cx, cy)
->     idx, _ = course.search_target_index(state)
->     max_cte = t = 0.0
->     while t < 40.0 and idx < len(cx) - 1:
->         di, idx = pp.pure_pursuit_steer_control(state, course, idx)
->         state.update(pp.proportional_control(speed_kmh / 3.6, state.v), di)
->         max_cte = max(max_cte, float(np.min(np.hypot(cx - state.x, cy - state.y))))
->         t += pp.dt
->     print(f"Pure Pursuit @ {speed_kmh:4.0f} km/h -> max CTE={max_cte:.2f} m")
-> EOF
-> ```
-> **Expected:** Higher speed grows lookahead `L_d = k·v + Lfc`, causing Pure Pursuit to slice corners; MPC slows ahead of turns.
+> **Solution (Ex 4):** [[PythonRobotics Algorithms — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~20 min) — Algorithm Map Review
 
@@ -11937,7 +7281,7 @@ python3 Localization/extended_kalman_filter/extended_kalman_filter.py
 
 ---
 
-<!-- [29/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MuJoCo MPC & Underactuated Robotics.md -->
+<!-- [29/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B2 - Control & Robotics Math/MuJoCo MPC & Underactuated Robotics.md -->
 
 # MuJoCo MPC & Underactuated Robotics
 
@@ -11995,38 +7339,7 @@ print(f"Final angle from upright: {np.rad2deg((th - np.pi + np.pi) % (2*np.pi) -
 
 - [ ] **Ex 3 (MIT Ch. 1–3):** Read MIT *Underactuated Robotics* Ch. 1–3 (Pendulum & **Acrobot**, 2-link underactuated arm) to understand why *swinging up* uses energy shaping instead of fighting gravity directly.
 
-> [!check]- Solution — Ex 3
-> Energy-shaping swing-up + upright PD/LQR catch with `|u| ≤ 0.35·mgl`:
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> m, l, g, b = 1.0, 1.0, 9.81, 0.05
-> u_max, E_des = 0.35 * m * g * l, m * g * l
-> wrap_pi = lambda a: (a + np.pi) % (2.0 * np.pi) - np.pi
-> th, thd, dt = 0.1, 0.0, 0.01
-> t = np.arange(0, 10.0, dt)
-> hist_th, hist_u = [], []
-> for _ in t:
->     err_top = wrap_pi(th - np.pi)
->     if abs(err_top) < 0.35 and abs(thd) < 2.0:
->         u = -25.0 * err_top - 8.0 * thd
->     else:
->         E = 0.5 * m * (l * thd)**2 - m * g * l * np.cos(th)
->         u = 1.5 * (E_des - E) * thd
->     u = float(np.clip(u, -u_max, u_max))
->     thd += ((u - b * thd - m * g * l * np.sin(th)) / (m * l**2)) * dt
->     th += thd * dt
->     hist_th.append(th); hist_u.append(u)
-> print(f"|u|/mgl={np.max(np.abs(hist_u))/(m*g*l):.2f}  final_err={np.rad2deg(wrap_pi(hist_th[-1]-np.pi)):.2f}°")
->
-> fig, (a1, a2) = plt.subplots(2, 1, sharex=True)
-> a1.plot(t, np.rad2deg(hist_th)); a1.axhline(180, ls="--", color="k", alpha=0.5); a1.set_ylabel("deg"); a1.grid(True)
-> a2.plot(t, hist_u); a2.axhline(u_max, ls=":", color="r"); a2.axhline(-u_max, ls=":", color="r")
-> a2.set_ylabel("N·m"); a2.set_xlabel("time (s)"); a2.grid(True)
-> plt.suptitle("Energy-Shaping Swing-Up + Upright Catch"); plt.show()
-> ```
-> **Takeaway:** With only 35% of static gravity torque, $u \propto (E_{\text{des}} - E)\dot{\theta}$ pumps up to `180°` and hands off to local stabilization.
+> **Solution (Ex 3):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Trajectory Optimization (Part 1)
 
@@ -12048,17 +7361,7 @@ print(f"Final angle from upright: {np.rad2deg((th - np.pi + np.pi) % (2*np.pi) -
 
 - [ ] **Ex 1 (Build & Run MJPC):** Build `mujoco_mpc` on your dual-boot Linux LOQ (follow its **CMake/Ninja** build README) and launch the interactive GUI.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> sudo apt update && sudo apt install -y \
->   cmake ninja-build git libgl1-mesa-dev libxinerama-dev \
->   libxcursor-dev libxi-dev libxrandr-dev libxxf86vm-dev
-> git clone https://github.com/google-deepmind/mujoco_mpc && cd mujoco_mpc
-> mkdir -p build && cd build
-> cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build . --target mjpc -j$(nproc)
-> ./bin/mjpc
-> ```
-> **Expected:** First build fetches deps (~3–8 min). Press `Space` to start/pause; `Ctrl + Right-click` drags/shoves bodies to watch live MPC recovery.
+> **Solution (Ex 1):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 5 (~35 min) — Live Cost Shaping & Planner Comparison
 
@@ -12072,13 +7375,7 @@ print(f"Final angle from upright: {np.rad2deg((th - np.pi + np.pi) % (2*np.pi) -
 
 - [ ] **Ex 2 (Play With Cost Weights):** Open the **Humanoid** or **Quadruped** task in **MJPC** — drag the goal target live and tweak cost weights (e.g., upright torso vs energy) to feel reward shaping *instantly* with zero **RL** (reinforcement learning) training time!
 
-> [!check]- Solution — Ex 2
-> Run `./bin/mjpc --task="Quadruped Flat"` (or `"Humanoid Walk"`), open **Task / Residuals**:
-> 1. **5× `Upright`, low `Control`:** Stiff level torso, aggressive stomping, high torque spikes.
-> 2. **5× `Control`:** Softer, lower-power steps; yields more under pushes.
-> 3. **Zero `Position`, keep `Upright` + `Balance`:** Balances in place (test with `Ctrl + Right-click`).
->
-> In **Agent**, compare **`Predictive Sampling`** (derivative-free, noisy) vs **`iLQG`** (smooth gradient-based, crisper balancing).
+> **Solution (Ex 2):** [[MuJoCo MPC & Underactuated Robotics — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12116,9 +7413,13 @@ print(f"Final angle from upright: {np.rad2deg((th - np.pi + np.pi) % (2*np.pi) -
 
 ---
 
-<!-- [30/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/TAPNet Point Tracking.md -->
+<!-- [30/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/TAPNet Point Tracking.md -->
 
 # TAPNet Point Tracking (`google-deepmind/tapnet`)
+
+> [!note] Status: **Optional Side Quest** ([[2027-2028 Master Plan]])
+> Not required for Phases 0–4 pass/fail gates — explore after shipping Phase 0.
+
 
 *1-Week Module · Module B3 (Perception — Laptop Cam) · Goal: Track surface points across occlusions and audit re-lock accuracy with TAPIR*
 
@@ -12158,38 +7459,7 @@ python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:
 
 - [ ] **Ex 1 (Record a Test Clip):** Use your laptop webcam to record a 5-second video waving your hand or moving a mug **briefly behind a book** (an **occlusion** test where the object gets blocked from view!).
 
-> [!check]- Solution — Ex 1
-> `record_clip.py` (5 s @ 20 FPS, `640×360`):
-> ```python
-> import time
-> import cv2
->
-> OUT_PATH, FPS, DURATION_S, W, H = "occlusion_test.mp4", 20, 5, 640, 360
-> cap = cv2.VideoCapture(0)
-> cap.set(cv2.CAP_PROP_FRAME_WIDTH, W)
-> cap.set(cv2.CAP_PROP_FRAME_HEIGHT, H)
-> writer = cv2.VideoWriter(OUT_PATH, cv2.VideoWriter_fourcc(*"mp4v"), FPS, (W, H))
-> print("Recording in 2s — move mug behind a book and back out.")
-> time.sleep(2.0)
-> n_frames = FPS * DURATION_S
-> for _ in range(n_frames):
->     ok, frame = cap.read()
->     if not ok:
->         break
->     frame = cv2.resize(frame, (W, H))
->     writer.write(frame)
->     cv2.imshow("Recording (5s)", frame)
->     cv2.waitKey(1)
-> cap.release()
-> writer.release()
-> cv2.destroyAllWindows()
-> print(f"Saved {OUT_PATH} ({n_frames} frames)")
-> ```
-> Verify:
-> ```bash
-> python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:', int(c.get(7)), 'shape:', int(c.get(3)), 'x', int(c.get(4)))"
-> ```
-> **Expected:** `frames: 100 shape: 640 x 360`.
+> **Solution (Ex 1):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12205,64 +7475,7 @@ python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:
 
 - [ ] **Ex 2 (Run TAPNet / TAPIR Demo):** Run the official `tapnet` Colab notebook (or local RTX 4060 `GPU` if `VRAM`, i.e., graphics-card memory, fits) on your clip, tracking 10 query points (mug handle, rim, fingertips).
 
-> [!check]- Solution — Ex 2
-> Fastest: upload `occlusion_test.mp4` to the official Colab linked in `google-deepmind/tapnet`. Local PyTorch port:
-> ```bash
-> git clone https://github.com/google-deepmind/tapnet
-> pip install "jax[cuda12]" mediapy opencv-python numpy ./tapnet
-> # Download bootstapir_checkpoint_v2.pt per repo releases
-> ```
-> `run_tapir.py`:
-> ```python
-> import cv2
-> import numpy as np
-> import torch
-> from tapnet.torch import tapir_model
->
-> cap, frames = cv2.VideoCapture("occlusion_test.mp4"), []
-> while True:
->     ok, bgr = cap.read()
->     if not ok:
->         break
->     frames.append(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
-> cap.release()
-> video = np.stack(frames, axis=0)
->
-> clicked = []
-> def on_click(event, x, y, flags, param):
->     if event == cv2.EVENT_LBUTTONDOWN and len(clicked) < 10:
->         clicked.append((0, y, x))  # (t, y, x)
->         print(f"pt {len(clicked)}/10: y={y}, x={x}")
->
-> cv2.imshow("Click 10 points", cv2.cvtColor(video[0], cv2.COLOR_RGB2BGR))
-> cv2.setMouseCallback("Click 10 points", on_click)
-> while len(clicked) < 10:
->     if cv2.waitKey(20) & 0xFF == ord("q"):
->         break
-> cv2.destroyAllWindows()
-> query_points = np.array(clicked, dtype=np.float32)
->
-> device = "cuda" if torch.cuda.is_available() else "cpu"
-> model = tapir_model.TAPIR(pyramid_level=1, use_casual_conv=False).to(device)
-> model.load_state_dict(torch.load("bootstapir_checkpoint_v2.pt", map_location=device))
-> model.eval()
->
-> with torch.no_grad():
->     out = model(
->         torch.from_numpy(video).to(device).float()[None] / 127.5 - 1.0,
->         torch.from_numpy(query_points).to(device)[None],
->     )
->     tracks = out["tracks"][0].cpu().numpy()  # (x, y)
->     occ_logits = out["occlusion"][0].cpu().numpy()
->     exp_dist = out["expected_dist"][0].cpu().numpy()
->     visibles = (1 - torch.sigmoid(torch.from_numpy(occ_logits)).numpy()) * (
->         1 - torch.sigmoid(torch.from_numpy(exp_dist)).numpy()
->     ) > 0.5
->
-> np.savez("tapir_tracks.npz", tracks=tracks, visibles=visibles, query_points=query_points)
-> print("Saved tapir_tracks.npz:", tracks.shape, visibles.shape)
-> ```
-> **Gotcha:** Inputs are **`(t, y, x)`**, outputs are **`(x, y)`**.
+> **Solution (Ex 2):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12278,44 +7491,7 @@ python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:
 
 - [ ] **Ex 3 (Analyze Occlusion):** Check what happens during the frames the book hides the mug — did TAPNet predict `occluded=True` cleanly and re-lock (snap back onto the same spot) when the mug reappeared?
 
-> [!check]- Solution — Ex 3
-> `analyze_occlusion.py`:
-> ```python
-> import cv2
-> import numpy as np
->
-> data = np.load("tapir_tracks.npz")
-> tracks, visibles = data["tracks"], data["visibles"]
-> N, T, _ = tracks.shape
-> for i in range(N):
->     occ = np.where(~visibles[i])[0]
->     pct = 100.0 * len(occ) / T
->     if len(occ) > 0:
->         relocked = bool(visibles[i, min(occ[-1] + 1, T - 1):].any())
->         print(f"pt {i:2d}: occ={pct:5.1f}%  gap=[{occ[0]}..{occ[-1]}]  re-locked={relocked}")
->     else:
->         print(f"pt {i:2d}: occ=  0.0%")
->
-> cap = cv2.VideoCapture("occlusion_test.mp4")
-> fps, w, h = cap.get(cv2.CAP_PROP_FPS) or 20, int(cap.get(3)), int(cap.get(4))
-> writer = cv2.VideoWriter("occlusion_overlay.mp4", cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
-> for t in range(T):
->     ok, frame = cap.read()
->     if not ok:
->         break
->     for i in range(N):
->         x, y = int(round(tracks[i, t, 0])), int(round(tracks[i, t, 1]))
->         if 0 <= x < w and 0 <= y < h:
->             if visibles[i, t]:
->                 cv2.circle(frame, (x, y), 5, (0, 255, 0), -1)
->             else:
->                 cv2.drawMarker(frame, (x, y), (0, 0, 255), cv2.MARKER_TILTED_CROSS, 10, 2)
->     writer.write(frame)
-> cap.release()
-> writer.release()
-> print("Saved occlusion_overlay.mp4")
-> ```
-> **Expected:** Red X while hidden, snaps back to green dot on handle/rim once visible (expect minor drift on textureless surfaces).
+> **Solution (Ex 3):** [[TAPNet Point Tracking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12354,9 +7530,13 @@ python3 -c "import cv2; c=cv2.VideoCapture('occlusion_test.mp4'); print('frames:
 
 ---
 
-<!-- [31/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/Vision Foundation Models & Depth.md -->
+<!-- [31/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B3 - Perception (Laptop Cam)/Vision Foundation Models & Depth.md -->
 
 # Vision Foundation Models & Depth
+
+> [!note] Status: **Optional Side Quest** ([[2027-2028 Master Plan]])
+> Not required for Phases 0–4 pass/fail gates — explore after shipping Phase 0.
+
 
 *1-Week Module · Module B3 (Perception — Laptop Cam) · Goal: Segment objects with SAM 2 and lift 2D webcam pixels into 3D point clouds*
 
@@ -12402,36 +7582,7 @@ print(f"3D target = ({(u - cx) * Z / fx:.2f}, {(v - cy) * Z / fy:.2f}, {Z:.2f}) 
 
 - [ ] **Ex 2 (Zero-Shot vs Fine-Tuned):** Compare what a general `VLM`/vision encoder (pretrained model used **zero-shot** with no extra training) understands out-of-the-box (*"point to the cup handle"*) vs what breaks (mirror reflections, clear glass, tiny depth errors).
 
-> [!check]- Solution — Ex 2
-> `sam2_stress_test.py`:
-> ```python
-> import cv2
-> import numpy as np
-> from ultralytics import SAM
->
-> model = SAM("sam2.1_t.pt")
->
-> def test_image(path: str, prompt_xy: list[int], label: str):
->     img = cv2.imread(path)
->     assert img is not None, f"Missing {path}"
->     res = model(img, points=[prompt_xy], labels=[1], verbose=False)[0]
->     mask = res.masks.data[0].cpu().numpy() > 0.5
->     vis = img.copy()
->     vis[mask] = (0.5 * vis[mask] + 0.5 * np.array([0, 255, 0])).astype(np.uint8)
->     cv2.circle(vis, tuple(prompt_xy), 6, (0, 0, 255), -1)
->     out_path = f"sam2_{label}.png"
->     cv2.imwrite(out_path, vis)
->     print(f"[{label:12s}] area={100.0 * mask.mean():5.1f}%  saved {out_path}")
->
-> test_image("mug.jpg", [320, 240], "opaque_mug")
-> test_image("glass.jpg", [320, 240], "clear_glass")
-> test_image("mirror.jpg", [320, 240], "reflection")
-> ```
-> | Condition | Zero-Shot Model | Why Robotics Still Fine-Tunes / Fuses |
-> |---|---|---|
-> | **Opaque mug** | Crisp mask & semantic localization | Monocular scale error (2–3 cm misses handles) |
-> | **Clear glass / shiny metal** | Edges bleed; depth sees background wall | Needs stereo/IR, fine-tuned grasp net, or tactile |
-> | **Mirrors / reflections** | Segments reflection as real obstacle/object | Needs robot-view fine-tuning + multi-view consistency |
+> **Solution (Ex 2):** [[Vision Foundation Models & Depth — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12447,57 +7598,7 @@ print(f"3D target = ({(u - cx) * Z / fx:.2f}, {(v - cy) * Z / fy:.2f}, {Z:.2f}) 
 
 - [ ] **Ex 1 (2D → 3D Deprojection):** Combine your calibrated camera matrix `K` (focal lengths & optical center) with a quick **monocular depth map** (distance estimated from one webcam snapshot of your desk) to plot a rough **3D point cloud** in Rerun/Open3D!
 
-> [!check]- Solution — Ex 1
-> ```bash
-> pip install transformers torch pillow opencv-python numpy rerun-sdk
-> ```
-> `depth_to_3d.py` (uses `camera_calib.npz` if present):
-> ```python
-> import os
-> import cv2
-> import numpy as np
-> import rerun as rr
-> import torch
-> from PIL import Image
-> from transformers import pipeline
->
-> cap = cv2.VideoCapture(0)
-> ok, bgr = cap.read()
-> cap.release()
-> assert ok, "Failed to read webcam frame"
-> rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-> H, W = rgb.shape[:2]
->
-> if os.path.exists("camera_calib.npz"):
->     K = np.load("camera_calib.npz")["K"]
-> else:
->     f = 0.9 * W
->     K = np.array([[f, 0.0, W / 2.0], [0.0, f, H / 2.0], [0.0, 0.0, 1.0]])
-> fx, fy, cx, cy = K[0, 0], K[1, 1], K[0, 2], K[1, 2]
->
-> depth_pipe = pipeline(
->     task="depth-estimation",
->     model="depth-anything/Depth-Anything-V2-Small-hf",
->     device=0 if torch.cuda.is_available() else -1,
-> )
-> rel_depth = cv2.resize(np.array(depth_pipe(Image.fromarray(rgb))["depth"], dtype=np.float32), (W, H))
-> d_norm = (rel_depth - rel_depth.min()) / (rel_depth.max() - rel_depth.min() + 1e-6)
-> Z = 0.35 + (1.0 - d_norm) * 2.0  # relative preview (0.35..2.35 m)
->
-> step = 2
-> u, v = np.meshgrid(np.arange(0, W, step), np.arange(0, H, step))
-> z_s = Z[::step, ::step]
-> pts = np.stack([(u - cx) * z_s / fx, (v - cy) * z_s / fy, z_s], axis=-1).reshape(-1, 3)
-> colors = rgb[::step, ::step].reshape(-1, 3)
->
-> rr.init("desk_depth_3d", spawn=True)
-> rr.log("camera", rr.ViewCoordinates.RDF, static=True)
-> rr.log("camera/rgb", rr.Image(rgb))
-> rr.log("camera/depth", rr.DepthImage(z_s, meter=1.0))
-> rr.log("camera/points", rr.Points3D(pts, colors=colors, radii=0.004))
-> print(f"Logged {len(pts):,} points (relative scale).")
-> ```
-> **Expected:** Rerun opens with interactive 3D relief cloud; foreground objects sit closer along `+Z` than wall.
+> **Solution (Ex 1):** [[Vision Foundation Models & Depth — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12534,7 +7635,7 @@ print(f"3D target = ({(u - cx) * Z / fx:.2f}, {(v - cy) * Z / fy:.2f}, {Z:.2f}) 
 
 ---
 
-<!-- [32/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/ESP32 & MicroPython.md -->
+<!-- [32/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/ESP32 & MicroPython.md -->
 
 # ESP32, MicroPython & Arduino IDE (Deferred Hardware)
 
@@ -12593,44 +7694,7 @@ print(f"[{t_ms:>7d} ms] roll={roll:+6.2f}°  pitch={pitch:+6.2f}°  gz={gz:+6.2f
 
 - [ ] **Ex 1 (In Tinkercad Now):** Write a non-blocking `millis()` (clock-based, non-freezing) PWM + button debounce sketch (never use `delay()` in robot firmware!).
 
-> [!check]- Solution — Ex 1
-> Works on **Tinkercad Uno** (`PWM_PIN=9`, `BTN_PIN=2`) and **ESP32 Core** (`PWM_PIN=25`, `BTN_PIN=4`; for custom freq use `ledcAttach(PWM_PIN, 20000, 8);`):
-> ```cpp
-> #include <Arduino.h>
-> constexpr uint8_t PWM_PIN = 9, BTN_PIN = 2;
-> constexpr uint32_t DEBOUNCE_MS = 25, PWM_STEP_MS = 10;
-> bool lastRaw = HIGH, stableState = HIGH, ledEnabled = true;
-> uint32_t lastEdgeMs = 0, lastPwmMs = 0;
-> uint8_t duty = 0;
-> int8_t dir = 1;
-> void setup() {
->   pinMode(BTN_PIN, INPUT_PULLUP);
->   pinMode(PWM_PIN, OUTPUT);
->   Serial.begin(115200);
-> }
-> void loop() {
->   const uint32_t now = millis();
->   const bool raw = digitalRead(BTN_PIN);
->   if (raw != lastRaw) { lastRaw = raw; lastEdgeMs = now; }
->   if ((now - lastEdgeMs) >= DEBOUNCE_MS && raw != stableState) {
->     stableState = raw;
->     if (stableState == LOW) {
->       ledEnabled = !ledEnabled;
->       Serial.println(ledEnabled ? "PWM ON" : "PWM OFF");
->     }
->   }
->   if ((now - lastPwmMs) >= PWM_STEP_MS) {
->     lastPwmMs = now;
->     if (ledEnabled) {
->       if (duty == 255) dir = -1;
->       else if (duty == 0) dir = 1;
->       duty += dir;
->       analogWrite(PWM_PIN, duty);
->     } else analogWrite(PWM_PIN, 0);
->   }
-> }
-> ```
-> Unsigned subtraction `(now - lastEdgeMs)` wraps mod $2^{32}$, staying rollover-safe past `49.7` days — never use `now >= last + interval`.
+> **Solution (Ex 1):** [[ESP32 & MicroPython — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — MicroPython & Telemetry
 
@@ -12644,51 +7708,7 @@ print(f"[{t_ms:>7d} ms] roll={roll:+6.2f}°  pitch={pitch:+6.2f}°  gz={gz:+6.2f
 
 - [ ] **Ex 2 (Once Bought):** Read an IMU (motion sensor) over I2C (2-wire bus) on ESP32 and stream orientation packets over Wi-Fi/UDP (fast fire-and-forget packets) to your LOQ!
 
-> [!check]- Solution — Ex 2
-> **Wiring (`MPU-6050`, `3.3 V` only):** `VCC→3V3`, `GND→GND`, `SDA→GPIO 21`, `SCL→GPIO 22` (`0x68`, `AD0→GND`).
-> **ESP32 MicroPython (`main.py`, 100 Hz UDP):**
-> ```python
-> import math, network, socket, struct, time
-> from machine import I2C, Pin
-> WIFI_SSID, WIFI_PASS = "YOUR_WIFI", "YOUR_PASS"
-> LOQ_IP, UDP_PORT, MPU_ADDR = "192.168.1.50", 5005, 0x68
-> wlan = network.WLAN(network.STA_IF)
-> wlan.active(True)
-> wlan.connect(WIFI_SSID, WIFI_PASS)
-> while not wlan.isconnected():
->     time.sleep_ms(200)
-> print("ESP32 IP:", wlan.ifconfig()[0])
-> i2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=400_000)
-> i2c.writeto_mem(MPU_ADDR, 0x6B, b"\x00")
-> sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-> roll = pitch = 0.0
-> t_prev = time.ticks_us()
-> while True:
->     raw = i2c.readfrom_mem(MPU_ADDR, 0x3B, 14)
->     ax, ay, az, _t, gx, gy, gz = struct.unpack(">hhhhhhh", raw)
->     ax, ay, az = ax / 16384.0, ay / 16384.0, az / 16384.0
->     gx, gy, gz = gx / 131.0, gy / 131.0, gz / 131.0
->     t_now = time.ticks_us()
->     dt = time.ticks_diff(t_now, t_prev) * 1e-6
->     t_prev = t_now
->     acc_roll = math.degrees(math.atan2(ay, az))
->     acc_pitch = math.degrees(math.atan2(-ax, math.sqrt(ay*ay + az*az)))
->     roll = 0.98 * (roll + gx * dt) + 0.02 * acc_roll
->     pitch = 0.98 * (pitch + gy * dt) + 0.02 * acc_pitch
->     sock.sendto(struct.pack("<Ifff", time.ticks_ms(), roll, pitch, gz), (LOQ_IP, UDP_PORT))
->     time.sleep_ms(10)
-> ```
-> **LOQ receiver (`udp_rx.py`):**
-> ```python
-> import socket, struct
-> sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-> sock.bind(("0.0.0.0", 5005))
-> while True:
->     data, _ = sock.recvfrom(64)
->     t_ms, roll, pitch, gz = struct.unpack("<Ifff", data)
->     print(f"[{t_ms:>7d} ms] roll={roll:+6.2f}°  pitch={pitch:+6.2f}°  gz={gz:+6.2f}°/s")
-> ```
-> **Tip:** Use **UDP** (not TCP) — dropping a stale frame beats head-of-line blocking a control loop.
+> **Solution (Ex 2):** [[ESP32 & MicroPython — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12730,7 +7750,7 @@ print(f"[{t_ms:>7d} ms] roll={roll:+6.2f}°  pitch={pitch:+6.2f}°  gz={gz:+6.2f
 
 ---
 
-<!-- [33/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/BLDC Motors & SimpleFOC.md -->
+<!-- [33/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/BLDC Motors & SimpleFOC.md -->
 
 # BLDC Motors & SimpleFOC (`simplefoc/Arduino-FOC`)
 
@@ -12786,20 +7806,7 @@ print(f"i_d={i_d:.3f} A (heat=0) | i_q={i_q:.3f} A (pure torque)")
 
 - [ ] **Ex 1 (Theory Now):** Read SimpleFOC's *FOC Theory* intro (`Clarke/Park transforms`, magnetic encoder feedback, voltage vs current torque control — comparing open-loop voltage estimates against shunt-measured amps).
 
-> [!check]- Solution — Ex 1
-> **1. FOC pipeline (`abc → αβ → dq`, $\theta_e = p \cdot \theta_{\text{mech}}$, $p$ = pole pairs):**
-> $$\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix} = \frac{2}{3}\begin{bmatrix} 1 & -\frac{1}{2} & -\frac{1}{2} \\ 0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}, \qquad \begin{bmatrix} i_d \\ i_q \end{bmatrix} = \begin{bmatrix} \cos\theta_e & \sin\theta_e \\ -\sin\theta_e & \cos\theta_e \end{bmatrix}\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix}$$
-> - **d-axis ($i_d$):** Radial flux (heat, zero torque) → target **`i_d = 0`**.
-> - **q-axis ($i_q$):** 90° ahead (tangential force) → **$\tau = K_t \cdot i_q$**.
-> - **Numeric check (`I_peak = 2.0 A`, `θ_e = 30°`, 90° lead):** `i_a = 2 cos(120°) = -1.000 A`, `i_b = 2 cos(0°) = +2.000 A`, `i_c = 2 cos(240°) = -1.000 A` (sum `0`) → Clarke: `i_α = -1.000 A`, `i_β = +1.732 A` → Park: `i_d = 0.000 A`, **`i_q = +2.000 A`**. Inverse Park maps `(V_d, V_q) → (V_α, V_β) →` **SVPWM** 3-phase duty cycles.
-> **2. Magnetic encoder (`AS5600`):** `12-bit` = `4096` counts/rev = **`0.0879°` (`0.001534 rad`)**; diametric magnet centered `0.5–3 mm` above IC.
-> **3. Torque modes:**
->
-> | SimpleFOC Mode | Shunts? | Best For | Tradeoff |
-> |---|---|---|---|
-> | `TorqueControlType::voltage` | No | High-$R$ gimbal (`>5 Ω`), slow haptics | Ignores back-EMF & $R$ drift |
-> | `TorqueControlType::dc_current` | 1 low-side | Mid-power BLDC | Assumes $i_d \approx 0$ |
-> | `TorqueControlType::foc_current` | 2–3 inline/low-side | **Humanoids / QDD** (`M6C12`, `5010`) | Independent PI on `i_d = 0` & `i_q = τ/K_t` |
+> **Solution (Ex 1):** [[BLDC Motors & SimpleFOC — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — SimpleFOC Hardware
 
@@ -12823,37 +7830,7 @@ print(f"i_d={i_d:.3f} A (heat=0) | i_q={i_q:.3f} A (pure torque)")
 
 - [ ] **Ex 2 (First Funded Actuator):** Spin a single gimbal BLDC motor + magnetic encoder (`AS5600`) with SimpleFOC in **torque mode** — feel virtual springs & dampers with your bare hand!
 
-> [!check]- Solution — Ex 2
-> **Wiring:** `AS5600` (`3V3`, `GND`, `SDA=21`, `SCL=22`) → ESP32; driver (`SimpleFOCMini`/`DRV8313`) `IN1/2/3 → GPIO 25/26/27`, `EN → GPIO 14`, `12 V` PSU with `470 µF` bulk cap across `+12 V/GND`.
-> ```cpp
-> #include <SimpleFOC.h>
-> BLDCMotor motor = BLDCMotor(7); // pole pairs = magnets / 2 (2804/2208/5010 = 7)
-> BLDCDriver3PWM driver = BLDCDriver3PWM(25, 26, 27, 14);
-> MagneticSensorI2C sensor = MagneticSensorI2C(AS5600_I2C);
-> constexpr float TARGET_RAD = 0.0f, K_SPRING = 3.0f, B_DAMP = 0.08f, V_LIMIT = 6.0f;
-> void setup() {
->   Serial.begin(115200);
->   sensor.init();
->   motor.linkSensor(&sensor);
->   driver.voltage_power_supply = 12.0f;
->   driver.voltage_limit = V_LIMIT;
->   driver.init();
->   motor.linkDriver(&driver);
->   motor.torque_controller = TorqueControlType::voltage;
->   motor.controller = MotionControlType::torque;
->   motor.voltage_limit = V_LIMIT;
->   motor.LPF_velocity.Tf = 0.01f;
->   motor.init();
->   motor.initFOC();
->   Serial.println("Ready!");
-> }
-> void loop() {
->   motor.loopFOC(); // run >1-5 kHz
->   float u_v = K_SPRING * (TARGET_RAD - motor.shaft_angle) - B_DAMP * motor.shaft_velocity;
->   motor.move(constrain(u_v, -V_LIMIT, V_LIMIT));
-> }
-> ```
-> **Safety:** Ensure `V_LIMIT / R_phase < I_rated` (e.g. `10 Ω` gimbal at `6 V` ≤ `0.6 A`). Never run a `0.1 Ω` drone motor in `voltage` mode without current sensing or a `0.5–1 V` cap.
+> **Solution (Ex 2):** [[BLDC Motors & SimpleFOC — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12902,7 +7879,7 @@ print(f"i_d={i_d:.3f} A (heat=0) | i_q={i_q:.3f} A (pure torque)")
 
 ---
 
-<!-- [34/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Physics Core (Feynman Highlights).md -->
+<!-- [34/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Physics Core (Feynman Highlights).md -->
 
 # Physics Core (Feynman High-ROI Highlights)
 
@@ -12968,11 +7945,7 @@ for name, r in [("hip", 0.1), ("ankle", 0.6)]:
 
 - [ ] **Ex 1 (Swing Inertia Calc):** Calculate $I = mr^2$ (`I` = moment of inertia) for a 0.5 kg motor at 0.1 m vs 0.6 m from the hip joint. How much extra torque is needed for the same angular acceleration $\ddot{\theta} = 20\,\text{rad/s}^2$ (`θ̈` = angular acceleration)?
 
-> [!check]- Solution — Ex 1
-> With $I = mr^2$, $\tau = I\ddot{\theta}$ ($m = 0.5\,\text{kg}$, $\ddot{\theta} = 20\,\text{rad/s}^2$):
-> - **Hip ($r = 0.1\,\text{m}$):** $I = 0.0050\,\text{kg}\cdot\text{m}^2$, $\tau = \mathbf{0.100\,\text{N}\cdot\text{m}}$
-> - **Ankle ($r = 0.6\,\text{m}$):** $I = 0.1800\,\text{kg}\cdot\text{m}^2$, $\tau = \mathbf{3.600\,\text{N}\cdot\text{m}}$
-> Moving 6× farther increases $I$ and $\tau$ by **$36\times$** (**`+3.500 N·m`** extra).
+> **Solution (Ex 1):** [[Physics Core (Feynman Highlights) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -12988,27 +7961,7 @@ for name, r in [("hip", 0.1), ("ankle", 0.6)]:
 
 - [ ] **Ex 2 (Center of Mass):** Compute the 2D Center of Mass (`CoM`) of a simplified 3-link stick-figure humanoid (torso + thigh + shin) in Python and draw the `support polygon` (foot footprint) beneath its feet. Watch when it tips over!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
-> def compute_com(links):
->     total_m = sum(m for _, m, _, _ in links)  # sum of all link masses
->     return sum(m * x for _, m, x, _ in links) / total_m, sum(m * y for _, m, _, y in links) / total_m, total_m
-> foot_min, foot_max = -0.10, 0.12  # support polygon bounds (m)
-> upright = [("torso", 10.0, 0.05, 0.90), ("thigh", 3.0, 0.02, 0.50), ("shin", 1.5, 0.00, 0.20)]
-> tilted  = [("torso", 10.0, 0.20, 0.85), ("thigh", 3.0, 0.02, 0.50), ("shin", 1.5, 0.00, 0.20)]
-> for name, pose in [("upright", upright), ("tilted", tilted)]:
->     cx, cy, M = compute_com(pose)
->     print(f"{name:8s}: M={M:.1f} kg  CoM=({cx:.4f}, {cy:.4f}) m  -> {'STABLE' if foot_min <= cx <= foot_max else 'TIPS OVER!'}")
-> fig, ax = plt.subplots()
-> ax.hlines(0, foot_min, foot_max, colors="green", linewidth=6, label="support polygon")
-> for label, pose, col in [("upright", upright, "tab:blue"), ("tilted", tilted, "tab:red")]:
->     xs, ys = [0.0] + [p[2] for p in reversed(pose)], [0.0] + [p[3] for p in reversed(pose)]
->     cx, cy, _ = compute_com(pose)
->     ax.plot(xs, ys, "o-", color=col, label=label); ax.plot([cx, cx], [cy, 0], "--", color=col); ax.scatter([cx], [cy], s=120, color=col, marker="X")
-> ax.set_aspect("equal"); ax.grid(True); ax.legend(); ax.set_title("Humanoid CoM vs Support Polygon"); plt.show()
-> ```
-> Output: `upright` `CoM=(0.0386, 0.7448)` → `STABLE` · `tilted` `CoM=(0.1421, 0.7103)` → `TIPS OVER!` (past `+0.12 m`).
+> **Solution (Ex 2):** [[Physics Core (Feynman Highlights) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13038,7 +7991,7 @@ for name, r in [("hip", 0.1), ("ankle", 0.6)]:
 
 ---
 
-<!-- [35/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Statistics & ML Math (ISLP).md -->
+<!-- [35/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/Statistics & ML Math (ISLP).md -->
 
 # Statistics & ML Math (Lean ISLP)
 
@@ -13097,15 +8050,7 @@ for N in [20, 100]:
 
 - [ ] **Ex 1 (Eval Noise Simulator):** Simulate two policies with *identical* true success rate `p = 0.6` over `N = 10, 20, 100, 500` trials (`N` = rollouts per policy), repeated 1,000 times. How often does noise fool you into thinking one beats the other by ≥10%?
 
-> [!check]- Solution — Ex 1
-> ```python
-> import random
-> rng, p_true, trials = random.Random(42), 0.6, 1000
-> for N in [10, 20, 100, 500]:  # rollout count per policy
->     fooled = sum(abs(sum(rng.random() < p_true for _ in range(N)) / N - sum(rng.random() < p_true for _ in range(N)) / N) >= 0.10 for _ in range(trials))
->     print(f"N={N:3d} rollouts -> fooled by >=10% gap: {fooled / trials * 100:5.1f}%")
-> ```
-> Seed 42: `N=10`: `54.5%` · `N=20`: `45.9%` · `N=100`: `13.4%` · `N=500`: `0.1%`. Use ≥50–100 rollouts (or Wilson/bootstrap `CI`s = confidence intervals).
+> **Solution (Ex 1):** [[Statistics & ML Math (ISLP) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13121,27 +8066,7 @@ for N in [20, 100]:
 
 - [ ] **Ex 2 (Bias-Variance Plot):** Fit polynomial degrees 1, 3, and 15 to noisy sine-wave points. Plot train vs validation `MSE` (mean squared error) to feel overfitting visually.
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
-> rng = np.random.default_rng(0)
-> x_tr = np.sort(rng.uniform(-np.pi, np.pi, 20))  # 20 noisy training points
-> y_tr = np.sin(x_tr) + rng.normal(0, 0.25, size=x_tr.shape)
-> x_va = np.linspace(-np.pi, np.pi, 200)          # 200 held-out validation points
-> y_va = np.sin(x_va) + rng.normal(0, 0.25, size=x_va.shape)
-> mse = lambda a, b: float(np.mean((a - b) ** 2))
-> fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), sharey=True)
-> for ax, deg in zip(axes, [1, 3, 15]):
->     coeffs = np.polyfit(x_tr, y_tr, deg)
->     p_tr, p_va = np.polyval(coeffs, x_tr), np.polyval(coeffs, x_va)
->     tr_err, va_err = mse(p_tr, y_tr), mse(p_va, y_va)
->     print(f"deg={deg:2d}  train_MSE={tr_err:.4f}  val_MSE={va_err:.4f}")
->     ax.scatter(x_tr, y_tr, s=25, label="train"); ax.plot(x_va, np.sin(x_va), "k--", alpha=0.5, label="true sin")
->     ax.plot(x_va, p_va, "r", label=f"deg {deg}"); ax.set_title(f"deg={deg} | val MSE={va_err:.3f}")
->     ax.set_ylim(-2.5, 2.5); ax.grid(True); ax.legend(fontsize=8)
-> plt.tight_layout(); plt.show()
-> ```
-> `deg=1` underfits (high bias) · `deg=3` lowest val MSE · `deg=15` overfits (train `≈0`, val explodes).
+> **Solution (Ex 2):** [[Statistics & ML Math (ISLP) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13171,7 +8096,7 @@ for N in [20, 100]:
 
 ---
 
-<!-- [36/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Electrical Machinery & Power.md -->
+<!-- [36/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Electrical Machinery & Power.md -->
 
 # Electrical Machinery & Power Systems (Humanoid Spec)
 
@@ -13220,17 +8145,7 @@ print(f"Energy={E_wh:.1f} Wh | 6S pack={C_ah:.2f} Ah ({C_ah*1000:.0f} mAh) | I_a
 
 - [ ] **Ex 2 (Gear Ratio Math):** Given a BLDC motor with peak torque `2 Nm` and max speed `3000 RPM`, choose a reduction ratio ($N$) to hit `16 Nm` at the knee — what is the new max knee speed in rad/s (radians per second)?
 
-> [!check]- Solution — Ex 2
-> **1. Speed:** $\omega_m = 3000 \times \frac{2\pi}{60} = 100\pi = \mathbf{314.16\text{ rad/s}}$.
-> **2. Ratio $N$:** Ideal ($\eta = 1.00$): $16/2 = \mathbf{8:1}$. Real ($\eta = 0.90$): $N_{\min} = 16/(2 \times 0.90) = \mathbf{8.89:1} \implies$ **`9:1`**.
->
-> | Ratio $N$ | $\eta$ | Peak $\tau_k = \tau_m N \eta$ | Max $\omega_k = \omega_m / N$ | Knee RPM |
-> |---|---|---|---|---|
-> | `8:1` (ideal) | `100%` | `16.00 Nm` | **`39.27 rad/s`** | `375.0 RPM` |
-> | `8:1` (real) | `90%` | `14.40 Nm` *(short)* | `39.27 rad/s` | `375.0 RPM` |
-> | **`9:1` (real, pick)** | `90%` | **`16.20 Nm`** *(pass)* | **`34.91 rad/s`** | `333.3 RPM` |
->
-> **Check:** Reflected inertia $N^2 = 81\times$ stays QDD/backdrivable (vs `100:1` harmonic at $10,000\times$); `34.91 rad/s` (`~5.5 rev/s`) clears `5–10 rad/s` walking swing easily.
+> **Solution (Ex 2):** [[Electrical Machinery & Power — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Power Rails & Regen
 
@@ -13244,12 +8159,7 @@ print(f"Energy={E_wh:.1f} Wh | 6S pack={C_ah:.2f} Ah ({C_ah*1000:.0f} mAh) | I_a
 
 - [ ] **Ex 1 (Power Budget):** Estimate total battery Wh (watt-hours of energy) needed for a 15 kg humanoid averaging 200 W (walking) for 45 minutes, with a 25% safety margin.
 
-> [!check]- Solution — Ex 1
-> **1. Energy:** $E_{\text{base}} = 200\text{ W} \times \frac{45}{60}\text{ h} = \mathbf{150.0\text{ Wh}}$, $E_{\text{total}} = 1.25 \times 150.0 = \mathbf{187.5\text{ Wh}}$ (equals `150 / 0.80` for a `20%` LiPo floor).
-> **2. Pack sizing (`6S` LiPo = `22.2 V` nom, `25.2 V` full):**
-> - **Capacity:** $C = \frac{187.5}{22.2} = \mathbf{8.45\text{ Ah}\ (8,446\text{ mAh})}$ → **`6S 9,000–10,000 mAh`** (`~1.1–1.3 kg`, or `2× 6S 4,500 mAh`).
-> - **Avg current:** $I_{\text{avg}} = \frac{200}{22.2} = \mathbf{9.01\text{ A}}$ (`~1C`). **Peak (`3–5×`):** `600–1,000 W` → `27–45 A` (`4–5C`; a `25C+` LiPo handles this cleanly).
-> **3. Regen & rail protection:** `1,000–2,200 µF` low-ESR bulk cap (`≥35 V`); brake chopper dumping above `V_bus > 26.0 V`; main fuse + anti-spark `XT90-S`.
+> **Solution (Ex 1):** [[Electrical Machinery & Power — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13290,7 +8200,7 @@ print(f"Energy={E_wh:.1f} Wh | 6S pack={C_ah:.2f} Ah ({C_ah*1000:.0f} mAh) | I_a
 
 ---
 
-<!-- [37/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Sensor Fusion & Embedded Control.md -->
+<!-- [37/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C1 - Electronics & Firmware/Sensor Fusion & Embedded Control.md -->
 
 # Sensor Fusion & Embedded Buses (I2C / SPI / CAN)
 
@@ -13338,28 +8248,7 @@ for fs in (100, 200, 500):
 
 - [ ] **Ex 1 (Complementary Filter):** Fuse gyroscope (smooth short-term, drifts long-term) + accelerometer (noisy short-term, knows gravity long-term) on a real IMU (motion sensor): `angle = 0.98*(angle + gyro*dt) + 0.02*accel_angle`!
 
-> [!check]- Solution — Ex 1
-> **1. High-pass gyro + low-pass accel:** $\theta_k = \alpha(\theta_{k-1} + \omega_k\Delta t) + (1-\alpha)\theta_{\text{acc},k}$, $\tau = \frac{\alpha\Delta t}{1-\alpha}$, $f_c = \frac{1}{2\pi\tau}$.
->
-> | Loop Rate $f_s$ | $\Delta t$ | $\tau$ | $f_c$ | Behavior |
-> |---|---|---|---|---|
-> | `100 Hz` | `10.0 ms` | `0.490 s` | `0.325 Hz` | Trusts gyro faster than `~0.3 Hz` |
-> | `200 Hz` | `5.0 ms` | `0.245 s` | `0.650 Hz` | Balanced for desktop/arm IMU |
-> | `500 Hz` | `2.0 ms` | `0.098 s` | `1.624 Hz` | Pulls drift back fast (`α → 0.995` for legs) |
->
-> **2. Arduino/ESP32 implementation (rad):**
-> ```cpp
-> struct CompFilter {
->   float angle = 0.0f, alpha = 0.98f;
->   float update(float gyro_rad_s, float accel_angle_rad, float dt) {
->     angle = alpha * (angle + gyro_rad_s * dt) + (1.0f - alpha) * accel_angle_rad;
->     return angle;
->   }
-> };
-> // acc_roll = atan2f(ay, az);
-> // acc_pitch = atan2f(-ax, sqrtf(ay * ay + az * az));
-> ```
-> Subtract startup static gyro bias (`~500` stationary samples); `atan2` avoids `asin` NaNs across `±180°`.
+> **Solution (Ex 1):** [[Sensor Fusion & Embedded Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Filter Math & Bias
 
@@ -13373,46 +8262,7 @@ for fs in (100, 200, 500):
 
 - [ ] **Ex 2 (Upgrade to EKF):** Replace your complementary filter with the **EKF** (Extended Kalman Filter) you wrote in [[Probability & Estimation]] and compare tilt accuracy while shaking the sensor!
 
-> [!check]- Solution — Ex 2
-> **2-state tilt + gyro-bias filter (`x = [angle, gyro_bias]`, adaptive $R$):**
-> ```python
-> import math, random
-> rng = random.Random(7)
-> dt, N = 0.005, 2000
-> bias_true = math.radians(2.5)
-> cf = gyro_int = x0 = x1 = 0.0
-> p00, p01, p11 = 1.0, 0.0, 0.1
-> q_theta, q_bias = 1e-5, 1e-6
-> R_base = math.radians(3.0) ** 2
-> cf_err2 = kf_err2 = 0.0
-> for k in range(N):
->     t = k * dt
->     true_ang = math.radians(25.0) * math.sin(2 * math.pi * 0.4 * t)
->     true_rate = math.radians(25.0) * 2 * math.pi * 0.4 * math.cos(2 * math.pi * 0.4 * t)
->     gyro = true_rate + bias_true + rng.gauss(0, math.radians(0.5))
->     shake = (math.radians(18.0) * math.sin(2 * math.pi * 4.0 * t) if 2.0 < t < 3.5 else
->              math.radians(15.0) * math.sin(2 * math.pi * 5.0 * t) if 6.0 < t < 7.5 else 0.0)
->     accel_ang = true_ang + shake + rng.gauss(0, math.radians(2.0))
->     gyro_int += gyro * dt
->     cf = 0.98 * (cf + gyro * dt) + 0.02 * accel_ang
->     x0 += (gyro - x1) * dt
->     p00, p01, p11 = p00 - 2*dt*p01 + dt*dt*p11 + q_theta, p01 - dt*p11, p11 + q_bias
->     # Hardware gate: abs(math.sqrt(ax**2 + ay**2 + az**2) - 1.0) > 0.15
->     R_eff = R_base * (100.0 if abs(shake) > math.radians(3.0) else 1.0)
->     S = p00 + R_eff
->     K0, K1 = p00 / S, p01 / S
->     inn = accel_ang - x0
->     x0 += K0 * inn
->     x1 += K1 * inn
->     p00, p01, p11 = (1.0 - K0) * p00, (1.0 - K0) * p01, p11 - K1 * p01
->     cf_err2 += (cf - true_ang) ** 2
->     kf_err2 += (x0 - true_ang) ** 2
-> print(f"Gyro-only drift @ 10s: {math.degrees(gyro_int - true_ang):.2f}°")
-> print(f"Complementary RMS err: {math.degrees(math.sqrt(cf_err2 / N)):.2f}°")
-> print(f"Adaptive EKF RMS err:  {math.degrees(math.sqrt(kf_err2 / N)):.2f}°")
-> print(f"Estimated bias @ 10s:  {math.degrees(x1):.2f}°/s (true: 2.50°/s)")
-> ```
-> **Verified output:** Gyro-only **`25.31°`** drift · Complementary (`α=0.98`) **`1.31°`** RMS · Non-adaptive KF **`2.82°`** RMS · **Adaptive EKF `0.44°` RMS** (`3×` better!), bias **`2.67°/s`** vs `2.50°/s`. *(For 3D, use unit quaternion `[w,x,y,z]` + `[bx,by,bz]` to avoid gimbal lock.)*
+> **Solution (Ex 2):** [[Sensor Fusion & Embedded Control — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Closing the Loop
 
@@ -13464,7 +8314,7 @@ for fs in (100, 200, 500):
 
 ---
 
-<!-- [38/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Foundations/Module A/Foundations Of AI/PyTorch Roadmap.md -->
+<!-- [38/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Foundations/Module A/Foundations Of AI/PyTorch Roadmap.md -->
 
 # PyTorch Roadmap
 
@@ -13577,7 +8427,7 @@ print(f"device={x.device}  loss={loss.item():.1f}  grad={x.grad.tolist()}")
 
 ---
 
-<!-- [39/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Perceptron & Gradient Descent.md -->
+<!-- [39/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Perceptron & Gradient Descent.md -->
 
 # Perceptron & Gradient Descent
 
@@ -13624,18 +8474,7 @@ print(f"x={x:.4f}  loss={(x - 3.0)**2 + 5.0:.4f}")
 
 - [ ] **Ex 1 (Pure Python GD):** Minimize $f(x) = (x - 3)^2 + 5$ with plain Python GD (gradient descent) using `lr = 0.01`, `0.5`, and `1.05`. Explain *visually* what happens at `lr = 1.05`!
 
-> [!check]- Solution — Ex 1
-> ```python
-> f = lambda x: (x - 3.0) ** 2 + 5.0
-> df = lambda x: 2.0 * (x - 3.0)  # exact slope df/dx
-> for lr in [0.01, 0.5, 1.05]:
->     x, hist = 0.0, [0.0]
->     for _ in range(10):
->         x -= lr * df(x)  # step downhill opposite the slope
->         hist.append(round(x, 4))
->     print(f"lr={lr:<4}  first 6={hist[:6]}  step10={hist[-1]}  f={f(x):.3f}")
-> ```
-> Output: `lr=0.01` crawls (`step10=0.5488`) · `lr=0.5` hits `x=3.0` in 1 step · `lr=1.05` diverges (`step10=-4.7812`). Each step scales error $(x-3)$ by $(1 - 2\cdot\text{lr}) = -1.1$: flips across the parabola and grows 10% per bounce.
+> **Solution (Ex 1):** [[Perceptron & Gradient Descent — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — Manual PyTorch Loop
 
@@ -13649,24 +8488,7 @@ print(f"x={x:.4f}  loss={(x - 3.0)**2 + 5.0:.4f}")
 
 - [ ] **Ex 2 (Noisy Linear Fit):** Fit $y = 2.5x - 1$ to noisy points using a manual PyTorch training loop (`forward → loss → zero_grad → backward → step`). Do **not** use `torch.nn.Linear` on your first try — use raw `w` and `b` tensors with `requires_grad=True`.
 
-> [!check]- Solution — Ex 2
-> ```python
-> import torch
-> torch.manual_seed(0)
-> X = torch.linspace(-2, 2, 100)
-> y = 2.5 * X - 1.0 + 0.2 * torch.randn_like(X)
-> w, b, lr = torch.zeros((), requires_grad=True), torch.zeros((), requires_grad=True), 0.1  # raw slope & intercept
-> for step in range(100):
->     loss = ((w * X + b - y) ** 2).mean()  # MSE loss
->     if w.grad is not None:
->         w.grad.zero_(); b.grad.zero_()  # clear previous gradients
->     loss.backward()
->     with torch.no_grad():  # don't track weight update itself
->         w -= lr * w.grad; b -= lr * b.grad
->     if step % 25 == 0 or step == 99:
->         print(f"step={step:3d}  loss={loss.item():.4f}  w={w.item():.3f}  b={b.item():.3f}")
-> ```
-> Converges to `w ≈ 2.50`, `b ≈ -1.00`, `loss ≈ 0.04` (`0.2²`). Skip `zero_grad()` and gradients accumulate.
+> **Solution (Ex 2):** [[Perceptron & Gradient Descent — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -13692,7 +8514,7 @@ print(f"x={x:.4f}  loss={(x - 3.0)**2 + 5.0:.4f}")
 
 ---
 
-<!-- [40/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Core & MJCF.md -->
+<!-- [40/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Core & MJCF.md -->
 
 # MuJoCo Core & MJCF (`google-deepmind/mujoco`)
 
@@ -13741,35 +8563,7 @@ python -m mujoco.viewer --mjcf=double_pendulum.xml
 
 - [ ] **Ex 1 (Build From Scratch):** Write a `double_pendulum.xml` (`MJCF` file) by hand and drop it into `python -m mujoco.viewer` — poke it with `Ctrl + Right-Click` drag!
 
-> [!check]- Solution — Ex 1
-> Save as `double_pendulum.xml`:
-> ```xml
-> <mujoco model="double_pendulum">
->   <compiler angle="degree" coordinate="local"/>
->   <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
->   <worldbody>
->     <light pos="0 -2 3" dir="0 1 -1"/>
->     <geom name="floor" type="plane" size="2 2 0.1" rgba="0.85 0.85 0.88 1"/>
->     <site name="pivot" pos="0 0 1.5" size="0.04" rgba="0.2 0.2 0.2 1"/>
->     <body name="link1" pos="0 0 1.5">
->       <joint name="j1" type="hinge" axis="0 1 0" damping="0.05"/>
->       <geom name="g1" type="capsule" fromto="0 0 0 0 0 -0.5" size="0.03" mass="1.0" rgba="0.2 0.5 0.9 1"/>
->       <body name="link2" pos="0 0 -0.5">
->         <joint name="j2" type="hinge" axis="0 1 0" damping="0.05"/>
->         <geom name="g2" type="capsule" fromto="0 0 0 0 0 -0.5" size="0.025" mass="0.8" rgba="0.9 0.35 0.2 1"/>
->       </body>
->     </body>
->   </worldbody>
->   <actuator>
->     <motor name="m1" joint="j1" gear="1" ctrlrange="-30 30"/>
->     <motor name="m2" joint="j2" gear="1" ctrlrange="-30 30"/>
->   </actuator>
-> </mujoco>
-> ```
-> ```bash
-> python -m mujoco.viewer --mjcf=double_pendulum.xml
-> ```
-> *Expected:* Hanging capsules at `z = 1.5 m`; `Ctrl`+right-drag swings chaotically and decays.
+> **Solution (Ex 1):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13785,26 +8579,7 @@ python -m mujoco.viewer --mjcf=double_pendulum.xml
 
 - [ ] **Ex 2 (Control Loop in Python):** Step MuJoCo in Python (`mujoco.mj_step`), read `data.qpos`/`data.qvel` (joint positions & velocities), and apply a `PD` torque controller `ctrl = kp*(target-q) - kd*dq` (spring pull minus damping) to hold a 2-link arm straight out horizontally against gravity!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import mujoco
->
-> model = mujoco.MjModel.from_xml_path("double_pendulum.xml")
-> data = mujoco.MjData(model)
-> target_q = np.array([np.pi / 2, 0.0])
-> kp, kd = np.array([120.0, 80.0]), np.array([18.0, 12.0])
->
-> for step in range(2000):
->     pd = kp * (target_q - data.qpos[:2]) - kd * data.qvel[:2]
->     data.ctrl[:2] = np.clip(pd + data.qfrc_bias[:2], -30.0, 30.0)
->     mujoco.mj_step(model, data)
->     if step % 500 == 0:
->         err = np.rad2deg(target_q - data.qpos[:2])
->         print(f"t={data.time:.2f}s q={np.round(np.rad2deg(data.qpos[:2]), 2)} err={np.round(err, 2)}")
-> print("Final q_deg:", np.round(np.rad2deg(data.qpos[:2]), 3))
-> ```
-> *Expected:* Settles at `[90.0, 0.0]` (`err ≈ 0°`). Remove `+ data.qfrc_bias[:2]` to see ~4–8° gravity droop.
+> **Solution (Ex 2):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13820,41 +8595,7 @@ python -m mujoco.viewer --mjcf=double_pendulum.xml
 
 - [ ] **Ex 3 (Contact Physics):** Drop a bouncy ball onto a floor plane; tweak `solref` (contact softness/damping) / `friction` attributes and see how contact softness changes bounce height and sliding.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import mujoco
->
-> XML_TEMPLATE = """
-> <mujoco model="bouncy_ball">
->   <option timestep="0.001" gravity="0 0 -9.81"/>
->   <worldbody>
->     <geom name="floor" type="plane" size="5 5 0.1" solref="{solref}" friction="{friction}"/>
->     <body name="ball" pos="0 0 1.0">
->       <freejoint/>
->       <geom type="sphere" size="0.1" mass="0.5" solref="{solref}" friction="{friction}"/>
->     </body>
->   </worldbody>
-> </mujoco>
-> """
-> configs = [
->     ("soft_bouncy",  "0.04 0.10", "0.8 0.005 0.0001"),
->     ("stiff_damped", "0.005 1.0", "0.8 0.005 0.0001"),
->     ("icy_sliding",  "0.02 0.25", "0.02 0.001 0.0001"),
-> ]
-> for name, solref, friction in configs:
->     m = mujoco.MjModel.from_xml_string(XML_TEMPLATE.format(solref=solref, friction=friction))
->     d = mujoco.MjData(m)
->     d.qvel[0] = 1.5
->     max_rebound, bounced = 0.0, False
->     for _ in range(3000):
->         mujoco.mj_step(m, d)
->         if d.qpos[2] < 0.11:
->             bounced = True
->         elif bounced:
->             max_rebound = max(max_rebound, d.qpos[2])
->     print(f"{name:14s} | peak_z={max_rebound:.3f} m | final_x={d.qpos[0]:.3f} m | vx={d.qvel[0]:.3f} m/s")
-> ```
-> *Expected:* `soft_bouncy` rebounds ~0.65–0.85 m; `stiff_damped` sticks (~0.10 m); `icy_sliding` slides farthest.
+> **Solution (Ex 3):** [[MuJoCo Core & MJCF — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13897,7 +8638,7 @@ python -m mujoco.viewer --mjcf=double_pendulum.xml
 
 ---
 
-<!-- [41/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Menagerie (Unitree G1).md -->
+<!-- [41/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Menagerie (Unitree G1).md -->
 
 # MuJoCo Menagerie — 73 Ready Robots (`mujoco_menagerie`)
 
@@ -13939,27 +8680,7 @@ python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
 
 - [ ] **Ex 1 (Load Unitree G1):** Clone `mujoco_menagerie` and open `unitree_g1/scene.xml` in MuJoCo viewer. Inspect every joint name, `DOF` count (degrees of freedom), mass, and actuator torque limit in Python!
 
-> [!check]- Solution — Ex 1
-> ```bash
-> git clone --depth 1 https://github.com/google-deepmind/mujoco_menagerie.git
-> python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
-> ```
-> ```python
-> import mujoco
->
-> model = mujoco.MjModel.from_xml_path("mujoco_menagerie/unitree_g1/scene.xml")
-> print(f"nq={model.nq}, nv={model.nv}, njnt={model.njnt}, nu={model.nu}, mass={model.body_mass.sum():.2f} kg")
-> for i in range(model.njnt):
->     name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, i)
->     jtype = mujoco.mjtJoint(model.jnt_type[i]).name
->     lo, hi = model.jnt_range[i]
->     print(f"J {i:2d} {name:28s} {jtype:8s} [{lo:6.2f}, {hi:6.2f}] rad")
-> for i in range(model.nu):
->     name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, i)
->     lo, hi = model.actuator_ctrlrange[i]
->     print(f"A {i:2d} {name:28s} [{lo:6.1f}, {hi:6.1f}]")
-> ```
-> *Expected:* `floating_base_joint` has `nq=7, nv=6` (no actuator), total mass ~35 kg, hip/knee torques highest.
+> **Solution (Ex 1):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -13975,76 +8696,11 @@ python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
 
 - [ ] **Ex 2 (Make It Squat):** Write a small script sending sinusoidal `PD` targets (spring-damper angle targets) to G1's hip pitch, knee, and ankle pitch joints simultaneously — watch its `CoM` (Center of Mass) move up/down and notice how quickly it tips when ankles aren't balanced!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import time
-> import numpy as np
-> import mujoco, mujoco.viewer
->
-> model = mujoco.MjModel.from_xml_path("mujoco_menagerie/unitree_g1/scene.xml")
-> data = mujoco.MjData(model)
-> if model.nkey > 0:
->     mujoco.mj_resetDataKeyframe(model, data, 0)
->
-> act_map = {
->     mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, i): (
->         i, model.jnt_qposadr[model.actuator_trnid[i, 0]], model.jnt_dofadr[model.actuator_trnid[i, 0]]
->     )
->     for i in range(model.nu)
-> }
-> q_nom = {name: data.qpos[qadr] for name, (_, qadr, _) in act_map.items()}
->
-> with mujoco.viewer.launch_passive(model, data) as viewer:
->     t0 = time.time()
->     for step in range(4000):
->         t = data.time
->         s = 0.5 * (1.0 - np.cos(np.pi * t))
->         targets = dict(q_nom)
->         for side in ("left", "right"):
->             for k in targets:
->                 if side in k and "hip_pitch" in k:
->                     targets[k] = q_nom[k] - 0.35 * s
->                 elif side in k and "knee" in k:
->                     targets[k] = q_nom[k] + 0.70 * s
->                 elif side in k and "ankle_pitch" in k:
->                     targets[k] = q_nom[k] - 0.35 * s
->         for name, (aid, qadr, dadr) in act_map.items():
->             if model.actuator_biastype[aid] != 0:
->                 data.ctrl[aid] = targets[name]
->             else:
->                 tau = 150.0 * (targets[name] - data.qpos[qadr]) - 5.0 * data.qvel[dadr]
->                 data.ctrl[aid] = np.clip(tau, *model.actuator_ctrlrange[aid])
->         mujoco.mj_step(model, data)
->         if step % 250 == 0:
->             print(f"t={t:4.2f}s | CoM z={data.subtree_com[0][2]:.3f} m | pelvis z={data.qpos[2]:.3f} m")
->         viewer.sync()
->         if not viewer.is_running():
->             break
->         dt_wait = t - (time.time() - t0)
->         if dt_wait > 0:
->             time.sleep(dt_wait)
-> ```
-> *Key:* Removing `ankle_pitch` compensation makes G1 pitch backward and fall in ~1 s.
+> **Solution (Ex 2):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Compare 3 Morphologies):** Open **Unitree G1** (humanoid), **Franka Panda** (7-`DOF` arm), and **SO-ARM100** (low-cost arm) — write down a 5-line comparison of actuators, joint ranges, and total mass.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import mujoco
-> for label, path in [
->     ("Unitree G1", "mujoco_menagerie/unitree_g1/scene.xml"),
->     ("Franka Panda", "mujoco_menagerie/franka_emika_panda/scene.xml"),
->     ("SO-ARM100", "mujoco_menagerie/trs_so_arm100/scene.xml"),
-> ]:
->     m = mujoco.MjModel.from_xml_path(path)
->     rng = m.actuator_ctrlrange
->     print(f"{label:14s} | nq={m.nq:2d} nv={m.nv:2d} nu={m.nu:2d} | mass={m.body_mass.sum():5.2f} kg | ctrl=[{rng[:,0].min():.1f}, {rng[:,1].max():.1f}]")
-> ```
-> 1. **Base:** G1 is floating-base (`freejoint`, 6 unactuated DOFs); Panda and SO-ARM100 are fixed-base.
-> 2. **Actuators:** G1: 23–29 high-torque; Panda: 7 torque + 1 gripper tendon; SO-ARM100: 6 position servos.
-> 3. **Limits:** G1 ~88–139 Nm legs; Panda ±87→±12 Nm; SO-ARM100 `±1.5–3.1 rad` hobby-servo positions.
-> 4. **Mass:** G1 ~35 kg, Panda ~18 kg, SO-ARM100 ~1–2 kg.
-> 5. **Takeaway:** Same MJCF pipeline, but humanoids add underactuated floating-base balance.
+> **Solution (Ex 3):** [[MuJoCo Menagerie (Unitree G1) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14085,7 +8741,7 @@ python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
 
 ---
 
-<!-- [42/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Warp (GPU Parallel Sim).md -->
+<!-- [42/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/MuJoCo Warp (GPU Parallel Sim).md -->
 
 # MuJoCo Warp — GPU Parallel Sim (`mujoco_warp`)
 
@@ -14129,52 +8785,7 @@ git clone --depth 1 https://github.com/google-deepmind/mujoco_warp.git && uv pip
 
 - [ ] **Ex 1 (VRAM-Aware Benchmark):** Install `mujoco_warp` in a clean `uv` `venv` (isolated Python environment) and run a small batch benchmark (`nworld = 64, 256, 1024`). Monitor `VRAM` (GPU memory) with `nvidia-smi` to find your LOQ RTX 4060's sweet spot!
 
-> [!check]- Solution — Ex 1
-> ```bash
-> uv venv .venv-mjw && source .venv-mjw/bin/activate
-> uv pip install mujoco warp-lang
-> git clone --depth 1 https://github.com/google-deepmind/mujoco_warp.git && uv pip install -e mujoco_warp
-> ```
-> ```python
-> import subprocess, time
-> import mujoco, warp as wp, mujoco_warp as mjw
->
-> CARTPOLE_XML = """
-> <mujoco model="cartpole">
->   <option timestep="0.01"/>
->   <worldbody>
->     <body name="cart" pos="0 0 1">
->       <joint name="slider" type="slide" axis="1 0 0" range="-2 2"/>
->       <geom type="box" size="0.2 0.1 0.1" mass="1.0"/>
->       <body name="pole" pos="0 0 0">
->         <joint name="hinge" type="hinge" axis="0 1 0"/>
->         <geom type="capsule" fromto="0 0 0 0 0 1" size="0.04" mass="0.5"/>
->       </body>
->     </body>
->   </worldbody>
->   <actuator><motor joint="slider" ctrlrange="-20 20"/></actuator>
-> </mujoco>
-> """
->
-> def vram_mb():
->     out = subprocess.check_output(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], text=True)
->     return int(out.strip().splitlines()[0])
->
-> mjm = mujoco.MjModel.from_xml_string(CARTPOLE_XML)
-> m = mjw.put_model(mjm)
-> for nworld in [64, 256, 1024]:
->     d = mjw.put_data(mjm, mujoco.MjData(mjm), nworld=nworld)
->     for _ in range(10):
->         mjw.step(m, d)
->     wp.synchronize()
->     t0 = time.perf_counter()
->     for _ in range(200):
->         mjw.step(m, d)
->     wp.synchronize()
->     dt = time.perf_counter() - t0
->     print(f"nworld={nworld:4d} | {(nworld * 200) / dt:10,.0f} steps/s | {dt:.3f}s | vram={vram_mb()} MiB")
-> ```
-> *Expected:* Throughput scales sharply from `64` → `1024`. For Unitree G1 on 8 GB VRAM, keep `nworld <= 1024–2048`.
+> **Solution (Ex 1):** [[MuJoCo Warp (GPU Parallel Sim) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14190,50 +8801,7 @@ git clone --depth 1 https://github.com/google-deepmind/mujoco_warp.git && uv pip
 
 - [ ] **Ex 2 (CPU vs GPU Speedup):** Time 10,000 total physics steps of a cartpole/humanoid on `CPU` (`mujoco`) vs `GPU` (`mujoco_warp`). Record the speedup factor!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import math, time
-> import mujoco, warp as wp, mujoco_warp as mjw
->
-> TOTAL_STEPS = 10_000
-> mjm = mujoco.MjModel.from_xml_string("""
-> <mujoco model="cartpole">
->   <option timestep="0.01"/>
->   <worldbody>
->     <body name="cart" pos="0 0 1">
->       <joint name="slider" type="slide" axis="1 0 0" range="-2 2"/>
->       <geom type="box" size="0.2 0.1 0.1" mass="1.0"/>
->       <body name="pole" pos="0 0 0">
->         <joint name="hinge" type="hinge" axis="0 1 0"/>
->         <geom type="capsule" fromto="0 0 0 0 0 1" size="0.04" mass="0.5"/>
->       </body>
->     </body>
->   </worldbody>
->   <actuator><motor joint="slider" ctrlrange="-20 20"/></actuator>
-> </mujoco>
-> """)
-> d_cpu = mujoco.MjData(mjm)
-> t0 = time.perf_counter()
-> for _ in range(TOTAL_STEPS):
->     mujoco.mj_step(mjm, d_cpu)
-> t_cpu = time.perf_counter() - t0
->
-> nworld = 1000
-> steps_per_world = math.ceil(TOTAL_STEPS / nworld)
-> m_gpu, d_gpu = mjw.put_model(mjm), mjw.put_data(mjm, mujoco.MjData(mjm), nworld=nworld)
-> for _ in range(5):
->     mjw.step(m_gpu, d_gpu)
-> wp.synchronize()
-> t0 = time.perf_counter()
-> for _ in range(steps_per_world):
->     mjw.step(m_gpu, d_gpu)
-> wp.synchronize()
-> t_gpu = time.perf_counter() - t0
->
-> print(f"CPU: {t_cpu*1000:7.2f} ms ({TOTAL_STEPS/t_cpu:10,.0f} steps/s)")
-> print(f"GPU: {t_gpu*1000:7.2f} ms ({(nworld*steps_per_world)/t_gpu:10,.0f} steps/s) | Speedup: {t_cpu/t_gpu:.2f}x")
-> ```
-> *Expected:* Modest speedup at 10k cartpole steps due to launch overhead; bump to `500_000` (`nworld=4096`) for 20–100×+ scaling.
+> **Solution (Ex 2):** [[MuJoCo Warp (GPU Parallel Sim) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14269,7 +8837,7 @@ git clone --depth 1 https://github.com/google-deepmind/mujoco_warp.git && uv pip
 
 ---
 
-<!-- [43/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Deep RL Foundations (CS 285).md -->
+<!-- [43/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Deep RL Foundations (CS 285).md -->
 
 # Deep RL Foundations (UC Berkeley CS 285)
 
@@ -14341,59 +8909,7 @@ opt.zero_grad(); loss.backward(); opt.step()
 
 - [ ] **Ex 2 (REINFORCE From Scratch):** Code a 70-line PyTorch REINFORCE (vanilla policy gradient) agent on `CartPole-v1` — solve it without using Stable-Baselines3!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import gymnasium as gym
-> import numpy as np
-> import torch, torch.nn as nn
-> from torch.distributions import Categorical
->
-> class Policy(nn.Module):
->     def __init__(self, obs_dim: int, act_dim: int):
->         super().__init__()
->         self.net = nn.Sequential(nn.Linear(obs_dim, 128), nn.ReLU(), nn.Linear(128, act_dim))
->     def forward(self, x):
->         return Categorical(logits=self.net(x))
->
-> def compute_returns(rewards, gamma=0.99):
->     returns, G = [], 0.0
->     for r in reversed(rewards):
->         G = r + gamma * G
->         returns.append(G)
->     t = torch.tensor(returns[::-1], dtype=torch.float32)
->     return (t - t.mean()) / (t.std() + 1e-8)
->
-> def train(seed=0, episodes=600, lr=3e-3):
->     torch.manual_seed(seed); np.random.seed(seed)
->     env = gym.make("CartPole-v1")
->     policy = Policy(env.observation_space.shape[0], env.action_space.n)
->     opt = torch.optim.Adam(policy.parameters(), lr=lr)
->     history = []
->     for ep in range(1, episodes + 1):
->         obs, _ = env.reset(seed=seed + ep)
->         log_probs, rewards, done = [], [], False
->         while not done:
->             dist = policy(torch.tensor(obs, dtype=torch.float32))
->             action = dist.sample()
->             obs, r, term, trunc, _ = env.step(action.item())
->             log_probs.append(dist.log_prob(action))
->             rewards.append(r)
->             done = term or trunc
->         loss = -(torch.stack(log_probs) * compute_returns(rewards)).sum()
->         opt.zero_grad(); loss.backward(); opt.step()
->         history.append(sum(rewards))
->         if ep % 50 == 0:
->             avg50 = np.mean(history[-50:])
->             print(f"ep={ep:3d} | ret={history[-1]:5.0f} | avg50={avg50:6.1f}")
->             if avg50 >= 475.0:
->                 print(f"SOLVED CartPole-v1 in {ep} episodes!")
->                 break
->     env.close()
->
-> if __name__ == "__main__":
->     train()
-> ```
-> *Expected:* `avg50 >= 475.0` around `ep=350–550`.
+> **Solution (Ex 2):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14409,17 +8925,7 @@ opt.zero_grad(); loss.backward(); opt.step()
 
 - [ ] **Ex 1 (Core Lectures):** Watch Lectures on Imitation Learning (BC/DAgger — copying demos vs querying an expert on drift states), Policy Gradients, Actor-Critic, and PPO/SAC.
 
-> [!check]- Solution — Ex 1
-> | Method | Core Update / Objective | On/Off | Strength | Failure Mode |
-> |---|---|---|---|---|
-> | **BC** | $\min_\theta \mathbb{E}_{(s,a)\sim\mathcal{D}}[-\log \pi_\theta(a|s)]$ | Offline | Fast bootstrap | Covariate shift (drift) |
-> | **DAgger** | Query expert on policy states & refit | Iterative | Fixes drift | Needs live expert |
-> | **REINFORCE** | $\theta \leftarrow \theta + \alpha \sum_t \nabla_\theta \log\pi_\theta(a_t|s_t)(G_t - b)$ | On-policy | Unbiased | High variance |
-> | **Actor-Critic** | $A_t = r_t + \gamma V(s_{t+1}) - V(s_t)$ | On-policy | Lower variance | Critic bias/divergence |
-> | **PPO** | $\min(r_t A_t, \text{clip}(r_t, 1\pm\epsilon) A_t)$ | On-policy | Stable in GPU sim | Low sample efficiency |
-> | **SAC** | Twin Q + entropy $\alpha \mathcal{H}(\pi(\cdot|s))$ | Off-policy | Sample-efficient | Tuning-sensitive |
->
-> **Check:** **PPO** dominates GPU sims (cheap parallel rollouts); **SAC** excels on real robots (replay buffer reuse).
+> **Solution (Ex 1):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14434,35 +8940,7 @@ opt.zero_grad(); loss.backward(); opt.step()
 
 - [ ] **Ex 3 (Break the Reward):** In any Gymnasium/MuJoCo env, flip or omit the action-smoothness penalty (`w_smooth`, penalizing abrupt torque jumps) and watch your policy vibrate wildly — then add it back and compare curves!
 
-> [!check]- Solution — Ex 3
-> ```python
-> import gymnasium as gym, numpy as np
->
-> def rollout(w_smooth: float, steps: int = 300, seed: int = 0):
->     rng = np.random.default_rng(seed)
->     env = gym.make("Pendulum-v1")
->     obs, _ = env.reset(seed=seed)
->     prev_u, total, jitter = 0.0, 0.0, []
->     for _ in range(steps):
->         theta, thetadot = np.arctan2(obs[1], obs[0]), obs[2]
->         u = np.clip(-8.0 * theta - 2.0 * thetadot + rng.normal(0, 0.9), -2.0, 2.0)
->         alpha = 1.0 if w_smooth == 0.0 else 0.25
->         u = (1 - alpha) * prev_u + alpha * u
->         du = abs(u - prev_u)
->         obs, raw_r, term, trunc, _ = env.step([u])
->         total += raw_r - w_smooth * (du ** 2)
->         jitter.append(du)
->         prev_u = u
->         if term or trunc:
->             break
->     env.close()
->     return total, float(np.mean(jitter)), float(np.max(jitter))
->
-> for w in [0.0, 0.5]:
->     ret, mean_du, max_du = rollout(w)
->     print(f"w_smooth={w:.1f} | return={ret:8.2f} | mean|du|={mean_du:.3f} Nm | max|du|={max_du:.3f} Nm")
-> ```
-> *Expected:* `w_smooth=0.5` cuts `mean|du|` ~3–4× (~`0.25` vs `0.9–1.1 Nm`).
+> **Solution (Ex 3):** [[Deep RL Foundations (CS 285) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14515,7 +8993,7 @@ opt.zero_grad(); loss.backward(); opt.step()
 
 ---
 
-<!-- [44/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/dm_control Suite.md -->
+<!-- [44/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/dm_control Suite.md -->
 
 # `dm_control` Suite (`google-deepmind/dm_control`)
 
@@ -14560,53 +9038,11 @@ print("Action:", env.action_spec(), "| Reward:", round(float(ts.reward), 4))
 
 - [ ] **Ex 1 (Run Tutorial Notebook):** Run `tutorial.ipynb` locally on Linux (set `MUJOCO_GL=egl` for headless GPU or `glfw` for a window) or on Colab. Inspect `time_step.observation` and `action_spec()`.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> export MUJOCO_GL=egl
-> pip install dm_control imageio imageio-ffmpeg
-> ```
-> ```python
-> from dm_control import suite
->
-> env = suite.load(domain_name="cartpole", task_name="swingup")
-> print("Action:", env.action_spec())
-> print("Obs:   ", env.observation_spec())
-> ts = env.reset()
-> for k, v in ts.observation.items():
->     print(f"  obs[{k!r}] shape={v.shape} dtype={v.dtype} val={v.round(3)}")
-> ts = env.step([0.5])
-> print("Reward:", round(float(ts.reward), 4), "| discount:", ts.discount)
-> ```
-> *Expected:* `BoundedArray(shape=(1,), [-1, 1])`, `position` `(3,)` + `velocity` `(2,)`, reward in `[0, 1]`.
+> **Solution (Ex 1):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Hand-Crafted Baseline):** Beat a random policy on `cartpole.balance` or `pendulum.swingup` using a 3-line heuristic (`PD`) controller before training RL.
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> from dm_control import suite
->
-> def eval_controller(policy_fn, episodes=5, seed=0):
->     env = suite.load("cartpole", "balance", task_kwargs={"random": seed})
->     totals = []
->     for _ in range(episodes):
->         ts, ep_ret = env.reset(), 0.0
->         while not ts.last():
->             ts = env.step(np.clip(policy_fn(ts.observation), -1.0, 1.0))
->             ep_ret += ts.reward
->         totals.append(ep_ret)
->     return float(np.mean(totals))
->
-> rng = np.random.default_rng(0)
-> rand_score = eval_controller(lambda obs: rng.uniform(-1, 1, size=(1,)))
-> def heuristic_pd(obs):
->     x, _, sin_th = obs["position"]
->     x_dot, th_dot = obs["velocity"]
->     return np.array([-12.0 * sin_th - 2.5 * th_dot + 0.8 * x + 0.6 * x_dot])
->
-> print(f"Random: {rand_score:6.1f}/1000 | PD heuristic: {eval_controller(heuristic_pd):6.1f}/1000")
-> ```
-> *Expected:* Random ~`100–250`; PD heuristic **`> 950 / 1000`**.
+> **Solution (Ex 2):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14623,47 +9059,7 @@ print("Action:", env.action_spec(), "| Reward:", round(float(ts.reward), 4))
 
 - [ ] **Ex 3 (Train PPO on Walker):** Train a **PPO** agent on `walker.walk` (or `humanoid.stand` on GPU/Colab) and render an MP4 rollout!
 
-> [!check]- Solution — Ex 3
-> ```bash
-> pip install gymnasium stable-baselines3 imageio imageio-ffmpeg
-> ```
-> ```python
-> import gymnasium as gym, imageio, numpy as np
-> from dm_control import suite
-> from stable_baselines3 import PPO
->
-> class DMControlGymWrapper(gym.Env):
->     def __init__(self, domain="walker", task="walk", seed=0):
->         self.env = suite.load(domain, task, task_kwargs={"random": seed})
->         spec = self.env.action_spec()
->         self.action_space = gym.spaces.Box(spec.minimum.astype(np.float32), spec.maximum.astype(np.float32))
->         obs = self._flatten(self.env.reset().observation)
->         self.observation_space = gym.spaces.Box(-np.inf, np.inf, shape=obs.shape, dtype=np.float32)
->     def _flatten(self, obs_dict):
->         return np.concatenate([np.atleast_1d(v).ravel() for v in obs_dict.values()]).astype(np.float32)
->     def reset(self, seed=None, options=None):
->         return self._flatten(self.env.reset().observation), {}
->     def step(self, action):
->         ts = self.env.step(action)
->         return self._flatten(ts.observation), float(ts.reward), False, ts.last(), {}
->     def render(self):
->         return self.env.physics.render(height=240, width=320, camera_id=0)
->
-> env = DMControlGymWrapper("walker", "walk")
-> model = PPO("MlpPolicy", env, learning_rate=3e-4, n_steps=2048, batch_size=64, verbose=1)
-> model.learn(total_timesteps=200_000)
-> obs, _ = env.reset()
-> frames = []
-> for _ in range(400):
->     action, _ = model.predict(obs, deterministic=True)
->     obs, _, _, done, _ = env.step(action)
->     frames.append(env.render())
->     if done:
->         break
-> imageio.mimsave("walker_walk.mp4", frames, fps=30)
-> print(f"Saved walker_walk.mp4 ({len(frames)} frames)")
-> ```
-> *Expected:* `walker_walk.mp4` saved (bump to 1M steps on GPU for smooth stride; reward climbs ~`50 → 400–700+`).
+> **Solution (Ex 3):** [[dm_control Suite — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14702,9 +9098,13 @@ print("Action:", env.action_spec(), "| Reward:", round(float(ts.reward), 4))
 
 ---
 
-<!-- [45/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/MuJoCo Playground.md -->
+<!-- [45/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/MuJoCo Playground.md -->
 
 # MuJoCo Playground (`mujoco_playground`) — Sim-to-Real!
+
+> [!warning] Release Check — MuJoCo Playground 1.0 ([[2027-2028 Master Plan]])
+> **Playground 1.0 uses PyTorch + RSL-RL**, while 0.2 used JAX. Always follow the current quickstart at [playground.mujoco.org](https://playground.mujoco.org/). For JAX `jit`/`grad`/`vmap`, see [[JAX (jit, grad, vmap)]].
+
 
 *1-Week Module · Module B5 (Robot Learning & VLAs) · Goal: Train SO101PickCube on GPU, audit Unitree G1 domain randomization, and sweep push-recovery*
 
@@ -14748,16 +9148,7 @@ uv run --extra rl python learning/train_rsl_rl.py --env=SO101PickCube --num_envs
 
 - [ ] **Ex 1 (Train `SO101PickCube`!):** Follow the repo README quickstart (`uvx ... playground[rl] train rsl_rl --env=SO101PickCube --overrides='{"nworld": 64}'`) right on your LOQ and view your policy! *(`nworld=64` runs 64 parallel simulation copies.)*
 
-> [!check]- Solution — Ex 1
-> ```bash
-> export JAX_DEFAULT_MATMUL_PRECISION=highest
-> export MUJOCO_GL=egl
-> git clone --depth 1 https://github.com/google-deepmind/mujoco_playground.git && cd mujoco_playground
-> uv run --extra rl python learning/train_rsl_rl.py --env=SO101PickCube --num_envs=64
-> # Release shortcut: uvx --from "playground[rl]" playground train rsl_rl --env=SO101PickCube --overrides='{"nworld": 64}'
-> ```
-> Play back the checkpoint in `logs/` using `--play_only` or the `eval` subcommand (`--help`).
-> *Expected:* Reward climbs once reaching/lifting is discovered; VRAM stays `< 4 GB` on RTX 4060 at `nworld=64`.
+> **Solution (Ex 1):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14773,59 +9164,11 @@ uv run --extra rl python learning/train_rsl_rl.py --env=SO101PickCube --num_envs
 
 - [ ] **Ex 2 (Humanoid Milestone — Portfolio Stage 3!):** Load `G1JoystickFlatTerrain` (or train on **Colab T4/L4 GPU** if VRAM-limited locally), inspect the reward terms in the source code, and document *every single* domain randomization (`DR`) parameter used!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import inspect
-> from mujoco_playground import registry
->
-> env_name = "G1JoystickFlatTerrain"
-> cfg = registry.get_default_config(env_name)
-> print("CONFIG:\n", cfg)
-> env = registry.load(env_name)
-> print("REWARD SCALES:\n", cfg.reward_config.scales)
-> randomizer = registry.get_domain_randomizer(env_name)
-> if randomizer is not None:
->     print("RANDOMIZER:\n", inspect.getsource(randomizer))
-> ```
-> | DR Parameter | Typical G1 Range | Purpose |
-> |---|---|---|
-> | Floor friction (`geom_friction`) | `~0.4–1.0` | Carpet, tile, dust |
-> | Mass / COM shift | `±10–20%` / `±3–5 cm` | Payload, cables, CAD error |
-> | Gain scale (`kp`/`kd`) | `0.85–1.15×` | Motor wear & voltage sag |
-> | Armature / frictionloss | per-joint random | Gearbox drag variance |
-> | Latency & obs noise | `1–2` steps + Gaussian | IMU/encoder/CAN lag |
-> | Torso velocity pushes | periodic (`m/s`) | Recovery stepping |
+> **Solution (Ex 2):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Push Test):** Modify evaluation to apply sudden sideways velocity pushes (`push_dv` in `m/s`) to G1 and record recovery success rate.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import jax
->
-> def run_push_eval(env_name, jit_reset, jit_step, jit_policy, push_dv=1.0, trials=20, push_step=100, horizon=300):
->     rng, survived = jax.random.PRNGKey(42), 0
->     for i in range(trials):
->         rng, r_reset, r_act = jax.random.split(rng, 3)
->         state, fell = jit_reset(r_reset), False
->         for step in range(horizon):
->             r_act, sub = jax.random.split(r_act)
->             ctrl, _ = jit_policy(state.obs, sub)
->             state = jit_step(state, ctrl)
->             if step == push_step:
->                 sign = 1.0 if (i % 2 == 0) else -1.0
->                 new_qvel = state.data.qvel.at[1].add(sign * push_dv)
->                 state = state.replace(data=state.data.replace(qvel=new_qvel))
->             if bool(state.done):
->                 fell = True
->                 break
->         survived += int(not fell)
->     rate = 100.0 * survived / trials
->     print(f"push_dv=±{push_dv:.2f} m/s | recovered={survived}/{trials} ({rate:.1f}%)")
->     return rate
->
-> # Sweep: for dv in [0.5, 1.0, 1.5, 2.0]: run_push_eval("G1JoystickFlatTerrain", jit_reset, jit_step, jit_policy, dv)
-> ```
-> *Expected:* Log recovery % for `dv ∈ {0.5, 1.0, 1.5, 2.0}` (~90–100% at `0.5–1.0 m/s` when well-randomized).
+> **Solution (Ex 3):** [[MuJoCo Playground — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14869,7 +9212,7 @@ uv run --extra rl python learning/train_rsl_rl.py --env=SO101PickCube --num_envs
 
 ---
 
-<!-- [46/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ALOHA Sim (Bimanual Tasks).md -->
+<!-- [46/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ALOHA Sim (Bimanual Tasks).md -->
 
 # ALOHA Sim — Bimanual Tabletop Tasks (`aloha_sim`)
 
@@ -14913,57 +9256,11 @@ uv pip install -e aloha_sim imageio imageio-ffmpeg
 
 - [ ] **Ex 1 (Run `aloha_sim`):** Install `aloha_sim` with `uv` (fast Python env manager), list all tabletop tasks, and step a scripted/keyboard demo while saving frames to video.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> export MUJOCO_GL=egl
-> uv venv .venv-aloha && source .venv-aloha/bin/activate
-> git clone --depth 1 https://github.com/google-deepmind/aloha_sim.git
-> uv pip install -e aloha_sim imageio imageio-ffmpeg
-> ```
-> ```python
-> import imageio, numpy as np
-> import aloha_sim
-> from aloha_sim import task_suite
->
-> print("Tasks:", list(task_suite.TASKS.keys()) if hasattr(task_suite, "TASKS") else dir(task_suite))
-> env = task_suite.load_env("peg_insertion") if hasattr(task_suite, "load_env") else aloha_sim.load_env("peg_insertion")
-> ts = env.reset()
-> frames = []
-> for step in range(150):
->     a = np.zeros(14, dtype=np.float32)
->     a[0] = 0.25 * np.sin(0.05 * step)
->     a[7] = -0.25 * np.sin(0.05 * step)
->     ts = env.step(a)
->     frames.append(next(v for _, v in ts.observation.items() if isinstance(v, np.ndarray) and v.ndim == 3))
-> imageio.mimsave("aloha_demo.mp4", frames, fps=25)
-> print(f"Saved aloha_demo.mp4 ({len(frames)} frames, shape={frames[0].shape})")
-> ```
-> *Expected:* Lists tasks and writes `aloha_demo.mp4` showing symmetric arm sweeps.
+> **Solution (Ex 1):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Inspect Observations):** Print camera keys, image resolution, and the **14-D joint action vector** (6 joints + 1 gripper × 2 arms!).
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
->
-> ts = env.reset()
-> for k, v in ts.observation.items():
->     if isinstance(v, dict):
->         for sk, sv in v.items():
->             print(f"  {k}/{sk:20s}: shape={np.shape(sv)} dtype={np.asarray(sv).dtype}")
->     else:
->         print(f"  {k:24s}: shape={np.shape(v)} dtype={np.asarray(v).dtype}")
->
-> act_spec = env.action_spec()
-> print("Action:", act_spec.shape, act_spec.dtype, "min:", np.round(act_spec.minimum, 3), "max:", np.round(act_spec.maximum, 3))
-> labels = [
->     "L_waist", "L_shoulder", "L_elbow", "L_forearm_roll", "L_wrist_angle", "L_wrist_rotate", "L_gripper",
->     "R_waist", "R_shoulder", "R_elbow", "R_forearm_roll", "R_wrist_angle", "R_wrist_rotate", "R_gripper",
-> ]
-> for i, name in enumerate(labels):
->     print(f"  [{i:2d}] {name:16s} [{act_spec.minimum[i]:6.2f}, {act_spec.maximum[i]:6.2f}]")
-> ```
-> *Expected:* Multi-view RGB (typically `480×640×3 uint8`) + 14-D action split `[0..6]` left / `[7..13]` right.
+> **Solution (Ex 2):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -14979,39 +9276,7 @@ uv pip install -e aloha_sim imageio imageio-ffmpeg
 
 - [ ] **Ex 3 (Benchmark Script):** Write a clean evaluation loop that runs 10 rollouts (full test episodes), logs per-step stats + success rate, and saves failed rollout MP4s for inspection.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import os, time
-> import imageio, numpy as np
->
-> def benchmark_policy(env, policy_fn, n_episodes=10, max_steps=400, fail_dir="failed_rollouts"):
->     os.makedirs(fail_dir, exist_ok=True)
->     successes, total_rewards, step_ms_all = 0, [], []
->     for ep in range(n_episodes):
->         ts = env.reset()
->         frames, ep_ret, ep_success = [], 0.0, False
->         for step in range(max_steps):
->             t0 = time.perf_counter()
->             ts = env.step(policy_fn(ts.observation, step))
->             step_ms_all.append((time.perf_counter() - t0) * 1000.0)
->             ep_ret += float(ts.reward or 0.0)
->             if ts.reward is not None and ts.reward >= 1.0:
->                 ep_success = True
->             frames.append(next(v for _, v in ts.observation.items() if isinstance(v, np.ndarray) and v.ndim == 3))
->             if ts.last():
->                 break
->         successes += int(ep_success)
->         total_rewards.append(ep_ret)
->         print(f"ep={ep:2d} | {'PASS' if ep_success else 'FAIL'} | steps={len(frames):3d} | return={ep_ret:6.2f}")
->         if not ep_success:
->             out = os.path.join(fail_dir, f"fail_ep{ep:02d}.mp4")
->             imageio.mimsave(out, frames, fps=25)
->     mean_ms = np.mean(step_ms_all)
->     print(f"Success: {successes}/{n_episodes} ({100.0 * successes / n_episodes:.1f}%) | Return: {np.mean(total_rewards):.2f} ± {np.std(total_rewards):.2f} | Step: {mean_ms:.2f} ms ({1000.0 / mean_ms:.1f} Hz)")
->
-> benchmark_policy(env, lambda obs, s: np.zeros(14, dtype=np.float32))
-> ```
-> *Expected:* Logs 10 rollouts, summary stats, and writes `failed_rollouts/fail_epXX.mp4` for failures.
+> **Solution (Ex 3):** [[ALOHA Sim (Bimanual Tasks) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -15050,7 +9315,7 @@ uv pip install -e aloha_sim imageio imageio-ffmpeg
 
 ---
 
-<!-- [47/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Headless RPi 5 ROS 2 Setup.md -->
+<!-- [47/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Headless RPi 5 ROS 2 Setup.md -->
 
 # Headless RPi 5 ROS 2 Setup (Over SSH)
 
@@ -15096,21 +9361,7 @@ ros2 run demo_nodes_cpp listener  # terminal 2 (RPi 5 over SSH)
 
 - [ ] **Ex 1 (Install ROS 2 on RPi 5):** Run ROS 2 Jazzy natively (Ubuntu 24.04) or in a Docker container on your USB-booted RPi 5 over SSH.
 
-> [!check]- Solution — Ex 1
-> **Native Ubuntu 24.04 ARM64:**
-> ```bash
-> sudo apt update && sudo apt install -y locales software-properties-common curl
-> sudo locale-gen en_US en_US.UTF-8 && sudo add-apt-repository universe
-> sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
->   -o /usr/share/keyrings/ros-archive-keyring.gpg
-> echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
->   http://packages.ros2.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" \
->   | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
-> sudo apt update && sudo apt install -y ros-jazzy-ros-base ros-jazzy-demo-nodes-cpp ros-jazzy-rmw-cyclonedds-cpp
-> echo -e "source /opt/ros/jazzy/setup.bash\nexport ROS_DOMAIN_ID=42" >> ~/.bashrc && source ~/.bashrc
-> ```
-> **Docker:** `docker run -it --rm --net=host --ipc=host -e ROS_DOMAIN_ID=42 ros:jazzy-ros-base bash`
-> *Verify:* `ros2 --help` works and `printenv ROS_DOMAIN_ID` prints `42`.
+> **Solution (Ex 1):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~55 min) — ROS 2 Foundations (Part 1) & Multi-Machine Ping
 
@@ -15124,29 +9375,7 @@ ros2 run demo_nodes_cpp listener  # terminal 2 (RPi 5 over SSH)
 
 - [ ] **Ex 2 (Cross-Machine Ping):** Run `talker` on LOQ and `listener` on RPi 5 (and vice versa). If multicast (Wi-Fi auto-discovery) fails over Wi-Fi, configure `CYCLONEDDS_URI` or connect with an Ethernet cable!
 
-> [!check]- Solution — Ex 2
-> ```bash
-> # LOQ:
-> export ROS_DOMAIN_ID=42 && ros2 run demo_nodes_cpp talker
-> # RPi 5 (SSH):
-> export ROS_DOMAIN_ID=42 && ros2 run demo_nodes_cpp listener
-> ```
-> If Wi-Fi drops multicast, save `~/cyclonedds.xml` on both hosts (replace LAN IPs):
-> ```xml
-> <CycloneDDS>
->   <Domain>
->     <General><AllowMulticast>false</AllowMulticast></General>
->     <Discovery>
->       <Peers><Peer Address="192.168.1.10"/><Peer Address="192.168.1.20"/></Peers>
->     </Discovery>
->   </Domain>
-> </CycloneDDS>
-> ```
-> ```bash
-> export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-> export CYCLONEDDS_URI=file://$HOME/cyclonedds.xml
-> ```
-> *Expected:* `I heard: [Hello World: 1]`, `[2]`, … then swap roles.
+> **Solution (Ex 2):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~55 min) — ROS 2 Foundations (Part 2)
 
@@ -15166,18 +9395,7 @@ ros2 run demo_nodes_cpp listener  # terminal 2 (RPi 5 over SSH)
 
 - [ ] **Ex 3 (Resource Check):** Monitor CPU%, RAM, and CPU temp (`vcgencmd measure_temp`) on the Pi while running your ROS 2 node with `htop`.
 
-> [!check]- Solution — Ex 3
-> Run `htop` in terminal 1, and in terminal 2:
-> ```bash
-> for i in $(seq 1 15); do
->   TEMP=$(vcgencmd measure_temp 2>/dev/null || awk '{printf "temp=%.1f'\''C", $1/1000}' /sys/class/thermal/thermal_zone0/temp)
->   THROT=$(vcgencmd get_throttled 2>/dev/null || echo "throttled=n/a")
->   MEM=$(free -h | awk '/Mem:/ {print $3 "/" $2}')
->   echo "$(date +%H:%M:%S) | $TEMP | $THROT | RAM=$MEM | load=$(cut -d' ' -f1-3 /proc/loadavg)"
->   sleep 1
-> done
-> ```
-> *Healthy:* `45–62°C`, `throttled=0x0`, idle talker/listener `< 5%` CPU and `< 60 MB` RAM.
+> **Solution (Ex 3):** [[Headless RPi 5 ROS 2 Setup — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 5 (~25 min) — Weekly Checkpoint & Hardening
 
@@ -15220,7 +9438,7 @@ ros2 run demo_nodes_cpp listener  # terminal 2 (RPi 5 over SSH)
 
 ---
 
-<!-- [48/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Distributed LOQ-to-RPi5 Bridge.md -->
+<!-- [48/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Distributed LOQ-to-RPi5 Bridge.md -->
 
 # Distributed LOQ ↔ RPi 5 Control Bridge (Stage 2!)
 
@@ -15272,80 +9490,7 @@ tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot  # send [tau, sent_t] back 
 
 - [ ] **Ex 1 (Wire the Loop):** Publish cart-pole or 2-link arm `qpos/qvel` (positions/velocities) from MuJoCo on LOQ, compute PID torques on RPi 5, and send `ctrl` (commands) back to MuJoCo!
 
-> [!check]- Solution — Ex 1
-> **1. LOQ (`loq_mujoco_sim.py`):**
-> ```python
-> import time, mujoco, rclpy
-> from rclpy.node import Node
-> from std_msgs.msg import Float64MultiArray
->
-> CARTPOLE_XML = """
-> <mujoco model="hil_cartpole">
->   <option timestep="0.005"/>
->   <worldbody>
->     <body name="cart" pos="0 0 1">
->       <joint name="slider" type="slide" axis="1 0 0" range="-2 2"/>
->       <geom type="box" size="0.2 0.1 0.1" mass="1.0"/>
->       <body name="pole" pos="0 0 0">
->         <joint name="hinge" type="hinge" axis="0 1 0"/>
->         <geom type="capsule" fromto="0 0 0 0 0 1" size="0.04" mass="0.5"/>
->       </body>
->     </body>
->   </worldbody>
->   <actuator><motor joint="slider" ctrlrange="-25 25"/></actuator>
-> </mujoco>
-> """
->
-> class MujocoBridge(Node):
->     def __init__(self):
->         super().__init__("loq_mujoco_sim")
->         self.model = mujoco.MjModel.from_xml_string(CARTPOLE_XML)
->         self.data = mujoco.MjData(self.model)
->         self.data.qpos[1] = 0.08
->         self.pub = self.create_publisher(Float64MultiArray, "/joint_state", 10)
->         self.sub = self.create_subscription(Float64MultiArray, "/joint_cmd", self.on_cmd, 10)
->         self.last_cmd_t, self.rtts_ms = time.monotonic(), []
->         self.timer = self.create_timer(0.01, self.tick)
->     def on_cmd(self, msg):
->         now = time.monotonic()
->         self.last_cmd_t = now
->         self.data.ctrl[0] = max(-25.0, min(25.0, msg.data[0]))
->         self.rtts_ms.append((now - msg.data[1]) * 1000.0)
->     def tick(self):
->         if (time.monotonic() - self.last_cmd_t) > 0.25:
->             self.data.ctrl[0] = 0.0
->         for _ in range(2):
->             mujoco.mj_step(self.model, self.data)
->         msg = Float64MultiArray()
->         msg.data = [float(self.data.qpos[0]), float(self.data.qpos[1]),
->                     float(self.data.qvel[0]), float(self.data.qvel[1]), time.monotonic()]
->         self.pub.publish(msg)
->
-> rclpy.init()
-> rclpy.spin(MujocoBridge())
-> ```
-> **2. RPi 5 (`rpi_pid_controller.py`):**
-> ```python
-> import rclpy
-> from rclpy.node import Node
-> from std_msgs.msg import Float64MultiArray
->
-> class RPiController(Node):
->     def __init__(self):
->         super().__init__("rpi_pid_controller")
->         self.pub = self.create_publisher(Float64MultiArray, "/joint_cmd", 10)
->         self.sub = self.create_subscription(Float64MultiArray, "/joint_state", self.on_state, 10)
->     def on_state(self, msg):
->         x, th, xdot, thdot, sent_t = msg.data
->         tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot
->         cmd = Float64MultiArray()
->         cmd.data = [float(tau), float(sent_t)]
->         self.pub.publish(cmd)
->
-> rclpy.init()
-> rclpy.spin(RPiController())
-> ```
-> *Expected:* With `ROS_DOMAIN_ID=42` on both hosts, pole stays upright (`theta ≈ 0.0 rad`) via RPi 5 control.
+> **Solution (Ex 1):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — Round-Trip Latency (Wi-Fi vs Ethernet)
 
@@ -15358,22 +9503,7 @@ tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot  # send [tau, sent_t] back 
 
 - [ ] **Ex 2 (Measure Round-Trip Delay):** Stamp messages with timestamps and plot round-trip latency (`RTT`) distribution (**Wi-Fi vs Ethernet**).
 
-> [!check]- Solution — Ex 2
-> Save `self.rtts_ms` to `rtt_wifi.csv` / `rtt_eth.csv`, then plot:
-> ```python
-> import numpy as np, matplotlib.pyplot as plt
->
-> wifi, eth = np.loadtxt("rtt_wifi.csv"), np.loadtxt("rtt_eth.csv")
-> for label, arr in [("Wi-Fi", wifi), ("Ethernet", eth)]:
->     p50, p95, p99 = np.percentile(arr, [50, 95, 99])
->     print(f"{label:8s} | mean={arr.mean():5.2f} ms | p50={p50:5.2f} | p95={p95:5.2f} | p99={p99:5.2f} | max={arr.max():6.2f} ms")
-> plt.hist(wifi, bins=50, alpha=0.6, label="Wi-Fi")
-> plt.hist(eth, bins=50, alpha=0.6, label="Ethernet")
-> plt.xlabel("Round-Trip Latency (ms)"); plt.ylabel("Packet Count")
-> plt.title("DDS Control Loop RTT: Wi-Fi vs Ethernet")
-> plt.grid(True); plt.legend(); plt.show()
-> ```
-> *Expected:* Ethernet `~0.5–1.5 ms` (`p99 < 2 ms`); Wi-Fi `~3–10 ms` with `20–80+ ms` spikes.
+> **Solution (Ex 2):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~30 min) — Watchdog Safe-Stop & Fault Injection
 
@@ -15385,23 +9515,7 @@ tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot  # send [tau, sent_t] back 
 
 - [ ] **Ex 3 (Fault Tolerance):** Unplug/throttle the Pi network for 300 ms — add a **watchdog timeout** (auto-stop safety timer) in MuJoCo so the robot safely zeroes torque (`safe-stop`) instead of holding a stale dangerous command!
 
-> [!check]- Solution — Ex 3
-> ```bash
-> sudo tc qdisc add dev eth0 root netem delay 300ms   # test 300 ms stall on RPi 5
-> sudo tc qdisc del dev eth0 root                     # restore afterward
-> ```
-> Transition-logged watchdog inside `MujocoBridge.tick()`:
-> ```python
-> age = time.monotonic() - self.last_cmd_t
-> if age > 0.25:
->     self.data.ctrl[0] = 0.0
->     if not getattr(self, "_safestop_active", False):
->         self.get_logger().warn(f"WATCHDOG SAFE-STOP: no /joint_cmd for {age*1000:.0f} ms -> ctrl=0.0")
->         self._safestop_active = True
-> else:
->     self._safestop_active = False
-> ```
-> *Expected:* Logs `WATCHDOG SAFE-STOP` and zeroes torque within `250 ms` of packet loss.
+> **Solution (Ex 3):** [[Distributed LOQ-to-RPi5 Bridge — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 4 (~20 min) — Weekly Checkpoint
 
@@ -15443,7 +9557,7 @@ tau = 35.0 * th + 8.0 * thdot + 2.5 * x + 3.0 * xdot  # send [tau, sent_t] back 
 
 ---
 
-<!-- [49/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/NumPy & Matplotlib — Bare-Minimum Toolkit.md -->
+<!-- [49/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/Math & Physics/NumPy & Matplotlib — Bare-Minimum Toolkit.md -->
 
 # NumPy & Matplotlib — Bare-Minimum Toolkit (~15 min)
 
@@ -15504,40 +9618,11 @@ print(f"Hand at ({hand[0]:.2f}, {hand[1]:.2f})")
 
 - [x] **Mini 1 — Spin an Arrow Like a Robot Arm:** Take an arrow pointing right `[1, 0]`, rotate it `0°, 45°, 90°, 135°, 180°` using `A @ v` (`@` = matrix multiply, `v` = vector), and draw a pinwheel!
 
-> [!check]- Solution — Mini 1 (Pinwheel)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> arrow = np.array([1.0, 0.0])  # points right along +X
-> for deg in [0, 45, 90, 135, 180]:
->     a = np.deg2rad(deg)
->     R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
->     tip = R @ arrow           # matrix multiply rotates the vector!
->     plt.plot([0, tip[0]], [0, tip[1]], "o-", lw=3, label=f"{deg}°")
->
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.title("Same Vector, 5 Rotations"); plt.show()
-> ```
-> **Aha moment:** Every `R @ arrow` (`R` = rotation matrix) keeps length `1.0` — it only spins direction!
+> **Solution (Mini 1 (Pinwheel)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [x] **Mini 2 — Plot a Spiral (Hello, Trajectories!):** Make `t = np.linspace(0, 4*np.pi, 300)` (`t` = angle steps in radians), let radius `r` grow with `t`, and plot a smooth galaxy spiral.
 
-> [!check]- Solution — Mini 2 (Spiral)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> t = np.linspace(0, 4 * np.pi, 300)  # 300 smooth angle steps
-> r = t / 10.0                        # radius grows steadily
-> x, y = r * np.cos(t), r * np.sin(t) # polar -> (x, y) coordinates!
->
-> plt.plot(x, y, lw=2, color="teal")
-> plt.scatter([0], [0], s=80, color="orange", label="start")
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.title("Polar Spiral with NumPy + Matplotlib"); plt.show()
-> ```
-> **Aha moment:** Notice there's **no `for` loop** — `np.cos(t)` computes all 300 points in one instant!
+> **Solution (Mini 2 (Spiral)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -15549,24 +9634,7 @@ print(f"Hand at ({hand[0]:.2f}, {hand[1]:.2f})")
 
 - [ ] **Mini 3 — Draw a Tiny Stick Robot:** Use `plt.plot` for two links and `plt.scatter` for its shoulder, elbow, and hand. Change the two angles and watch it reach!
 
-> [!check]- Solution — Mini 3 (Stick Robot)
-> ```python
-> import numpy as np
-> import matplotlib.pyplot as plt
->
-> a1, a2 = np.deg2rad(35), np.deg2rad(50)  # shoulder & elbow angles
-> shoulder = np.array([0.0, 0.0])
-> elbow = np.array([np.cos(a1), np.sin(a1)])
-> hand = elbow + np.array([0.8 * np.cos(a1 + a2), 0.8 * np.sin(a1 + a2)])
->
-> xs = [shoulder[0], elbow[0], hand[0]]
-> ys = [shoulder[1], elbow[1], hand[1]]
-> plt.plot(xs, ys, "-", lw=4, label="links")
-> plt.scatter(xs, ys, s=120, zorder=5, color=["black", "royalblue", "crimson"], label="joints")
-> plt.axis("equal"); plt.grid(True); plt.legend()
-> plt.title(f"Hand at ({hand[0]:.2f}, {hand[1]:.2f})"); plt.show()
-> ```
-> **Aha moment:** Congrats — you just wrote your first 2-link **Forward Kinematics** (`FK`) visualizer! Now [[Linear Algebra & 3D Transforms]] and [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] will feel effortless.
+> **Solution (Mini 3 (Stick Robot)):** [[NumPy & Matplotlib — Bare-Minimum Toolkit — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -15594,7 +9662,7 @@ print(f"Hand at ({hand[0]:.2f}, {hand[1]:.2f})")
 
 ---
 
-<!-- [50/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Backprop & Neural Nets (micrograd).md -->
+<!-- [50/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Backprop & Neural Nets (micrograd).md -->
 
 # Backprop & Neural Nets (micrograd)
 
@@ -15647,56 +9715,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 
 - [ ] **Ex 1 (Build micrograd):** Implement a tiny `Value` class supporting `+`, `*`, `tanh`, and `.backward()` (reverse-mode gradient pass) in ~60 lines of Python.
 
-> [!check]- Solution — Ex 1
-> ```python
-> import math
-> class Value:
->     def __init__(self, data, _children=(), _op=""):
->         self.data, self.grad = float(data), 0.0  # value and dL/d(self)
->         self._backward, self._prev, self._op = lambda: None, set(_children), _op
->     def __add__(self, other):
->         other = other if isinstance(other, Value) else Value(other)
->         out = Value(self.data + other.data, (self, other), "+")
->         def _backward():
->             self.grad += out.grad  # += avoids overwriting reused nodes
->             other.grad += out.grad
->         out._backward = _backward
->         return out
->     def __mul__(self, other):
->         other = other if isinstance(other, Value) else Value(other)
->         out = Value(self.data * other.data, (self, other), "*")
->         def _backward():
->             self.grad += other.data * out.grad
->             other.grad += self.data * out.grad
->         out._backward = _backward
->         return out
->     def __radd__(self, other): return self + other
->     def __rmul__(self, other): return self * other
->     def tanh(self):
->         t = math.tanh(self.data)
->         out = Value(t, (self,), "tanh")
->         def _backward():
->             self.grad += (1.0 - t * t) * out.grad  # local slope of tanh
->         out._backward = _backward
->         return out
->     def backward(self):
->         topo, visited = [], set()  # topological build order
->         def build(v):
->             if v not in visited:
->                 visited.add(v)
->                 for child in v._prev:
->                     build(child)
->                 topo.append(v)
->         build(self)
->         self.grad = 1.0  # seed dL/dL = 1
->         for v in reversed(topo):
->             v._backward()
-> a, b, c = Value(2.0), Value(-3.0), Value(10.0)
-> L = (a * b + c) * (a * b + c)
-> L.backward()
-> print(f"L={L.data}, dL/da={a.grad}, dL/db={b.grad}, dL/dc={c.grad}")
-> ```
-> Output: `L=16.0, dL/da=-24.0, dL/db=16.0, dL/dc=8.0`.
+> **Solution (Ex 1):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~55 min) — MLP & Backprop Rules (micrograd Part 2)
 
@@ -15711,30 +9730,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 
 - [ ] **Ex 2 (Gradient Check):** Verify your `.backward()` against finite differences `(f(x+1e-5) - f(x-1e-5)) / 2e-5` (numerical slope check) on a 3-layer MLP (multilayer perceptron). Max difference should be `< 1e-6`!
 
-> [!check]- Solution — Ex 2
-> Run below `Value` from **Ex 1**:
-> ```python
-> def mlp3(params):
->     x1, x2 = 0.5, -0.3
->     w1, b1, w2, b2, w3, b3 = params
->     h1 = (w1 * x1 + w2 * x2 + b1).tanh()
->     h2 = (w2 * h1 + b2).tanh()
->     return (w3 * h2 + b3).tanh()
-> raw = [0.7, -0.4, 0.2, 0.5, -0.8, 0.1]
-> ps = [Value(v) for v in raw]
-> mlp3(ps).backward()
-> eps, max_diff = 1e-5, 0.0  # small nudge for numerical slope
-> for i in range(len(raw)):
->     rp, rm = raw[:], raw[:]
->     rp[i] += eps; rm[i] -= eps
->     fd = (mlp3([Value(v) for v in rp]).data - mlp3([Value(v) for v in rm]).data) / (2 * eps)
->     diff = abs(fd - ps[i].grad)
->     max_diff = max(max_diff, diff)
->     print(f"p[{i}]: autograd={ps[i].grad:+.8f}  fd={fd:+.8f}  diff={diff:.2e}")
-> assert max_diff < 1e-6
-> print(f"PASS! max_diff = {max_diff:.2e}")
-> ```
-> Verified: `PASS! max_diff = 2.72e-11`.
+> **Solution (Ex 2):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~45 min) — Finish micrograd Training Loop (Part 3)
 
@@ -15756,32 +9752,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 
 - [ ] **Ex 3 (Break Vanishing Gradients):** Train a 10-layer MLP with `tanh` vs `ReLU` + `LayerNorm` on two-moons data and print gradient norms (`||grad||`, overall slope magnitude) of Layer 1 vs Layer 10.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import torch, torch.nn as nn
-> torch.manual_seed(0)
-> t = torch.linspace(0, torch.pi, 100)
-> moon0 = torch.stack([torch.cos(t), torch.sin(t)], dim=1)
-> moon1 = torch.stack([1 - torch.cos(t), 1 - torch.sin(t) - 0.5], dim=1)
-> X = torch.cat([moon0, moon1]) + 0.08 * torch.randn(200, 2)
-> y = torch.cat([torch.zeros(100), torch.ones(100)]).long()
-> def make_net(mode: str, width: int = 64, depth: int = 10):
->     layers = [nn.Linear(2, width)]
->     for _ in range(depth - 1):
->         layers += [nn.Tanh(), nn.Linear(width, width)] if mode == "tanh" else [nn.LayerNorm(width), nn.ReLU(), nn.Linear(width, width)]
->     return nn.Sequential(*layers, nn.Linear(width, 2))
-> for mode in ["tanh", "relu_ln"]:
->     net = make_net(mode)
->     if mode == "tanh":
->         for m in net:
->             if isinstance(m, nn.Linear):
->                 nn.init.normal_(m.weight, std=0.4)
->     nn.functional.cross_entropy(net(X), y).backward()
->     linears = [m for m in net if isinstance(m, nn.Linear)]
->     g1, g10 = linears[0].weight.grad.norm().item(), linears[-1].weight.grad.norm().item()  # L1 vs L10 grad norms
->     print(f"{mode:8s}  ||grad L1||={g1:.3e}  ||grad L10||={g10:.3e}  ratio(L1/L10)={g1/max(g10,1e-12):.2e}")
-> ```
-> Deep `tanh` crushes `||grad L1||` by orders of magnitude; `ReLU + LayerNorm` keeps L1 and L10 comparable.
+> **Solution (Ex 3):** [[Backprop & Neural Nets (micrograd) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -15807,7 +9778,7 @@ print(f"L={L.item()}, dL/da={a.grad.item()}, dL/db={b.grad.item()}, dL/dc={c.gra
 
 ---
 
-<!-- [51/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/CNNs & Visual Features.md -->
+<!-- [51/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/CNNs & Visual Features.md -->
 
 # CNNs & Visual Features (Lean Robotics Pass)
 
@@ -15851,25 +9822,7 @@ print("output shape:", tuple(out.shape))
 
 - [ ] **Ex 1 (Hand-Code a Filter):** Take a photo from your laptop webcam. Apply a horizontal Sobel kernel, vertical Sobel kernel, and Gaussian blur using pure NumPy/SciPy (or `cv2.filter2D`) and display all three side-by-side.
 
-> [!check]- Solution — Ex 1
-> ```python
-> import cv2, numpy as np, matplotlib.pyplot as plt
-> cap = cv2.VideoCapture(0)
-> ok, bgr = cap.read(); cap.release()
-> assert ok, "Webcam capture failed"
-> gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
-> sobel_x = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], dtype=np.float32)  # vertical-edge filter
-> sobel_y = sobel_x.T  # horizontal-edge filter
-> gauss_3 = np.array([[1, 2, 1], [2, 4, 2], [1, 2, 1]], dtype=np.float32) / 16.0  # smoothing filter
-> gx = np.abs(cv2.filter2D(gray, -1, sobel_x))
-> gy = np.abs(cv2.filter2D(gray, -1, sobel_y))
-> blur = cv2.filter2D(gray, -1, gauss_3)
-> fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
-> for ax, img, title in zip(axes, [gx, gy, blur], ["Sobel X (vertical edges)", "Sobel Y (horizontal edges)", "Gaussian Blur"]):
->     ax.imshow(img, cmap="gray"); ax.set_title(title); ax.axis("off")
-> plt.tight_layout(); plt.show()
-> ```
-> `sobel_x` catches vertical edges, `sobel_y` horizontal edges, Gaussian blur smooths noise.
+> **Solution (Ex 1):** [[CNNs & Visual Features — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~50 min) — Shape Math & Backbones (CS231N Part 1)
 
@@ -15883,43 +9836,11 @@ print("output shape:", tuple(out.shape))
 
 - [ ] **Ex 2 (Spatial Math Check):** For an input `(B, 3, 224, 224)` (batch `B`, 3 RGB channels, 224×224 px), compute output shapes after `Conv2d(3, 32, k=7, s=2, p=3)` (`k`=kernel, `s`=stride, `p`=padding) → `MaxPool2d(2)` → `Conv2d(32, 64, k=3, s=1, p=1)`. Verify in PyTorch!
 
-> [!check]- Solution — Ex 2
-> Using $H_{\text{out}} = \lfloor (H + 2p - k) / s \rfloor + 1$: `(B, 32, 112, 112)` → `(B, 32, 56, 56)` → **`(B, 64, 56, 56)`**.
-> ```python
-> import torch, torch.nn as nn
-> x = torch.randn(4, 3, 224, 224)  # (B=4, C=3, H=224, W=224)
-> net = nn.Sequential(
->     nn.Conv2d(3, 32, kernel_size=7, stride=2, padding=3),
->     nn.MaxPool2d(2),
->     nn.Conv2d(32, 64, kernel_size=3, stride=1, padding=1),
-> )
-> for layer in net:
->     x = layer(x)
->     print(layer.__class__.__name__, "->", tuple(x.shape))
-> ```
-> Output: `(4, 32, 112, 112)` → `(4, 32, 56, 56)` → `(4, 64, 56, 56)`.
+> **Solution (Ex 2):** [[CNNs & Visual Features — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Feature Map Peek):** Register a PyTorch forward hook (layer-output listener) on a pretrained `resnet18` layer and plot the top 16 activation channels on an image of a mug or your hand.
 
-> [!check]- Solution — Ex 3
-> ```python
-> import torch, torchvision.models as models, matplotlib.pyplot as plt
-> model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT).eval()
-> feats = {}
-> hook = model.layer1.register_forward_hook(lambda m, inp, out: feats.setdefault("act", out.detach()))
-> img = torch.randn(1, 3, 224, 224)  # swap with normalized webcam tensor
-> with torch.no_grad():
->     _ = model(img)
-> hook.remove()
-> act = feats["act"][0]  # (64, 56, 56) -> 64 feature maps
-> top16 = act.mean(dim=(1, 2)).topk(16).indices
-> fig, axes = plt.subplots(4, 4, figsize=(7, 7))
-> for ax, ch in zip(axes.flat, top16):
->     ax.imshow(act[ch].cpu(), cmap="viridis")
->     ax.set_title(f"ch {ch.item()}", fontsize=8); ax.axis("off")
-> plt.tight_layout(); plt.show()
-> ```
-> `layer1` fires on edges/textures; `layer3`/`layer4` fire on object parts at `14×14`/`7×7`.
+> **Solution (Ex 3):** [[CNNs & Visual Features — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -15945,9 +9866,13 @@ print("output shape:", tuple(out.shape))
 
 ---
 
-<!-- [52/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Sim & OpenUSD.md -->
+<!-- [52/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Sim & OpenUSD.md -->
 
 # Isaac Sim & OpenUSD (Photoreal Sim + Synthetic Data)
+
+> [!note] Status: **Deferred** ([[2027-2028 Master Plan]])
+> MuJoCo is enough for **Phases 0–5**. Return to Isaac Sim only after passing Phase 4.
+
 
 *1-Week Module · Module B4 (Simulation Stack) · Goal: Import URDFs into OpenUSD, stream RTX cameras to ROS 2, and generate synthetic labeled datasets*
 
@@ -15986,36 +9911,7 @@ ros2 topic hz /sim_camera/rgb
 
 - [ ] **Ex 1 (URDF → USD):** Import your custom arm `URDF` (XML robot description) from [[URDF, TF2 & RViz2]] into Isaac Sim (`USD` scene format) and apply joint position drives (`DriveAPI`).
 
-> [!check]- Solution — Ex 1
-> Run in Isaac Sim Script Editor or `./python.sh import_urdf.py`:
-> ```python
-> import omni.kit.commands, omni.usd
-> from pxr import UsdPhysics
->
-> urdf_path = "/absolute/path/to/my_arm.urdf"
-> _, cfg = omni.kit.commands.execute("URDFCreateImportConfig")
-> cfg.fix_base = True
-> cfg.merge_fixed_joints = False
-> cfg.make_default_prim = True
-> cfg.self_collision = False
-> cfg.default_drive_type = 1
-> cfg.default_drive_strength = 1000.0
-> cfg.default_position_drive_damping = 100.0
->
-> result, prim_path = omni.kit.commands.execute("URDFParseAndImportFile", urdf_path=urdf_path, import_config=cfg)
-> print("Imported:", prim_path, "success:", result)
->
-> stage = omni.usd.get_context().get_stage()
-> for prim in stage.Traverse():
->     if prim.IsA(UsdPhysics.RevoluteJoint):
->         drive = UsdPhysics.DriveAPI.Apply(prim, "angular")
->         drive.CreateTypeAttr("force")
->         drive.CreateStiffnessAttr(1200.0)
->         drive.CreateDampingAttr(120.0)
->         drive.CreateTargetPositionAttr(30.0)
->         print("Configured drive:", prim.GetPath())
-> ```
-> *Expected:* Arm spawns fixed; **Play** moves revolute joints smoothly to `30°`. Save as `my_arm.usd`.
+> **Solution (Ex 1):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16031,72 +9927,11 @@ ros2 topic hz /sim_camera/rgb
 
 - [ ] **Ex 2 (ROS 2 Bridge):** Stream a virtual `RGB` camera topic from Isaac Sim straight into **ROS 2 / RViz2** (or Foxglove) and measure frame rate (`Hz`).
 
-> [!check]- Solution — Ex 2
-> Enable `isaacsim.ros2.bridge`, add camera prim `/World/RobotCamera`, and build OmniGraph:
-> ```python
-> import omni.graph.core as og
->
-> keys = og.Controller.Keys
-> og.Controller.edit(
->     {"graph_path": "/World/ActionGraph", "evaluator_name": "execution"},
->     {
->         keys.CREATE_NODES: [
->             ("OnPlaybackTick", "omni.graph.action.OnPlaybackTick"),
->             ("CreateRenderProduct", "isaacsim.core.nodes.IsaacCreateRenderProduct"),
->             ("ROS2CameraHelper", "isaacsim.ros2.bridge.ROS2CameraHelper"),
->         ],
->         keys.SET_VALUES: [
->             ("CreateRenderProduct.inputs:cameraPrim", "/World/RobotCamera"),
->             ("CreateRenderProduct.inputs:width", 640),
->             ("CreateRenderProduct.inputs:height", 480),
->             ("ROS2CameraHelper.inputs:topicName", "/sim_camera/rgb"),
->             ("ROS2CameraHelper.inputs:frameId", "sim_camera_optical_frame"),
->             ("ROS2CameraHelper.inputs:type", "rgb"),
->         ],
->         keys.CONNECT: [
->             ("OnPlaybackTick.outputs:tick", "CreateRenderProduct.inputs:execIn"),
->             ("CreateRenderProduct.outputs:execOut", "ROS2CameraHelper.inputs:execIn"),
->             ("CreateRenderProduct.outputs:renderProductPath", "ROS2CameraHelper.inputs:renderProductPath"),
->         ],
->     },
-> )
-> ```
-> ```bash
-> export ROS_DOMAIN_ID=42
-> ros2 topic hz /sim_camera/rgb
-> ```
-> *Expected:* `25–30 Hz` at `640×480` on RTX 4060 (viewable via RViz2 `Image` display).
+> **Solution (Ex 2):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Domain Randomization):** Randomize table lighting, texture color, and object position across 50 rendered frames and save a mini **synthetic dataset** (simulated `RGB` + 2D bounding boxes)!
 
-> [!check]- Solution — Ex 3
-> ```python
-> import omni.replicator.core as rep
->
-> with rep.new_layer():
->     table = rep.create.cube(position=(0.0, 0.0, 0.35), scale=(1.0, 0.6, 0.7), semantics=[("class", "table")])
->     target = rep.create.cube(position=(0.0, 0.0, 0.78), scale=(0.1, 0.1, 0.1), semantics=[("class", "target_box")])
->     light = rep.create.light(light_type="Sphere", intensity=3000.0, position=(0.8, -0.8, 2.2))
->     camera = rep.create.camera(position=(1.2, -1.2, 1.4), look_at=(0.0, 0.0, 0.75))
->     rp = rep.create.render_product(camera, (640, 480))
->     writer = rep.WriterRegistry.get("BasicWriter")
->     writer.initialize(output_dir="./synth_dataset_50", rgb=True, bounding_box_2d_tight=True)
->     writer.attach([rp])
->     with rep.trigger.on_frame(num_frames=50):
->         with light:
->             rep.modify.attribute("intensity", rep.distribution.uniform(1200.0, 6000.0))
->             rep.modify.attribute("color", rep.distribution.uniform((0.7, 0.7, 0.7), (1.0, 1.0, 1.0)))
->         with target:
->             rep.modify.pose(
->                 position=rep.distribution.uniform((-0.3, -0.18, 0.78), (0.3, 0.18, 0.78)),
->                 rotation=rep.distribution.uniform((0, 0, 0), (0, 0, 360)),
->             )
->             rep.randomizer.color(colors=rep.distribution.uniform((0.1, 0.1, 0.1), (1.0, 1.0, 1.0)))
->         with table:
->             rep.randomizer.color(colors=rep.distribution.uniform((0.3, 0.3, 0.3), (0.85, 0.85, 0.85)))
-> rep.orchestrator.run()
-> ```
-> *Expected:* `./synth_dataset_50/` holds `rgb_0000.png`…`0049.png`, `bounding_box_2d_tight_*.npy`, and label JSON (`"target_box"`, `"table"`).
+> **Solution (Ex 3):** [[Isaac Sim & OpenUSD — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16142,9 +9977,13 @@ ros2 topic hz /sim_camera/rgb
 
 ---
 
-<!-- [53/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Lab (GPU RL).md -->
+<!-- [53/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Isaac Lab (GPU RL).md -->
 
 # Isaac Lab — GPU RL on Isaac Sim
+
+> [!note] Status: **Deferred** ([[2027-2028 Master Plan]])
+> MuJoCo is enough for **Phases 0–5**. Return to Isaac Lab only after passing Phase 4.
+
 
 *1-Week Module · Module B4 (Simulation Stack) · Goal: Train and stress-test GPU-parallel RL policies with domain randomization*
 
@@ -16182,14 +10021,7 @@ Before diving into workflows and random pushes, here is the 2-line end-of-week a
 
 - [ ] **Ex 1 (Cartpole / Ant RL):** Train a built-in starter `RL` environment in Isaac Lab with a small env count (e.g. `num_envs=256` or `512` to stay safely inside `VRAM`, GPU memory) and watch the reward curve climb.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> ./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py \
->   --task=Isaac-Cartpole-v0 --num_envs=512 --max_iterations=150 --headless
-> tensorboard --logdir logs/rsl_rl/cartpole
-> ```
-> *Ant:* `--task=Isaac-Ant-v0 --num_envs=256 --max_iterations=500`. Check VRAM with `nvidia-smi`.
-> *Expected:* ~10k–40k+ FPS, rising `Mean reward`, checkpoint at `logs/rsl_rl/cartpole/<timestamp>/model_149.pt`.
+> **Solution (Ex 1):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16205,32 +10037,11 @@ Before diving into workflows and random pushes, here is the 2-line end-of-week a
 
 - [ ] **Ex 2 (Play Back Policy):** Run the trained checkpoint (`.pt` saved model) in evaluation mode and perturb it with external forces.
 
-> [!check]- Solution — Ex 2
-> ```bash
-> ./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/play.py \
->   --task=Isaac-Cartpole-v0 --num_envs=16
-> ```
-> Add lateral pushes via an `EventTerm` in `EventCfg` or inside the eval loop after `env.step(actions)`:
-> ```python
-> import torch
-> if step % 150 == 0:
->     robot = env.unwrapped.scene["robot"]
->     jvel = robot.data.joint_vel.clone()
->     push = torch.empty(jvel.shape[0], device=jvel.device).uniform_(-2.5, 2.5)
->     jvel[:, 0] += push
->     robot.write_joint_velocity_to_sim(jvel)
->     print(f"Step {step}: slider impulse mean|push|={push.abs().mean():.2f} m/s")
-> ```
-> *Expected:* Pole jolts every 150 steps and policy drives the cart under it to recover.
+> **Solution (Ex 2):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Compare Workflow):** Write a 5-line note comparing **Isaac Lab** vs **MuJoCo Playground** for speed, `VRAM` use, and ease of debugging on your Lenovo LOQ.
 
-> [!check]- Solution — Ex 3
-> 1. **Startup:** MuJoCo Playground launches in seconds via `uv`; Isaac Lab cold-starts in ~20–45 s.
-> 2. **VRAM (RTX 4060, 8 GB):** Playground fits `nworld=64–1024` easily; Isaac Lab runs `num_envs=256–512` headless (GUI adds ~1.5–2.5 GB).
-> 3. **Throughput:** Both hit tens of k steps/s; Isaac Lab wins when you need RTX cameras/depth/LiDAR.
-> 4. **Debugging:** MJCF XML + `mujoco.viewer` is fast to bisect; USD + OmniGraph is richer but heavier.
-> 5. **Role:** Playground for fast RL reward iteration; Isaac Lab for vision policies and photoreal sim-to-real.
+> **Solution (Ex 3):** [[Isaac Lab (GPU RL) — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16273,7 +10084,7 @@ Before diving into workflows and random pushes, here is the 2-line end-of-week a
 
 ---
 
-<!-- [54/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Robotics Antigravity Plugin.md -->
+<!-- [54/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B4 - Simulation Stack/Robotics Antigravity Plugin.md -->
 
 # Robotics Antigravity Plugin (`robotics-antigravity-plugin`)
 
@@ -16312,14 +10123,7 @@ cd robotics-antigravity-plugin && find . -maxdepth 3 -not -path '*/.*' | sort
 
 - [ ] **Ex 1 (Read Plugin Structure):** Browse the repo README and plugin categories (MuJoCo sim-only vs Robotics Planning & Control for `SO-101` / `Franka`).
 
-> [!check]- Solution — Ex 1
-> ```bash
-> git clone --depth 1 https://github.com/google-deepmind/robotics-antigravity-plugin.git
-> cd robotics-antigravity-plugin && find . -maxdepth 3 -not -path '*/.*' | sort
-> ```
-> 1. **Sim-only MuJoCo:** MJCF generation, contact/inertia inspection, headless rollouts, zero-risk verification.
-> 2. **Planning & Control (SO-101 / Franka):** IK/trajectories, gripper sequencing, calibration, servo safety checks.
-> 3. **Pattern:** Generation paired with *executable physics checks* catches bad limits, gains, and collisions pre-hardware.
+> **Solution (Ex 1):** [[Robotics Antigravity Plugin — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16335,71 +10139,7 @@ cd robotics-antigravity-plugin && find . -maxdepth 3 -not -path '*/.*' | sort
 
 - [ ] **Ex 2 (Sim-Only Workflow):** Try a simulation-only task (e.g., build a pick-and-place tabletop MuJoCo scene and test a **waypoint controller**, moving through step-by-step target spots) and inspect the generated `MJCF` & controller code to understand *why* it works — never treat agent output as a black box!
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
-> import mujoco
->
-> XML = """
-> <mujoco model="tabletop_pnp">
->   <option timestep="0.002" gravity="0 0 -9.81"/>
->   <worldbody>
->     <light pos="0 -1.5 2.5" dir="0 0.5 -1"/>
->     <geom name="floor" type="plane" size="2 2 0.1" rgba="0.9 0.9 0.92 1"/>
->     <geom name="table" type="box" pos="0 0 0.25" size="0.6 0.4 0.25" rgba="0.72 0.60 0.48 1"/>
->     <site name="goal" pos="0.25 0.0 0.502" size="0.04 0.04 0.002" type="box" rgba="0.1 0.8 0.2 0.6"/>
->     <body name="cube" pos="-0.2 0.0 0.53">
->       <freejoint name="cube_free"/>
->       <geom name="cube_geom" type="box" size="0.03 0.03 0.03" mass="0.1" friction="1.2 0.01 0.001" rgba="0.9 0.25 0.2 1"/>
->     </body>
->     <body name="gripper" pos="-0.2 0.0 0.80">
->       <joint name="gx" type="slide" axis="1 0 0" range="-0.5 0.5"/>
->       <joint name="gy" type="slide" axis="0 1 0" range="-0.3 0.3"/>
->       <joint name="gz" type="slide" axis="0 0 1" range="-0.3 0.3"/>
->       <geom name="palm" type="box" size="0.05 0.04 0.02" mass="0.3" rgba="0.25 0.25 0.3 1"/>
->       <body name="finger_l" pos="0 -0.045 -0.04">
->         <joint name="fl" type="slide" axis="0 1 0" range="0 0.03"/>
->         <geom type="box" size="0.025 0.008 0.035" mass="0.05" friction="1.5 0.01 0.001" rgba="0.15 0.45 0.85 1"/>
->       </body>
->       <body name="finger_r" pos="0 0.045 -0.04">
->         <joint name="fr" type="slide" axis="0 -1 0" range="0 0.03"/>
->         <geom type="box" size="0.025 0.008 0.035" mass="0.05" friction="1.5 0.01 0.001" rgba="0.15 0.45 0.85 1"/>
->       </body>
->     </body>
->   </worldbody>
->   <actuator>
->     <position name="ax" joint="gx" kp="150" kv="25"/>
->     <position name="ay" joint="gy" kp="150" kv="25"/>
->     <position name="az" joint="gz" kp="200" kv="30"/>
->     <position name="afl" joint="fl" kp="120" kv="15" ctrlrange="0 0.03"/>
->     <position name="afr" joint="fr" kp="120" kv="15" ctrlrange="0 0.03"/>
->   </actuator>
-> </mujoco>
-> """
-> m = mujoco.MjModel.from_xml_string(XML)
-> d = mujoco.MjData(m)
-> waypoints = [
->     (0.6, [0.00, 0.0, -0.23, 0.000, 0.000]),
->     (0.5, [0.00, 0.0, -0.23, 0.022, 0.022]),
->     (0.7, [0.00, 0.0,  0.00, 0.022, 0.022]),
->     (1.0, [0.45, 0.0,  0.00, 0.022, 0.022]),
->     (0.6, [0.45, 0.0, -0.22, 0.022, 0.022]),
->     (0.5, [0.45, 0.0, -0.22, 0.000, 0.000]),
->     (0.6, [0.45, 0.0,  0.00, 0.000, 0.000]),
-> ]
-> max_cube_z = 0.0
-> for dur, ctrl in waypoints:
->     d.ctrl[:] = ctrl
->     for _ in range(int(dur / m.opt.timestep)):
->         mujoco.mj_step(m, d)
->         max_cube_z = max(max_cube_z, d.qpos[2])
-> err = np.linalg.norm(d.qpos[:2] - np.array([0.25, 0.0]))
-> print(f"max_cube_z={max_cube_z:.3f} m | final_xy={np.round(d.qpos[:2], 3)} | goal_err={err:.4f} m")
-> assert max_cube_z > 0.65, "Cube was not lifted!"
-> assert err < 0.02, f"Cube missed goal by {err:.3f} m!"
-> print("PASS: Pick-and-place verified in MuJoCo.")
-> ```
-> *Expected:* `max_cube_z ≈ 0.76 m`, `goal_err < 0.02 m`, `PASS` (`friction=1.5` prevents slip, `kp/kv` critically damps gantry).
+> **Solution (Ex 2):** [[Robotics Antigravity Plugin — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16438,7 +10178,7 @@ cd robotics-antigravity-plugin && find . -maxdepth 3 -not -path '*/.*' | sort
 
 ---
 
-<!-- [55/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ACT & Diffusion Policy.md -->
+<!-- [55/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/ACT & Diffusion Policy.md -->
 
 # ACT & Diffusion Policy (Imitation Learning)
 
@@ -16482,46 +10222,11 @@ lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act \
 
 - [ ] **Ex 1 (Read Both Papers):** Read key architecture figures in **ACT (arXiv:2304.13705)** and **Diffusion Policy (arXiv:2303.04137)** — draw both input→output block diagrams in your own words. *(Both are action-chunking imitation learning policies; contrast single-pass CVAE vs iterative denoising.)*
 
-> [!check]- Solution — Ex 1
-> **ACT (Action Chunking with Transformers):**
-> ```text
-> [Train] (joint_pos q_t, chunk a_{t:t+k}) -> CVAE Encoder -> z ~ N(mu, sigma)
-> [Train/Eval (z=0)]
->   RGB (overhead+wrist) -> ResNet-18 -> patch tokens \
->   joint_pos q_t        -> linear proj                +-> Transformer Encoder
->   latent z             -> linear proj               /           |
->                        k learned queries -> Transformer Decoder -> a_{t:t+k} (k x D)
->                                             (eval: temporal ensemble exp(-m*i))
-> ```
-> **Diffusion Policy:**
-> ```text
-> obs horizon T_o (RGB + state) -> Encoder -> conditioning c
-> noise x_K (T_p x D) -> [k=K..1: eps_theta(x_k, c, k), DDPM/DDIM denoise]
->                     -> action chunk x_0 (T_p x D) -> execute first T_a steps
-> ```
-> **Contrast:** ACT = single-pass CVAE+Transformer (~5–15 ms); Diffusion = iterative denoising (slower, handles sharp multimodality).
+> **Solution (Ex 1):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Compare Action Chunking):** On a toy 1-step vs `k=16` chunk prediction task, explain *why* predicting chunks handles brief hesitations/pauses in human demos much better than single-step prediction! *(`k=16` means predicting 16 future steps at once.)*
 
-> [!check]- Solution — Ex 2
-> ```python
-> import numpy as np
->
-> demo = np.concatenate([
->     np.linspace(0.0, 0.45, 20),
->     np.full(4, 0.45),
->     np.linspace(0.45, 1.0, 20),
-> ])
-> pos_1step = [0.45]
-> for _ in range(16):
->     x = pos_1step[-1]
->     dx = 0.0 if abs(x - 0.45) < 0.01 else 0.025
->     pos_1step.append(x + dx)
-> chunk_16 = demo[20:36]
-> print("1-step after 16 steps:", round(pos_1step[-1], 3), "(STUCK)")
-> print("k=16 after 16 steps:  ", round(float(chunk_16[-1]), 3), "(EXITED pause)")
-> ```
-> *Why:* Open-loop chunking turns a Markov ambiguity (*wait vs move?*) into a coherent trajectory, cutting compounding drift ~`k×`.
+> **Solution (Ex 2):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16538,18 +10243,7 @@ lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act \
 
 - [ ] **Ex 3 (Train One Policy):** Train **ACT** on a public LeRobot sim dataset (e.g., `pusht` or `aloha_sim` via Colab/RTX 4060) and test chunk sizes `k=10` vs `k=50`. *(Compare smoothness, stalls, and success rate.)*
 
-> [!check]- Solution — Ex 3
-> ```bash
-> pip install "lerobot[pusht]"
-> lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act \
->   --policy.chunk_size=10 --policy.n_action_steps=10 --steps=10000 \
->   --batch_size=32 --env.type=pusht --eval.n_episodes=10 --output_dir=outputs/act_k10
-> lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act \
->   --policy.chunk_size=50 --policy.n_action_steps=25 --steps=10000 \
->   --batch_size=32 --env.type=pusht --eval.n_episodes=10 --output_dir=outputs/act_k50
-> ```
-> *Older LeRobot:* use `python -m lerobot.scripts.train`. Add `--policy.device=cuda` on GPU.
-> *Expected:* `k=50` is smoother with fewer stalls; compare `eval/avg_sum_reward` and `eval/pc_success` (excessive `n_action_steps` without temporal ensembling slows reaction).
+> **Solution (Ex 3):** [[ACT & Diffusion Policy — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16595,7 +10289,7 @@ lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act \
 
 ---
 
-<!-- [56/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Open X-Embodiment Dataset.md -->
+<!-- [56/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Open X-Embodiment Dataset.md -->
 
 # Open X-Embodiment (`open_x_embodiment`)
 
@@ -16639,22 +10333,7 @@ print("Obs keys:", list(builder.info.features["steps"]["observation"].keys()))
 
 - [ ] **Ex 1 (Stream in Colab — Don't Fill Your SSD!):** Open the official Colab notebook and stream a small subset of episodes (e.g. BridgeData V2 or Fractal) without downloading terabytes locally! *(Uses `TFDS` cloud streaming from `gs://`.)*
 
-> [!check]- Solution — Ex 1
-> ```python
-> # Colab: !pip install -q tensorflow tensorflow_datasets
-> import tensorflow_datasets as tfds
->
-> def stream_oxe_subset(dataset_name="fractal20220817_data", version="0.1.0", n_episodes=3):
->     builder = tfds.builder_from_directory(builder_dir=f"gs://gresearch/robotics/{dataset_name}/{version}")
->     print(f"=== {dataset_name} === obs:", list(builder.info.features["steps"]["observation"].keys()))
->     episodes = list(builder.as_dataset(split="train[:5]").take(n_episodes))
->     for i, ep in enumerate(episodes):
->         print(f"  ep {i}: {sum(1 for _ in ep['steps'])} steps")
->     return episodes
->
-> episodes = stream_oxe_subset("fractal20220817_data", "0.1.0", n_episodes=2)
-> ```
-> *BridgeData V2:* swap `"bridge"`, `"0.1.0"` (verify tags in `Open_X_Embodiment_Datasets.ipynb`). Uses `< 50 MB` RAM/disk.
+> **Solution (Ex 1):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16670,56 +10349,11 @@ print("Obs keys:", list(builder.info.features["steps"]["observation"].keys()))
 
 - [ ] **Ex 2 (Visualize Actions):** Plot an episode's RGB frames alongside its 7-D end-effector (gripper tip) action `(dx, dy, dz, droll, dpitch, dyaw, gripper)` and task string.
 
-> [!check]- Solution — Ex 2
-> ```python
-> import matplotlib.pyplot as plt, numpy as np
->
-> ep = episodes[0]
-> imgs, actions, task_str = [], [], ""
-> for step in ep["steps"]:
->     obs = step["observation"]
->     img_key = next(k for k in obs.keys() if "image" in k)
->     imgs.append(obs[img_key].numpy())
->     act = step["action"]
->     if isinstance(act, dict):
->         vec = np.concatenate([
->             np.atleast_1d(act["world_vector"].numpy()),
->             np.atleast_1d(act["rotation_delta"].numpy()),
->             np.atleast_1d(act["gripper_closedness_action"].numpy()),
->         ])
->     else:
->         vec = np.asarray(act.numpy()).ravel()[:7]
->     actions.append(vec)
->     if not task_str and "natural_language_instruction" in obs:
->         task_str = obs["natural_language_instruction"].numpy().decode("utf-8")
->     elif not task_str and "language_instruction" in step:
->         task_str = step["language_instruction"].numpy().decode("utf-8")
->
-> actions = np.stack(actions)
-> fig, axes = plt.subplots(2, 1, figsize=(10, 6))
-> idx = np.linspace(0, len(imgs) - 1, 6, dtype=int)
-> axes[0].imshow(np.concatenate([imgs[i] for i in idx], axis=1)); axes[0].axis("off")
-> axes[0].set_title(f"Task: {task_str or '(unnamed)'}")
-> for d, label in enumerate(["dx", "dy", "dz", "droll", "dpitch", "dyaw", "gripper"]):
->     if d < actions.shape[1]:
->         axes[1].plot(actions[:, d], label=label)
-> axes[1].set_xlabel("Timestep"); axes[1].set_ylabel("Action"); axes[1].grid(True); axes[1].legend(ncol=4)
-> plt.tight_layout(); plt.show()
-> ```
-> *Expected:* 6-frame storyboard above 7-D action traces showing the gripper transition on grasp.
+> **Solution (Ex 2):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Action Space Audit):** Compare 2 different datasets inside Open X — how do their camera angles, control frequencies (`Hz`), and gripper conventions differ? *(This exact mismatch is why standardization matters!)*
 
-> [!check]- Solution — Ex 3
-> | Property | Fractal (`fractal20220817_data` / RT-1) | BridgeData V2 (`bridge`) |
-> |---|---|---|
-> | **Embodiment** | Google Everyday Robot (mobile manip) | WidowX 250 6-DOF tabletop |
-> | **Camera** | Egocentric head RGB (`image`) | Fixed side (`image_0`) + wrist |
-> | **Hz** | ~3 Hz | ~5 Hz |
-> | **Action** | Dict: `world_vector`(3) + `rotation_delta`(3) + `gripper_closedness_action`(1) | Flat 7-D `[dx,dy,dz,dr,dp,dy,grip]` |
-> | **Gripper** | Relative delta (`[-1, +1]`) | Absolute (`0` closed / `1` open) |
->
-> **Takeaway:** Un-normalized mixing gives the same scalar conflicting meanings — always standardize frame, units, Hz, and gripper polarity.
+> **Solution (Ex 3):** [[Open X-Embodiment Dataset — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16758,7 +10392,7 @@ print("Obs keys:", list(builder.info.features["steps"]["observation"].keys()))
 
 ---
 
-<!-- [57/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/LeRobot End-to-End Pipeline.md -->
+<!-- [57/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/LeRobot End-to-End Pipeline.md -->
 
 # LeRobot Pipeline (`huggingface/lerobot`)
 
@@ -16803,39 +10437,11 @@ lerobot-eval --policy.path=outputs/act_baseline/checkpoints/last/pretrained_mode
 
 - [ ] **Ex 1 (Start HF Robotics Course):** Complete Unit 0–2 of Hugging Face's free Robotics Course.
 
-> [!check]- Solution — Ex 1
-> - **Unit 0 (Setup):** Repo cloned, `torch.cuda.is_available() == True`, HF Hub accessible.
-> - **Unit 1 (Datasets):** `observation.images.*`, `observation.state`, `action`; Parquet + MP4 sharding; `delta_timestamps` for chunks.
-> - **Unit 2 (IL):** BC drift, ACT/Diffusion fixes, `pc_success` and avg return eval.
+> **Solution (Ex 1):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Inspect a Dataset):** Load a small sim dataset (like `lerobot/pusht` or `aloha_sim`) with `LeRobotDataset` and log 1 episode of camera video + action plots in **Rerun** (visual timeline viewer)!
 
-> [!check]- Solution — Ex 2
-> ```bash
-> pip install "lerobot[pusht]" rerun-sdk
-> ```
-> ```python
-> import numpy as np, rerun as rr
-> from lerobot.datasets.lerobot_dataset import LeRobotDataset
->
-> ds = LeRobotDataset("lerobot/pusht")
-> print(f"Episodes: {ds.num_episodes} | Frames: {ds.num_frames} | FPS: {ds.fps} | Keys: {list(ds[0].keys())}")
-> rr.init("lerobot_pusht_ep0", spawn=True)
-> for i in range(len(ds)):
->     s = ds[i]
->     if int(s["episode_index"]) != 0:
->         break
->     rr.set_time_sequence("frame", int(s["frame_index"]))
->     img = (s["observation.image"].permute(1, 2, 0).numpy() * 255).clip(0, 255).astype(np.uint8)
->     rr.log("camera/top", rr.Image(img))
->     act, st = s["action"].numpy(), s["observation.state"].numpy()
->     rr.log("action/x", rr.Scalars(float(act[0])))
->     rr.log("action/y", rr.Scalars(float(act[1])))
->     rr.log("state/agent_x", rr.Scalars(float(st[0])))
->     rr.log("state/agent_y", rr.Scalars(float(st[1])))
-> print("Logged episode 0 to Rerun!")
-> ```
-> *Expected:* Rerun displays PushT frames synced with `action/x,y` and `state/agent_x,y`.
+> **Solution (Ex 2):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16851,22 +10457,7 @@ lerobot-eval --policy.path=outputs/act_baseline/checkpoints/last/pretrained_mode
 
 - [ ] **Ex 3 (Train & Beat Baseline):** Train **ACT** (local RTX 4060 or Colab), evaluate 20 sim rollouts, record failure videos, and try ONE hypothesis to improve success rate (more demos, longer training, or image augmentation)!
 
-> [!check]- Solution — Ex 3
-> ```bash
-> lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act --policy.device=cuda \
->   --steps=20000 --batch_size=32 --output_dir=outputs/act_baseline
-> lerobot-eval --policy.path=outputs/act_baseline/checkpoints/last/pretrained_model \
->   --env.type=pusht --eval.n_episodes=20 --output_dir=outputs/eval_baseline
->
-> lerobot-train --dataset.repo_id=lerobot/pusht --policy.type=act --policy.device=cuda \
->   --steps=50000 --batch_size=32 --output_dir=outputs/act_50k
-> lerobot-eval --policy.path=outputs/act_50k/checkpoints/last/pretrained_model \
->   --env.type=pusht --eval.n_episodes=20 --output_dir=outputs/eval_50k
-> ```
-> | Run | Change | Success (20 eps) | Avg Return | Top Failure |
-> |---|---|---|---|---|
-> | `act_baseline` | 20k steps | `_ / 20` | `_` | e.g. T-block overshoot |
-> | `act_50k` | 50k steps (same seed/data) | `_ / 20` | `_` | compare! |
+> **Solution (Ex 3):** [[LeRobot End-to-End Pipeline — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -16916,7 +10507,7 @@ lerobot-eval --policy.path=outputs/act_baseline/checkpoints/last/pretrained_mode
 
 ---
 
-<!-- [58/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Gemini Robotics SDK & Frontier VLAs.md -->
+<!-- [58/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B5 - Robot Learning & VLAs/Gemini Robotics SDK & Frontier VLAs.md -->
 
 # Gemini Robotics SDK & Frontier VLAs
 
@@ -16976,78 +10567,15 @@ cd gemini-robotics-sdk && find examples safari_sdk -maxdepth 3 -not -path '*/.*'
 
 - [ ] **Ex 1 (Explore `gemini-robotics-sdk`):** Read the repo's `examples/` and `safari_sdk/` layout to see how robot observations, task strings, and actions are wrapped and logged (e.g., `MCAP`, a timestamped replay log format!).
 
-> [!check]- Solution — Ex 1
-> ```bash
-> git clone --depth 1 https://github.com/google-deepmind/gemini-robotics-sdk.git
-> cd gemini-robotics-sdk && find examples safari_sdk -maxdepth 3 -not -path '*/.*' 2>/dev/null | sort
-> ```
-> Minimal MCAP logger (`pip install mcap`):
-> ```python
-> import json, time
-> from mcap.writer import Writer
->
-> with open("vla_episode.mcap", "wb") as f:
->     writer = Writer(f)
->     writer.start()
->     schema_id = writer.register_schema(
->         name="robot_step", encoding="jsonschema", data=json.dumps({"type": "object"}).encode(),
->     )
->     ch_id = writer.register_channel(schema_id=schema_id, topic="/policy/step", message_encoding="json")
->     for t in range(10):
->         now_ns = time.time_ns()
->         payload = {
->             "step": t,
->             "task_instruction": "pick up the red cube",
->             "observation": {"joint_pos": [0.0, 0.2, -0.4, 0.1, 0.0, 0.0, 0.0]},
->             "action": [0.01 * t, 0.2, -0.4, 0.1, 0.0, 0.0, 0.0],
->         }
->         writer.add_message(ch_id, log_time=now_ns, data=json.dumps(payload).encode(), publish_time=now_ns)
->     writer.finish()
-> print("Wrote 10 records to vla_episode.mcap")
-> ```
-> *Key:* Logging `obs + task + action` in MCAP enables exact replay on failed rollouts.
+> **Solution (Ex 1):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 2 (Paper Synthesis Table):** Compare **RT-2**, **OpenVLA**, **π0**, **SmolVLA**, and **GR00T N1** in a 5-row table: *Backbone*, *Action Head (discrete tokens vs diffusion/flow)*, *Data*, and *Control Hz*.
 
-> [!check]- Solution — Ex 2
-> | Model | Backbone | Action Head | Training Data | Control Hz |
-> |---|---|---|---|---|
-> | **RT-2** (2023) | PaLI-X / PaLM-E (up to 55B) | Discrete tokens (256 bins) | Web VLM + Google robot demos | ~1–3 Hz |
-> | **OpenVLA** (2024) | Llama 2 7B + DINOv2 & SigLIP | Discrete tokens (256 bins) | OXE (~970k real trajs) | ~5 Hz (4090/A100) |
-> | **π0** (2024) | PaliGemma (~3B) + action expert | Flow matching (chunks) | Cross-embodiment (~10k+ hrs) | Up to 50 Hz |
-> | **SmolVLA** (2025) | SmolVLM-2 (~450M) | Flow matching + async | Community LeRobot datasets | ~20–50 Hz |
-> | **GR00T N1** (2025) | Eagle VLM (S2) + DiT (S1) | Diffusion / flow matching | Web + humanoid + Isaac sim | ~1–5 S2 / ~50+ S1 |
->
-> **Trend:** Discrete tokens → continuous flow-matching/diffusion action chunks for high-Hz control.
+> **Solution (Ex 2):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Try SmolVLA in Colab/Sim):** Fine-tune or run inference with **SmolVLA** (designed to fit normal GPUs!) on a LeRobot simulation task and compare latency vs ACT (fast non-VLM baseline).
 
-> [!check]- Solution — Ex 3
-> ```bash
-> pip install "lerobot[smolvla]"
-> ```
-> ```python
-> import time, torch
->
-> def benchmark_policy(name, fn, warmup=5, iters=30):
->     for _ in range(warmup):
->         fn()
->     if torch.cuda.is_available():
->         torch.cuda.synchronize()
->     t0 = time.perf_counter()
->     for _ in range(iters):
->         fn()
->     if torch.cuda.is_available():
->         torch.cuda.synchronize()
->     ms = ((time.perf_counter() - t0) / iters) * 1000.0
->     print(f"{name:12s} | {ms:6.2f} ms / call | {1000.0 / ms:6.1f} Hz")
->
-> # Fine-tune: lerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=lerobot/pusht \
-> #   --batch_size=8 --steps=5000 --policy.device=cuda --output_dir=outputs/smolvla_pusht
-> # Call: benchmark_policy("ACT", lambda: act_policy.select_action(batch))
-> #       benchmark_policy("SmolVLA", lambda: smolvla_policy.select_action(batch))
-> ```
-> *Expected (RTX 4060 / T4):* **ACT** ~5–15 ms/call; **SmolVLA** ~60–180 ms/call (still sustains 20–50 Hz via async chunk execution).
+> **Solution (Ex 3):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -17059,40 +10587,7 @@ cd gemini-robotics-sdk && find examples safari_sdk -maxdepth 3 -not -path '*/.*'
 
 > **Why it matters:** Real robot deployments fail on latency and dropped frames just as often as model accuracy — benchmarking early keeps your control loop honest, and building a tiny VLA end-to-end demystifies every frontier model.
 
-> [!check]- Solution — Ex 4 (Mini-VLA from Scratch)
-> ```python
-> import torch, torch.nn as nn
->
-> class MiniVLA(nn.Module):
->     def __init__(self, vocab_size=64, d_model=128, n_heads=4, n_joints=7, n_bins=256):
->         super().__init__()
->         # 1. Vision patchifier: (B, 3, 64, 64) -> (B, 16, d_model)
->         self.patch = nn.Conv2d(3, d_model, kernel_size=16, stride=16)
->         # 2. Text token embeddings: (B, L) -> (B, L, d_model)
->         self.tok = nn.Embedding(vocab_size, d_model)
->         self.pos = nn.Embedding(32, d_model)
->         # 3. Transformer backbone (same attention idea as Tiny GPT)
->         layer = nn.TransformerEncoderLayer(d_model, n_heads, dim_feedforward=4*d_model, batch_first=True)
->         self.backbone = nn.TransformerEncoder(layer, num_layers=2)
->         # 4. Discretized action head: 7 joints x 256 bins (RT-2 / OpenVLA style)
->         self.n_joints, self.n_bins = n_joints, n_bins
->         self.act_head = nn.Linear(d_model, n_joints * n_bins)
->
->     def forward(self, img, text_ids):
->         vis = self.patch(img).flatten(2).transpose(1, 2)     # (B, 16, D)
->         txt = self.tok(text_ids)                             # (B, L, D)
->         x = torch.cat([vis, txt], dim=1)                     # (B, 16+L, D)
->         x = x + self.pos(torch.arange(x.size(1), device=x.device))
->         h = self.backbone(x)[:, -1, :]                       # summary token (B, D)
->         return self.act_head(h).view(-1, self.n_joints, self.n_bins)
->
-> model = MiniVLA()
-> img = torch.randn(2, 3, 64, 64)
-> cmd = torch.randint(0, 64, (2, 6))
-> logits = model(img, cmd)
-> print("action logits shape:", tuple(logits.shape), "| pred bins[0]:", logits[0].argmax(-1).tolist())
-> ```
-> **Expected output:** `action logits shape: (2, 7, 256) | pred bins[0]: [...]` — runs in `< 1s` on CPU or RTX 4060! Swap the discrete `act_head` for a flow-matching head when you advance to `π0` / `SmolVLA`.
+> **Solution (Ex 4 (Mini-VLA from Scratch)):** [[Gemini Robotics SDK & Frontier VLAs — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ## 4. Key Terms Used
 
@@ -17124,7 +10619,7 @@ cd gemini-robotics-sdk && find examples safari_sdk -maxdepth 3 -not -path '*/.*'
 
 ---
 
-<!-- [59/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/ARM64 Edge Vision Benchmarking.md -->
+<!-- [59/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/ARM64 Edge Vision Benchmarking.md -->
 
 # ARM64 Edge Vision Benchmarking (RPi 5)
 
@@ -17170,32 +10665,7 @@ print(f"Mean={sum(latencies_ms)/len(latencies_ms):.1f} ms | FPS={1000 / (sum(lat
 
 - [ ] **Ex 1 (Transfer & Run):** Copy a short webcam video from your LOQ to the RPi 5 via `scp` (SSH file copy). Run OpenCV optical flow or ArUco (square tracking marker) detection on the Pi and measure FPS.
 
-> [!check]- Solution — Ex 1
-> ```bash
-> scp test_clip.mp4 pi@raspberrypi.local:~/vision_bench/
-> ```
-> Run on RPi 5 (`pip install opencv-python-headless`):
-> ```python
-> import time, cv2
->
-> cap = cv2.VideoCapture("test_clip.mp4")
-> detector = cv2.aruco.ArucoDetector(
->     cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50),
->     cv2.aruco.DetectorParameters(),
-> )
-> n_frames, total_markers, t0 = 0, 0, time.perf_counter()
-> while True:
->     ok, frame = cap.read()
->     if not ok:
->         break
->     _, ids, _ = detector.detectMarkers(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))
->     total_markers += 0 if ids is None else len(ids)
->     n_frames += 1
-> elapsed = time.perf_counter() - t0
-> cap.release()
-> print(f"Frames={n_frames} | {elapsed:.2f}s | FPS={n_frames/elapsed:.1f} | Lat={1000*elapsed/n_frames:.1f} ms | Markers={total_markers}")
-> ```
-> *Expected:* **25–50+ FPS** (`< 30 ms/frame`) at `640×480` on RPi 5 CPU.
+> **Solution (Ex 1):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~40 min) — ONNX Profiling on ARM64 CPU
 
@@ -17208,45 +10678,7 @@ print(f"Mean={sum(latencies_ms)/len(latencies_ms):.1f} ms | FPS={1000 / (sum(lat
 
 - [ ] **Ex 2 (Model Benchmark Table):** Benchmark your ONNX nano YOLO model at `imgsz=640`, `imgsz=320`, and `INT8` (8-bit quantized, if supported) on the RPi 5 CPU. Record: *Model Size (MB)*, *Latency (ms)*, *FPS*, and *CPU Temp (°C)*.
 
-> [!check]- Solution — Ex 2
-> Export on LOQ and copy to Pi:
-> ```bash
-> pip install ultralytics onnxruntime
-> yolo export model=yolo11n.pt format=onnx imgsz=640 simplify=True && mv yolo11n.onnx yolo11n_640_fp32.onnx
-> yolo export model=yolo11n.pt format=onnx imgsz=320 simplify=True && mv yolo11n.onnx yolo11n_320_fp32.onnx
-> python -c "from onnxruntime.quantization import quantize_dynamic, QuantType; quantize_dynamic('yolo11n_320_fp32.onnx', 'yolo11n_320_int8.onnx', weight_type=QuantType.QUInt8)"
-> scp yolo11n_*.onnx pi@raspberrypi.local:~/vision_bench/
-> ```
-> Run on RPi 5:
-> ```python
-> import os, subprocess, time
-> import numpy as np, onnxruntime as ort
->
-> def read_temp_c():
->     try:
->         return subprocess.check_output(["vcgencmd", "measure_temp"], text=True).strip().replace("temp=", "")
->     except Exception:
->         with open("/sys/class/thermal/thermal_zone0/temp") as f:
->             return f"{int(f.read().strip())/1000:.1f}'C"
->
-> print(f"{'Model':24s} | {'Size(MB)':>8s} | {'Lat(ms)':>8s} | {'p95(ms)':>8s} | {'FPS':>6s} | {'Temp':>7s}")
-> for path, imgsz in [("yolo11n_640_fp32.onnx", 640), ("yolo11n_320_fp32.onnx", 320), ("yolo11n_320_int8.onnx", 320)]:
->     opts = ort.SessionOptions()
->     opts.intra_op_num_threads = 4
->     sess = ort.InferenceSession(path, opts, providers=["CPUExecutionProvider"])
->     inp_name = sess.get_inputs()[0].name
->     x = np.random.rand(1, 3, imgsz, imgsz).astype(np.float32)
->     for _ in range(5):
->         sess.run(None, {inp_name: x})
->     times = []
->     for _ in range(30):
->         t0 = time.perf_counter()
->         sess.run(None, {inp_name: x})
->         times.append((time.perf_counter() - t0) * 1000.0)
->     mean_ms, p95_ms = float(np.mean(times)), float(np.percentile(times, 95))
->     print(f"{path:24s} | {os.path.getsize(path)/(1024*1024):8.2f} | {mean_ms:8.1f} | {p95_ms:8.1f} | {1000/mean_ms:6.1f} | {read_temp_c():>7s}")
-> ```
-> *Expected:* `640 → 320` cuts latency ~3–4×; INT8 shrinks disk size ~3–4× (compare `p95`).
+> **Solution (Ex 2):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~25 min) — Portfolio Write-Up
 
@@ -17258,21 +10690,7 @@ print(f"Mean={sum(latencies_ms)/len(latencies_ms):.1f} ms | FPS={1000 / (sum(lat
 
 - [ ] **Ex 3 (Write It Up):** Add that clean benchmark table to your `robotics-portfolio` GitHub README — hiring managers love real measured numbers!
 
-> [!check]- Solution — Ex 3
-> Paste into `robotics-portfolio/benchmarks/rpi5_vision.md` with measured values:
-> ```markdown
-> ## ARM64 Edge Vision Benchmark — Raspberry Pi 5 (CPU)
-> - **Hardware:** RPi 5 (4× Cortex-A76) · **Software:** Ubuntu 24.04 ARM64, Python 3.12, `onnxruntime` CPU (`intra_op_num_threads=4`)
-> - **Method:** 5 warmup + 30 timed runs, `(1, 3, H, W)` FP32 input
->
-> | Model | Input | Precision | Size (MB) | Mean (ms) | p95 (ms) | FPS | Temp (°C) |
-> |---|---|---|---:|---:|---:|---:|---:|
-> | `yolo11n` | `640×640` | FP32 | `_` | `_` | `_` | `_` | `_` |
-> | `yolo11n` | `320×320` | FP32 | `_` | `_` | `_` | `_` | `_` |
-> | `yolo11n` | `320×320` | INT8 | `_` | `_` | `_` | `_` | `_` |
->
-> **Takeaway:** `640 → 320` fits inside a `< 50 ms` reactive robotics budget on pure ARM64 CPU.
-> ```
+> **Solution (Ex 3):** [[ARM64 Edge Vision Benchmarking — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -17306,7 +10724,7 @@ print(f"Mean={sum(latencies_ms)/len(latencies_ms):.1f} ms | FPS={1000 / (sum(lat
 
 ---
 
-<!-- [60/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Real-Time Telemetry & Logging.md -->
+<!-- [60/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module B - Real Robotics/B6 - RPi 5 Edge Track/Real-Time Telemetry & Logging.md -->
 
 # Real-Time Telemetry & Logging (Rerun / Foxglove / MCAP)
 
@@ -17357,25 +10775,7 @@ for k in range(200):
 
 - [ ] **Ex 1 (Live Remote Stream):** Run `foxglove_bridge` (or Rerun gRPC stream) on your headless **RPi 5** and connect your **LOQ** desktop viewer over LAN!
 
-> [!check]- Solution — Ex 1
-> **Foxglove Bridge (ROS 2):**
-> ```bash
-> sudo apt install -y ros-jazzy-foxglove-bridge && source /opt/ros/jazzy/setup.bash
-> export ROS_DOMAIN_ID=42
-> ros2 launch foxglove_bridge foxglove_bridge_launch.xml port:=8765
-> ```
-> Connect LOQ Foxglove → **Foxglove WebSocket** → `ws://<RPI5_IP>:8765`.
-> **Rerun gRPC (pure Python, `pip install rerun-sdk`):**
-> ```python
-> import math, time, rerun as rr
-> rr.init("rpi5_live", spawn=False)
-> rr.serve_grpc(grpc_port=9876)
-> for k in range(200):
->     rr.set_time_sequence("step", k)
->     rr.log("signal/sin", rr.Scalars(math.sin(0.1 * k)))
->     time.sleep(0.05)
-> ```
-> On LOQ: `rerun rerun+http://<RPI5_IP>:9876/proxy`.
+> **Solution (Ex 1):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~30 min) — Live System Health Gauges
 
@@ -17387,50 +10787,7 @@ for k in range(200):
 
 - [ ] **Ex 2 (System Health Topic):** Publish RPi 5 CPU usage, RAM, temperature, and Wi-Fi latency every 1 second (`1 Hz`) and plot live dashboard gauges in Foxglove.
 
-> [!check]- Solution — Ex 2
-> Run on RPi 5 (`pip install psutil`):
-> ```python
-> import json, re, subprocess, psutil, rclpy
-> from rclpy.node import Node
-> from std_msgs.msg import String
->
-> LOQ_IP = "192.168.1.10"
->
-> def read_temp_c() -> float:
->     try:
->         return float(re.search(r"([\d.]+)", subprocess.check_output(["vcgencmd", "measure_temp"], text=True)).group(1))
->     except Exception:
->         with open("/sys/class/thermal/thermal_zone0/temp") as f:
->             return int(f.read().strip()) / 1000.0
->
-> def ping_ms(host: str) -> float:
->     try:
->         m = re.search(r"time=([\d.]+)", subprocess.check_output(["ping", "-c", "1", "-W", "1", host], text=True))
->         return float(m.group(1)) if m else -1.0
->     except Exception:
->         return -1.0
->
-> class HealthPublisher(Node):
->     def __init__(self):
->         super().__init__("rpi_health_pub")
->         self.pub = self.create_publisher(String, "/rpi_health", 10)
->         self.timer = self.create_timer(1.0, self.publish_health)
->     def publish_health(self):
->         payload = {
->             "cpu_pct": psutil.cpu_percent(interval=None),
->             "ram_pct": psutil.virtual_memory().percent,
->             "temp_c": round(read_temp_c(), 1),
->             "ping_ms": round(ping_ms(LOQ_IP), 2),
->         }
->         msg = String()
->         msg.data = json.dumps(payload)
->         self.pub.publish(msg)
->         self.get_logger().info(msg.data)
->
-> rclpy.init()
-> rclpy.spin(HealthPublisher())
-> ```
-> Bind Foxglove Plot/Gauge panels to `/rpi_health.data` (or use `diagnostic_msgs/DiagnosticArray` for typed numeric fields).
+> **Solution (Ex 2):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Rerun & MCAP Black-Box Replay
 
@@ -17444,29 +10801,7 @@ for k in range(200):
 
 - [ ] **Ex 3 (Record & Replay):** Record a 60-second session from your Stage 2 bridge (`LOQ ↔ RPi 5`) into an `MCAP`/bag file and inspect the exact frame where disturbance recovery peaked.
 
-> [!check]- Solution — Ex 3
-> ```bash
-> sudo apt install -y ros-jazzy-rosbag2-storage-mcap
-> timeout 60s ros2 bag record -s mcap -o stage2_run_01 /joint_state /joint_cmd /rpi_health
-> ros2 bag info stage2_run_01
-> ```
-> Drag `stage2_run_01/*.mcap` into Foxglove, or query peak error (`pip install mcap-ros2-support`):
-> ```python
-> import glob
-> from mcap_ros2.reader import read_ros2_messages
->
-> mcap_file = glob.glob("stage2_run_01/*.mcap")[0]
-> peak_err, peak_t, peak_tau = -1.0, 0, None
-> for msg in read_ros2_messages(mcap_file, topics=["/joint_state", "/joint_cmd"]):
->     if msg.channel.topic == "/joint_state":
->         theta = abs(msg.ros_msg.data[1])
->         if theta > peak_err:
->             peak_err, peak_t = theta, msg.log_time_ns
->     elif msg.channel.topic == "/joint_cmd" and msg.log_time_ns >= peak_t and peak_tau is None:
->         peak_tau = msg.ros_msg.data[0]
-> print(f"Peak |theta|={peak_err:.4f} rad at log_time_ns={peak_t} | next recovery torque={peak_tau}")
-> ```
-> *Expected:* Prints the exact `log_time_ns` matching the deflection spike in Foxglove.
+> **Solution (Ex 3):** [[Real-Time Telemetry & Logging — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -17501,7 +10836,7 @@ for k in range(200):
 
 ---
 
-<!-- [61/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Kinematic Design & Fusion 360.md -->
+<!-- [61/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Kinematic Design & Fusion 360.md -->
 
 # Kinematic Design & Fusion 360
 
@@ -17558,21 +10893,7 @@ print(f"NoCollision={(Zp + 2) < (Zs + Zp)*math.sin(math.pi/P)} | CenterDist a={m
 
 - [ ] **Ex 1 (Design a 6:1 Planetary Stage):** Model a sun gear, 3 planets, and ring gear in Onshape or Fusion 360 with `0.2 mm` 3D-print tolerance clearances (gaps so printed teeth spin freely).
 
-> [!check]- Solution — Ex 1
-> **1. Sizing rules (fixed ring, sun input, carrier output, $P = 3$ planets, $\alpha = 20^\circ$):**
-> - Ratio: $N = 1 + Z_r/Z_s = 6 \implies Z_r = 5Z_s$ · Concentricity: $Z_r = Z_s + 2Z_p$ · Spacing: $(Z_s + Z_r)/P \in \mathbb{Z}$
-> - No collision: $Z_p + 2 < (Z_s + Z_p)\sin(\pi/P)$ · No undercut: $Z_s \ge 2/\sin^2(20^\circ) \approx 17.1 \implies \mathbf{Z_s \ge 18}$
->
-> | Parameter | `m = 1.0 mm` | Scaled FDM (`m = 1.5 mm`) | Check |
-> |---|---|---|---|
-> | Sun $Z_s$ / $d_s$ | `18 T` / `18.0 mm` | `18 T` / `27.0 mm` | No undercut (`≥18`) |
-> | Planet $Z_p$ (×3) / $d_p$ | `36 T` / `36.0 mm` | `36 T` / `54.0 mm` | $(90-18)/2 = 36$ |
-> | Ring $Z_r$ / $d_r$ | `90 T` / `90.0 mm` | `90 T` / `135.0 mm` | $1 + 90/18 = \mathbf{6.0:1}$ |
-> | Spacing $(Z_s+Z_r)/3$ | `36` | `36` | Integer |
-> | Center dist $a = m(Z_s+Z_p)/2$ | `27.0 mm` | `40.5 mm` | Pin circle = `2a` |
-> | Clearance $Z_p+2 < (Z_s+Z_p)\sin 60^\circ$ | `38 < 46.77` | `38 < 46.77` | **PASS** (`8.77m` gap) |
->
-> **2. `0.2 mm` FDM clearances:** Offset sun/planet flanks `-0.08` to `-0.10 mm`; add `+0.2 mm` ring root clearance; bearing pockets OD `+0.05 mm` (press-fit) or `+0.15 mm` (slip-fit) — test a coupon first. **Fusion 360:** `Scripts & Add-Ins → SpurGear` for Sun/Planets; subtract offset `90 T` external gear (`+0.2 mm`) for Ring.
+> **Solution (Ex 1):** [[Kinematic Design & Fusion 360 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Verification & Backlash
 
@@ -17586,12 +10907,7 @@ print(f"NoCollision={(Zp + 2) < (Zs + Zp)*math.sin(math.pi/P)} | CenterDist a={m
 
 - [ ] **Ex 2 (Check Backlash):** Animate the gear mate and verify gear tooth contact ratios (`CR`, tooth-pair overlap) and shaft bearing spacing.
 
-> [!check]- Solution — Ex 2
-> **1. Contact ratio ($\alpha = 20^\circ$, addendum $1.0m$):** $CR = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a\sin\alpha}{\pi m \cos\alpha}$ → Sun–Planet **`1.611`**, Planet–Ring **`1.940`** (both `> 1.2`).
-> **2. Backlash ($c = 0.2\text{ mm}$, $m = 1.0\text{ mm}$, $r_{\text{ring}} = 45.0\text{ mm}$):**
-> - Tangential: $b_t \approx 2c\tan(20^\circ) = \mathbf{0.146\text{ mm}}$ → Angular: $\Delta\theta = 0.146/45.0 = 0.00324\text{ rad} = \mathbf{0.185^\circ}$ → Tip play (`0.35 m` leg): **`1.13 mm`**.
-> - Scaled `m = 1.5 mm` ($r_{\text{ring}} = 67.5\text{ mm}$): **`0.124°`** → **`0.75 mm`** tip play.
-> **3. Bearings & mates:** Double-shear planet pins (`front + back` plates, **`span / overhang ≥ 2:1`**). Motion links: `Sun ↔ Carrier = 6:1`, `Sun ↔ Planet = -1:2`. Run Interference Check over `360°` (`120°` steps): **0 collisions**.
+> **Solution (Ex 2):** [[Kinematic Design & Fusion 360 — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -17634,7 +10950,7 @@ print(f"NoCollision={(Zp + 2) < (Zs + Zp)*math.sin(math.pi/P)} | CenterDist a={m
 
 ---
 
-<!-- [62/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Strength & Materials for Robots.md -->
+<!-- [62/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Strength & Materials for Robots.md -->
 
 # Strength & Materials for Robots
 
@@ -17693,17 +11009,7 @@ for name, E, Do, Di in [("Hollow Al", 69e9, 0.025, 0.021), ("Solid PETG", 2.1e9,
 
 - [ ] **Ex 1 (Knee Bending Check):** Calculate bending stress ($\sigma$) on a 30 cm hollow aluminum tube vs solid PETG (tough 3D-printed plastic) rod supporting a 150 N impact load at the foot.
 
-> [!check]- Solution — Ex 1
-> **Cantilever (`L = 0.30 m`, `F = 150 N`):** $M = FL = \mathbf{45.0\text{ N}\cdot\text{m}}$, $\sigma_{\max} = Mc/I$ ($c = D_o/2$), $\delta = FL^3/(3EI)$.
-> **Props:** `6061-T6 Al` ($E=69\text{ GPa}$, $\sigma_y=276\text{ MPa}$, $\rho=2700\text{ kg/m}^3$) · `PETG` ($E=2.1\text{ GPa}$, $\sigma_y\approx 50\text{ MPa}$, $\rho=1270\text{ kg/m}^3$).
->
-> | Cross-Section (`L = 30 cm`) | Mass | Area $A$ | $I$ | $\sigma_{\max}$ | SF ($\sigma_y/\sigma$) | $\delta_{\text{tip}}$ |
-> |---|---|---|---|---|---|---|
-> | **Hollow Al** (`OD 25`, `ID 21`, `t 2 mm`) | **`117.1 g`** | `144.5 mm²` | `9,628 mm⁴` | **`58.42 MPa`** | **`4.72`** *(PASS)* | **`2.03 mm`** |
-> | **Solid PETG** (same `OD 25 mm`) | `187.0 g` (`1.6×`) | `490.9 mm²` | `19,175 mm⁴` | `29.34 MPa` | `1.70` *(marginal)* | **`33.53 mm`** (`16.5×`) |
-> | **Solid PETG** (same `117.1 g`, `OD 19.78`) | `117.1 g` | `307.2 mm²` | `7,511 mm⁴` | **`59.24 MPa`** | **`0.84`** *(**FAIL**)* | **`85.58 mm`** (`42.1×`) |
->
-> **Result:** Same OD → hollow Al is **`37%` lighter**, **`2.8×` SF**, **`16.5×` stiffer**. Same mass → Al is **`42.1×` stiffer** (`26.4×` $EI/m$) while PETG yields. *(Use Al/CF tubes for long links; FDM for compact housings.)*
+> **Solution (Ex 1):** [[Strength & Materials for Robots — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~35 min) — Combined Load & FDM
 
@@ -17717,11 +11023,7 @@ for name, E, Do, Di in [("Hollow Al", 69e9, 0.025, 0.021), ("Solid PETG", 2.1e9,
 
 - [ ] **Ex 2 (Print Direction Rule):** For a 3D-printed robot bracket, explain which axis must lie flat on the print bed so layer lines don't shear apart under tensile (pulling) load!
 
-> [!check]- Solution — Ex 2
-> **Rule:** Orient primary tensile/bending stress **parallel to the bed (`X–Y`)**, never along **`Z`**.
-> - **Why:** `X–Y` strands give **`~100%`** tensile strength; `Z` layer bonds give **`~40–60%`** (delaminates under bending).
-> - **L-bracket:** **Wrong** = standing upright (`Z` tension snaps corner). **Right** = **flat on its side** so perimeters wrap continuously around both legs & fillet.
-> - **3 multipliers:** (1) inner fillets `R ≥ 3–5 mm`; (2) `4–6` perimeters over high infill ($I \propto r^4$); (3) through-bolts / heat-set inserts clamping layers in compression (Berkeley Humanoid Lite trick).
+> **Solution (Ex 2):** [[Strength & Materials for Robots — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -17762,7 +11064,7 @@ for name, E, Do, Di in [("Hollow Al", 69e9, 0.025, 0.021), ("Solid PETG", 2.1e9,
 
 ---
 
-<!-- [63/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Transformers & Attention.md -->
+<!-- [63/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Transformers & Attention.md -->
 
 # Transformers & Attention
 
@@ -17809,42 +11111,11 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 
 - [ ] **Ex 1 (Attention in 20 Lines):** Implement single-head **and** causal (no future peeking) self-attention in pure PyTorch without `nn.MultiheadAttention`. Print the attention weight matrix and verify rows sum to `1.0`.
 
-> [!check]- Solution — Ex 1
-> ```python
-> import math, torch, torch.nn as nn, torch.nn.functional as F
-> class SelfAttentionHead(nn.Module):
->     def __init__(self, d_model: int, d_k: int, causal: bool = True):
->         super().__init__()
->         self.Wq, self.Wk, self.Wv = nn.Linear(d_model, d_k, bias=False), nn.Linear(d_model, d_k, bias=False), nn.Linear(d_model, d_k, bias=False)
->         self.causal = causal
->     def forward(self, x):
->         B, T, _ = x.shape  # batch size, sequence length
->         Q, K, V = self.Wq(x), self.Wk(x), self.Wv(x)  # query, key, value
->         scores = (Q @ K.transpose(-2, -1)) / math.sqrt(K.shape[-1])  # scaled dot-product match
->         if self.causal:
->             mask = torch.triu(torch.ones(T, T, device=x.device, dtype=torch.bool), diagonal=1)  # future positions
->             scores = scores.masked_fill(mask, float("-inf"))  # -inf -> 0 after softmax
->         weights = F.softmax(scores, dim=-1)  # row probabilities sum to 1
->         return weights @ V, weights
-> torch.manual_seed(0)
-> out, w = SelfAttentionHead(16, 8, causal=True)(torch.randn(1, 5, 16))
-> print("Causal attention weights:\n", w[0].detach().round(decimals=3))
-> print("Row sums:", w.sum(dim=-1)[0].detach().tolist())
-> assert torch.allclose(w.sum(dim=-1), torch.ones(1, 5))
-> ```
-> Upper triangle is `0.000` when `causal=True`; every row sums to `1.0`.
+> **Solution (Ex 1):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 - [ ] **Ex 3 (Why Scale by √dk?):** Multiply two random Gaussian vectors of dimension `d = 1, 64, 512, 4096`. Observe how variance grows as `d`, pushing `softmax` (score-to-probability function) into flat saturated regions unless divided by $\sqrt{d}$!
 
-> [!check]- Solution — Ex 3
-> ```python
-> import math, random, statistics
-> rng = random.Random(0)
-> for d in [1, 64, 512, 4096]:
->     dots = [sum(rng.gauss(0, 1) * rng.gauss(0, 1) for _ in range(d)) for _ in range(200)]
->     print(f"d={d:4d}  Var(q·k)={statistics.variance(dots):7.2f}  Var(q·k/√d)={statistics.variance([v / math.sqrt(d) for v in dots]):.2f}")
-> ```
-> Seed 0: `Var(q·k)` = `1.32, 76.56, 530.71, 3656.98` vs scaled `1.32, 1.20, 1.04, 0.89`. Without $1/\sqrt{d_k}$, `softmax` saturates one-hot with vanishing grads.
+> **Solution (Ex 3):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~55 min) — Tiny GPT (Part 1)
 
@@ -17866,41 +11137,7 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 
 - [ ] **Ex 2 (Build Tiny GPT):** Follow Karpathy's GPT walkthrough and train a character-level Transformer on a small text file on your RTX 4060.
 
-> [!check]- Solution — Ex 2 (Compact Runnable Tiny GPT Starter)
-> ```python
-> import torch, torch.nn as nn, torch.nn.functional as F
-> text = open("input.txt", "r", encoding="utf-8").read()
-> chars = sorted(set(text))
-> stoi = {ch: i for i, ch in enumerate(chars)}  # char -> token id
-> data = torch.tensor([stoi[c] for c in text], dtype=torch.long)
-> device = "cuda" if torch.cuda.is_available() else "cpu"
-> V, T, D, H = len(chars), 64, 128, 4  # vocab, context len, width, heads
-> class Block(nn.Module):
->     def __init__(self):
->         super().__init__()
->         self.ln1, self.ln2 = nn.LayerNorm(D), nn.LayerNorm(D)
->         self.attn = nn.MultiheadAttention(D, H, batch_first=True)
->         self.ff = nn.Sequential(nn.Linear(D, 4 * D), nn.GELU(), nn.Linear(4 * D, D))
->     def forward(self, x):
->         mask = torch.triu(torch.ones(x.size(1), x.size(1), device=x.device, dtype=torch.bool), 1)
->         h = self.ln1(x)  # pre-LN before attention
->         x = x + self.attn(h, h, h, attn_mask=mask, need_weights=False)[0]  # residual add
->         return x + self.ff(self.ln2(x))
-> m = nn.ModuleDict({"tok": nn.Embedding(V, D), "pos": nn.Embedding(T, D),
->                    "blocks": nn.Sequential(*[Block() for _ in range(3)]),
->                    "ln": nn.LayerNorm(D), "head": nn.Linear(D, V)}).to(device)
-> opt = torch.optim.AdamW(m.parameters(), lr=3e-4)
-> for step in range(1000):
->     ix = torch.randint(len(data) - T - 1, (32,))
->     xb = torch.stack([data[i:i+T] for i in ix]).to(device)
->     yb = torch.stack([data[i+1:i+T+1] for i in ix]).to(device)
->     x = m["tok"](xb) + m["pos"](torch.arange(T, device=device))
->     loss = F.cross_entropy(m["head"](m["ln"](m["blocks"](x))).view(-1, V), yb.view(-1))
->     opt.zero_grad(); loss.backward(); opt.step()
->     if step % 250 == 0:
->         print(f"step={step:4d}  loss={loss.item():.3f}")
-> ```
-> <15s on RTX 4060; loss drops `~4.2 → ~1.6–1.9`.
+> **Solution (Ex 2 (Compact Runnable Tiny GPT Starter)):** [[Transformers & Attention — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 4 (~35 min) — Tokenization & Systems
 
@@ -17935,7 +11172,7 @@ print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
 
 ---
 
-<!-- [64/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Diffusion, Flow Matching & GenAI.md -->
+<!-- [64/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/Diffusion, Flow Matching & GenAI.md -->
 
 # Diffusion & Flow Matching (For Robot Policies!)
 
@@ -17975,20 +11212,7 @@ print("t=0..1 xt:", xt.squeeze().round(decimals=2).tolist(), "| v*:", v_star.squ
 
 - [ ] **Ex 1 (Multimodal Failure Demo):** Create a 1D dataset where half the targets are `-1` and half are `+1` for input `x=0`. Train a tiny MSE MLP (Mean Squared Error multilayer perceptron) and watch it stubbornly output `0`.
 
-> [!check]- Solution — Ex 1
-> ```python
-> import torch, torch.nn as nn
-> torch.manual_seed(0)
-> X = torch.zeros(512, 1)
-> y = torch.where(torch.rand(512, 1) < 0.5, -1.0, 1.0)
-> mlp = nn.Sequential(nn.Linear(1, 32), nn.ReLU(), nn.Linear(32, 1))
-> opt = torch.optim.Adam(mlp.parameters(), lr=1e-2)
-> for _ in range(300):
->     loss = ((mlp(X) - y) ** 2).mean()  # MSE loss
->     opt.zero_grad(); loss.backward(); opt.step()
-> print(f"MSE prediction = {mlp(torch.zeros(1, 1)).item():+.4f}  (loss = {loss.item():.4f})")
-> ```
-> Output: `pred ≈ 0.00`, `loss ≈ 1.00` — MSE always minimizes to $\mathbb{E}[Y] = 0$.
+> **Solution (Ex 1):** [[Diffusion, Flow Matching & GenAI — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 2 (~45 min) — DDPM & Flow Matching
 
@@ -18002,30 +11226,7 @@ print("t=0..1 xt:", xt.squeeze().round(decimals=2).tolist(), "| v*:", v_star.squ
 
 - [ ] **Ex 2 (1D Toy DDPM / Flow Matching):** Train a tiny 3-layer network to reverse Gaussian noise (or learn a velocity field $v_\theta(x_t, t)$ from noise to data) on the exact same `{-1, +1}` dataset (or 2D spiral). Plot 500 generated samples — verify both modes survive!
 
-> [!check]- Solution — Ex 2 (Clean 1D Flow Matching in 25 Lines!)
-> ```python
-> import torch, torch.nn as nn, matplotlib.pyplot as plt
-> torch.manual_seed(0)
-> net = nn.Sequential(nn.Linear(2, 64), nn.SiLU(), nn.Linear(64, 64), nn.SiLU(), nn.Linear(64, 1))
-> opt = torch.optim.Adam(net.parameters(), lr=3e-3)
-> for _ in range(2000):
->     x1 = torch.where(torch.rand(256, 1) < 0.5, -1.0, 1.0)  # real data targets
->     z, t = torch.randn_like(x1), torch.rand(256, 1)  # Gaussian noise & random time in [0, 1]
->     xt = (1.0 - t) * z + t * x1  # point along straight path
->     loss = ((net(torch.cat([xt, t], dim=1)) - (x1 - z)) ** 2).mean()  # match velocity (x1 - z)
->     opt.zero_grad(); loss.backward(); opt.step()
-> with torch.no_grad():
->     x, steps = torch.randn(500, 1), 40  # start from pure noise
->     dt = 1.0 / steps  # Euler step size
->     for i in range(steps):
->         t_cur = torch.full_like(x, i * dt)
->         x = x + dt * net(torch.cat([x, t_cur], dim=1))  # step along learned velocity
-> samples = x.squeeze().numpy()
-> left, mid, right = (samples < -0.5).sum(), ((samples >= -0.5) & (samples <= 0.5)).sum(), (samples > 0.5).sum()
-> print(f"Mode counts -> left(<-0.5): {left}, crash([-0.5,0.5]): {mid}, right(>0.5): {right}")
-> plt.hist(samples, bins=40); plt.title("1D Flow Matching Samples (Both Modes Survive!)"); plt.show()
-> ```
-> Expect ~240–260 samples near `-1` and `+1`, ~0 near `0` (same straight-path objective as **π0**).
+> **Solution (Ex 2 (Clean 1D Flow Matching in 25 Lines!)):** [[Diffusion, Flow Matching & GenAI — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ### Day 3 (~30 min) — Robot Action Policies & VLAs
 
@@ -18059,7 +11260,7 @@ print("t=0..1 xt:", xt.squeeze().round(decimals=2).tolist(), "| v*:", v_star.squ
 
 ---
 
-<!-- [65/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/SO-ARM100 & SO-101 Build.md -->
+<!-- [65/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/SO-ARM100 & SO-101 Build.md -->
 
 # SO-ARM100 & SO-101 (`TheRobotStudio/SO-ARM100`)
 
@@ -18118,30 +11319,7 @@ lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robo
 
 - [ ] **Ex 1 (Print/Order + Calibrate):** Assemble leader (hand controller) + follower (motorized) arms and calibrate zero positions/limits in LeRobot.
 
-> [!check]- Solution — Ex 1
-> **1. Ports & permissions (plug one USB at a time):**
-> ```bash
-> lerobot-find-port # e.g. follower=/dev/ttyACM0, leader=/dev/ttyACM1
-> sudo chmod 666 /dev/ttyACM0 /dev/ttyACM1
-> # Permanent: sudo usermod -aG dialout $USER (re-login)
-> ```
-> **2. Motor IDs & baudrates (skip if pre-configured; plug 1 servo at a time):**
-> ```bash
-> lerobot-setup-motors --robot.type=so101_follower --robot.port=/dev/ttyACM0
-> lerobot-setup-motors --teleop.type=so101_leader  --teleop.port=/dev/ttyACM1
-> ```
-> **3. Calibrate mid-range + hard limits (saves JSON to `~/.cache/huggingface/lerobot/calibration/`; reuse exact `--robot.id`/`--teleop.id`):**
-> ```bash
-> lerobot-calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_so101_follower
-> lerobot-calibrate --teleop.type=so101_leader  --teleop.port=/dev/ttyACM1 --teleop.id=my_so101_leader
-> ```
-> **4. Verify teleop (no cameras):**
-> ```bash
-> lerobot-teleoperate \
->   --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_so101_follower \
->   --teleop.type=so101_leader  --teleop.port=/dev/ttyACM1 --teleop.id=my_so101_leader
-> ```
-> **PASS:** follower mirrors leader smoothly with zero buzz, jumps, or inverted joints.
+> **Solution (Ex 1):** [[SO-ARM100 & SO-101 Build — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~50 min) — Record → ACT → Deploy
 
@@ -18155,44 +11333,7 @@ lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robo
 
 - [ ] **Ex 2 (First Real Policy):** Record 50 demos picking up a cube, train **ACT** (Action Chunking with Transformers) on your LOQ/Colab, deploy, measure real success rate, and compare vs your Stage 4 `aloha_sim` results!
 
-> [!check]- Solution — Ex 2
-> **1. Record 50 demos (`top` + `wrist`; randomize cube start; check FPS `≥28 Hz`; add `--dataset.push_to_hub=False` for local-only; keys `→/n` next, `←/r` redo, `ESC/q` save):**
-> ```bash
-> export HF_USER=<your_hf_username>
-> lerobot-record \
->   --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_so101_follower \
->   --robot.cameras="{ top: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, wrist: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }" \
->   --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_so101_leader \
->   --display_data=true --dataset.repo_id=${HF_USER}/so101_cube_pick \
->   --dataset.num_episodes=50 --dataset.episode_time_s=30 --dataset.reset_time_s=10 \
->   --dataset.single_task="Pick up the cube and place it in the target zone"
-> ```
-> **2. Train ACT (use timestamped repo ID or pass `--dataset.no_stamp=true`):**
-> ```bash
-> lerobot-train \
->   --dataset.repo_id=${HF_USER}/so101_cube_pick_YYYYMMDD_HHMMSS \
->   --policy.type=act --output_dir=outputs/train/act_so101_cube \
->   --job_name=act_so101_cube --policy.device=cuda \
->   --steps=100000 --batch_size=8 --save_freq=20000
-> ```
-> **3. Deploy & evaluate (20 trials, exact same camera names/res):**
-> ```bash
-> lerobot-rollout \
->   --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_so101_follower \
->   --robot.cameras="{ top: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, wrist: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }" \
->   --policy.path=outputs/train/act_so101_cube/checkpoints/last/pretrained_model \
->   --strategy.type=episodic --dataset.repo_id=${HF_USER}/rollout_act_so101_cube \
->   --dataset.num_episodes=20 --dataset.single_task="Pick up the cube and place it in the target zone"
-> ```
-> **4. Scoreboard:**
->
-> | Metric | `aloha_sim` (Stage 4) | Real `SO-101` (20) | Likely Gap |
-> |---|---|---|---|
-> | Success % | `___ / 20` | `___ / 20` | Glare, slip, backlash |
-> | Mean time (s) | `___ s` | `___ s` | Camera latency / FPS |
-> | Failure #1 | missed grasp | cube pops out | Add 15–20 edge-case demos |
->
-> *(First real run typically drops `10–25%`; clamp base, cut glare, add `10–20` recovery demos to pass `80%+`.)*
+> **Solution (Ex 2):** [[SO-ARM100 & SO-101 Build — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 ---
 
@@ -18231,7 +11372,7 @@ lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robo
 
 ---
 
-<!-- [66/66] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Humanoid From Scratch Blueprint.md -->
+<!-- [66/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module C - Hardware & Humanoid/C2 - Mechanical CAD & Humanoid/Humanoid From Scratch Blueprint.md -->
 
 # Humanoid From Scratch Blueprint
 
@@ -18285,19 +11426,7 @@ print(f"1-leg hold = {tau_1leg:.1f} Nm | 2-leg squat = {tau_1leg/2:.1f} Nm per l
 
 - [ ] **Ex 2 (Sim-First Design Rule):** Never order a single frame part until your *exact* CAD/URDF (3D blueprint / simulator) model walks stably across uneven ground inside **MuJoCo / Isaac Lab** with randomized mass & pushes!
 
-> [!check]- Solution — Ex 2
-> **Pre-purchase sim-to-real gate (Onshape → URDF/MJCF → MuJoCo / Isaac Lab):**
->
-> | Parameter | Range | Failure Caught |
-> |---|---|---|
-> | Link mass / payload | `±20%` (`CoM ±3 cm`) | Battery weight / infill variance |
-> | Friction $\mu$ | `[0.4, 1.2]` | Tile/carpet/concrete slip |
-> | Kp/Kd & torque cap | `±15%` gains, `±10%` torque | Heating drift & voltage sag |
-> | Action/sensor latency | `5–25 ms` (1–5 ticks) | USB-CAN + Python jitter |
-> | Impulse pushes | `0.5–1.0 m/s` XY every `3–5 s` | Bumps & recovery |
-> | Terrain | `±3–5 cm` bumps, `±8°` ramps | Cracks, rugs, curbs |
->
-> **Pass/fail (1,000 parallel or 100 sequential rollouts):** fall rate `< 2%` (`20 s`); `p99` knee/hip torque **`< 70%`** peak; peak joint velocity `< 80%` no-load at `22.2 V`; `0` self-collisions; mean mechanical + $I^2R$ power matches `~180–250 W` battery target. Fix any failure in **Onshape (₹0)** before ordering actuators.
+> **Solution (Ex 2):** [[Humanoid From Scratch Blueprint — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 2 (~45 min) — Actuator Electronics
 
@@ -18311,23 +11440,7 @@ print(f"1-leg hold = {tau_1leg:.1f} Nm | 2-leg squat = {tau_1leg/2:.1f} Nm per l
 
 - [ ] **Ex 1 (Dissect the BOM):** Clone `berkeley-humanoid-lite` and list its motor KV (RPM per volt speed constant), gearbox ratio, IMU (motion sensor), and onboard compute board — *why* did UC Berkeley pick each part?
 
-> [!check]- Solution — Ex 1
-> **`Berkeley Humanoid Lite` BOM** (`16 kg`, `0.8 m`, `22` DoFs + `2` grippers; `$4,312` US / `$3,236` CN):
->
-> | Subsystem | Exact Part | Cost (US / CN) | Rationale |
-> |---|---|---|---|
-> | **Legs (×10)** | **6512**: MAD **`M6C12` `150 KV`** BLDC (`6811ZZ`) | `$188 / $157` ea (`$1,880 / $1,563`) | Low KV = high torque/A at `24 V`; stocked drone motor |
-> | **Arms (×12)** | **5010**: **`5010`** BLDC | `$136 / $94` ea (`$1,632 / $1,130`) | Lighter arms cut hip/knee inertia & cost |
-> | **Gearbox** | **FDM PLA cycloidal** (`~90%` eff., `~319.5 Nm/rad`, `<0.023 rad` backlash) | `$3–$4 / $1` ea (`200³ mm` bed) | Multi-tooth load sharing survives PLA; cheap swap |
-> | **Driver (×22)** | **`B-G431B-ESC1`** (STM32G4 FOC + CAN) | `$19 / $23` ea | Off-the-shelf at Mouser/DigiKey |
-> | **Encoder (×22)** | **`AS5600`** 12-bit magnetic | `$3 / $1` ea | `0.088°`, non-contact, dirt-proof |
-> | **IMU** | **`BNO085`** 9-DOF (USB via Arduino) | `$13 / $12` | Onboard quaternion fusion vs `$500+` industrial |
-> | **Compute** | **Intel N95 mini PC** + 4× USB-CAN | `$129 + $68` US | `25 Hz` PPO + `250 Hz` comms, no Jetson markup |
-> | **Fieldbus** | **4× `1 Mbps` CAN 2.0** (1/limb, ≤64 nodes) | Included | Differential pair resists BLDC EMI |
-> | **Battery** | **`6S 4000 mAh` LiPo** (`22.2 V` → **`88.8 Wh`**) | `$70 / $81` | `~30 min` runtime (`~178 W` avg), high C-rate |
-> | **Structure** | Al extrusions (torso) + FDM PLA (limbs) | `$39 + $200` US | Stiff spine; light, field-repairable limbs |
->
-> **Torque check:** 1 bent leg at `0.15 m` arm → $\tau = 16 \times 9.81 \times 0.15 = \mathbf{23.5\text{ Nm}}$ (`11.8 Nm/leg` two-leg squat); `6512` walking stays **`~30%`** of peak. *(Verify latest gear ratio/STLs in cloned repo.)*
+> **Solution (Ex 1):** [[Humanoid From Scratch Blueprint — Solutions|Open in solutions/]] *(try 30 min first, then rewrite from memory)*
 
 #### Day 3 (~45 min) — Dissect Humanoid
 
@@ -18378,3 +11491,90 @@ print(f"1-leg hold = {tau_1leg:.1f} Nm | 2-leg squat = {tau_1leg/2:.1f} Nm per l
 ## 5. Next Module
 
 ← [[SO-ARM100 & SO-101 Build]]  |  **Loop back:** [[02. Capstone Progression (Sim to Humanoid)]] — Return to your portfolio roadmap and track every milestone live.
+
+
+---
+
+<!-- [67/68] Google Deepmind Robotics Roadmap/lab-notebook/TEMPLATE.md -->
+
+# Experiment Lab Notebook Entry
+
+*Copy this file for each experiment (15 min/day).*
+
+```markdown
+Question:
+Prediction (and why):
+Setup (commit, config, seed):
+Result (plot or video):
+Was I wrong? Where?
+Next question:
+```
+
+## Quick Checklist Before Logging
+- [ ] Did I predict first before running?
+- [ ] Did I change only **one** variable?
+- [ ] For RL/ML runs, did I use **3+ random seeds** and record the spread?
+- [ ] Did I break it on purpose (latency, noise, wrong mass, or low friction)?
+
+
+---
+
+<!-- [68/68] Google Deepmind Robotics Roadmap/Robotics Roadmap/Module A - Foundations/AI & PyTorch/JAX (jit, grad, vmap).md -->
+
+# JAX (`jit`, `grad`, `vmap`) — Phase 3
+
+*Phase 3 · Weeks 7–8 (June–August 2027) · Goal: Rewrite your pendulum simulator in JAX and batch 1,000 environments on GPU with `vmap`.*
+
+## 1. Introduction
+
+In **Phase 3**, you transition from a single CPU pendulum to **thousands of parallel physics simulations** running together. JAX lets you write plain NumPy-style math and transform it with three pure functions: **`jit`** (compile fast XLA code), **`grad`** (automatic differentiation), and **`vmap`** (vectorize automatically across a batch dimension).
+
+*Note:* **MuJoCo Playground 1.0** uses **PyTorch + RSL-RL** (whereas 0.2 used JAX) — follow the current quickstart, and use this module to master JAX's functional mental model for fast simulation, `MJX`, and research papers.
+
+**Read / clone:** [JAX Documentation](https://docs.jax.dev/) · [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground) · [playground.mujoco.org](https://playground.mujoco.org/)
+
+## 2. Quickstart — Jump Straight to What We're Building
+
+Batch 1,000 pendulum steps at once using `jax.jit` + `jax.vmap` in 6 lines:
+
+```python
+import jax, jax.numpy as jnp
+
+def step(state, u, dt=0.02, g=9.81, L=1.0):
+    th, thd = state
+    thd_next = thd + (-(g / L) * jnp.sin(th) + u) * dt
+    return jnp.array([th + thd_next * dt, thd_next])
+
+batch_step = jax.jit(jax.vmap(step, in_axes=(0, 0)))
+states = jnp.zeros((1000, 2))
+print(batch_step(states, jnp.ones(1000)).shape)  # (1000, 2)
+```
+
+## 3. Milestones (Phase 3 · Weeks 7–8)
+
+### Week 7 — `jit` & `grad`
+
+- [ ] Read the [JAX Quickstart & Sharp Bits](https://docs.jax.dev/en/latest/quickstart.html) (why functions must be pure — no in-place array edits).
+- [ ] **Ex 1:** Differentiate a 1-step pendulum rollout with `jax.grad` and verify it matches finite differences.
+- [ ] **Break it on purpose:** Put a Python `print()` or in-place mutation inside a `@jax.jit` function and observe what happens.
+
+### Week 8 — `vmap` & Parallel Rollouts
+
+- [ ] **Ex 2:** Rewrite your Phase 2 pendulum simulator in JAX and benchmark 1 env vs 1,024 batched envs with `jax.vmap` + `jax.lax.scan`.
+- [ ] Compare speed against your NumPy loop and record the result in your lab notebook.
+- [ ] **Gate:** 3-seed check running cleanly with `jax.random.PRNGKey`, documented with speed plot.
+
+## 4. Key Terms Used
+
+| Term | Plain-English meaning |
+|---|---|
+| `jax.jit` | Compiles a pure Python function into fast fused machine/GPU code (XLA) |
+| `jax.grad` | Computes exact derivative of a scalar-output function automatically |
+| `jax.vmap` | Automatically vectorizes a single-example function over a batch axis |
+| `jax.lax.scan` | Fast compiled loop for stepping physics over time without Python overhead |
+| `PRNGKey` | Explicit random seed state required for reproducible parallel JAX runs |
+| `Purity` | No hidden global state or in-place mutations inside traced functions |
+
+## 5. Next Module
+
+← [[Backprop & Neural Nets (micrograd)]]  |  **Next:** [[MuJoCo Playground]] — Run Unitree G1 walking with Playground 1.0 (PyTorch + RSL-RL).
