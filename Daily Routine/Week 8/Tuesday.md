@@ -1,16 +1,16 @@
 ### Morning Routine
 
-- [x] Tom Morrison 5 Min Morning Mobility
+- [ ] Tom Morrison 5 Min Morning Mobility
 
-### Full Stack Developer Roadmap
+### [[Developer.canvas|Full Stack Developer Roadmap]]
 
-- [ ] [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]] — Day 2 *(`Track A / B / C`)*
+- [ ] Track A — [[FastAPI, Pydantic v2 & REST Design]]
+- [ ] Track C1 — [[C1.1 Real-Name Check-In & Man-Day Engine]]
 
-### Google Deepmind Robotics Roadmap
+### [[Roboticist.canvas|Google Deepmind Robotics Roadmap]]
 
-- [x] [Feynman's Lectures Vol 1](https://www.feynmanlectures.caltech.edu/) — Probability (40 mins in) *(`Track A1` · ISLP Ch. 4 bridge)*
-- [x] [[01. Hardware & Compute Setup (LOQ + RPi 5)]] — Day 2
-- [x] [[Linear Algebra & 3D Transforms]] — Day 2 *(`Track A1` · 3B1B Ch. 5–7 + Ch. 9 Dot Products)*
+- [ ] Track A1 — [[Probability & Estimation]]
+- [ ] Track B1 — [[ROS 2 Jazzy Core]]
 
 ### Superhuman Roadmap
 

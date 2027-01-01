@@ -2,9 +2,15 @@
 
 - [ ] Tom Morrison 5 Min Morning Mobility
 
-### Google Deepmind Robotics Roadmap
+### [[Developer.canvas|Full Stack Developer Roadmap]]
 
-- [ ] [[01. Hardware & Compute Setup (LOQ + RPi 5)]] — Day 3 *(`Track B3 / B6` · Local PPE YOLO + RPi 5 & Pi 5 Cam)*
+- [ ] Track A — [[React 18, TypeScript & Tailwind CSS]]
+- [ ] Track C1 — [[C1.1 Real-Name Check-In & Man-Day Engine]]
+
+### [[Roboticist.canvas|Google Deepmind Robotics Roadmap]]
+
+- [ ] Track A3 — [[Perceptron & Gradient Descent]]
+- [ ] Track B3 — [[OpenCV & Camera Calibration]]
 
 ### Superhuman Roadmap
 
