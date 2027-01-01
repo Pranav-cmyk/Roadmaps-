@@ -1,6 +1,18 @@
 # PostgreSQL, SQLAlchemy 2.0 & Alembic
 
-Both startups store **relational, auditable truth** — SCARF freezes completed workout snapshots, and Gaurav computes **certified RA billing** (Running Account payouts) from immutable attendance logs. Use SQLAlchemy 2.0 `select()` + `.where()`, push aggregations (`GROUP BY`, `SUM`) into PostgreSQL, change tables strictly through **Alembic** migrations (never `create_all()` in prod), and store money (**₹**) as **integer paise** (`BIGINT`) or `NUMERIC(14, 2)` — never `float`.
+*1-Week Module · Track A · Goal: Model normalized tables, run reviewed Alembic migrations, and aggregate headcount/RA billing in one SQL round-trip.*
+
+## 1. Introduction
+
+Both startups store **relational, auditable truth** — **SCARF** freezes completed workout snapshots so later card edits never rewrite history, and **Con-Fin-Ops** computes certified **RA billing** (Running Account payouts) from immutable attendance logs.
+
+This module shows you how to write clean SQLAlchemy 2.0 `select()` + `.where()` queries, push aggregations (`GROUP BY`, `SUM`) into PostgreSQL, change tables strictly through **Alembic** migrations (never `create_all()` in prod), and store money (**₹**) as **integer paise** (`BIGINT`) or `NUMERIC(14, 2)` — never `float`.
+
+**Read / clone:** [FastAPI SQL Tutorial](https://fastapi.tiangolo.com/tutorial/sql-databases/) · [SCARF `models.py` & `alembic/`](https://github.com/Pranav-cmyk/scarf-platform)
+
+## 2. Quickstart — Jump Straight to What We're Building
+
+One typed SQLAlchemy 2.0 query counts verified workers per trade straight inside PostgreSQL:
 
 ```python
 stmt = (
@@ -10,51 +22,23 @@ stmt = (
 )
 ```
 
-**Read / clone:** [FastAPI SQL Tutorial](https://fastapi.tiangolo.com/tutorial/sql-databases/) · [SCARF `models.py` & `alembic/`](https://github.com/Pranav-cmyk/scarf-platform)
+Expected output: `[("Mason", 42), ("Carpenter", 19), ("MEP", 14)]` in a single fast SQL round-trip (zero N+1 loops).
 
-### Terms used here
+## 3. Daily Milestones (1-Week Module)
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `ORM` (`SQLAlchemy 2.0`) | Object-Relational Mapper — maps Python classes to PostgreSQL tables |
-| `Alembic` | Schema migration tool tracking every table change like Git commits |
-| `target_metadata` | Tells Alembic which SQLAlchemy models to diff for autogenerate |
-| `alembic upgrade head` | Applies every pending migration up to the latest version |
-| `FK` (`ForeignKey`) | Link guaranteeing a child row points to a real parent row |
-| `ON DELETE CASCADE` | Deleting a parent automatically wipes its linked child rows |
-| `ON DELETE SET NULL` | Deleting a parent clears the FK link (`NULL`) while keeping history intact |
-| `ON DELETE RESTRICT` | Blocks deleting a parent row if historical child rows still reference it |
-| `normalization` | Splitting repeated data into linked tables so facts live in one place |
-| `UniqueConstraint` | DB rule stopping duplicate rows (e.g., same `employee_code` on one site) |
-| `CheckConstraint` | DB rule enforcing valid values (`daily_rate_paise > 0`, allowed statuses) |
-| `idempotency_key` | Unique event ID ensuring repeated gate scans never insert duplicate rows |
-| `BIGINT` / `NUMERIC(14, 2)` | Exact SQL number types safe for money (unlike floating-point `float`) |
-| `paise` | 1/100th of an Indian Rupee (`₹650.50` = `65050` integer paise) |
-| `RA billing` | Running Account billing — periodic progress-based contractor payment |
-| `Mapped[...]` | SQLAlchemy 2.0 typed column declaration matching Python type hints |
-| `GROUP BY` / `SUM` | SQL aggregation grouping rows by trade/subcontractor inside Postgres |
-| `COUNT(CASE WHEN ... END)` | Conditional SQL count computing multiple status totals in one scan |
-| `N+1 query` | Performance bug running 1 query per row inside a Python loop |
-| `UUID` | Universally Unique Identifier — random 128-bit primary key |
-| `Index` | Sorted lookup structure speeding up filtered `WHERE` queries |
-| `snapshot_json` | Frozen copy of workout data saved at completion so later edits don't rewrite past logs |
+#### Day 1 (~45 min) — Relational Keys & `ON DELETE` Safety
 
----
-
-### Daily milestones
-
-#### Day 1 (~45 min) — Relational Keys & Constraints
-
-- [ ] Watch [Relational Database Design — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=26ls5lNiijk) (FKs (foreign keys), `CASCADE` vs `SET NULL`, normalization, ~25 min).
-- [ ] Watch [PostgreSQL Full Course — freeCodeCamp (4h)](https://www.youtube.com/watch?v=qw--VYLpxG4) (or [PostgreSQL Beginner Tutorial](https://www.youtube.com/watch?v=SpfIwlAYaKk)) (`CREATE TABLE`, `GROUP BY`, ~20 min).
+- [ ] Watch [Relational Database Design — Full Course (freeCodeCamp)](https://www.youtube.com/watch?v=26ls5lNiijk) **(Part 1: ~0:00–0:25 — FKs (foreign keys), `CASCADE` vs `SET NULL`, normalization)**.
+- [ ] Watch [PostgreSQL Full Course — freeCodeCamp (4h)](https://www.youtube.com/watch?v=qw--VYLpxG4) **(Part 1: ~0:00–0:20 — `CREATE TABLE`, `GROUP BY`; remaining hours optional reference)** (or [PostgreSQL Beginner Tutorial](https://www.youtube.com/watch?v=SpfIwlAYaKk)).
 - [ ] Focus on `ON DELETE SET NULL` (preserves history when a parent is deleted) and `BIGINT` paise (exact integer money).
-- [ ] Inspect `0001_initial.py` (**Ex 1**).
 
 > **Why it matters:** A single wrong `CASCADE` rule can wipe months of completed workouts or auditable billing records when someone deletes a card or archives a worker.
 
 **Try it:**
 
 - [ ] Inspect `backend/alembic/versions/0001_initial.py` in `scarf-platform` and note how `ON DELETE SET NULL` protects workout history.
+
+*Check SCARF's very first migration to see how real production schemas protect history:*
 
 > [!check]- Solution — Ex 1 (`ON DELETE SET NULL` Check)
 > ```bash
@@ -64,18 +48,25 @@ stmt = (
 > - `ondelete="SET NULL"` + `snapshot_json` keeps completed sessions intact with `node_id = NULL`.
 > - **Con-Fin-Ops:** use `RESTRICT` or `SET NULL` on `attendance_logs` / `safety_tickets` so archiving a worker never alters RA billing.
 
-#### Day 2 (~45 min) — SQLAlchemy 2.0 & Alembic
+#### Day 2 (~45 min) — SQLAlchemy 2.0 Models & Alembic Intro
 
-- [ ] Watch [FastAPI Part 15: PostgreSQL & Alembic (Corey Schafer)](https://www.youtube.com/watch?v=e8NnDz8uT7o) (~20 min).
-- [ ] Watch [FastAPI with SQLAlchemy 2, Alembic & Postgres](https://www.youtube.com/watch?v=gg7AX1iRnmg) (`Mapped[...]`, `select()`, ~15 min).
-- [ ] Watch [Alembic Intro — Migrations & Autogenerate](https://www.youtube.com/watch?v=i9RX03zFDHU) (~10 min) — focus on `target_metadata` and always reviewing autogenerated scripts.
-- [ ] Migrate the 4 core tables (**Ex 2**) and run the conditional headcount query (**Ex 3**).
+- [ ] Watch [FastAPI Part 15: PostgreSQL & Alembic (Corey Schafer)](https://www.youtube.com/watch?v=e8NnDz8uT7o) (~0:00–0:20).
+- [ ] Watch [FastAPI with SQLAlchemy 2, Alembic & Postgres](https://www.youtube.com/watch?v=gg7AX1iRnmg) (`Mapped[...]`, `select()` — ~0:00–0:15).
+- [ ] Watch [Alembic Intro — Migrations & Autogenerate](https://www.youtube.com/watch?v=i9RX03zFDHU) (~0:00–0:10) — focus on `target_metadata` and always reviewing autogenerated scripts.
 
 > **Why it matters:** Always reviewing Alembic migrations catches accidental column drops before they ever hit live data.
+
+#### Day 3 (~45 min) — Migrate the 4 Core Con-Fin-Ops Tables
+
+- [ ] Add `sites`, `workers`, `attendance_logs`, and `safety_tickets` with `UniqueConstraint`, `CheckConstraint`, and composite indexes.
+
+> **Why it matters:** Database-level constraints reject negative pay rates, duplicate badge scans, and invalid ticket statuses even if a script bypasses FastAPI.
 
 **Try it:**
 
 - [ ] Design 4 normalized (non-duplicated) tables for Gaurav's Startup: `sites`, `workers`, `attendance_logs`, and `safety_tickets` — generate and apply your first Alembic migration (`alembic upgrade head`).
+
+*Drop these 4 typed SQLAlchemy 2.0 models in and apply your first clean Alembic migration:*
 
 > [!check]- Solution — Ex 2 (SQLAlchemy 2.0 Models + Alembic)
 > ```python
@@ -152,7 +143,17 @@ stmt = (
 > alembic current
 > ```
 
+#### Day 4 (~35 min) — Conditional Aggregation Query (Zero N+1)
+
+- [ ] Replace any Python-loop counting with one `COUNT(CASE WHEN ... END)` SQLAlchemy query returning `GREEN / RED / ABSENT` + certified paise.
+
+> **Why it matters:** Aggregating inside PostgreSQL stays fast at 50,000 rows while a Python N+1 loop grinds a dashboard to a halt.
+
+**Try it:**
+
 - [ ] Write a single SQLAlchemy 2.0 query returning daily `GREEN / RED / ABSENT` headcount grouped by `subcontractor` and `trade` (no N+1 loop!).
+
+*Compute headcount AND certified rupee payouts in a single clean SQL scan:*
 
 > [!check]- Solution — Ex 3 (Conditional Aggregation Query)
 > ```python
@@ -187,6 +188,40 @@ stmt = (
 > ```
 > Single SQL round-trip (`COUNT(CASE WHEN ... END)`), zero N+1 queries, exact integer paise.
 
----
+#### Day 5 (~20 min) — Quick Wrap & Migration Check
+
+- [ ] Run `alembic current` and confirm all money columns use `BigInteger` (never `Float`).
+- [ ] Save one terminal screenshot of your headcount query output for your weekly review.
+
+> **Why it matters:** Verified migrations and exact integer money math are the bedrock before you add auth, roles, and security tests next week.
+
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `ORM` (`SQLAlchemy 2.0`) | Object-Relational Mapper — maps Python classes to PostgreSQL tables |
+| `Alembic` | Schema migration tool tracking every table change like Git commits |
+| `target_metadata` | Tells Alembic which SQLAlchemy models to diff for autogenerate |
+| `alembic upgrade head` | Applies every pending migration up to the latest version |
+| `FK` (`ForeignKey`) | Link guaranteeing a child row points to a real parent row |
+| `ON DELETE CASCADE` | Deleting a parent automatically wipes its linked child rows |
+| `ON DELETE SET NULL` | Deleting a parent clears the FK link (`NULL`) while keeping history intact |
+| `ON DELETE RESTRICT` | Blocks deleting a parent row if historical child rows still reference it |
+| `normalization` | Splitting repeated data into linked tables so facts live in one place |
+| `UniqueConstraint` | DB rule stopping duplicate rows (e.g., same `employee_code` on one site) |
+| `CheckConstraint` | DB rule enforcing valid values (`daily_rate_paise > 0`, allowed statuses) |
+| `idempotency_key` | Unique event ID ensuring repeated gate scans never insert duplicate rows |
+| `BIGINT` / `NUMERIC(14, 2)` | Exact SQL number types safe for money (unlike floating-point `float`) |
+| `paise` | 1/100th of an Indian Rupee (`₹650.50` = `65050` integer paise) |
+| `RA billing` | Running Account billing — periodic progress-based contractor payment |
+| `Mapped[...]` | SQLAlchemy 2.0 typed column declaration matching Python type hints |
+| `GROUP BY` / `SUM` | SQL aggregation grouping rows by trade/subcontractor inside Postgres |
+| `COUNT(CASE WHEN ... END)` | Conditional SQL count computing multiple status totals in one scan |
+| `N+1 query` | Performance bug running 1 query per row inside a Python loop |
+| `UUID` | Universally Unique Identifier — random 128-bit primary key |
+| `Index` | Sorted lookup structure speeding up filtered `WHERE` queries |
+| `snapshot_json` | Frozen copy of workout data saved at completion so later edits don't rewrite past logs |
+
+## 5. Next Module
 
 ← [[FastAPI, Pydantic v2 & REST Design]]  |  **Next:** [[Auth, RBAC, Security & Firewalls]] — Lock down every endpoint, cookie, secret, and tenant boundary using OWASP-grade security.

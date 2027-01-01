@@ -1,42 +1,39 @@
 # SO-ARM100 & SO-101 (`TheRobotStudio/SO-ARM100`)
 
-This note covers your recommended first real-world robot arm build (~$120) — walking through assembly, servo ID setup, calibration, 50-demo recording, and deploying an AI policy (`ACT` / `SmolVLA`) via `lerobot`.
+*1-Week Module · Module C2 — Mechanical CAD & Humanoid · Goal: Assemble, calibrate, record 50 demos, and deploy your first real-world `ACT` policy on a ~$120 desktop robot arm.*
+
+---
+
+## 1. Introduction
+
+This module covers your recommended first real-world robot arm build (~$120) — walking through assembly, servo ID setup, calibration, 50-demo recording, and deploying an AI policy (`ACT` / `SmolVLA`) via `lerobot`.
 
 > **Recommended FIRST Real-Hardware Build (~$120).** X post #06 — plugs straight into **`lerobot`**, **`mujoco_playground`**, and **`robotics-antigravity-plugin`**.
 
-### Terms used here
-
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `SO-ARM100` / `SO-101` | Open-source ~$120 3D-printed desk robot arm (leader + follower pair) |
-| `Leader` / `Follower` | Hand-guided controller arm (leader) that teaches the motorized arm (follower) |
-| `lerobot` | Hugging Face open-source library for recording demos, training, & running robot AI |
-| `ACT` | Action Chunking with Transformers — policy predicting smooth multi-step motions |
-| `SmolVLA` / `VLA` | Compact Vision-Language-Action model turning camera frames + text into motor moves |
-| `Teleop` | Teleoperation — steering the robot live with your hand to collect training demos |
-| `STS3215` | Feetech smart serial bus servo used in SO-101 joints |
-| `Daisy-chaining` | Plugging servos end-to-end along one shared cable instead of individual wires |
-| `ID` / `Baudrate` | Unique joint address (`1–6`) and serial data speed |
-| `PSU` | Power Supply Unit (leader and follower use different voltage/current supplies) |
-| `BOM` / `STL` | Bill of Materials (parts list) / 3D-printable mesh files |
-| `Strain relief` | Clamping cables so tugs don't snap fragile servo plugs |
-| `/dev/ttyACM0` | Linux USB-serial device file representing one plugged-in arm |
-| `chmod 666` / `dialout` | Quick vs permanent Linux permission allowing access to USB-serial ports |
-| `FPS` (`Hz`) | Frames Per Second (camera rate; `≥28 Hz` prevents choppy policies) |
-| `JSON` | Simple text file saving each arm's calibrated zero angle and limits |
-| `cuda` | NVIDIA GPU acceleration mode for fast model training |
-| `Checkpoint` | Saved trained model snapshot (`last` = final training step) |
-| `aloha_sim` | Simulated two-arm manipulation benchmark from Stage 4 |
-| `Backlash` | Tiny gear slop causing slight play when changing direction |
-| `LOQ` / `Colab` | Your local laptop GPU / Google Colab cloud GPU |
-
-### Why Arm First, Humanoid Second
-
 A desk-bolted arm **never falls and shatters \$500 of legs** while debugging policies. Master calibration, teleop (live hand-steering), 50-demo recording, and ACT/SmolVLA (vision-language-action) deployment on **SO-101** first.
 
-**Read / clone:** [SO-ARM100 / SO-101 (`TheRobotStudio/SO-ARM100`)](https://github.com/TheRobotStudio/SO-ARM100) · [LeRobot SO-101 Setup Guide](https://huggingface.co/docs/lerobot/en/so101)
+**How this builds toward Sim → Humanoid:** SO-101 lets you close the entire real-world robotics loop—hardware bring-up → teleop dataset → training → rollout evaluation—for ~$120 on a desk before scaling those exact same habits to a full bipedal humanoid.
 
-### Daily milestones
+---
+
+## 2. Quickstart — Jump Straight to What We're Building
+
+Once your two USB arms are plugged in, this 3-command sequence finds the ports, calibrates both arms, and starts live leader → follower teleoperation:
+
+```bash
+lerobot-find-port
+lerobot-calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_so101_follower
+lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_so101_follower \
+  --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_so101_leader
+```
+
+*Expected output:* The motorized follower arm mirrors your hand-guided leader arm smoothly with zero buzzing, jumps, or inverted joints.
+
+---
+
+## 3. Daily Milestones (1-Week Module)
+
+**Read / clone:** [SO-ARM100 / SO-101 (`TheRobotStudio/SO-ARM100`)](https://github.com/TheRobotStudio/SO-ARM100) · [LeRobot SO-101 Setup Guide](https://huggingface.co/docs/lerobot/en/so101)
 
 #### Day 1 (~45 min) — Hardware & Tolerances
 
@@ -135,5 +132,35 @@ A desk-bolted arm **never falls and shatters \$500 of legs** while debugging pol
 > *(First real run typically drops `10–25%`; clamp base, cut glare, add `10–20` recovery demos to pass `80%+`.)*
 
 ---
+
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `SO-ARM100` / `SO-101` | Open-source ~$120 3D-printed desk robot arm (leader + follower pair) |
+| `Leader` / `Follower` | Hand-guided controller arm (leader) that teaches the motorized arm (follower) |
+| `lerobot` | Hugging Face open-source library for recording demos, training, & running robot AI |
+| `ACT` | Action Chunking with Transformers — policy predicting smooth multi-step motions |
+| `SmolVLA` / `VLA` | Compact Vision-Language-Action model turning camera frames + text into motor moves |
+| `Teleop` | Teleoperation — steering the robot live with your hand to collect training demos |
+| `STS3215` | Feetech smart serial bus servo used in SO-101 joints |
+| `Daisy-chaining` | Plugging servos end-to-end along one shared cable instead of individual wires |
+| `ID` / `Baudrate` | Unique joint address (`1–6`) and serial data speed |
+| `PSU` | Power Supply Unit (leader and follower use different voltage/current supplies) |
+| `BOM` / `STL` | Bill of Materials (parts list) / 3D-printable mesh files |
+| `Strain relief` | Clamping cables so tugs don't snap fragile servo plugs |
+| `/dev/ttyACM0` | Linux USB-serial device file representing one plugged-in arm |
+| `chmod 666` / `dialout` | Quick vs permanent Linux permission allowing access to USB-serial ports |
+| `FPS` (`Hz`) | Frames Per Second (camera rate; `≥28 Hz` prevents choppy policies) |
+| `JSON` | Simple text file saving each arm's calibrated zero angle and limits |
+| `cuda` | NVIDIA GPU acceleration mode for fast model training |
+| `Checkpoint` | Saved trained model snapshot (`last` = final training step) |
+| `aloha_sim` | Simulated two-arm manipulation benchmark from Stage 4 |
+| `Backlash` | Tiny gear slop causing slight play when changing direction |
+| `LOQ` / `Colab` | Your local laptop GPU / Google Colab cloud GPU |
+
+---
+
+## 5. Next Module
 
 ← [[Strength & Materials for Robots]]  |  **Next:** [[Humanoid From Scratch Blueprint]] — Scale your proven pipeline into the full bipedal humanoid blueprint.

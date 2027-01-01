@@ -1,4 +1,9 @@
 # Robotics Synergy Bridge (Shared CV & Edge)
+*1-Week Module · Track D · Goal: Write one framework-agnostic detector class and reuse it across FastAPI & ROS 2*
+
+---
+
+## 1. Introduction
 
 This bridge lets you double-count **Gaurav's Startup vision & edge** engineering directly into **Google DeepMind Robotics** so you build one clean detector class and reuse it across both web APIs and ROS 2 robots.
 
@@ -12,38 +17,34 @@ This bridge lets you double-count **Gaurav's Startup vision & edge** engineering
 
 **Read / clone:** Open [`Roboticist.canvas`](../../Google%20Deepmind%20Robotics%20Roadmap/Roboticist.canvas) · [[02. Capstone Progression (Sim to Humanoid)]]
 
-### Terms used here
+---
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `CV` | Computer Vision — teaching software to interpret camera images |
-| `RTSP` | Real-Time Streaming Protocol used by live IP security cameras |
-| `OpenCV` (`bgr8`) | Image library storing color frames in Blue-Green-Red 8-bit format |
-| `YOLO` / `YOLOv10n` | Fast real-time object detector (`n` = nano, smallest/fastest variant) |
-| `PPE` | Personal Protective Equipment (helmets, reflective vests) |
-| `ONNX` | Portable model format running fast across CPUs, GPUs, and Raspberry Pi |
-| `TensorRT` | NVIDIA optimizer accelerating models on your RTX 4060 GPU |
-| `FP16` / `INT8` / `FP32` | Number precision levels (`INT8` smallest/fastest, `FP32` full precision) |
-| `SAM 2` | Segment Anything Model 2 — pixel-accurate video/image masking model |
-| `ARM64` | CPU architecture used by Raspberry Pi 5 (different from x86 laptops) |
-| `RPi 5` / `VRAM` / `RAM` | Raspberry Pi 5 / GPU video memory / system memory |
-| `FPS` / `ms` | Frames Per Second / milliseconds per frame |
-| `p50` / `p95` | Median latency / worst 5% tail latency (catches slow spikes) |
-| `SLA` | Service Level Agreement — target speed limit (here ≤300 ms alerts) |
-| `ROS 2` (`Jazzy`) | Robot Operating System 2 (Jazzy release) — pub/sub robot messaging |
-| `pub/sub` | Publish/Subscribe — sender posts messages to a topic without knowing listeners |
-| `CvBridge` | ROS 2 helper converting `sensor_msgs/Image` into OpenCV numpy arrays |
-| `bbox_xyxy` | Bounding box rectangle `(left, top, right, bottom)` pixel coordinates |
-| `dataclass` | Lightweight typed Python container holding structured detection records |
-| `CMake` | Build tool compiling C++ robotics packages |
+## 2. Quickstart — Jump Straight to What We're Building
+
+See the tiny shared `Detection` contract that plugs cleanly into both FastAPI JSON responses and ROS 2 topics:
+
+```python
+from dataclasses import asdict, dataclass
+
+@dataclass(frozen=True)
+class Detection:
+    label: str; confidence: float; bbox_xyxy: tuple[int, int, int, int]
+
+print(asdict(Detection("no_helmet", 0.91, (120, 48, 210, 165))))
+```
+
+**Expected output:** `{'label': 'no_helmet', 'confidence': 0.91, 'bbox_xyxy': (120, 48, 210, 165)}`
 
 ---
 
-### Daily milestones
+## 3. Daily Milestones (1-Week Module)
 
-#### Day 1 (~45 min) — One Vision Pipeline
+> [!tip] Pacing Rule
+> Every video session stays **≤ 55 min**. Multi-hour courses below are sliced into short `15 min` parts — stop at the slice marker and resume another week if needed.
 
-- [ ] Watch [OpenCV Python Course (3h 26m)](https://www.youtube.com/watch?v=TMqH2fYhxh0) (~15 min).
+### Day 1 (~45 min) — One Vision Pipeline
+
+- [ ] Watch [OpenCV Python Course (3h 26m)](https://www.youtube.com/watch?v=TMqH2fYhxh0) — *Part 1: `0:00–0:15` core frame pipeline* (~15 min).
 - [ ] Watch [Train YOLOv10 on Custom Dataset](https://www.youtube.com/watch?v=PD3r4EyE8Pk) (~15 min).
 - [ ] Watch [Export YOLO to ONNX & TensorRT](https://www.youtube.com/watch?v=KGHYU-MKYeE) (~15 min; ref: [Segment Videos Using SAM 2 + Python](https://www.youtube.com/watch?v=E0dErcGdyhU)).
 - [ ] Keep `detect(frame_bgr) -> list[Detection]` framework-agnostic (zero FastAPI or ROS imports inside the detector).
@@ -81,11 +82,11 @@ This bridge lets you double-count **Gaurav's Startup vision & edge** engineering
 > ```
 > Track `p95` tail latency against Gaurav's ~300 ms alert SLA.
 
-#### Day 2 (~40 min) — One Edge Box (RPi 5)
+### Day 2 (~40 min) — One Edge Box (RPi 5)
 
 - [ ] Watch [Install ROS 2 Jazzy on Raspberry Pi 5](https://www.youtube.com/watch?v=Vl9tkUv7Y7o) (~15 min).
-- [ ] Watch [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) (pub/sub (publish/subscribe), ~15 min).
-- [ ] Watch [Docker — Full DevOps Course (freeCodeCamp)](https://www.youtube.com/watch?v=rjjES5IsPdg) (ARM64 (Pi CPU architecture), ~10 min).
+- [ ] Watch [Learn ROS 2: Beginner to Advanced (2h 37m)](https://www.youtube.com/watch?v=HJAE5Pk8Nyw) — *Part 1: `0:00–0:15` pub/sub (publish/subscribe)* (~15 min).
+- [ ] Watch [Docker — Full DevOps Course (freeCodeCamp)](https://www.youtube.com/watch?v=rjjES5IsPdg) — *Part 1: ARM64 (Pi CPU architecture)* (~10 min).
 - [ ] Publish `Detection` dataclasses to ROS 2 without duplicating inference code (**Ex 2**).
 
 > **Why it matters:** Tracking `p95` tail latency on ARM64 early tells you immediately whether `YOLOv10n` meets Gaurav's ≤300 ms SLA before buying field boxes.
@@ -160,5 +161,34 @@ This bridge lets you double-count **Gaurav's Startup vision & edge** engineering
 > ```
 
 ---
+
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `CV` | Computer Vision — teaching software to interpret camera images |
+| `RTSP` | Real-Time Streaming Protocol used by live IP security cameras |
+| `OpenCV` (`bgr8`) | Image library storing color frames in Blue-Green-Red 8-bit format |
+| `YOLO` / `YOLOv10n` | Fast real-time object detector (`n` = nano, smallest/fastest variant) |
+| `PPE` | Personal Protective Equipment (helmets, reflective vests) |
+| `ONNX` | Portable model format running fast across CPUs, GPUs, and Raspberry Pi |
+| `TensorRT` | NVIDIA optimizer accelerating models on your RTX 4060 GPU |
+| `FP16` / `INT8` / `FP32` | Number precision levels (`INT8` smallest/fastest, `FP32` full precision) |
+| `SAM 2` | Segment Anything Model 2 — pixel-accurate video/image masking model |
+| `ARM64` | CPU architecture used by Raspberry Pi 5 (different from x86 laptops) |
+| `RPi 5` / `VRAM` / `RAM` | Raspberry Pi 5 / GPU video memory / system memory |
+| `FPS` / `ms` | Frames Per Second / milliseconds per frame |
+| `p50` / `p95` | Median latency / worst 5% tail latency (catches slow spikes) |
+| `SLA` | Service Level Agreement — target speed limit (here ≤300 ms alerts) |
+| `ROS 2` (`Jazzy`) | Robot Operating System 2 (Jazzy release) — pub/sub robot messaging |
+| `pub/sub` | Publish/Subscribe — sender posts messages to a topic without knowing listeners |
+| `CvBridge` | ROS 2 helper converting `sensor_msgs/Image` into OpenCV numpy arrays |
+| `bbox_xyxy` | Bounding box rectangle `(left, top, right, bottom)` pixel coordinates |
+| `dataclass` | Lightweight typed Python container holding structured detection records |
+| `CMake` | Build tool compiling C++ robotics packages |
+
+---
+
+## 5. Next Module
 
 ← [[DSA Interview Track (Lean)]]  |  **Loop back:** [[00. Parallel Execution Hub (SCARF + Gaurav + Robotics)]] — Keep all three tracks moving together every week.

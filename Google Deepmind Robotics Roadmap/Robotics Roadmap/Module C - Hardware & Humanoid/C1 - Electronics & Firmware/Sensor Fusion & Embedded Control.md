@@ -1,43 +1,36 @@
 # Sensor Fusion & Embedded Buses (I2C / SPI / CAN)
 
-This note explains why robots move from short-range chip buses (`I2C`/`SPI`) to noise-proof **CAN bus**, and shows how to blend a drifting gyroscope with a shaky accelerometer using complementary and Extended Kalman filters (EKF).
+*1-Week Module · Module C1 — Electronics & Firmware · Goal: Replace drifting raw IMU angles with an adaptive 2-state EKF and understand why humanoids run 1 kHz CAN bus.*
 
-### Terms used here
+---
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `I2C` | Short-range (`<30 cm`) 2-wire sensor bus; picks up noise near motors |
-| `SPI` | Faster 4-wire short-range chip-to-chip bus (still vulnerable over long cables) |
-| `CAN` / `CAN-FD` | Controller Area Network (Flexible Data-rate) — noise-proof twisted-pair robot bus |
-| `Differential signaling` | Sending data as the voltage *difference* between two wires so noise cancels out |
-| `120 Ω termination` | Resistors at both ends of a CAN cable absorbing echoes/reflections |
-| `EMI` | Electromagnetic Interference — electrical noise sprayed out by motor switching wires |
-| `IMU` | Inertial Measurement Unit — chip combining gyroscope + accelerometer |
-| `Gyro` (`ω_k`) | Gyroscope measuring spin rate (`°/s` or `rad/s`); smooth short-term, drifts over time |
-| `Accel` (`a`) | Accelerometer sensing gravity + bumps; noisy short-term, knows "down" long-term |
-| `Drift` / `Bias` (`b`, `x1`) | Tiny steady gyro offset that adds up into big tilt errors over seconds |
-| `Complementary filter` (`α`) | Quick blend: `α` fraction of gyro + `(1 - α)` fraction of accelerometer |
-| `θ_k`, `Δt`, `f_s` | Estimated angle; loop time step (`1 / f_s`); sampling rate in `Hz` (loops/sec) |
-| `τ`, `f_c` | Time constant pulling drift back; cutoff frequency separating gyro vs accel trust |
-| `High-pass` / `Low-pass` | Trusting fast swings (gyro) vs slow steady pull (gravity from accel) |
-| `atan2` / `NaN` | Safe full-circle (`±180°`) angle math avoiding "Not a Number" errors |
-| `Kalman Filter` / `EKF` | Optimal predict-then-update estimator; Extended KF handles curved/nonlinear math |
-| `Q`, `R`, `R_eff` | Process noise (trust in prediction) vs measurement noise (trust in sensor) |
-| `Adaptive R` | Raising `R` temporarily during shakes so the filter ignores fake tilt spikes |
-| `‖a‖ - 1g` | Difference between measured total acceleration and normal standing gravity (`1g`) |
-| `S`, `K0, K1`, `inn` | Innovation variance (`p00 + R`), Kalman gains (trust weights), error (`meas - pred`) |
-| `p00, p01, p11` | Uncertainty (covariance) numbers tracking confidence in `[angle, bias]` |
-| `RMS` error | Root-Mean-Square average error (flags large spikes harder than a plain average) |
-| `Quaternion` (`[w,x,y,z]`) | 4-number 3D rotation format that avoids angle-flip lock bugs |
-| `Gimbal lock` | Losing a rotation axis when Euler tilt angles hit `±90°` pitch |
-| `PID` (`D` term) | Feedback controller; the Derivative (`D`) term amplifies sensor jitter unless filtered |
-| `RL` | Reinforcement Learning policy balancing and walking the robot |
+## 1. Introduction
 
-### Why Humanoids Use CAN Bus (Not USB/I2C)
+This module explains why robots move from short-range chip buses (`I2C`/`SPI`) to noise-proof **CAN bus**, and shows how to blend a drifting gyroscope with a shaky accelerometer using complementary and Extended Kalman filters (EKF).
 
 I2C (short-range 2-wire sensor bus) fails past ~30 cm near noisy BLDC (brushless DC) motor wires. **CAN / CAN-FD** (noise-proof robot network) uses twisted-pair differential signaling so 20+ joints talk reliably at **1 kHz** across limbs with built-in error checking.
 
-### Daily milestones
+**How this builds toward Sim → Humanoid:** Every bipedal balance loop—PID or RL—depends on a clean, low-latency body tilt estimate (`IMU → filter → CAN → 1 kHz control`). Getting adaptive EKF bias recovery right stops footstep impacts from fooling your humanoid into tipping over.
+
+---
+
+## 2. Quickstart — Jump Straight to What We're Building
+
+See the core complementary filter cutoff frequency in 3 lines of Python (`α = 0.98` across loop rates):
+
+```python
+import math
+for fs in (100, 200, 500):
+    dt = 1.0 / fs
+    tau = 0.98 * dt / 0.02
+    print(f"fs={fs:3d} Hz | dt={dt*1000:4.1f} ms | tau={tau:.3f} s | fc={1/(2*math.pi*tau):.3f} Hz")
+```
+
+*Expected output:* `fs=100 Hz | tau=0.490 s | fc=0.325 Hz`, `fs=200 Hz | tau=0.245 s | fc=0.650 Hz`, `fs=500 Hz | tau=0.098 s | fc=1.624 Hz`.
+
+---
+
+## 3. Daily Milestones (1-Week Module)
 
 #### Day 1 (~40 min) — Kalman Intuition
 
@@ -136,5 +129,40 @@ I2C (short-range 2-wire sensor bus) fails past ~30 cm near noisy BLDC (brushless
 > **Why it matters:** Even the best PID or RL controller violently vibrates if you feed raw, unfiltered sensor noise into its velocity/derivative terms.
 
 ---
+
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `I2C` | Short-range (`<30 cm`) 2-wire sensor bus; picks up noise near motors |
+| `SPI` | Faster 4-wire short-range chip-to-chip bus (still vulnerable over long cables) |
+| `CAN` / `CAN-FD` | Controller Area Network (Flexible Data-rate) — noise-proof twisted-pair robot bus |
+| `Differential signaling` | Sending data as the voltage *difference* between two wires so noise cancels out |
+| `120 Ω termination` | Resistors at both ends of a CAN cable absorbing echoes/reflections |
+| `EMI` | Electromagnetic Interference — electrical noise sprayed out by motor switching wires |
+| `IMU` | Inertial Measurement Unit — chip combining gyroscope + accelerometer |
+| `Gyro` (`ω_k`) | Gyroscope measuring spin rate (`°/s` or `rad/s`); smooth short-term, drifts over time |
+| `Accel` (`a`) | Accelerometer sensing gravity + bumps; noisy short-term, knows "down" long-term |
+| `Drift` / `Bias` (`b`, `x1`) | Tiny steady gyro offset that adds up into big tilt errors over seconds |
+| `Complementary filter` (`α`) | Quick blend: `α` fraction of gyro + `(1 - α)` fraction of accelerometer |
+| `θ_k`, `Δt`, `f_s` | Estimated angle; loop time step (`1 / f_s`); sampling rate in `Hz` (loops/sec) |
+| `τ`, `f_c` | Time constant pulling drift back; cutoff frequency separating gyro vs accel trust |
+| `High-pass` / `Low-pass` | Trusting fast swings (gyro) vs slow steady pull (gravity from accel) |
+| `atan2` / `NaN` | Safe full-circle (`±180°`) angle math avoiding "Not a Number" errors |
+| `Kalman Filter` / `EKF` | Optimal predict-then-update estimator; Extended KF handles curved/nonlinear math |
+| `Q`, `R`, `R_eff` | Process noise (trust in prediction) vs measurement noise (trust in sensor) |
+| `Adaptive R` | Raising `R` temporarily during shakes so the filter ignores fake tilt spikes |
+| `‖a‖ - 1g` | Difference between measured total acceleration and normal standing gravity (`1g`) |
+| `S`, `K0, K1`, `inn` | Innovation variance (`p00 + R`), Kalman gains (trust weights), error (`meas - pred`) |
+| `p00, p01, p11` | Uncertainty (covariance) numbers tracking confidence in `[angle, bias]` |
+| `RMS` error | Root-Mean-Square average error (flags large spikes harder than a plain average) |
+| `Quaternion` (`[w,x,y,z]`) | 4-number 3D rotation format that avoids angle-flip lock bugs |
+| `Gimbal lock` | Losing a rotation axis when Euler tilt angles hit `±90°` pitch |
+| `PID` (`D` term) | Feedback controller; the Derivative (`D`) term amplifies sensor jitter unless filtered |
+| `RL` | Reinforcement Learning policy balancing and walking the robot |
+
+---
+
+## 5. Next Module
 
 ← [[Electrical Machinery & Power]]  |  **Next:** [[Kinematic Design & Fusion 360]] — Move from electronics into mechanical actuators, gearboxes, and frames.

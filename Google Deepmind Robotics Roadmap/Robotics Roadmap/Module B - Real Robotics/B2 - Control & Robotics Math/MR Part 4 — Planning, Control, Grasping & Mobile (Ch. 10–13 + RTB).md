@@ -1,46 +1,36 @@
 # MR Part 4 — Planning, Control, Grasping & Mobile (Ch. 10–13 + RTB)
 
-This note covers Chapters 10–13: finding collision-free paths, using sensor feedback to control motion, checking whether a grasp locks an object in place, and modeling wheeled mobile robots. Use the glossary below whenever a planner, solver, or acronym pops up.
+*1-Week Module · Module B2 · Goal: Plan collision-free paths, close feedback control loops, verify grasp closure, and model wheeled mobile robots*
 
-### Terms used here
+## 1. Introduction
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `RTB` | Robotics Toolbox for Python (`robotics-toolbox-python`) |
-| `spatialmath` | Python library bundled with `RTB` for 3D pose objects (`SE3`) |
-| `TOC` | Table of contents (the chapter index page on the course site) |
-| `C-space` | Configuration space — list of all joint angles describing the robot |
-| `BinaryOccupancyGrid` | 2D grid map marking cells free (`0`) or blocked (`1`) |
-| `PRM` / `PRMPlanner` | Probabilistic Roadmap — links random free points to build a path map |
-| `A*` (`a_star.py`) | Grid search algorithm that finds the shortest collision-free path |
-| `RRT*` (`rrt_star.py`) | Optimal Rapidly-exploring Random Tree — grows a tree around obstacles |
-| `PID` / `LQR` | Proportional-Integral-Derivative / Linear-Quadratic Regulator controllers |
-| `DOF` | Degrees of freedom — independent joints (`Panda` has 7) |
-| `q` / `qr` / `fkine()` | Joint angles / ready pose / Forward Kinematics (`q → T`) |
-| `SE3` / `Tep` / `T.t` | 4×4 pose object / target end-effector pose / `[x, y, z]` position |
-| `p_servo` | Proportional velocity servo — turns pose error into hand velocity |
-| `jacobe(q)` | Body (hand-frame) Jacobian matrix — maps joint speeds to hand speed |
-| `pinv` / `@` | Pseudoinverse (safe "inverse" for non-square matrices) / matrix multiply |
-| `v` / `w` (`ω`) | Linear velocity (forward speed) / angular velocity (turn rate) |
-| `mm` / `m` | Millimeters / meters (distance units) |
-| `tau` (`τ`) | Torque — twisting effect of a finger push about the origin |
-| `F` | Wrench matrix — stacks torques and x/y forces from each finger contact |
-| `pts` / `normals` | Finger contact coordinates / inward unit push directions |
-| `linprog` | Linear program solver checking if positive finger forces cancel out |
-| `matrix_rank` | Independent directions the grasp controls (`3` = full 2D plane control) |
-| `form closure` | Geometric grip where fingers lock an object without needing friction |
-| `nonholonomic` | Cannot strafe directly sideways (e.g., cars and diff-drive robots) |
-| `diff-drive` | Differential-drive robot — steers by varying left/right wheel speeds |
-| `odometry` (`s_odo`) | Pose estimate from counting wheel turns (drifts as errors add up) |
-| `dt` / `s` (`x, y, th`) | Time step (seconds) / robot pose state (position + heading angle `θ`) |
-| `EKF` | Extended Kalman Filter — fuses noisy sensors to fix odometry drift |
-| `SLAM` | Simultaneous Localization and Mapping — maps surroundings while tracking pose |
+This note covers Chapters 10–13 of *Modern Robotics*: finding collision-free paths, using sensor feedback to control motion, checking whether a grasp locks an object in place, and modeling wheeled mobile robots.
 
 > **How to use:** Check off **each lecture video** as you go, then run the matching `RTB` / `PythonRobotics` follow-up to see planning, control, grasping, and mobile robots live.
 
+**How this builds toward Sim → Humanoid:** These 4 chapters tie the whole robot brain together: motion planning (`PRM`/`RRT*`), closed-loop feedback (`p_servo`/force control), contact-based grasping (form/force closure), and nonholonomic odometry drift.
+
 ---
 
-## Chapter 10 — Motion Planning
+## 2. Quickstart — Jump Straight to What We're Building
+
+Test whether 4 frictionless finger pushes lock a square object in **form closure** in 6 lines of SciPy:
+
+```python
+import numpy as np
+from scipy.optimize import linprog
+pts = np.array([[0.5, -1], [1, 0.5], [-0.5, 1], [-1, -0.5]], float)
+normals = np.array([[0, 1], [-1, 0], [0, -1], [1, 0]], float)
+F = np.vstack([pts[:, 0] * normals[:, 1] - pts[:, 1] * normals[:, 0], normals.T])
+print("Rank:", np.linalg.matrix_rank(F), "| Form closure:", linprog(np.ones(4), A_eq=F, b_eq=np.zeros(3), bounds=(1.0, None)).success)
+```
+**Expected output:** `Rank: 3 | Form closure: True` (change `0.5 → 0.0` and it flips to `False`!).
+
+---
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~45 min) — Chapter 10 (Part 1): C-Space Obstacles & Graph Search
 
 *Big idea: Find a collision-free path from start to goal through cluttered space (including `C-space` = configuration space obstacles).*
 
@@ -50,13 +40,20 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 - [ ] [10.2.3. Graphs and Trees](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-10-autoplay/) *(in Ch. 10 Autoplay)*
 - [ ] [10.2.4. Graph Search](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-4-graph-search/)
 - [ ] [10.3. Complete Path Planners](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-3-complete-path-planners/)
+
+> **Why it matters:** Turning 3D obstacles into `C-space` maps lets a planner treat a whole multi-joint robot as a single moving point.
+
+### Day 2 (~45 min) — Chapter 10 (Part 2): Grids, Sampling, Potential Fields & Optimization
+
 - [ ] [10.4. Grid Methods for Motion Planning](https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-10-autoplay/) *(in Ch. 10 Autoplay)*
 - [ ] [10.5. Sampling Methods for Motion Planning (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-5-sampling-methods-for-motion-planning-part-1-of-2/)
 - [ ] [10.5. Sampling Methods for Motion Planning (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-5-sampling-methods-for-motion-planning-part-2-of-2/)
 - [ ] [10.6. Virtual Potential Fields](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/)
 - [ ] [10.7. Nonlinear Optimization](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-7-nonlinear-optimization/)
 
-### Practical Follow-Up — Ch. 10 (`RTB` + `PythonRobotics`)
+> **Why it matters:** Grid search (`A*`) stalls in high dimensions; sampling (`PRM`/`RRT*`) scales to 7-DOF arms and humanoid upper bodies.
+
+**Practical Follow-Up — Ch. 10 (`RTB` + `PythonRobotics`):**
 
 - [ ] **Run it:** Draw a wall in `RTB`'s `BinaryOccupancyGrid` (2D free/blocked grid map) and let `PRMPlanner` (`PRM` = Probabilistic Roadmap) steer around it — then try `a_star.py` (`A*` grid search) / `rrt_star.py` (`RRT*` tree planner) in [[PythonRobotics Algorithms]] to watch the search tree grow live!
 
@@ -80,9 +77,7 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 > ```
 > **What you see:** A clean path looping right around the wall without any hand-coded waypoints.
 
----
-
-## Chapter 11 — Robot Control
+### Day 3 (~50 min) — Chapter 11 (Part 1): Error Dynamics & Velocity Control
 
 *Big idea: Use sensor feedback to shrink tracking error to zero smoothly (no overshoot, no shaking).*
 
@@ -94,13 +89,20 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 - [ ] [11.3. Motion Control with Velocity Inputs (Part 1 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/)
 - [ ] [11.3. Motion Control with Velocity Inputs (Part 2 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-2-of-3/)
 - [ ] [11.3. Motion Control with Velocity Inputs (Part 3 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-3-of-3/)
+
+> **Why it matters:** Recognizing overdamped vs underdamped error responses lets you diagnose shaky or sluggish robot joints on sight.
+
+### Day 4 (~45 min) — Chapter 11 (Part 2): Torque, Force & Hybrid Control
+
 - [ ] [11.4. Motion Control with Torque or Force Inputs (Part 1 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/)
 - [ ] [11.4. Motion Control with Torque or Force Inputs (Part 2 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 11 TOC)*
 - [ ] [11.4. Motion Control with Torque or Force Inputs (Part 3 of 3)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 11 TOC)*
 - [ ] [11.5. Force Control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 11 TOC)*
 - [ ] [11.6. Hybrid Motion-Force Control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-6-hybrid-motion-force-control/)
 
-### Practical Follow-Up — Ch. 11 (`RTB` + PID/LQR)
+> **Why it matters:** Wiping a table or inserting a peg requires controlling *position* along one axis and *force* along the perpendicular axis simultaneously.
+
+**Practical Follow-Up — Ch. 11 (`RTB` + PID/LQR):**
 
 - [ ] **Run it:** Drive `Panda`'s hand to a goal pose (`Tep`) using `rtb.p_servo` (proportional velocity servo — pure first-order velocity error control, 11.3!; inside the loop, `pinv` = pseudoinverse of `jacobe(q)`, the body Jacobian), then jump to [[PID, LQR & State-Space Control]] for drone `PID` (Proportional-Integral-Derivative) & cart-pole `LQR` (Linear-Quadratic Regulator).
 
@@ -125,9 +127,7 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 > ```
 > **What you see:** Error decays smoothly to `< 1 mm` with zero overshoot — literal Ch. 11.2.2.1 + 11.3 first-order dynamics running on a 7-DOF arm.
 
----
-
-## Chapter 12 — Grasping and Manipulation
+### Day 5 (~45 min) — Chapter 12 (Part 1): Contacts & Form Closure
 
 *Big idea: Where should fingers touch an object so it cannot slip or spin out of your grip?*
 
@@ -138,6 +138,11 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 - [ ] [12.1.6. Planar Graphical Methods (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
 - [ ] [12.1.6. Planar Graphical Methods (Part 2 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-6-planar-graphical-methods-part-2-of-2/)
 - [ ] [12.1.7. Form Closure](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-7-form-closure/)
+
+> **Why it matters:** Tells you whether a geometric grip physically blocks every possible slip or twist even with zero friction.
+
+### Day 6 (~45 min) — Chapter 12 (Part 2): Friction, Force Closure & Manipulation
+
 - [ ] [12.2.1. Friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
 - [ ] [12.2.2. Planar Graphical Methods](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-2-planar-graphical-methods/)
 - [ ] [12.2.3. Force Closure](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
@@ -145,9 +150,9 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 - [ ] [12.3. Manipulation and the Meter-Stick Trick](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
 - [ ] [12.3. Transport of an Assembly](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) *(on Ch. 12 TOC)*
 
-### Practical Follow-Up — Ch. 12 (NumPy / SciPy)
+> **Why it matters:** Tells you if a grasp will drop or spin the cup when bumped — `scipy.optimize.linprog` (linear program solver) simply checks whether your finger forces (`F` = wrench matrix built from torque `tau` and inward push directions `normals`) can cancel out *every* possible nudge.
 
-*Why a robot cares:* Tells you if a grasp will drop or spin the cup when bumped — `scipy.optimize.linprog` (linear program solver) simply checks whether your finger forces (`F` = wrench matrix built from torque `tau` and inward push directions `normals`) can cancel out *every* possible nudge.
+**Practical Follow-Up — Ch. 12 (NumPy / SciPy):**
 
 - [ ] **Run it:** Test if 4 frictionless finger pushes around a square lock it in **form closure** (geometric grip that blocks all motion without friction; change `0.5 → 0.0` to watch it unlock and spin!).
 
@@ -166,9 +171,7 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 > ```
 > **What you see:** `Rank: 3 | Form closure: True` — the object can't slide or spin. Change `0.5 → 0.0` and `res.success` flips to `False`!
 
----
-
-## Chapter 13 — Wheeled Mobile Robots
+### Day 7 (~55 min) — Chapter 13: Wheeled Mobile Robots
 
 *Big idea: Omniwheels can strafe sideways; cars/diff-drive robots cannot (`nonholonomic` = cannot slide directly sideways!). That changes planning, control, and `odometry` (pose estimated from counting wheel turns).*
 
@@ -185,7 +188,9 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 - [ ] [13.4. Odometry](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/)
 - [ ] [13.5. Mobile Manipulation](https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-5-mobile-manipulation/)
 
-### Practical Follow-Up — Ch. 13 (`PythonRobotics` + `RTB`)
+> **Why it matters:** Tiny wheel noise piles up into massive position drift—explaining firsthand why real robots fuse odometry with an **EKF** or **SLAM Toolbox**.
+
+**Practical Follow-Up — Ch. 13 (`PythonRobotics` + `RTB`):**
 
 - [ ] **Run it:** Drive a simulated `diff-drive` robot in a square with tiny wheel noise (`v` = forward speed, `w` = turn rate, `dt` = time step) to feel **odometry drift** — then jump straight to `extended_kalman_filter.py` (`EKF` = Extended Kalman Filter, fuses noisy sensors) & `pure_pursuit.py` in [[PythonRobotics Algorithms]]!
 
@@ -220,4 +225,42 @@ This note covers Chapters 10–13: finding collision-free paths, using sensor fe
 
 ---
 
-← [[MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB)]]  |  **Next:** [[PID, LQR & State-Space Control]] · [[PythonRobotics Algorithms]]
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `RTB` | Robotics Toolbox for Python (`robotics-toolbox-python`) |
+| `spatialmath` | Python library bundled with `RTB` for 3D pose objects (`SE3`) |
+| `TOC` | Table of contents (the chapter index page on the course site) |
+| `C-space` | Configuration space — list of all joint angles describing the robot |
+| `BinaryOccupancyGrid` | 2D grid map marking cells free (`0`) or blocked (`1`) |
+| `PRM` / `PRMPlanner` | Probabilistic Roadmap — links random free points to build a path map |
+| `A*` (`a_star.py`) | Grid search algorithm that finds the shortest collision-free path |
+| `RRT*` (`rrt_star.py`) | Optimal Rapidly-exploring Random Tree — grows a tree around obstacles |
+| `PID` / `LQR` | Proportional-Integral-Derivative / Linear-Quadratic Regulator controllers |
+| `DOF` | Degrees of freedom — independent joints (`Panda` has 7) |
+| `q` / `qr` / `fkine()` | Joint angles / ready pose / Forward Kinematics (`q → T`) |
+| `SE3` / `Tep` / `T.t` | 4×4 pose object / target end-effector pose / `[x, y, z]` position |
+| `p_servo` | Proportional velocity servo — turns pose error into hand velocity |
+| `jacobe(q)` | Body (hand-frame) Jacobian matrix — maps joint speeds to hand speed |
+| `pinv` / `@` | Pseudoinverse (safe "inverse" for non-square matrices) / matrix multiply |
+| `v` / `w` (`ω`) | Linear velocity (forward speed) / angular velocity (turn rate) |
+| `mm` / `m` | Millimeters / meters (distance units) |
+| `tau` (`τ`) | Torque — twisting effect of a finger push about the origin |
+| `F` | Wrench matrix — stacks torques and x/y forces from each finger contact |
+| `pts` / `normals` | Finger contact coordinates / inward unit push directions |
+| `linprog` | Linear program solver checking if positive finger forces cancel out |
+| `matrix_rank` | Independent directions the grasp controls (`3` = full 2D plane control) |
+| `form closure` | Geometric grip where fingers lock an object without needing friction |
+| `nonholonomic` | Cannot strafe directly sideways (e.g., cars and diff-drive robots) |
+| `diff-drive` | Differential-drive robot — steers by varying left/right wheel speeds |
+| `odometry` (`s_odo`) | Pose estimate from counting wheel turns (drifts as errors add up) |
+| `dt` / `s` (`x, y, th`) | Time step (seconds) / robot pose state (position + heading angle `θ`) |
+| `EKF` | Extended Kalman Filter — fuses noisy sensors to fix odometry drift |
+| `SLAM` | Simultaneous Localization and Mapping — maps surroundings while tracking pose |
+
+---
+
+## 5. Next Module
+
+← [[MR Part 3 — Dynamics & Trajectories (Ch. 8–9 + RTB)]]  |  **Next:** [[PID, LQR & State-Space Control]] · [[PythonRobotics Algorithms]] — Tune real feedback loops and watch classic algorithms animate live.

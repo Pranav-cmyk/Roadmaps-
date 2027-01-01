@@ -1,43 +1,40 @@
 # Statistics & ML Math (Lean ISLP)
 
+*1-Week Module · Module A (Math & Physics) · Goal: Spot overfitting, measure eval noise, and trust real policy improvements over luck*
+
+## 1. Introduction
+
 Training robot policies is applied statistics: spotting overfitting, measuring seed variance, splitting validation data cleanly, and surviving distribution shift.
 
-### Terms used here
+**How this builds toward Sim → Humanoid:** When comparing two sim-to-real checkpoints, is **65% better than 55%**? At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \approx 11\%$ (`SE` = standard error). Always report confidence intervals (`CI`) across multiple seeds & larger `N` before promoting a policy to real hardware.
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `ISLP` | *An Introduction to Statistical Learning with Python* (free book) |
-| `ML` / `PDF` | Machine Learning / downloadable document format for the book |
-| `SE` | Standard Error (typical random wiggle in a measured rate; shrinks as `1/√N`) |
-| `N` | Sample size (number of robot evaluation rollouts/trials) |
-| `p` | True success probability (e.g., `0.6` = succeeds 60% of the time) |
-| `CI` | Confidence Interval (plausible range for the true success rate) |
-| `CV` | Cross-Validation (testing on held-out splits to catch overfitting) |
-| `MSE` | Mean Squared Error (average squared prediction error; lower is better) |
-| `Bias` / `Variance` | Underfitting (too simple) vs overfitting (memorizing random noise) |
-| `Ridge` / `Lasso` | Regularization adding L2 (`weight_decay`) or L1 penalty to prevent overfitting |
-| `AdamW` | Common neural-network optimizer with built-in L2 `weight_decay` |
-| `PCA` / `K-means` | Principal Component Analysis (finds main axes) / clustering algorithm |
-
----
-
-## Lean Chapters
+**Lean Chapters:**
 
 - **Ch. 2:** Bias-Variance & train/test error · **Ch. 3–4:** Linear/Logistic regression · **Ch. 5:** `CV` (cross-validation) & bootstrap · **Ch. 6:** Ridge/Lasso (`weight_decay`) · **Ch. 12:** `PCA` & K-means *(skip Ch. 11 & 13 for now)*.
-
----
-
-### Is 65% Better Than 55%?
-
-At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \approx 11\%$ (`SE` = standard error). Always report confidence intervals (`CI`) across multiple seeds & larger `N`.
 
 **Read / clone:** [An Introduction to Statistical Learning with Python (ISLP — Free PDF/Labs)](https://www.statlearning.com/)
 
 ---
 
-### Daily milestones
+## 2. Quickstart — Jump Straight to What We're Building
 
-#### Day 1 (~35 min) — Bias-Variance & Eval Noise
+See how often random noise tricks you into thinking two *identical* 60% policies differ by ≥10%:
+
+```python
+import random
+rng, p_true, trials = random.Random(42), 0.6, 1000
+for N in [20, 100]:
+    fooled = sum(abs(sum(rng.random() < p_true for _ in range(N))/N - sum(rng.random() < p_true for _ in range(N))/N) >= 0.10 for _ in range(trials))
+    print(f"N={N:3d} -> fooled by >=10% gap: {fooled/trials*100:5.1f}%")
+```
+
+**Expected output:** `N= 20 -> fooled by >=10% gap:  45.9%` · `N=100 -> fooled by >=10% gap:  13.4%`
+
+---
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~35 min) — Bias-Variance & Eval Noise
 
 - [ ] Watch [StatQuest — Intro to ML (12m)](https://www.youtube.com/watch?v=Gv9_4yMHFhI)
 - [ ] Skim `ISLP` Ch. 2 ([ISLP PDF/Labs](https://www.statlearning.com/))
@@ -59,10 +56,12 @@ At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \
 > ```
 > Seed 42: `N=10`: `54.5%` · `N=20`: `45.9%` · `N=100`: `13.4%` · `N=500`: `0.1%`. Use ≥50–100 rollouts (or Wilson/bootstrap `CI`s = confidence intervals).
 
-#### Day 2 (~40 min) — Regularization & CV
+---
 
-- [ ] Watch Ridge/Lasso & `CV` videos via [StatQuest Index](https://statquest.org/video-index/)
-- [ ] Watch least-squares in [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80) (skim ISLP Ch. 3–6)
+### Day 2 (~40 min) — Regularization & CV
+
+- [ ] Watch Ridge/Lasso & `CV` videos via [StatQuest Index](https://statquest.org/video-index/) *(<= 25 min)*
+- [ ] Watch least-squares in [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80) *(Part 1, <= 40 min)* (skim ISLP Ch. 3–6)
 - [ ] Run **Ex 2** to plot the U-shaped validation `MSE` (mean squared error)
 
 > **Why it matters:** Connects L2 Ridge directly to `AdamW weight_decay` and teaches `CV` (cross-validation) hygiene before training big robot policies.
@@ -94,5 +93,26 @@ At `N = 20` rollouts (11/20 vs 13/20), $\text{SE} = \sqrt{0.6 \times 0.4 / 20} \
 > `deg=1` underfits (high bias) · `deg=3` lowest val MSE · `deg=15` overfits (train `≈0`, val explodes).
 
 ---
+
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `ISLP` | *An Introduction to Statistical Learning with Python* (free book) |
+| `ML` / `PDF` | Machine Learning / downloadable document format for the book |
+| `SE` | Standard Error (typical random wiggle in a measured rate; shrinks as `1/√N`) |
+| `N` | Sample size (number of robot evaluation rollouts/trials) |
+| `p` | True success probability (e.g., `0.6` = succeeds 60% of the time) |
+| `CI` | Confidence Interval (plausible range for the true success rate) |
+| `CV` | Cross-Validation (testing on held-out splits to catch overfitting) |
+| `MSE` | Mean Squared Error (average squared prediction error; lower is better) |
+| `Bias` / `Variance` | Underfitting (too simple) vs overfitting (memorizing random noise) |
+| `Ridge` / `Lasso` | Regularization adding L2 (`weight_decay`) or L1 penalty to prevent overfitting |
+| `AdamW` | Common neural-network optimizer with built-in L2 `weight_decay` |
+| `PCA` / `K-means` | Principal Component Analysis (finds main axes) / clustering algorithm |
+
+---
+
+## 5. Next Module
 
 ← [[Physics Core (Feynman Highlights)]]  |  **Next:** [[C# & Simulation Loop (Unity)]] — Translate that math into 3D simulation loops inside Unity.

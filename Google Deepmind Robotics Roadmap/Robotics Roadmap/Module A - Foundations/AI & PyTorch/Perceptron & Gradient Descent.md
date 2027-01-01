@@ -1,33 +1,31 @@
 # Perceptron & Gradient Descent
 
-Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action model) trains the same core loop: **compute loss → step down $-\nabla L$** (the downhill slope). Learning rate `lr` too tiny → crawls · `lr` too huge → overshoots & diverges · **Momentum / Adam** smooths noisy mini-batches.
+*1-Week Module · Module A (AI & PyTorch) · Goal: Write a manual gradient-descent loop in Python and raw PyTorch tensors*
 
-### Terms used here
+## 1. Introduction
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `Perceptron` | Single linear neuron: weighted sum plus bias that draws a straight cut |
-| `RL` / `VLA` | Reinforcement Learning policy / Vision-Language-Action robot model |
-| `Loss` (`L`) | Single score measuring how wrong the model's current prediction is |
-| `-∇L` | Negative gradient: direction that lowers loss `L` the fastest |
-| `GD` | Gradient Descent: repeatedly nudging parameters downhill along `-∇L` |
-| `lr` | Learning rate: step size multiplied by the slope on each update |
-| `Momentum` / `Adam` | Optimizers that smooth noisy slopes and adapt step sizes |
-| `w` / `b` | Weight (slope/multiplier) and bias (offset) learned during training |
-| `Tensor` | PyTorch number array (scalar, vector, or grid) that can track slopes |
-| `requires_grad=True` | Flag telling PyTorch to record operations so it can compute gradients |
-| `zero_grad()` / `zero_()` | Clears old gradients before a new backward pass (otherwise they add up) |
-| `torch.no_grad()` | Turns off gradient tracking while updating weights or evaluating |
+Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action model) trains the same core loop: **compute loss → step down $-\nabla L$** (the downhill slope). Learning rate `lr` too tiny → crawls · `lr` too huge → overshoots & diverges · **Momentum / Adam** smooths noisy mini-batches. Mastering this loop directly powers every trained policy in the **Sim → Humanoid** progression.
 
 > Preserves completed `Perceptron.md` (green) and active `Gradient Descent.md` (red).
 
 **Read / clone:** [3Blue1Brown — Essence of Deep Learning](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) · [Learn PyTorch — Module 01: Workflow Fundamentals](https://www.learnpytorch.io/01_pytorch_workflow/)
 
----
+## 2. Quickstart — Jump Straight to What We're Building
 
-### Daily milestones
+Watch gradient descent hit the minimum of $(x - 3)^2 + 5$ in 5 lines of plain Python:
 
-#### Day 1 (~35 min) — NN & GD Visuals
+```python
+x, lr = 0.0, 0.2
+for step in range(8):
+    x -= lr * 2.0 * (x - 3.0)
+print(f"x={x:.4f}  loss={(x - 3.0)**2 + 5.0:.4f}")
+```
+
+**Expected output:** `x=2.9496  loss=5.0025`
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~35 min) — NN & GD Visuals
 
 - [ ] Watch [3B1B — Neural Networks (19m)](https://www.youtube.com/watch?v=aircAruvnKk) + the GD episode in the [3B1B Playlist](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) (skim [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c)).
 - [ ] Focus on linear decision boundaries, `-∇L` (downhill slope), and `lr` (learning rate) stability.
@@ -54,9 +52,9 @@ Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action
 > ```
 > Output: `lr=0.01` crawls (`step10=0.5488`) · `lr=0.5` hits `x=3.0` in 1 step · `lr=1.05` diverges (`step10=-4.7812`). Each step scales error $(x-3)$ by $(1 - 2\cdot\text{lr}) = -1.1$: flips across the parabola and grows 10% per bounce.
 
-#### Day 2 (~45 min) — Manual PyTorch Loop
+### Day 2 (~45 min) — Manual PyTorch Loop
 
-- [ ] Watch the first 30m of [PyTorch 101](https://www.youtube.com/watch?v=LyJtbe__2i0) (or Ch. 0–1 of [Bourke 26h](https://www.youtube.com/watch?v=V_xro1bcAuA)) + read [Module 01](https://www.learnpytorch.io/01_pytorch_workflow/) ([learnpytorch.io](https://www.learnpytorch.io/)).
+- [ ] Watch the first 30m of [PyTorch 101](https://www.youtube.com/watch?v=LyJtbe__2i0) *(or Ch. 0–1, `<= 45m` slice, of [Bourke 26h](https://www.youtube.com/watch?v=V_xro1bcAuA))* + read [Module 01](https://www.learnpytorch.io/01_pytorch_workflow/) ([learnpytorch.io](https://www.learnpytorch.io/)).
 - [ ] Practice `requires_grad=True` (track slopes), `zero_()` (clear old slopes), and `torch.no_grad()` (pause tracking during updates).
 - [ ] Finish **Ex 2** and recover `w ≈ 2.5, b ≈ -1.0`.
 
@@ -85,6 +83,23 @@ Every **RL** (reinforcement learning) policy and **VLA** (vision-language-action
 > ```
 > Converges to `w ≈ 2.50`, `b ≈ -1.00`, `loss ≈ 0.04` (`0.2²`). Skip `zero_grad()` and gradients accumulate.
 
----
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Perceptron` | Single linear neuron: weighted sum plus bias that draws a straight cut |
+| `RL` / `VLA` | Reinforcement Learning policy / Vision-Language-Action robot model |
+| `Loss` (`L`) | Single score measuring how wrong the model's current prediction is |
+| `-∇L` | Negative gradient: direction that lowers loss `L` the fastest |
+| `GD` | Gradient Descent: repeatedly nudging parameters downhill along `-∇L` |
+| `lr` | Learning rate: step size multiplied by the slope on each update |
+| `Momentum` / `Adam` | Optimizers that smooth noisy slopes and adapt step sizes |
+| `w` / `b` | Weight (slope/multiplier) and bias (offset) learned during training |
+| `Tensor` | PyTorch number array (scalar, vector, or grid) that can track slopes |
+| `requires_grad=True` | Flag telling PyTorch to record operations so it can compute gradients |
+| `zero_grad()` / `zero_()` | Clears old gradients before a new backward pass (otherwise they add up) |
+| `torch.no_grad()` | Turns off gradient tracking while updating weights or evaluating |
+
+## 5. Next Module
 
 ← [[Onshape CAD & Robot Frames]]  |  **Next:** [[Backprop & Neural Nets (micrograd)]] — Peek inside automatic differentiation by building backprop from scratch.

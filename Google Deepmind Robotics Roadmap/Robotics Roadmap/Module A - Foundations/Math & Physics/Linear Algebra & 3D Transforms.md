@@ -1,43 +1,43 @@
 # Linear Algebra & 3D Transforms (SO(3) / SE(3))
 
+*1-Week Module · Module A (Math & Physics) · Goal: Chain 3D coordinate frames cleanly without stretching, mirroring, or gimbal lock*
+
+## 1. Introduction
+
 Linear algebra is how a robot translates positions and orientations between different frames—like turning what a wrist camera sees into coordinates its shoulder can reach. Matrix chains do the conversion, while rotation matrices and quaternions keep 3D spins smooth and distortion-free.
 
-> **First time using `NumPy` or `Matplotlib`?** Skim [[NumPy & Matplotlib — Bare-Minimum Toolkit]] (~15 min) — it's just Python's matrix calculator and graph paper. No separate course needed!
-
-### Terms used here
-
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `SO(3)` / `SE(3)` | Spaces of 3D rotations (`SO(3)`) and 3D poses: rotation + position (`SE(3)`) |
-| `R` | 3×3 rotation matrix (spins directions without stretching or flipping) |
-| `.T` / `ᵀ` | Transpose (swaps rows and columns; for rotations, undoes the spin) |
-| `T` | 4×4 (or 3×3 in 2D) transform matrix (combines rotation + position) |
-| `T⁻¹` | Matrix inverse (reverses a transform, e.g. camera→base to base→camera) |
-| `@` | Matrix multiplication in NumPy (never use `*` for matrices) |
-| `det(R)` | Determinant (checks scaling / mirror flip; `+1` = pure rotation) |
-| `I` | Identity matrix ("do nothing" matrix; `np.eye(3)` in NumPy) |
-| `p` | Position vector (`[x, y, z]`, plus `1` at the end for matrix transforms) |
-| `[w, x, y, z]` | Quaternion (4-number 3D rotation that avoids gimbal lock) |
-| `DOF` / `FK` / `RTB` | Degrees of Freedom / Forward Kinematics / Robotics Toolbox for Python |
-| `λ`, `v` / `PCA` | Eigenvalue (stretch factor) & eigenvector (stretch axis) / Principal Component Analysis |
-
----
-
-### Why Robots Need This (10-Second Picture)
-
-A camera sees a mug 30 cm away *from the lens*. Matrix multiplication translates that into coordinates the **shoulder** can reach:
+**How this builds toward Sim → Humanoid:** A camera sees a mug 30 cm away *from the lens*. Matrix multiplication translates that into coordinates the **shoulder** can reach:
 
 $$p_{\text{world}} = T_{\text{world}\leftarrow\text{torso}} \cdot T_{\text{torso}\leftarrow\text{cam}} \cdot \begin{bmatrix}p_{\text{cam}} \\ 1\end{bmatrix}$$
 
 Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[w, x, y, z]` (4-number rotations) avoid **gimbal lock** (where two Euler axes collapse together).
 
+> **First time using `NumPy` or `Matplotlib`?** Skim [[NumPy & Matplotlib — Bare-Minimum Toolkit]] (~15 min) — it's just Python's matrix calculator and graph paper. No separate course needed!
+
 **Watch:** [3Blue1Brown — Essence of Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) · Next step after this note: [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]]
 
 ---
 
-### Daily milestones
+## 2. Quickstart — Jump Straight to What We're Building
 
-#### Day 1 (~35 min) — Vectors, Matrices & Rotations
+Chain two 2D transforms (`world → base → arm_tip`) in 6 lines to find where a robot's hand lands:
+
+```python
+import numpy as np
+T = lambda x, y, a: np.array([[np.cos(a), -np.sin(a), x], [np.sin(a), np.cos(a), y], [0, 0, 1]])
+T_wb = T(1.0, 0.5, np.deg2rad(30))
+T_bt = T(0.0, 0.0, np.deg2rad(45)) @ T(0.8, 0.0, 0.0)
+p_tip = (T_wb @ T_bt @ np.array([0.0, 0.0, 1.0]))[:2]
+print("p_tip:", np.round(p_tip, 4))
+```
+
+**Expected output:** `p_tip: [1.2071 1.2727]` (arm automatically points at `30° + 45° = 75°`!).
+
+---
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~35 min, <= 55 min video) — Vectors, Matrices & Rotations
 
 - [x] Watch [3B1B — Linear Algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) Ch. 1–4
 - [x] Run **Ex 1** below (`R.T @ R = I`, `det = +1`)
@@ -67,16 +67,20 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 > ```
 > **What you see:** `det=1.000000` for every angle (`np.allclose` ignores tiny `1e-16` rounding dust).
 
-#### Day 2 (~40 min) — 3D, Determinants & Inverses
+---
+
+### Day 2 (~40 min, <= 55 min video) — 3D, Determinants & Inverses
 
 - [x] Watch 3B1B Ch. 5–7 *(optional deeper dive: [MIT 18.06 Lec 1](https://www.youtube.com/watch?v=J7DzL2_Na80))*
 - [x] Write $T^{-1} = \begin{bmatrix} R^\top & -R^\top p \\ 0 & 1 \end{bmatrix}$ (`T⁻¹` = matrix inverse, `p` = position vector) on paper once and verify `T @ T⁻¹ == I`
 
 > **Why it matters:** Flipping a transform (`T⁻¹`) reverses the question — from "where is the camera from the base?" to "where is the base from the camera?"
 
-#### Day 3 (~40 min) — Eigenvectors & Chaining Frames
+---
 
-- [x] Watch 3B1B Ch. 14 (Eigenvectors)
+### Day 3 (~40 min) — Eigenvectors & Chaining Frames
+
+- [x] Watch 3B1B Ch. 14 (Eigenvectors; ~17 min)
 - [ ] Play with **Ex 2–4** below
 - [ ] Open [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] to put this on real robots with `RTB` (Robotics Toolbox for Python)!
 
@@ -163,5 +167,26 @@ Adjacent names cancel (`cam`↔`cam`, `torso`↔`torso`). And **quaternions** `[
 > **What you see:** Black and red arrows line up perfectly — stretched `3×` along the diagonal and `1×` perpendicular, zero twisting!
 
 ---
+
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `SO(3)` / `SE(3)` | Spaces of 3D rotations (`SO(3)`) and 3D poses: rotation + position (`SE(3)`) |
+| `R` | 3×3 rotation matrix (spins directions without stretching or flipping) |
+| `.T` / `ᵀ` | Transpose (swaps rows and columns; for rotations, undoes the spin) |
+| `T` | 4×4 (or 3×3 in 2D) transform matrix (combines rotation + position) |
+| `T⁻¹` | Matrix inverse (reverses a transform, e.g. camera→base to base→camera) |
+| `@` | Matrix multiplication in NumPy (never use `*` for matrices) |
+| `det(R)` | Determinant (checks scaling / mirror flip; `+1` = pure rotation) |
+| `I` | Identity matrix ("do nothing" matrix; `np.eye(3)` in NumPy) |
+| `p` | Position vector (`[x, y, z]`, plus `1` at the end for matrix transforms) |
+| `[w, x, y, z]` | Quaternion (4-number 3D rotation that avoids gimbal lock) |
+| `DOF` / `FK` / `RTB` | Degrees of Freedom / Forward Kinematics / Robotics Toolbox for Python |
+| `λ`, `v` / `PCA` | Eigenvalue (stretch factor) & eigenvector (stretch axis) / Principal Component Analysis |
+
+---
+
+## 5. Next Module
 
 ← [[NumPy & Matplotlib — Bare-Minimum Toolkit]] · [[Calculus II & Differential Eqs]]  |  **Next:** [[MR Part 1 — C-Space, Frames & FK (Ch. 2–4 + RTB)]] · [[Probability & Estimation]]

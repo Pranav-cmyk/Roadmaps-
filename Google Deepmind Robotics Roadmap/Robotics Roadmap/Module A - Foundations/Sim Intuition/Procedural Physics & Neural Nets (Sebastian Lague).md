@@ -1,23 +1,10 @@
 # Procedural Physics & Neural Nets (Sebastian Lague)
 
-Building gravity, boids (flocking swarms), and neural nets from scratch gives you direct intuition for numerical simulations, 2D/3D vectors, and how networks reshape decision space.
+*1-Week Module · Module A (Sim Intuition) · Goal: Code 50-agent Boids avoidance and compare NumPy vs PyTorch spiral backprop*
 
-### Terms used here
+## 1. Introduction
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `d_safe` | Minimum safe gap between neighboring agents before they push apart |
-| `Boids` | Classic 3-rule swarm model: separation, alignment, cohesion |
-| `dt` | Fixed simulation time step per update (e.g., `0.05 s`) |
-| `L` / `MSE` | Loss (prediction error); `MSE` = Mean Squared Error |
-| `ŷ` | Predicted output from the network (read "y-hat") |
-| `∂L/∂w` | Slope/gradient: how much loss `L` changes when weight `w` nudges up |
-| `lr` | Learning rate: how big a step to take opposite the gradient |
-| `σ` (Sigmoid) | Smooth curve that squashes any number into `(0, 1)` |
-| `δ` (delta) | Local error signal passed backward through a layer |
-| `logits` | Raw, unnormalized class scores before converting to probabilities |
-| `ReLU` | Activation that keeps positive values and turns negatives to `0` |
-| `SGD` / `.backward()` | Stochastic Gradient Descent optimizer / PyTorch auto-gradient call |
+Building gravity, boids (flocking swarms), and neural nets from scratch gives you direct intuition for numerical simulations, 2D/3D vectors, and how networks reshape decision space. Those exact instincts — soft repulsive fields vs rigid-body joint constraints, and manual slopes vs `loss.backward()` — bridge Module A straight into MuJoCo physics and PyTorch robot policies in the **Sim → Humanoid** progression.
 
 ### Boids = Swarm Control
 
@@ -27,11 +14,22 @@ Building gravity, boids (flocking swarms), and neural nets from scratch gives yo
 
 **Read / clone:** [Sebastian Lague — I Tried Coding a Neural Network to Identify Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c) · [Sebastian Lague — Coding Adventures Playlist](https://www.youtube.com/c/SebastianLague/videos)
 
----
+## 2. Quickstart — Jump Straight to What We're Building
 
-### Daily milestones
+See one tiny neuron's forward + sigmoid + MSE loss step in 4 lines of Python:
 
-#### Day 1 (~35 min) — Scratch NN Visual
+```python
+import math
+x, w, b, y = 1.0, 0.4, 0.0, 1.0
+y_hat = 1.0 / (1.0 + math.exp(-(w * x + b)))
+print(f"y_hat={y_hat:.4f}  loss={0.5 * (y_hat - y) ** 2:.4f}")
+```
+
+**Expected output:** `y_hat=0.5987  loss=0.0805`
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~35 min) — Scratch NN Visual
 
 - [ ] Watch [Sebastian Lague — NN Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c) and pause at gradient steps.
 - [ ] Trace weights, biases, activations, and `-∂L/∂w` (negative gradient) updates.
@@ -49,7 +47,7 @@ Building gravity, boids (flocking swarms), and neural nets from scratch gives yo
 > - **Backward:** $\delta_3=-0.1258$ · $\partial L/\partial v=[-0.0722, -0.0753]$ · $\delta_1=-0.0154, \delta_2=+0.0151$ · $\partial L/\partial w_{11}=-0.0154, w_{12}=-0.0077, w_{21}=+0.0151, w_{22}=+0.0076$.
 > - **After 1 step:** `v1=0.5361, v2=-0.4624, b3=0.0629, w11=0.4077, w12=-0.1962, w21=0.0924, w22=0.5962` → $\hat{y}: 0.4970 \to 0.5245$, $L: 0.1265 \to 0.1130$.
 
-#### Day 2 (~40 min) — Swarms & Rigid-Body Contrast
+### Day 2 (~40 min) — Swarms & Rigid-Body Contrast
 
 - [ ] Watch 1 simulation video on [Sebastian Lague's Channel](https://www.youtube.com/c/SebastianLague/videos) + the first 20m of [Trossen AI — MuJoCo Tutorial](https://www.youtube.com/watch?v=CfE8tC7p3vs).
 - [ ] Compare simple boids repulsion rules against articulated rigid-body constraint solvers in MuJoCo.
@@ -132,6 +130,23 @@ Building gravity, boids (flocking swarms), and neural nets from scratch gives yo
 > ```
 > Both hit `> 0.96` accuracy; manual backprop collapses to `loss.backward()`.
 
----
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `d_safe` | Minimum safe gap between neighboring agents before they push apart |
+| `Boids` | Classic 3-rule swarm model: separation, alignment, cohesion |
+| `dt` | Fixed simulation time step per update (e.g., `0.05 s`) |
+| `L` / `MSE` | Loss (prediction error); `MSE` = Mean Squared Error |
+| `ŷ` | Predicted output from the network (read "y-hat") |
+| `∂L/∂w` | Slope/gradient: how much loss `L` changes when weight `w` nudges up |
+| `lr` | Learning rate: how big a step to take opposite the gradient |
+| `σ` (Sigmoid) | Smooth curve that squashes any number into `(0, 1)` |
+| `δ` (delta) | Local error signal passed backward through a layer |
+| `logits` | Raw, unnormalized class scores before converting to probabilities |
+| `ReLU` | Activation that keeps positive values and turns negatives to `0` |
+| `SGD` / `.backward()` | Stochastic Gradient Descent optimizer / PyTorch auto-gradient call |
+
+## 5. Next Module
 
 ← [[A-Star Pathfinding & Grids (Sebastian Lague)]]  |  **Next:** [[Onshape CAD & Robot Frames]] — Move from game-engine intuition to real robot CAD geometry and inertia.

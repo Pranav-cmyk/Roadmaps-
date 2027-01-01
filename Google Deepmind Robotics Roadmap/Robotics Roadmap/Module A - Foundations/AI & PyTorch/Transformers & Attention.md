@@ -1,35 +1,34 @@
 # Transformers & Attention
 
+*1-Week Module · Module A (AI & PyTorch) · Goal: Code causal self-attention and train a Tiny GPT decoder block on your RTX 4060*
+
+## 1. Introduction
+
 **RT-2**, **OpenVLA**, **ACT**, **π0**, and **Gemini Robotics** are all Transformers attending over **camera patches + language + joint states**:
 
 $$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V$$
 
-An action **Query** (what the robot asks for) matches a red-block **Key** (labels describing each token) and reads its 3D location **Value** (the payload carried forward).
-
-### Terms used here
-
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `Q` / `K` / `V` | Query (what I'm looking for), Key (what I offer), Value (info to copy) |
-| `d_k` / `1/√d_k` | Key vector size / scaling factor that stops dot products from getting too huge |
-| `softmax` | Turns raw match scores into probabilities that sum to `1.0` |
-| `Kᵀ` | Transposed `K` matrix so `Q @ Kᵀ` computes all pairwise match scores |
-| `Causal mask` (`-inf`) | Blocks tokens from peeking into the future (`-inf` becomes `0` after softmax) |
-| `B, T, D, H` | Batch size, sequence length (time tokens), model width, attention heads |
-| `V` (vocab) / `stoi` | Number of unique tokens / string-to-integer lookup table |
-| `Pre-LN` / `LayerNorm` | Normalizing inputs *before* attention/MLP to keep training stable |
-| `Residual` | Skip connection `x + block(x)` that gives gradients a clean highway |
-| `Positional embedding` | Learned tag telling the model where each token sits in sequence order |
-| `AdamW` / `GELU` | Standard Transformer optimizer / smooth nonlinear activation |
-| `RT-2` / `OpenVLA` / `ACT` / `π0` | Modern robot Transformer & VLA (vision-language-action) policy families |
+An action **Query** (what the robot asks for) matches a red-block **Key** (labels describing each token) and reads its 3D location **Value** (the payload carried forward). Building this block from scratch prepares you directly for Stage 4 of the **Sim → Humanoid** progression (`ACT` / `SmolVLA` manipulation policies).
 
 **Read / clone:** [Hugging Face NLP / LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1) · [LLMs From Scratch](../../Foundations/Module%20B/LLMs/LLMS%20from%20scratch.md)
 
----
+## 2. Quickstart — Jump Straight to What We're Building
 
-### Daily milestones
+Run scaled dot-product causal self-attention in 5 lines of PyTorch:
 
-#### Day 1 (~35 min) — Attention Intuition
+```python
+import math, torch, torch.nn.functional as F
+Q = K = V = torch.randn(1, 4, 8)
+mask = torch.triu(torch.ones(4, 4, dtype=torch.bool), 1)
+w = F.softmax((Q @ K.transpose(-2, -1) / math.sqrt(8)).masked_fill(mask, float("-inf")), dim=-1)
+print("row sums:", w.sum(-1).tolist(), "| out shape:", tuple((w @ V).shape))
+```
+
+**Expected output:** `row sums: [[1.0, 1.0, 1.0, 1.0]] | out shape: (1, 4, 8)`
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~35 min) — Attention Intuition
 
 - [ ] Watch [3B1B — Transformers Ch. 5 (27m)](https://www.youtube.com/watch?v=wjZofJX0v4M) + Ch. 1 of [HF LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1).
 - [ ] Focus on `Q/K/V`, the `-inf` causal mask (no peeking ahead), and $1/\sqrt{d_k}$ scaling.
@@ -78,13 +77,19 @@ An action **Query** (what the robot asks for) matches a red-block **Key** (label
 > ```
 > Seed 0: `Var(q·k)` = `1.32, 76.56, 530.71, 3656.98` vs scaled `1.32, 1.20, 1.04, 0.89`. Without $1/\sqrt{d_k}$, `softmax` saturates one-hot with vanishing grads.
 
-#### Day 2 (~60 min) — Tiny GPT
+### Day 2 (~55 min) — Tiny GPT (Part 1)
 
-- [ ] Watch the first hour of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY).
+- [ ] Watch **Part 1 (0:00–0:55)** of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) *(bigram baseline + self-attention trick)*.
 - [ ] Focus on residual connections `x + block(ln(x))`, pre-LN (`LayerNorm` before each sub-layer), and positional embeddings (token order info).
-- [ ] Run **Ex 2** to train Tiny GPT on your RTX 4060.
 
 > **Why it matters:** The same 30-line decoder block powers LLMs and modern autoregressive robot action models.
+
+### Day 3 (~55 min) — Tiny GPT (Part 2) & Training
+
+- [ ] Watch **Part 2 (0:55–1:50)** of [Karpathy — Build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) *(multi-head attention, feed-forward, residual blocks)*.
+- [ ] Run **Ex 2** to train Tiny GPT on your RTX 4060.
+
+> **Why it matters:** Watching loss fall from `~4.2` to `~1.6` proves your multi-head causal Transformer actually learns sequence structure.
 
 **Try it:**
 
@@ -126,14 +131,31 @@ An action **Query** (what the robot asks for) matches a red-block **Key** (label
 > ```
 > <15s on RTX 4060; loss drops `~4.2 → ~1.6–1.9`.
 
-#### Day 3 (~35 min) — Tokenization & Systems
+### Day 4 (~35 min) — Tokenization & Systems
 
-- [ ] Watch the first 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU).
+- [ ] Watch the first 25m of [GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) + bookmark [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI) & [Reproduce GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU) *(split into `<= 55m` parts if watched later)*.
 - [ ] Compare binned action tokens (`RT-2`/`OpenVLA`, discrete buckets) vs continuous action tokens (`ACT`/`π0`, smooth floats).
 - [ ] Write a 2-sentence VLA tokenization summary.
 
 > **Why it matters:** How you turn continuous joint angles into tokens decides whether a robot moves crisply or jitterily.
 
----
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Q` / `K` / `V` | Query (what I'm looking for), Key (what I offer), Value (info to copy) |
+| `d_k` / `1/√d_k` | Key vector size / scaling factor that stops dot products from getting too huge |
+| `softmax` | Turns raw match scores into probabilities that sum to `1.0` |
+| `Kᵀ` | Transposed `K` matrix so `Q @ Kᵀ` computes all pairwise match scores |
+| `Causal mask` (`-inf`) | Blocks tokens from peeking into the future (`-inf` becomes `0` after softmax) |
+| `B, T, D, H` | Batch size, sequence length (time tokens), model width, attention heads |
+| `V` (vocab) / `stoi` | Number of unique tokens / string-to-integer lookup table |
+| `Pre-LN` / `LayerNorm` | Normalizing inputs *before* attention/MLP to keep training stable |
+| `Residual` | Skip connection `x + block(x)` that gives gradients a clean highway |
+| `Positional embedding` | Learned tag telling the model where each token sits in sequence order |
+| `AdamW` / `GELU` | Standard Transformer optimizer / smooth nonlinear activation |
+| `RT-2` / `OpenVLA` / `ACT` / `π0` | Modern robot Transformer & VLA (vision-language-action) policy families |
+
+## 5. Next Module
 
 ← [[CNNs & Visual Features]]  |  **Next:** [[Diffusion, Flow Matching & GenAI]] — Handle multimodal robot actions where averaging ruins the motion.

@@ -1,31 +1,30 @@
 # A* Pathfinding & Grids (Sebastian Lague)
 
-**ROS 2 Nav2** (the robot navigation stack) and **PythonRobotics** plan collision-free routes using graph search (`Dijkstra`, `A*`, `Hybrid A*`). Every cell gets a priority score `f(n) = g(n) + h(n)` that balances distance already traveled with an estimate of distance left.
+*1-Week Module · Module A (Sim Intuition) · Goal: Build heap-accelerated 8-connected A* with Nav2-style obstacle inflation*
 
-### Terms used here
+## 1. Introduction
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `ROS 2 Nav2` | Standard navigation toolkit for moving mobile robots around obstacles |
-| `A*` / `Dijkstra` | Shortest-path grid search algorithms (`Dijkstra` is `A*` with no goal guess) |
-| `g(n)` | Exact distance traveled so far from the start to cell `n` |
-| `h(n)` | Heuristic: estimated distance left from cell `n` to the goal |
-| `f(n)` | Total priority score (`g(n) + h(n)`); lowest `f(n)` is checked next |
-| `Admissible heuristic` | A goal estimate that never guesses higher than the true shortest distance |
-| `Open / closed set` | Cells waiting to be checked (`open`) vs already finished (`closed`) |
-| `Parent pointer` | Link from each cell back to the neighbor it came from, used to rebuild the path |
-| `O(V²)` / `O(log V)` | How runtime grows with total cell count `V` (linear scan vs fast heap lookup) |
-| `heapq` | Python min-heap tool that pops the smallest `f(n)` cell quickly |
-| `Occupancy grid` | 2D map where `0` means free space and `1` means an obstacle |
-| `Costmap` / `inflation radius` | Map that pads obstacles outward so a real-sized robot keeps clearance |
+**ROS 2 Nav2** (the robot navigation stack) and **PythonRobotics** plan collision-free routes using graph search (`Dijkstra`, `A*`, `Hybrid A*`). Every cell gets a priority score `f(n) = g(n) + h(n)` that balances distance already traveled with an estimate of distance left. Understanding occupancy grids, admissible heuristics, and obstacle inflation gives you direct intuition for mobile navigation and collision-free motion planning inside the **Sim → Humanoid** progression.
 
 **Read / clone:** [Sebastian Lague — A* Pathfinding E01 (Algorithm Explanation)](https://www.youtube.com/watch?v=-L-WgKMFuhE) · [PythonRobotics Path Planning Examples](https://github.com/AtsushiSakai/PythonRobotics)
 
----
+## 2. Quickstart — Jump Straight to What We're Building
 
-### Daily milestones
+Compute the A* priority score `f(n) = g(n) + h(n)` for two candidate grid cells in 4 lines of Python:
 
-#### Day 1 (~40 min) — Intuition & Grid
+```python
+import math
+start, goal = (0, 0), (6, 8)
+for cell, g in [((1, 0), 1.0), ((1, 1), math.sqrt(2))]:
+    h = math.hypot(goal[0] - cell[0], goal[1] - cell[1])
+    print(f"cell={cell}  g={g:.2f}  h={h:.2f}  f={g + h:.2f}  (lower wins)")
+```
+
+**Expected output:** `cell=(1, 1)` gets the lower `f` score (`10.02` vs `10.43`) so A* explores the diagonal step first.
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~40 min) — Intuition & Grid
 
 - [ ] Watch [E01: Explanation](https://www.youtube.com/watch?v=-L-WgKMFuhE) + [E02: Node Grid](https://www.youtube.com/watch?v=nhiFx28e7JY) (keep [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) open).
 - [ ] Trace `g(n)` (cost so far), `h(n)` (estimated cost left), `f = g + h` (total score), open/closed sets, and parent pointers on a 4×4 grid by hand.
@@ -73,7 +72,7 @@
 > ```
 > Output: `length = 19.31`, `expanded = 94` on 400 cells.
 
-#### Day 2 (~45 min) — Heap Speedup
+### Day 2 (~45 min) — Heap Speedup
 
 - [ ] Watch [E03: Implementation](https://www.youtube.com/watch?v=mZfyt03LDH4) + [E04: Heap Optimization](https://www.youtube.com/watch?v=3Dw5d7PlcTM).
 - [ ] Compare a plain list scan (`O(V²)`, slow as map size `V` grows) against a `heapq` min-heap (`O(log V)` per push/pop).
@@ -94,9 +93,9 @@
 > ```
 > Verified: `Dijkstra (h=0)`: `333`, `19.31` · `Euclidean (w=1)`: `94`, `19.31` (3.5× fewer, optimal) · `Greedy (w=5)`: `82`, `20.49` (suboptimal).
 
-#### Day 3 (~35 min) — Nav2 Costmaps
+### Day 3 (~35 min) — Nav2 Costmaps
 
-- [ ] Watch the first 10m of [E10: Threading](https://www.youtube.com/watch?v=TFyEWDMQUKc) + the costmap section of [Articulated Robotics — Nav2](https://www.youtube.com/watch?v=jkoGkAd0GYk).
+- [ ] Watch the first 10m of [E10: Threading](https://www.youtube.com/watch?v=TFyEWDMQUKc) + the costmap section (`<= 25m` slice) of [Articulated Robotics — Nav2](https://www.youtube.com/watch?v=jkoGkAd0GYk).
 - [ ] Inflate obstacles by `robot_radius + margin` (padding every wall so the robot center stays safe).
 - [ ] Finish **Ex 3** so the planned path curves cleanly around corners with clearance.
 
@@ -124,6 +123,23 @@
 > ```
 > Keeps ≥1 full cell clearance around every corner (like Nav2 `inflation_layer`).
 
----
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `ROS 2 Nav2` | Standard navigation toolkit for moving mobile robots around obstacles |
+| `A*` / `Dijkstra` | Shortest-path grid search algorithms (`Dijkstra` is `A*` with no goal guess) |
+| `g(n)` | Exact distance traveled so far from the start to cell `n` |
+| `h(n)` | Heuristic: estimated distance left from cell `n` to the goal |
+| `f(n)` | Total priority score (`g(n) + h(n)`); lowest `f(n)` is checked next |
+| `Admissible heuristic` | A goal estimate that never guesses higher than the true shortest distance |
+| `Open / closed set` | Cells waiting to be checked (`open`) vs already finished (`closed`) |
+| `Parent pointer` | Link from each cell back to the neighbor it came from, used to rebuild the path |
+| `O(V²)` / `O(log V)` | How runtime grows with total cell count `V` (linear scan vs fast heap lookup) |
+| `heapq` | Python min-heap tool that pops the smallest `f(n)` cell quickly |
+| `Occupancy grid` | 2D map where `0` means free space and `1` means an obstacle |
+| `Costmap` / `inflation radius` | Map that pads obstacles outward so a real-sized robot keeps clearance |
+
+## 5. Next Module
 
 ← [[C# & Simulation Loop (Unity)]]  |  **Next:** [[Procedural Physics & Neural Nets (Sebastian Lague)]] — Explore emergent physics, swarms, and scratch-built neural nets.

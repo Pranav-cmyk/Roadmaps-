@@ -1,31 +1,29 @@
 # Diffusion & Flow Matching (For Robot Policies!)
 
-A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid. Plain **MSE** (Mean Squared Error) averages them to **`0`** and crashes straight into the pole. **Diffusion Policy** and **π0 (Flow Matching)** learn the full distribution so they sample cleanly onto **either `-1` OR `+1`**.
+*1-Week Module · Module A (AI & PyTorch) · Goal: Beat MSE mean-collapse by sampling multimodal robot actions with flow matching*
 
-### Terms used here
+## 1. Introduction
 
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `MSE` | Mean Squared Error: average squared gap (collapses two modes into their average) |
-| `Multimodal` | A task with more than one valid answer (e.g., dodge left OR right) |
-| `E[Y]` | Expected value (the average of all valid answers) |
-| `DDPM` | Denoising Diffusion Probabilistic Model (generates data by removing noise step by step) |
-| `ε_θ` | Neural net (`θ` = weights) trained to predict added noise `ε` |
-| `Flow matching` | Learns a straight velocity path pushing random noise toward real data |
-| `x_t` / `z` / `x_data` | Point at time `t` / starting Gaussian noise / real target sample |
-| `v_θ` / `v*` | Predicted velocity field / target straight-line velocity (`x_data - z`) |
-| `t` / `dt` | Progress time from `0` (noise) to `1` (data) / small step size per update |
-| `SiLU` | Smooth activation (`x * sigmoid(x)`) common in diffusion & flow nets |
-| `VLA` / `π0` | Vision-Language-Action model / Physical Intelligence's flow-matching VLA |
-| `Action chunking` / `Hz` | Predicting a block of future actions at once / control updates per second |
+A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid. Plain **MSE** (Mean Squared Error) averages them to **`0`** and crashes straight into the pole. **Diffusion Policy** and **π0 (Flow Matching)** learn the full distribution so they sample cleanly onto **either `-1` OR `+1`**. This module unlocks the action-head math used in Stage 4 of the **Sim → Humanoid** progression (`aloha_sim` + `lerobot` manipulation policies).
 
 **Read / clone:** [Diffusion Policy (Columbia — Paper & Code)](https://diffusion-policy.cs.columbia.edu/) · [π0: Flow Matching VLA Paper (arXiv:2410.24164)](https://arxiv.org/abs/2410.24164) · [Diffusion Policy Paper (arXiv:2303.04137)](https://arxiv.org/abs/2303.04137)
 
----
+## 2. Quickstart — Jump Straight to What We're Building
 
-### Daily milestones
+See the core straight-line flow-matching interpolation between noise `z` and target action `x1` in 4 lines:
 
-#### Day 1 (~35 min) — Score Fields & Denoising
+```python
+import torch
+z, x1, t = torch.randn(4, 1), torch.tensor([[-1.0], [1.0], [-1.0], [1.0]]), torch.tensor([[0.0], [0.5], [0.8], [1.0]])
+xt, v_star = (1.0 - t) * z + t * x1, x1 - z
+print("t=0..1 xt:", xt.squeeze().round(decimals=2).tolist(), "| v*:", v_star.squeeze().round(decimals=2).tolist())
+```
+
+**Expected output:** `xt` smoothly travels from pure noise at `t=0` to exact `-1.0`/`+1.0` actions at `t=1` along constant velocity `v*`.
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~35 min) — Score Fields & Denoising
 
 - [ ] Watch [Physics Behind Diffusion](https://www.youtube.com/watch?v=R0uMcXsfo2o) + [DDPM Animated](https://www.youtube.com/watch?v=EhndHhIvWWw).
 - [ ] Compare MSE mean-collapse (averaging conflicting choices) against denoising vector fields (arrows steering noise back to real actions).
@@ -52,9 +50,9 @@ A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid.
 > ```
 > Output: `pred ≈ 0.00`, `loss ≈ 1.00` — MSE always minimizes to $\mathbb{E}[Y] = 0$.
 
-#### Day 2 (~45 min) — DDPM & Flow Matching
+### Day 2 (~45 min) — DDPM & Flow Matching
 
-- [ ] Watch [Diffusion Math](https://www.youtube.com/watch?v=HoKDTa5jHvg) ($\epsilon_\theta$, noise predictor) + skim [Score-Based From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) + [π0 Paper](https://arxiv.org/abs/2410.24164).
+- [ ] Watch [Diffusion Math](https://www.youtube.com/watch?v=HoKDTa5jHvg) ($\epsilon_\theta$, noise predictor; `<= 45m` slice) + skim [Score-Based From Scratch](https://www.youtube.com/watch?v=B4oHJpEJBAA) + [π0 Paper](https://arxiv.org/abs/2410.24164).
 - [ ] Focus on the straight linear path $x_t = (1-t)z + t x_{\text{data}}$ and velocity target $v^* = x_{\text{data}} - z$.
 - [ ] Run **Ex 2** so 500 generated samples split cleanly into `-1` and `+1`.
 
@@ -89,7 +87,7 @@ A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid.
 > ```
 > Expect ~240–260 samples near `-1` and `+1`, ~0 near `0` (same straight-path objective as **π0**).
 
-#### Day 3 (~30 min) — Robot Action Policies & VLAs
+### Day 3 (~30 min) — Robot Action Policies & VLAs
 
 - [ ] Watch [VLA Models Explained](https://www.youtube.com/watch?v=jnCog3oMxzM) + skim figures in [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/) ([arXiv:2303.04137](https://arxiv.org/abs/2303.04137)).
 - [ ] Focus on action chunking (predicting e.g. 16 future steps at once) + 5–10 denoising steps for 50–100 Hz control.
@@ -97,6 +95,23 @@ A robot can dodge a pole **left (`-1`)** or **right (`+1`)** — both are valid.
 
 > **Why it matters:** Chunking actions keeps motions smooth while fast denoising lets a heavy model command real hardware at high rates.
 
----
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `MSE` | Mean Squared Error: average squared gap (collapses two modes into their average) |
+| `Multimodal` | A task with more than one valid answer (e.g., dodge left OR right) |
+| `E[Y]` | Expected value (the average of all valid answers) |
+| `DDPM` | Denoising Diffusion Probabilistic Model (generates data by removing noise step by step) |
+| `ε_θ` | Neural net (`θ` = weights) trained to predict added noise `ε` |
+| `Flow matching` | Learns a straight velocity path pushing random noise toward real data |
+| `x_t` / `z` / `x_data` | Point at time `t` / starting Gaussian noise / real target sample |
+| `v_θ` / `v*` | Predicted velocity field / target straight-line velocity (`x_data - z`) |
+| `t` / `dt` | Progress time from `0` (noise) to `1` (data) / small step size per update |
+| `SiLU` | Smooth activation (`x * sigmoid(x)`) common in diffusion & flow nets |
+| `VLA` / `π0` | Vision-Language-Action model / Physical Intelligence's flow-matching VLA |
+| `Action chunking` / `Hz` | Predicting a block of future actions at once / control updates per second |
+
+## 5. Next Module
 
 ← [[Transformers & Attention]]  |  **Next:** [[ROS 2 Jazzy Core]] — Jump straight into the live robotics middleware running on Linux.

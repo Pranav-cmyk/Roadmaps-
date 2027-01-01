@@ -1,25 +1,12 @@
 # C# & Simulation Loop (Unity — Lean Intuition Track)
 
-Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, quaternions) translate directly to **MuJoCo**, **Isaac Sim**, and **ROS 2 TF2** (coordinate-frame tracking).
+*1-Week Module · Module A (Sim Intuition) · Goal: Map Unity's FixedUpdate, Transform, and Rigidbody concepts straight to MuJoCo & ROS 2*
+
+## 1. Introduction
+
+Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`, `Rigidbody`, quaternions) translate directly to **MuJoCo**, **Isaac Sim**, and **ROS 2 TF2** (coordinate-frame tracking). This lean track bridges game-engine intuition to real physics simulation for the **Sim → Humanoid** progression — helping you debug frames, inertias, and fixed-`dt` control loops before touching MuJoCo or `ros2_control`.
 
 > **Scope guard:** Skip UI/game-design polish (`Kitchen Chaos`); run MuJoCo in parallel.
-
-### Terms used here
-
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `Update()` / `FixedUpdate()` | Render loop (variable speed) vs physics loop (steady fixed tick) |
-| `FPS` | Frames per second (how often the screen redraws) |
-| `Hz` | Ticks per second (e.g., `50 Hz` means 50 physics updates per second) |
-| `dt` | Fixed time step between physics updates (e.g., `0.02 s` at `50 Hz`) |
-| `TF2` | ROS 2 system that tracks where every robot part is in 3D space |
-| `Transform` | An object's 3D pose (position + rotation) relative to its parent |
-| `Rigidbody` | Physics body holding mass, center of mass, and inertia |
-| `Quaternion` | 4-number 3D rotation that avoids gimbal-lock flipping errors |
-| `MonoBehaviour` | Base Unity script class that hooks into `Start`, `Update`, and `FixedUpdate` |
-| `URDF` | Unified Robot Description Format (XML file used by ROS 2) |
-| `MJCF` | MuJoCo XML format describing robot links, joints, and sensors |
-| `Raycast` / `LiDAR` | Straight invisible beam measuring distance to the first hit surface |
 
 ### `Update()` vs `FixedUpdate()`
 
@@ -28,13 +15,25 @@ Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`,
 
 **Read / clone:** [Sebastian Lague — YouTube Channel](https://www.youtube.com/c/SebastianLague/videos) · [A* Pathfinding Series (E01)](https://www.youtube.com/watch?v=-L-WgKMFuhE)
 
----
+## 2. Quickstart — Jump Straight to What We're Building
 
-### Daily milestones
+See the exact difference between variable render `dt` and fixed physics `dt` in a 5-line Python mirror of Unity's loop:
 
-#### Day 1 (~35 min) — C# for Sim
+```python
+x_var, x_fix = 1.0, 1.0
+for dt in [0.067, 0.008, 0.067, 0.008]:  # alternating 15 FPS vs 120 FPS
+    x_var -= 10.0 * x_var * dt
+    x_fix -= 10.0 * x_fix * 0.02
+print(f"variable Update x={x_var:.3f}  |  fixed 50Hz FixedUpdate x={x_fix:.3f}")
+```
 
-- [ ] Learn classes, structs, and methods in [Code Monkey — C# Course](https://www.youtube.com/watch?v=pReR6Z9rK-o).
+**Expected output:** `variable Update` swings wildly when FPS jitters, while `fixed 50Hz FixedUpdate` smoothly decays to `0.410`.
+
+## 3. Daily Milestones (1-Week Module)
+
+### Day 1 (~45 min) — C# for Sim *(Part 1 slice)*
+
+- [ ] Watch the classes, structs, and methods slice (**0:00–0:45**) of [Code Monkey — C# Course](https://www.youtube.com/watch?v=pReR6Z9rK-o) *(cap at `<= 55m` per session; skip game UI sections)*.
 - [ ] Distinguish `MonoBehaviour` (Unity script base), value types (`Vector3`, `Quaternion` — copied directly), and reference types (`Transform`, `GameObject` — point to scene objects).
 - [ ] Complete **Ex 1** to log both world and local positions.
 
@@ -60,9 +59,9 @@ Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`,
 > ```
 > Output: `localPosition = (1.00, 0.00, 0.00)` (unchanged) · `position = (0.71, 0.00, -0.71)` (left-handed Y-up; matches TF2 `lookup_transform("world", "arm")`).
 
-#### Day 2 (~45 min) — Unity Loop & Physics
+### Day 2 (~50 min) — Unity Loop & Physics *(Part 1 slice)*
 
-- [ ] Cover `Transform` / `Rigidbody` / `FixedUpdate` in [Code Monkey — Unity Course](https://www.youtube.com/watch?v=AmGSEH7QcDg) + 1 clip on [Sebastian Lague](https://www.youtube.com/c/SebastianLague/videos).
+- [ ] Cover `Transform` / `Rigidbody` / `FixedUpdate` (**0:00–0:40** slice) in [Code Monkey — Unity Course](https://www.youtube.com/watch?v=AmGSEH7QcDg) + 1 short clip on [Sebastian Lague](https://www.youtube.com/c/SebastianLague/videos).
 - [ ] Focus on the fixed physics accumulator (`0.02s` step) and `localPosition` vs `position` (same parent-child idea as `TF2`).
 - [ ] Complete **Ex 2–3**; you are ready for A* or MuJoCo.
 
@@ -106,6 +105,23 @@ Unity's core simulation ideas (`FixedUpdate`, local vs world space, `Transform`,
 > | `Physics.Raycast` | `sensor_msgs/LaserScan` / LiDAR beam | `mj_ray` / `<rangefinder>` sensor | Distance-to-first-surface collision query |
 > | `FixedUpdate()` | `ros2_control` fixed-rate loop (`update()`) | `mujoco.mj_step(model, data)` | Deterministic fixed-`dt` physics integration tick |
 
----
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `Update()` / `FixedUpdate()` | Render loop (variable speed) vs physics loop (steady fixed tick) |
+| `FPS` | Frames per second (how often the screen redraws) |
+| `Hz` | Ticks per second (e.g., `50 Hz` means 50 physics updates per second) |
+| `dt` | Fixed time step between physics updates (e.g., `0.02 s` at `50 Hz`) |
+| `TF2` | ROS 2 system that tracks where every robot part is in 3D space |
+| `Transform` | An object's 3D pose (position + rotation) relative to its parent |
+| `Rigidbody` | Physics body holding mass, center of mass, and inertia |
+| `Quaternion` | 4-number 3D rotation that avoids gimbal-lock flipping errors |
+| `MonoBehaviour` | Base Unity script class that hooks into `Start`, `Update`, and `FixedUpdate` |
+| `URDF` | Unified Robot Description Format (XML file used by ROS 2) |
+| `MJCF` | MuJoCo XML format describing robot links, joints, and sensors |
+| `Raycast` / `LiDAR` | Straight invisible beam measuring distance to the first hit surface |
+
+## 5. Next Module
 
 ← [[Statistics & ML Math (ISLP)]]  |  **Next:** [[A-Star Pathfinding & Grids (Sebastian Lague)]] — Apply grid representations to collision-free path planning with A*.

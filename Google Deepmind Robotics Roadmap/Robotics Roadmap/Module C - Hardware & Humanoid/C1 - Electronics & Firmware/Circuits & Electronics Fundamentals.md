@@ -1,50 +1,39 @@
 # Circuits & Electronics Fundamentals
 
-This note builds intuition for voltage, current, resistance, safe logic-level dividers, filtering, and motor-reversing H-bridges — all practiced free in a browser simulator before buying a single part.
+*1-Week Module · Module C1 — Electronics & Firmware · Goal: Master voltage dividers, RC filtering, and 4-switch H-bridges in a free browser simulator before buying a single hardware part.*
+
+---
+
+## 1. Introduction
+
+This module builds intuition for voltage, current, resistance, safe logic-level dividers, filtering, and motor-reversing H-bridges — all practiced free in a browser simulator before buying a single part.
 
 > *"Reference books downloaded on my phone along with David A Bell's."* Practice for ₹0 in the browser until you buy parts.
 
-### Terms used here
-
-| Term / Symbol | Plain-English meaning |
-|---|---|
-| `V`, `I`, `R` | Voltage (electrical pressure, volts `V`), Current (charge flow, amps `A`), Resistance (narrow pipe, ohms `Ω`) |
-| `V = IR` | Ohm's Law — current through a resistor equals voltage divided by resistance |
-| `I²R_m` | Heat power wasted in a motor's winding resistance (`R_m`), measured in watts (`W`) |
-| `RPi 5` | Raspberry Pi 5 — small Linux computer (`GPIO` pins handle strictly `3.3 V`, never `5 V`) |
-| `GPIO` | General-Purpose Input/Output pin for digital signals or sensor reading |
-| `Voltage sag` / `brown out` | Drop in supply voltage under heavy load that forces computers to reboot |
-| `Buck converter` | Efficient switching circuit stepping a higher voltage down to a lower one |
-| `Lumped abstraction` | Treating wires as ideal and parts as neat separate boxes for easy circuit math |
-| `KCL` / `KVL` | Kirchhoff's Current Law (flow in = flow out at a node) & Voltage Law (loop voltages sum to zero) |
-| `Thevenin` (`R_th`) | Trick reducing a messy resistor network to one voltage source + one equivalent resistance (`R_th`) |
-| `Voltage divider` | Two resistors (`R1, R2`) stepping a higher voltage down to a smaller signal voltage |
-| `E24` | Standard list of commonly stocked resistor values |
-| `R_L`, `R_eq`, `R1 ∥ R2` | Load resistance attached to output; combined equivalent resistance (`∥` = wired in parallel) |
-| `I_q` | Quiescent current — tiny constant trickle flowing through a divider at rest |
-| `Low-Z` / `Hi-Z` | Low impedance (stiff signal) vs High impedance (essentially disconnected / open) |
-| `Pull-up resistor` | Resistor gently holding an idle input pin at a clean HIGH voltage (`3.3 V` on RPi 5) |
-| `GND` | Ground — the common `0 V` return path for the whole circuit |
-| `RC low-pass filter` | Resistor + Capacitor combo letting slow signals through while smoothing fast noise |
-| `Op-amp buffer` | Amplifier wired to copy a voltage cleanly without sagging under a heavy load |
-| `H-bridge` | 4-switch "H" circuit letting a DC motor run forward, reverse, brake, or coast |
-| `SPST` | Single-Pole Single-Throw — simple on/off switch |
-| `R_m`, `L_m`, `L di/dt` | Motor coil resistance (`Ω`), inductance (`mH`), and inductive voltage kick when current stops abruptly |
-| `Flyback diode` | One-way diode giving inductive motor spikes a safe loop so switches survive |
-| `Shoot-through` | Both top & bottom switches ON on one side at once — dead short that fries parts |
-| `Back-EMF` (`V_bemf = K_e ω`) | Generator voltage made by a spinning motor pushing back against the battery |
-| `τ = K_t V_bemf / R_m` | Braking torque opposing spin when motor terminals are shorted together |
-| `MOSFET` / `FET` | Fast electronic transistor switch used inside real motor H-bridges |
-| `Dead-time` | Tiny pause (`100–500 ns`) where both switches stay OFF during transitions to block shorts |
-| `LED` | Light-Emitting Diode — needs a series resistor so too much current doesn't burn it out |
-
-### Voltage = Pressure, Current = Flow, Resistance = Narrow Pipe
-
 Stalled actuators pull high current (`I`); weak wires/batteries **sag voltage** ($V = IR$) and brown out (reset) the RPi 5 (Raspberry Pi 5). Power logic through a buck converter (efficient voltage step-down) isolated from motor spikes.
 
-**Read / clone:** [Falstad Circuit Simulator (Browser)](https://falstad.com/) · [Tinkercad Circuits (Free Arduino/Circuit Sim)](https://www.tinkercad.com/circuits)
+**How this builds toward Sim → Humanoid:** Every humanoid joint, sensor, and microcontroller sits on top of Ohm's Law, clean `3.3 V` logic rails, and safe motor-switching bridges. Practicing voltage sag, divider loading, and H-bridge dead-time for ₹0 in Falstad keeps you from frying your Raspberry Pi 5, ESP32, or motor drivers once you move to real hardware.
 
-### Daily milestones
+---
+
+## 2. Quickstart — Jump Straight to What We're Building
+
+Before wiring anything in Falstad, run this 4-line Python check to see how a `5 V → 3.3 V` resistor divider sags when you attach a low-resistance load (`R_L`):
+
+```python
+V_in, R1, R2 = 5.0, 1000.0, 2000.0
+for R_L in (100_000.0, 1_000.0, 100.0):
+    R_eq = (R2 * R_L) / (R2 + R_L)
+    print(f"R_L={R_L:7.0f} ohm -> V_out={V_in * R_eq / (R1 + R_eq):.3f} V")
+```
+
+*Expected output:* `R_L= 100000 ohm -> V_out=3.311 V`, `R_L=   1000 ohm -> V_out=2.000 V`, `R_L=    100 ohm -> V_out=0.435 V` — never power a load directly from a divider!
+
+---
+
+## 3. Daily Milestones (1-Week Module)
+
+**Read / clone:** [Falstad Circuit Simulator (Browser)](https://falstad.com/) · [Tinkercad Circuits (Free Arduino/Circuit Sim)](https://www.tinkercad.com/circuits)
 
 #### Day 1 (~45 min) — Lumped Abstraction & KCL/KVL
 
@@ -111,5 +100,43 @@ Stalled actuators pull high current (`I`); weak wires/batteries **sag voltage** 
 > **Why it matters:** Mixing up `5 V` and `3.3 V` pins is the fastest way to permanently kill a Raspberry Pi or ESP32.
 
 ---
+
+## 4. Key Terms Used
+
+| Term / Symbol | Plain-English meaning |
+|---|---|
+| `V`, `I`, `R` | Voltage (electrical pressure, volts `V`), Current (charge flow, amps `A`), Resistance (narrow pipe, ohms `Ω`) |
+| `V = IR` | Ohm's Law — current through a resistor equals voltage divided by resistance |
+| `I²R_m` | Heat power wasted in a motor's winding resistance (`R_m`), measured in watts (`W`) |
+| `RPi 5` | Raspberry Pi 5 — small Linux computer (`GPIO` pins handle strictly `3.3 V`, never `5 V`) |
+| `GPIO` | General-Purpose Input/Output pin for digital signals or sensor reading |
+| `Voltage sag` / `brown out` | Drop in supply voltage under heavy load that forces computers to reboot |
+| `Buck converter` | Efficient switching circuit stepping a higher voltage down to a lower one |
+| `Lumped abstraction` | Treating wires as ideal and parts as neat separate boxes for easy circuit math |
+| `KCL` / `KVL` | Kirchhoff's Current Law (flow in = flow out at a node) & Voltage Law (loop voltages sum to zero) |
+| `Thevenin` (`R_th`) | Trick reducing a messy resistor network to one voltage source + one equivalent resistance (`R_th`) |
+| `Voltage divider` | Two resistors (`R1, R2`) stepping a higher voltage down to a smaller signal voltage |
+| `E24` | Standard list of commonly stocked resistor values |
+| `R_L`, `R_eq`, `R1 ∥ R2` | Load resistance attached to output; combined equivalent resistance (`∥` = wired in parallel) |
+| `I_q` | Quiescent current — tiny constant trickle flowing through a divider at rest |
+| `Low-Z` / `Hi-Z` | Low impedance (stiff signal) vs High impedance (essentially disconnected / open) |
+| `Pull-up resistor` | Resistor gently holding an idle input pin at a clean HIGH voltage (`3.3 V` on RPi 5) |
+| `GND` | Ground — the common `0 V` return path for the whole circuit |
+| `RC low-pass filter` | Resistor + Capacitor combo letting slow signals through while smoothing fast noise |
+| `Op-amp buffer` | Amplifier wired to copy a voltage cleanly without sagging under a heavy load |
+| `H-bridge` | 4-switch "H" circuit letting a DC motor run forward, reverse, brake, or coast |
+| `SPST` | Single-Pole Single-Throw — simple on/off switch |
+| `R_m`, `L_m`, `L di/dt` | Motor coil resistance (`Ω`), inductance (`mH`), and inductive voltage kick when current stops abruptly |
+| `Flyback diode` | One-way diode giving inductive motor spikes a safe loop so switches survive |
+| `Shoot-through` | Both top & bottom switches ON on one side at once — dead short that fries parts |
+| `Back-EMF` (`V_bemf = K_e ω`) | Generator voltage made by a spinning motor pushing back against the battery |
+| `τ = K_t V_bemf / R_m` | Braking torque opposing spin when motor terminals are shorted together |
+| `MOSFET` / `FET` | Fast electronic transistor switch used inside real motor H-bridges |
+| `Dead-time` | Tiny pause (`100–500 ns`) where both switches stay OFF during transitions to block shorts |
+| `LED` | Light-Emitting Diode — needs a series resistor so too much current doesn't burn it out |
+
+---
+
+## 5. Next Module
 
 ← [[Real-Time Telemetry & Logging]]  |  **Next:** [[KiCad PCB Design]] — Turn browser schematics into real two-layer copper layouts for free.
